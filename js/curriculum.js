@@ -228,7 +228,6 @@
           <h2 class="grade-banner-title">Class ${data.grade}: ${data.title}</h2>
           <p class="grade-banner-focus"><strong>Core Focus:</strong> ${data.focus}</p>
         </div>
-        <span class="grade-banner-tag">Full Modular Syllabus</span>
       </div>
 
       <div class="units-grid">

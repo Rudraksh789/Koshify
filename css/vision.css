@@ -405,11 +405,11 @@ body.is-unlocked {
   position: relative;
   z-index: 5;
   width: 100%;
-  height: 360vh;
+  height: 520vh;
 }
 
 .story-track--dpdp {
-  height: 380vh;
+  height: 560vh;
 }
 
 .story-sticky {

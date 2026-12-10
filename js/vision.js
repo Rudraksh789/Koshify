@@ -212,18 +212,18 @@
     }
 
     function render() {
-      curC = lerp(curC, tgtC, 0.14);
-      curD = lerp(curD, tgtD, 0.14);
-      curF = lerp(curF, tgtF, 0.14);
+      curC = lerp(curC, tgtC, 0.085);
+      curD = lerp(curD, tgtD, 0.085);
+      curF = lerp(curF, tgtF, 0.10);
 
       const isMobile = window.innerWidth <= 900;
 
       // ---- CHAPTER 1: CHALLENGE ----
       if (challengeText) {
-        // Enters center (0..0.14), moves right (0.20..0.38), fades out at end (0.88..1.0)
+        // Enters center (0..0.14), moves right (0.16..0.32), fades out at end (0.90..1.0)
         const enterP = easeOutCubic(clamp01(curC / 0.14));
-        const moveRightP = easeInOutCubic(clamp01((curC - 0.18) / 0.18));
-        const exitP = clamp01((curC - 0.88) / 0.12);
+        const moveRightP = easeInOutCubic(clamp01((curC - 0.16) / 0.16));
+        const exitP = clamp01((curC - 0.90) / 0.10);
 
         const shiftX = isMobile ? 0 : moveRightP * Math.min(280, window.innerWidth * 0.23);
         const shiftY = (1 - enterP) * 32 - exitP * 40;
@@ -233,11 +233,11 @@
         challengeText.style.transform = `translate3d(${shiftX.toFixed(1)}px, ${shiftY.toFixed(1)}px, 0)`;
         challengeText.style.textAlign = !isMobile && moveRightP > 0.5 ? 'left' : 'center';
 
-        // 3 boxes on left
-        applyBoxState(cbox1, 0.36, 0.14, curC);
+        // 3 boxes on left (well-spaced across 520vh)
+        applyBoxState(cbox1, 0.34, 0.14, curC);
         applyBoxState(cbox2, 0.52, 0.14, curC);
         if (cbox3) {
-          cbox3.classList.toggle('is-popped', curC >= 0.68);
+          cbox3.classList.toggle('is-popped', curC >= 0.70);
         }
 
         const boxesWrap = document.getElementById('challenge-boxes');
@@ -249,36 +249,30 @@
 
       // ---- CHAPTER 2: DPDP SAFETY & PRIVACY ----
       if (dpdpHeader) {
-        // 0.00..0.08: pill appears
-        // 0.08..0.28: caret + heading types out
-        // 0.26..0.36: subtext fades in below
-        // 0.36..0.48: header moves up to top
-        // 0.48..0.88: 4 cards pop in one by one, glow, then turn frosted
-        // 0.90..1.00: everything fades out before finale
         const pillIn = easeOutCubic(clamp01(curD / 0.08));
-        const exitP = clamp01((curD - 0.90) / 0.10);
-        const moveTopP = isMobile ? 0 : easeInOutCubic(clamp01((curD - 0.36) / 0.14));
+        const exitP = clamp01((curD - 0.91) / 0.09);
+        const moveTopP = isMobile ? 0 : easeInOutCubic(clamp01((curD - 0.30) / 0.12));
 
         if (dpdpPill) dpdpPill.style.opacity = pillIn.toFixed(3);
 
-        const typeP = clamp01((curD - 0.08) / 0.20);
+        const typeP = clamp01((curD - 0.07) / 0.17);
         const charCount = Math.round(typeP * dpdpHeadingText.length);
         if (dpdpTyped) dpdpTyped.textContent = dpdpHeadingText.slice(0, charCount);
         if (dpdpCaret) {
-          dpdpCaret.classList.toggle('is-hidden', curD < 0.06 || curD > 0.34);
+          dpdpCaret.classList.toggle('is-hidden', curD < 0.05 || curD > 0.29);
         }
         if (dpdpSub) {
-          dpdpSub.classList.toggle('is-visible', curD >= 0.26);
+          dpdpSub.classList.toggle('is-visible', curD >= 0.22);
         }
 
         const moveY = -moveTopP * Math.min(185, window.innerHeight * 0.22) - exitP * 40;
         dpdpHeader.style.opacity = (pillIn * (1 - exitP)).toFixed(3);
         dpdpHeader.style.transform = `translate3d(0, ${moveY.toFixed(1)}px, 0)`;
 
-        // 4 cards pop -> glow -> frosted
-        const thresholds = [0.46, 0.56, 0.66, 0.76];
+        // 4 cards pop -> glow -> frosted (well-spaced across 560vh)
+        const thresholds = [0.42, 0.54, 0.66, 0.78];
         dpdpCards.forEach((card, idx) => {
-          applyBoxState(card, thresholds[idx], 0.09, curD);
+          applyBoxState(card, thresholds[idx], 0.10, curD);
           if (card && exitP > 0.01) {
             card.style.opacity = (1 - exitP).toFixed(3);
           } else if (card) {
