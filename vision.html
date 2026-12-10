@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Koshify | Vision &amp; Educational Impact</title>
+  <meta
+    name="description"
+    content="Discover Koshify's mission to empower India's cashless generation with 15-minute daily school-integrated financial literacy and DPDP-compliant child safety."
+  />
+  <meta name="theme-color" content="#166552" />
+  <meta name="apple-mobile-web-app-title" content="Koshify" />
+  <link rel="apple-touch-icon" sizes="180x180" href="Assets/favicon/apple-touch-icon.png" />
+  <link rel="icon" type="image/png" sizes="32x32" href="Assets/favicon/favicon-32x32.png" />
+  <link rel="icon" type="image/png" sizes="16x16" href="Assets/favicon/favicon-16x16.png" />
+  <link rel="shortcut icon" href="Assets/favicon/favicon.ico" />
+  <link rel="manifest" href="Assets/favicon/site.webmanifest" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Fredoka:wght@600;700&family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="css/vision.css" />
+</head>
+<body class="is-locked">
+  <!-- ================= ANIMATED SPLIT-ROD NAVBAR ================= -->
+  <nav class="split-nav" id="split-nav" aria-label="Primary Navigation">
+    <!-- Left Glass Rod -->
+    <div class="nav-rod nav-rod--left">
+      <a href="vision.html" class="nav-link nav-link--left is-active" style="--link-delay: 320ms;">
+        <span class="nav-active-dot" aria-hidden="true"></span>
+        <span>Our Vision</span>
+      </a>
+      <a href="choose.html" class="nav-link nav-link--left" style="--link-delay: 240ms;">
+        <span>Why Choose Us</span>
+      </a>
+    </div>
+
+    <!-- Center Initials Circle (Assets/Logo/initials.png) -->
+    <a href="index.html" class="nav-center-circle" title="Koshify Home" aria-label="Koshify Home">
+      <img src="Assets/Logo/initials.png" alt="Koshify" class="nav-initials-img" />
+    </a>
+
+    <!-- Right Glass Rod -->
+    <div class="nav-rod nav-rod--right">
+      <a href="curriculum.html" class="nav-link nav-link--right" style="--link-delay: 240ms;">
+        <span>Curriculum</span>
+      </a>
+      <a href="contact.html" class="nav-link nav-link--right" style="--link-delay: 320ms;">
+        <span>Contact Us</span>
+      </a>
+    </div>
+  </nav>
+
+  <!-- Fixed Video-Like Dark GLSL Atmospheric Background + Parchment Finale Gradient -->
+  <canvas id="vision-bg-canvas" aria-hidden="true"></canvas>
+  <div class="parchment-wash" id="parchment-wash" aria-hidden="true"></div>
+
+  <!-- ================= CHAPTER 0: TYPING HERO ================= -->
+  <section class="vision-hero" id="vision-hero">
+    <div class="hero-inner">
+      <div class="vision-pill">
+        <span class="vision-pill-dot"></span>
+        <span>Our Mission &amp; Educational Approach</span>
+      </div>
+
+      <h1 class="vision-hero-title" aria-label="Empowering India's Cashless Generation">
+        <span id="hero-typed"></span><span class="type-caret" id="hero-caret">|</span>
+      </h1>
+
+      <p class="vision-hero-sub" id="hero-sub">
+        Addressing the urgent gap between effortless digital transactions and practical financial literacy for students from Class 1 to Class 12.
+      </p>
+
+      <div class="hero-scroll-hint" id="hero-scroll-hint" aria-hidden="true">
+        <span>Scroll down</span>
+        <span class="hero-scroll-bar"></span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= CHAPTER 1: THE INVISIBLE MONEY CHALLENGE ================= -->
+  <section class="story-track" id="track-challenge">
+    <div class="story-sticky" id="sticky-challenge">
+      <div class="challenge-stage">
+        <!-- Text Block: enters center, then moves right as you scroll -->
+        <div class="challenge-text" id="challenge-text">
+          <span class="eyebrow eyebrow--warn">The Invisible Money Challenge</span>
+          <h2 class="section-title">Why One-Click Spending Makes Financial Education Urgent</h2>
+          <p class="section-copy">
+            Today's school students (ages 6 to 17) are surrounded by UPI QR codes, instant online deliveries, and in-game purchases every day. Children naturally have an instinctive spending reflex—when they see something exciting, they want it immediately.
+          </p>
+          <p class="section-copy">
+            In a cashless world where money feels invisible and spending takes a single scan, controlling that reflex becomes much harder. Students can study mathematics for years without ever being taught how to build a realistic budget, separate genuine needs from temporary wants, or recognize online financial scams.
+          </p>
+        </div>
+
+        <!-- 3 Comparison Boxes: appear on the left one by one -->
+        <div class="challenge-boxes" id="challenge-boxes">
+          <div class="c-box c-box--glass" id="cbox-1">
+            <div class="c-box-head">
+              <span class="c-box-badge">01</span>
+              <span>Theoretical Booklets</span>
+            </div>
+            <p class="c-box-desc">
+              Standard textbook chapters are dry, purely theoretical, and fail to engage students in real-world habits.
+            </p>
+          </div>
+
+          <div class="c-box c-box--glass" id="cbox-2">
+            <div class="c-box-head">
+              <span class="c-box-badge">02</span>
+              <span>Commercial Teen Apps</span>
+            </div>
+            <p class="c-box-desc">
+              Commercial youth neo-banking apps prioritize brand discounts and shopping, encouraging kids to spend more rather than build disciplined habits.
+            </p>
+          </div>
+
+          <div class="c-box c-box--solution" id="cbox-3">
+            <div class="c-box-head">
+              <span class="c-box-badge">✓</span>
+              <span>The Koshify Solution</span>
+            </div>
+            <p class="c-box-desc">
+              15 minutes a day of school-linked, gamified micro-learning with real-time parent oversight and zero commercial ads.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= CHAPTER 2: DPDP SAFETY & PRIVACY ================= -->
+  <section class="story-track story-track--dpdp" id="track-dpdp">
+    <div class="story-sticky" id="sticky-dpdp">
+      <div class="dpdp-stage">
+        <!-- Header Block: pill -> caret + typed heading -> subtitle -> moves to top -->
+        <div class="dpdp-header" id="dpdp-header">
+          <span class="eyebrow eyebrow--warn" id="dpdp-pill">Regulatory &amp; Data Privacy Guardrails</span>
+          <h2 class="section-title dpdp-title-line" id="dpdp-heading-wrap">
+            <span id="dpdp-typed"></span><span class="type-caret is-hidden" id="dpdp-caret">|</span>
+          </h2>
+          <p class="section-copy dpdp-sub" id="dpdp-sub">
+            Because our learners are minors, Koshify is engineered from the ground up to follow India's Digital Personal Data Protection (DPDP) Act and strict institutional safety protocols.
+          </p>
+        </div>
+
+        <!-- 4 DPDP Cards: pop in one by one, glow, then turn frosted -->
+        <div class="dpdp-grid" id="dpdp-grid">
+          <div class="dpdp-card" id="dpdp-card-1">
+            <div class="dpdp-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+                <circle cx="8.5" cy="7" r="4" />
+                <polyline points="17 11 19 13 23 9" />
+              </svg>
+            </div>
+            <h3 class="dpdp-card-title">Verifiable Parental Consent</h3>
+            <p class="dpdp-card-desc">
+              Enrolment is directly linked with parental oversight, minimum data collection, and zero local storage of sensitive payment credentials.
+            </p>
+          </div>
+
+          <div class="dpdp-card" id="dpdp-card-2">
+            <div class="dpdp-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10" />
+                <line x1="4.93" y1="4.93" x2="19.07" y2="19.07" />
+              </svg>
+            </div>
+            <h3 class="dpdp-card-title">Zero Targeted Ads</h3>
+            <p class="dpdp-card-desc">
+              Complete prohibition of commercial user profiling, brand promotions, or consumer shopping traps.
+            </p>
+          </div>
+
+          <div class="dpdp-card" id="dpdp-card-3">
+            <div class="dpdp-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="4" y="3" width="16" height="18" rx="3" />
+                <circle cx="12" cy="10" r="3" />
+                <path d="M8 17c1.2-1.8 6.8-1.8 8 0" />
+              </svg>
+            </div>
+            <h3 class="dpdp-card-title">Inclusive School Access</h3>
+            <p class="dpdp-card-desc">
+              Students log in with normal school admission IDs on any computer lab or home device—no personal smartphone required.
+            </p>
+          </div>
+
+          <div class="dpdp-card" id="dpdp-card-4">
+            <div class="dpdp-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+              </svg>
+            </div>
+            <h3 class="dpdp-card-title">Zero-Wallet Sandbox</h3>
+            <p class="dpdp-card-desc">
+              Koshify never holds deposits or acts as an independent wallet; all settlements are processed by an authorized banking partner.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= FINALE: GIANT TREASURE BOX + RISING FROSTED FOOTER ================= -->
+  <section class="finale-track" id="finale-track">
+    <div class="finale-sticky">
+      <!-- Giant Treasure Box Only Logo in Center -->
+      <div class="finale-treasure-wrap" id="finale-treasure-wrap" aria-hidden="true">
+        <div class="finale-treasure-aura"></div>
+        <svg class="finale-treasure-svg" viewBox="0 -26 140 150" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="finale-leaf-grad" x1="66" y1="44" x2="104" y2="-20" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#166552" />
+              <stop offset="100%" stop-color="#24826B" />
+            </linearGradient>
+          </defs>
+          <path d="M68 42 C66 12 88 -14 102 -20 C80 -12 64 6 58 22 C54 32 62 40 66 42 Z" fill="#166552" />
+          <path d="M70 42 C70 12 102 -20 102 -20 C110 4 96 22 82 32 C76 38 72 42 70 42 Z" fill="url(#finale-leaf-grad)" />
+          <path
+            d="M34 34 H106 Q122 34 122 50 V110 H18 V50 Q18 34 34 34 Z"
+            fill="#F8F7F4"
+            stroke="#166552"
+            stroke-width="5.5"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+          <path
+            d="M18 62 H122 M18 72 H54 Q62 84 70 84 Q78 84 86 72 H122 M46 35 Q42 48 42 62 M94 35 Q98 48 98 62 M42 72 V110 M98 72 V110 M34 110 Q34 94 18 94 M106 110 Q106 94 122 94"
+            stroke="#166552"
+            stroke-width="4"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+          <circle cx="70" cy="65" r="17" fill="#166552" />
+          <circle cx="70" cy="65" r="13.2" fill="#E5A93B" />
+          <path d="M64.5 68.5 L68.5 64.5 L71.5 67 L76 61.5" stroke="rgba(180,120,20,0.55)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+      </div>
+
+      <!-- Frosted Glass Footer rising up above the Treasure Box -->
+      <footer class="frosted-footer" id="frosted-footer" aria-label="Koshify Footer">
+        <div class="frosted-footer-inner">
+          <!-- Left: Wordmark Logo without background -->
+          <a href="index.html" class="footer-wordmark-link" aria-label="Koshify Home">
+            <span>K</span><span>o</span><span>s</span><span>h</span><span class="fw-i"><span class="fw-i-stem">i</span><span class="fw-i-dot"></span></span><span>f</span><span>y</span>
+          </a>
+
+          <!-- Right: All Footer Links beside Wordmark -->
+          <div class="footer-links-cols">
+            <div>
+              <h4 class="footer-col-title">Explore</h4>
+              <ul class="footer-col-list">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="vision.html">Our Vision</a></li>
+                <li><a href="koshai.html">Meet KoshAI</a></li>
+                <li><a href="choose.html">Why Choose Us</a></li>
+                <li><a href="curriculum.html">Curriculum</a></li>
+                <li><a href="login.html">Portal Login</a></li>
+              </ul>
+            </div>
+
+            <div>
+              <h4 class="footer-col-title">Company</h4>
+              <ul class="footer-col-list">
+                <li><a href="privacy-policy.html">Privacy Policy</a></li>
+                <li><a href="terms-and-conditions.html">Terms &amp; Conditions</a></li>
+                <li><a href="contact.html">Contact Us</a></li>
+              </ul>
+            </div>
+
+            <div>
+              <h4 class="footer-col-title">Get in Touch</h4>
+              <div class="footer-social-icons">
+                <a href="mailto:support.upividya@gmail.com" class="footer-icon-btn" aria-label="Email" title="support.upividya@gmail.com">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="2.5" y="4.5" width="19" height="15" rx="3" />
+                    <path d="M3.5 6l8.5 6.5L20.5 6" />
+                  </svg>
+                </a>
+                <a href="https://instagram.com/upi.vidya" target="_blank" rel="noopener noreferrer" class="footer-icon-btn" aria-label="Instagram" title="Instagram">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="2.5" y="2.5" width="19" height="19" rx="5.5" />
+                    <circle cx="12" cy="12" r="4.2" />
+                    <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" />
+                  </svg>
+                </a>
+                <a href="https://www.linkedin.com/company/upividya/" target="_blank" rel="noopener noreferrer" class="footer-icon-btn" aria-label="LinkedIn" title="LinkedIn">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" />
+                    <rect x="2" y="9" width="4" height="12" />
+                    <circle cx="4" cy="4" r="2" />
+                  </svg>
+                </a>
+                <a href="https://www.threads.net/@upi.vidya" target="_blank" rel="noopener noreferrer" class="footer-icon-btn" aria-label="Threads" title="Threads">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M19.2 10.6c-.4-4.2-3.4-6.6-7.4-6.6-4.4 0-7.8 3.4-7.8 8s3.4 8 7.8 8c2.9 0 5.3-1.2 6.6-3.2" />
+                    <path d="M15.4 11.4c-.3-2.2-1.8-3.4-3.7-3.4-2.1 0-3.6 1.4-3.6 3.5 0 2 1.4 3.3 3.4 3.3 1.7 0 3-.9 3.6-2.4.5-1.3.4-3.2.1-4.2" />
+                  </svg>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="footer-bottom-meta">
+          <span>© 2026 Koshify</span>
+          <span>Practical Financial Literacy for Young Minds</span>
+        </div>
+      </footer>
+    </div>
+  </section>
+
+  <script src="js/vision.js"></script>
+</body>
+</html>

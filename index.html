@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Koshify | Practical Financial Literacy for Young Minds</title>
+  <meta
+    name="description"
+    content="Koshify transforms financial education into an engaging 15-minute daily school habit for Classes 1 to 12—guiding young minds from impulsive cashless spending to lifelong financial wisdom."
+  />
+  <meta name="theme-color" content="#166552" />
+  <meta name="apple-mobile-web-app-title" content="Koshify" />
+  <link rel="apple-touch-icon" sizes="180x180" href="Assets/favicon/apple-touch-icon.png" />
+  <link rel="icon" type="image/png" sizes="32x32" href="Assets/favicon/favicon-32x32.png" />
+  <link rel="icon" type="image/png" sizes="16x16" href="Assets/favicon/favicon-16x16.png" />
+  <link rel="shortcut icon" href="Assets/favicon/favicon.ico" />
+  <link rel="manifest" href="Assets/favicon/site.webmanifest" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Fredoka:wght@600;700&family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Syne:wght@700;800&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+
+<body class="is-building">
+  <!-- Fixed Background Layer (stays pinned while scrolling) -->
+  <div class="bg-layer" aria-hidden="true">
+    <div class="bg-grid"></div>
+    <div class="bg-orb bg-orb--emerald"></div>
+    <div class="bg-orb bg-orb--gold"></div>
+
+    <div class="bg-frame">
+      <span class="bg-corner bg-corner--tl"></span>
+      <span class="bg-corner bg-corner--tr"></span>
+      <span class="bg-corner bg-corner--br"></span>
+      <span class="bg-corner bg-corner--bl"></span>
+    </div>
+
+    <!-- Subtle Post-Build Ambient Elements (fade in once page is ready) -->
+    <div class="bg-ambient">
+      <svg class="bg-motif bg-motif--tl" viewBox="0 0 160 160" fill="none">
+        <circle cx="80" cy="80" r="64" stroke="#166552" stroke-width="1.2" stroke-dasharray="6 6" />
+        <circle cx="80" cy="80" r="46" stroke="#E5A93B" stroke-width="1.4" />
+        <text x="80" y="91" text-anchor="middle" font-family="Fredoka, sans-serif" font-weight="700" font-size="34" fill="#E5A93B">₹</text>
+      </svg>
+
+      <svg class="bg-motif bg-motif--tr" viewBox="0 0 200 120" fill="none">
+        <path d="M16 96 L58 72 L96 82 L140 40 L184 20" stroke="#166552" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+        <circle cx="58" cy="72" r="4" fill="#24826B" />
+        <circle cx="96" cy="82" r="4" fill="#166552" />
+        <circle cx="140" cy="40" r="4.5" fill="#E5A93B" />
+        <circle cx="184" cy="20" r="5" fill="#166552" />
+      </svg>
+
+      <svg class="bg-motif bg-motif--bl" viewBox="0 0 180 120" fill="none">
+        <rect x="14" y="18" width="152" height="84" rx="14" stroke="#166552" stroke-width="1.4" />
+        <line x1="32" y1="46" x2="96" y2="46" stroke="#24826B" stroke-width="2" stroke-linecap="round" />
+        <line x1="32" y1="64" x2="132" y2="64" stroke="#1A2536" stroke-width="1.4" stroke-linecap="round" opacity="0.5" />
+        <circle cx="142" cy="44" r="8" fill="#E5A93B" opacity="0.85" />
+      </svg>
+
+      <svg class="bg-motif bg-motif--br" viewBox="0 0 160 160" fill="none">
+        <path d="M24 136 A112 112 0 0 1 136 24" stroke="#24826B" stroke-width="1.5" stroke-dasharray="5 6" />
+        <path d="M52 136 A84 84 0 0 1 136 52" stroke="#E5A93B" stroke-width="1.5" />
+        <path d="M80 136 A56 56 0 0 1 136 80" stroke="#166552" stroke-width="1.5" />
+      </svg>
+    </div>
+  </div>
+
+  <main class="hero-stage">
+    <!-- WebGL Liquid Distortion Canvas (activates once page is built) -->
+    <canvas id="liquid-canvas" aria-hidden="true"></canvas>
+
+    <!-- Hero Content -->
+    <section class="hero-content">
+      <!-- Stacked Logo Lockup -->
+      <div class="logo-lockup">
+        <div class="chest-wrap">
+          <svg class="chest-svg" viewBox="0 -26 140 150" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="koshify-leaf-grad" x1="66" y1="44" x2="104" y2="-20" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#166552" />
+                <stop offset="100%" stop-color="#24826B" />
+              </linearGradient>
+            </defs>
+
+            <!-- Organic Growth Leaf -->
+            <g class="chest-leaf">
+              <path d="M68 42 C66 12 88 -14 102 -20 C80 -12 64 6 58 22 C54 32 62 40 66 42 Z" fill="#166552" />
+              <path d="M70 42 C70 12 102 -20 102 -20 C110 4 96 22 82 32 C76 38 72 42 70 42 Z"
+                fill="url(#koshify-leaf-grad)" />
+            </g>
+
+            <!-- Treasure Chest Outer Silhouette -->
+            <path class="chest-stroke chest-fill-reveal" d="M34 34 H106 Q122 34 122 50 V110 H18 V50 Q18 34 34 34 Z"
+              fill="#F8F7F4" stroke="#166552" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" />
+
+            <!-- Chest Bands, Ribs & Keyhole -->
+            <path class="chest-stroke"
+              d="M18 62 H122 M18 72 H54 Q62 84 70 84 Q78 84 86 72 H122 M46 35 Q42 48 42 62 M94 35 Q98 48 98 62 M42 72 V110 M98 72 V110 M34 110 Q34 94 18 94 M106 110 Q106 94 122 94"
+              stroke="#166552" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+
+            <!-- Coin Gold Medallion -->
+            <g class="chest-coin">
+              <circle cx="70" cy="65" r="17" fill="#166552" />
+              <circle cx="70" cy="65" r="13.2" fill="#E5A93B" />
+              <path d="M64.5 68.5 L68.5 64.5 L71.5 67 L76 61.5" stroke="rgba(180,120,20,0.55)" stroke-width="2.2"
+                stroke-linecap="round" stroke-linejoin="round" />
+            </g>
+          </svg>
+        </div>
+
+        <!-- Initials "Kf" -> Expands to "Koshify" -->
+        <div class="wordmark" aria-label="Koshify">
+          <span class="wm-char">K</span><span class="wm-char wm-char--mid">o</span><span
+            class="wm-char wm-char--mid">s</span><span class="wm-char wm-char--mid">h</span><span
+            class="wm-char wm-char--i"><span class="wm-i-stem"><span class="wm-i-mask">i</span><span
+                class="wm-gold-dot"></span></span></span><span class="wm-char">f</span><span
+            class="wm-char wm-char--mid">y</span>
+        </div>
+      </div>
+
+      <!-- Headline Text Box -->
+      <div class="build-box" id="box-headline">
+        <div class="selection-frame" style="--box-color: #24826B;">
+          <span class="sel-tag">Headline</span>
+          <span class="sel-handle sel-handle--tl"></span>
+          <span class="sel-handle sel-handle--tr"></span>
+          <span class="sel-handle sel-handle--br"></span>
+          <span class="sel-handle sel-handle--bl"></span>
+        </div>
+        <div class="box-inner">
+          <h1 class="hero-headline">
+            Guiding the Natural Spending Reflex into <span class="accent-text">Lifelong Wisdom.</span>
+          </h1>
+        </div>
+      </div>
+
+      <!-- Body Text Box -->
+      <div class="build-box build-box--body" id="box-body">
+        <div class="selection-frame" style="--box-color: #E5A93B;">
+          <span class="sel-tag" style="color: #1A2536;">Copy</span>
+          <span class="sel-handle sel-handle--tl"></span>
+          <span class="sel-handle sel-handle--tr"></span>
+          <span class="sel-handle sel-handle--br"></span>
+          <span class="sel-handle sel-handle--bl"></span>
+        </div>
+        <div class="box-inner">
+          <p class="hero-body">
+            In an everyday world that has turned almost completely cashless, children see QR codes and instant digital
+            transactions everywhere—yet never learn how money actually works. <strong>Koshify</strong> transforms
+            financial education into an engaging <strong>15-minute daily school habit</strong> from Class 1 to Class 12.
+          </p>
+        </div>
+      </div>
+
+      <!-- Metrics Text Box -->
+      <div class="build-box build-box--stats" id="box-stats">
+        <div class="selection-frame" style="--box-color: #1A2536;">
+          <span class="sel-tag">Metrics</span>
+          <span class="sel-handle sel-handle--tl"></span>
+          <span class="sel-handle sel-handle--tr"></span>
+          <span class="sel-handle sel-handle--br"></span>
+          <span class="sel-handle sel-handle--bl"></span>
+        </div>
+        <div class="box-inner">
+          <div class="metrics-strip">
+            <div class="metric-item">
+              <div class="metric-value metric-value--gold">Classes 1–12</div>
+              <div class="metric-label">Age-Appropriate</div>
+            </div>
+            <div class="metric-item">
+              <div class="metric-value metric-value--emerald">15 Mins</div>
+              <div class="metric-label">Daily Micro-Cap</div>
+            </div>
+            <div class="metric-item">
+              <div class="metric-value metric-value--teal">114 Units</div>
+              <div class="metric-label">Curriculum</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="scroll-cue" aria-hidden="true">
+      <span>Scroll to explore</span>
+      <span class="scroll-cue-line"></span>
+    </div>
+  </main>
+
+  <!-- Action Spiral Navigation Section (Real-Time 3D WebGL) -->
+  <section class="spiral-section" id="spiral-section" aria-label="Explore Koshify Pages">
+    <div class="spiral-sticky" id="spiral-sticky">
+      <div class="spiral-backdrop" aria-hidden="true"></div>
+      <div class="spiral-header" aria-hidden="true">
+        <h2 class="spiral-heading">
+          <span class="spiral-heading-top">Explore</span>
+          <span class="spiral-heading-brand">Koshify.</span>
+        </h2>
+        <p class="spiral-sub">Scroll to orbit through our vision, AI mentor, curriculum, and more.</p>
+      </div>
+
+      <!-- Bottom-Left Social & Contact Icon Buttons -->
+      <nav class="spiral-socials" aria-label="Social Media and Contact">
+        <a href="https://instagram.com/upi.vidya" target="_blank" rel="noopener noreferrer" class="spiral-social-btn" aria-label="Instagram" title="Instagram">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2.5" y="2.5" width="19" height="19" rx="5.5" />
+            <circle cx="12" cy="12" r="4.2" />
+            <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" />
+          </svg>
+        </a>
+        <a href="https://www.linkedin.com/company/upividya/" target="_blank" rel="noopener noreferrer" class="spiral-social-btn" aria-label="LinkedIn" title="LinkedIn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" />
+            <rect x="2" y="9" width="4" height="12" />
+            <circle cx="4" cy="4" r="2" />
+          </svg>
+        </a>
+        <a href="https://www.threads.net/@upi.vidya" target="_blank" rel="noopener noreferrer" class="spiral-social-btn" aria-label="Threads" title="Threads">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M19.2 10.6c-.4-4.2-3.4-6.6-7.4-6.6-4.4 0-7.8 3.4-7.8 8s3.4 8 7.8 8c2.9 0 5.3-1.2 6.6-3.2" />
+            <path d="M15.4 11.4c-.3-2.2-1.8-3.4-3.7-3.4-2.1 0-3.6 1.4-3.6 3.5 0 2 1.4 3.3 3.4 3.3 1.7 0 3-.9 3.6-2.4.5-1.3.4-3.2.1-4.2" />
+          </svg>
+        </a>
+        <a href="mailto:support.upividya@gmail.com" class="spiral-social-btn" aria-label="Email" title="support.upividya@gmail.com">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2.5" y="4.5" width="19" height="15" rx="3" />
+            <path d="M3.5 6l8.5 6.5L20.5 6" />
+          </svg>
+        </a>
+      </nav>
+
+      <canvas id="spiral-canvas"></canvas>
+    </div>
+  </section>
+
+  <!-- Collaborative Builder Cursors -->
+  <div class="cursors-layer" aria-hidden="true">
+    <div class="builder-cursor" id="cursor-logo">
+      <svg viewBox="0 0 24 24" fill="none">
+        <path d="M4 2L4 20L9.2 15.4L14.5 22L17.2 20.2L12 13.5L19 12.6L4 2Z" fill="#166552" stroke="#FFFFFF"
+          stroke-width="1.8" stroke-linejoin="round" />
+      </svg>
+      <span class="cursor-pill" style="background: #166552;">Koshify</span>
+    </div>
+
+    <div class="builder-cursor" id="cursor-headline">
+      <svg viewBox="0 0 24 24" fill="none">
+        <path d="M4 2L4 20L9.2 15.4L14.5 22L17.2 20.2L12 13.5L19 12.6L4 2Z" fill="#24826B" stroke="#FFFFFF"
+          stroke-width="1.8" stroke-linejoin="round" />
+      </svg>
+      <span class="cursor-pill" style="background: #24826B;">Layout</span>
+    </div>
+
+    <div class="builder-cursor" id="cursor-body">
+      <svg viewBox="0 0 24 24" fill="none">
+        <path d="M4 2L4 20L9.2 15.4L14.5 22L17.2 20.2L12 13.5L19 12.6L4 2Z" fill="#E5A93B" stroke="#FFFFFF"
+          stroke-width="1.8" stroke-linejoin="round" />
+      </svg>
+      <span class="cursor-pill cursor-pill--gold" style="background: #E5A93B;">Copy</span>
+    </div>
+
+    <div class="builder-cursor" id="cursor-stats">
+      <svg viewBox="0 0 24 24" fill="none">
+        <path d="M4 2L4 20L9.2 15.4L14.5 22L17.2 20.2L12 13.5L19 12.6L4 2Z" fill="#1A2536" stroke="#FFFFFF"
+          stroke-width="1.8" stroke-linejoin="round" />
+      </svg>
+      <span class="cursor-pill" style="background: #1A2536;">Metrics</span>
+    </div>
+
+    <div class="builder-cursor" id="cursor-bg">
+      <svg viewBox="0 0 24 24" fill="none">
+        <path d="M4 2L4 20L9.2 15.4L14.5 22L17.2 20.2L12 13.5L19 12.6L4 2Z" fill="#166552" stroke="#FFFFFF"
+          stroke-width="1.8" stroke-linejoin="round" />
+      </svg>
+      <span class="cursor-pill" style="background: #166552;">Canvas</span>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js"></script>
+  <script src="js/liquid.js"></script>
+  <script src="js/spiral3d.js"></script>
+  <script src="js/home.js"></script>
+</body>
+
+</html>
