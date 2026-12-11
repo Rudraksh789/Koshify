@@ -10,6 +10,7 @@
 
     const wordmark = document.getElementById('login-wordmark');
     const loginBox = document.getElementById('frosted-login-box');
+    const splitNav = document.getElementById('split-nav');
 
     let finished = false;
     function finish() {
@@ -21,6 +22,7 @@
       loginBox.classList.add('is-expanded');
       document.body.classList.remove('is-locked');
       document.body.classList.add('is-ready');
+      if (splitNav) splitNav.classList.add('is-active');
     }
 
     // Hard failsafe so the page always becomes interactable

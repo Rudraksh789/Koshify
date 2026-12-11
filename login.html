@@ -32,11 +32,30 @@
     </div>
   </div>
 
-  <!-- Minimal Top-Right Back Home Link (appears once ready) -->
-  <a href="index.html" class="back-home-btn" id="back-home-btn" aria-label="Back to Home">
-    <span>←</span>
-    <span>Back to Home</span>
-  </a>
+  <!-- ================= ANIMATED SPLIT-ROD NAVBAR ================= -->
+  <nav class="split-nav" id="split-nav" aria-label="Primary Navigation">
+    <div class="nav-rod nav-rod--left">
+      <a href="vision.html" class="nav-link nav-link--left" style="--link-delay: 320ms;">
+        <span>Our Vision</span>
+      </a>
+      <a href="choose.html" class="nav-link nav-link--left" style="--link-delay: 240ms;">
+        <span>Why Choose Us</span>
+      </a>
+    </div>
+
+    <a href="index.html" class="nav-center-circle" title="Koshify Home" aria-label="Koshify Home">
+      <img src="Assets/Logo/initials.png" alt="Koshify" class="nav-initials-img" />
+    </a>
+
+    <div class="nav-rod nav-rod--right">
+      <a href="curriculum.html" class="nav-link nav-link--right" style="--link-delay: 240ms;">
+        <span>Curriculum</span>
+      </a>
+      <a href="contact.html" class="nav-link nav-link--right" style="--link-delay: 320ms;">
+        <span>Contact Us</span>
+      </a>
+    </div>
+  </nav>
 
   <!-- Main Stage -->
   <main class="login-stage">
