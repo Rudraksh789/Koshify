@@ -42,7 +42,7 @@
       href: 'curriculum.html',
       index: '05 · CURRICULUM',
       title: 'K–12 Curriculum',
-      desc: '114 age-appropriate units across Classes 1 to 12 with Story, Lab & Quiz.',
+      desc: '114 age-appropriate units across Classes 1 to 12.',
       cta: 'View Curriculum →',
       tint: '#166552',
       accent: '#6EE7B7',
