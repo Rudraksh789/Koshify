@@ -220,11 +220,6 @@
       ${primaryNoticeHtml}
       <div class="grade-banner">
         <div>
-          <div class="grade-banner-badges">
-            <span class="g-badge g-badge--stage">${data.stage}</span>
-            <span class="g-badge g-badge--age">Age: ${data.age}</span>
-            <span class="g-badge g-badge--units">${data.unitCount} · 15-Min Daily</span>
-          </div>
           <h2 class="grade-banner-title">Class ${data.grade}: ${data.title}</h2>
           <p class="grade-banner-focus"><strong>Core Focus:</strong> ${data.focus}</p>
         </div>
