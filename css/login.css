@@ -139,8 +139,9 @@ body.is-ready .back-home-btn {
   position: relative;
   display: flex;
   flex-direction: column;
-  align-items: flex-start;
-  gap: 20px;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
 }
 
 .wordmark {
@@ -148,12 +149,12 @@ body.is-ready .back-home-btn {
   align-items: baseline;
   font-family: 'Fredoka', sans-serif;
   font-weight: 700;
-  font-size: clamp(4.2rem, 8.5vw, 6.8rem);
+  font-size: clamp(4.6rem, 9.5vw, 7.4rem);
   line-height: 1;
   letter-spacing: -0.025em;
   color: var(--ink);
   opacity: 0;
-  /* Starts centered on the entire viewport, then moves to its left-side slot */
+  /* Starts centered on the entire viewport, then moves to its centered left-column slot & enlarges */
   transform: translate3d(var(--wm-dx, 0px), var(--wm-dy, 0px), 0) scale(0.88);
   transition:
     opacity 0.35s ease,
@@ -168,7 +169,7 @@ body.is-ready .back-home-btn {
 }
 
 .wordmark.is-left {
-  transform: translate3d(0, 0, 0) scale(1);
+  transform: translate3d(0, 0, 0) scale(1.42);
 }
 
 body.is-dark .wordmark {

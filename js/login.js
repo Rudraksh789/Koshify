@@ -9,7 +9,6 @@
     } catch (_) {}
 
     const wordmark = document.getElementById('login-wordmark');
-    const brandCaption = document.getElementById('brand-caption');
     const loginBox = document.getElementById('frosted-login-box');
 
     let finished = false;
@@ -19,7 +18,6 @@
       wordmark.classList.add('is-visible', 'is-left');
       wordmark.classList.remove('is-expanded');
       document.body.classList.add('is-dark');
-      brandCaption.classList.add('is-visible');
       loginBox.classList.add('is-expanded');
       document.body.classList.remove('is-locked');
       document.body.classList.add('is-ready');
@@ -51,8 +49,7 @@
     document.body.classList.add('is-dark');
     await wait(520);
 
-    // 4. Frosted login box expands from right-center + left caption fades in
-    brandCaption.classList.add('is-visible');
+    // 4. Frosted login box expands from right-center
     loginBox.classList.add('is-expanded');
     await wait(650);
 
