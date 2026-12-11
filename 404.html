@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Koshify | 404 — Lost in the Maze</title>
+  <meta
+    name="description"
+    content="Page not found on Koshify. Tilt the 3D 404 maze with your mouse to guide the coin to the treasure exit, or head back home."
+  />
+  <meta name="theme-color" content="#166552" />
+  <meta name="apple-mobile-web-app-title" content="Koshify" />
+  <link rel="apple-touch-icon" sizes="180x180" href="Assets/Favicon/apple-touch-icon.png" />
+  <link rel="icon" type="image/png" sizes="32x32" href="Assets/Favicon/favicon-32x32.png" />
+  <link rel="icon" type="image/png" sizes="16x16" href="Assets/Favicon/favicon-16x16.png" />
+  <link rel="shortcut icon" href="Assets/Favicon/favicon.ico" />
+  <link rel="manifest" href="Assets/Favicon/site.webmanifest" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Fredoka:wght@600;700&family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="css/404.css" />
+</head>
+<body>
+  <!-- Minimal Top Bar -->
+  <header class="lost-topbar">
+    <a href="index.html" class="lost-logo-link" title="Koshify Home" aria-label="Koshify Home">
+      <img src="Assets/Logo/initials.png" alt="Koshify" class="lost-logo-img" />
+    </a>
+    <a href="index.html" class="lost-home-btn">
+      <span>←</span>
+      <span>Back to Home</span>
+    </a>
+  </header>
+
+  <main class="lost-stage">
+    <p class="lost-caption">We wanted to do something fun for a 404 page — tilt your mouse to roll the coin!</p>
+    <h1 class="lost-title">LOST?</h1>
+
+    <!-- 3D Tilting Maze Board -->
+    <div class="maze-perspective" id="maze-perspective">
+      <div class="maze-board" id="maze-board">
+        <canvas id="maze-canvas" aria-label="Interactive 404 Maze Game"></canvas>
+
+        <!-- Win Overlay -->
+        <div class="maze-win-overlay" id="maze-win-overlay" hidden>
+          <span class="win-badge">TREASURE FOUND</span>
+          <h2 class="win-title">You Escaped the 404!</h2>
+          <div class="win-actions">
+            <button type="button" class="win-btn win-btn--ghost" id="btn-replay">Play Again</button>
+            <a href="index.html" class="win-btn win-btn--primary">Go Home →</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script src="js/404.js"></script>
+</body>
+</html>

@@ -3,8 +3,17 @@
 
   const CARDS_DATA = [
     {
+      href: 'login.html',
+      index: '01 · PORTAL LOGIN',
+      title: 'Portal Login',
+      desc: 'Sign in to your Student or Parent Portal with your school-issued ID.',
+      cta: 'Open Portal →',
+      tint: '#855812',
+      accent: '#E5A93B',
+    },
+    {
       href: 'vision.html',
-      index: '01 · VISION',
+      index: '02 · VISION',
       title: 'Vision & Impact',
       desc: 'Turning everyday cashless moments into lifelong financial wisdom.',
       cta: 'Explore Vision →',
@@ -13,7 +22,7 @@
     },
     {
       href: 'koshai.html',
-      index: '02 · KOSHAI',
+      index: '03 · KOSHAI',
       title: 'KoshAI',
       desc: 'Your interactive AI mentor guiding students through real-world money choices.',
       cta: 'Meet KoshAI →',
@@ -22,7 +31,7 @@
     },
     {
       href: 'choose.html',
-      index: '03 · WHY KOSHIFY',
+      index: '04 · WHY KOSHIFY',
       title: 'Why Choose Koshify',
       desc: 'A 15-minute daily school habit built for clarity, retention, and real life.',
       cta: 'See Why →',
@@ -31,7 +40,7 @@
     },
     {
       href: 'curriculum.html',
-      index: '04 · CURRICULUM',
+      index: '05 · CURRICULUM',
       title: 'K–12 Curriculum',
       desc: '114 age-appropriate units across Classes 1 to 12 with Story, Lab & Quiz.',
       cta: 'View Curriculum →',
@@ -40,7 +49,7 @@
     },
     {
       href: 'contact.html',
-      index: '05 · CONTACT',
+      index: '06 · CONTACT',
       title: 'Contact Us',
       desc: 'Bring Koshify to your school, educators, and parent community.',
       cta: 'Get in Touch →',
