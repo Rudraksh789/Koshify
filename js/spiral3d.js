@@ -383,6 +383,53 @@
     spineInst.instanceMatrix.needsUpdate = true;
     spineGroup.add(spineInst);
 
+    // Outer Glass Tube enclosing the rotating spiral rod & botanicals
+    const outerGlassGeom = new THREE.CylinderGeometry(0.94, 0.94, 14.0, 40, 1, true);
+    const outerGlassMat = new THREE.ShaderMaterial({
+      transparent: true,
+      depthWrite: false,
+      side: THREE.FrontSide,
+      uniforms: {
+        uTime: { value: 0 },
+      },
+      vertexShader: `
+        varying vec3 vNormal;
+        varying vec3 vViewDir;
+        varying vec2 vUv;
+        void main() {
+          vUv = uv;
+          vec4 mvPos = modelViewMatrix * vec4(position, 1.0);
+          vNormal = normalize(normalMatrix * normal);
+          vViewDir = normalize(-mvPos.xyz);
+          gl_Position = projectionMatrix * mvPos;
+        }
+      `,
+      fragmentShader: `
+        uniform float uTime;
+        varying vec3 vNormal;
+        varying vec3 vViewDir;
+        varying vec2 vUv;
+        void main() {
+          float ndotv = clamp(abs(dot(normalize(vNormal), normalize(vViewDir))), 0.0, 1.0);
+          float fresnel = pow(1.0 - ndotv, 2.6);
+
+          // Vertical studio glass sheen streaks
+          float streak1 = exp(-pow((vUv.x - 0.18) * 18.0, 2.0)) * 0.32;
+          float streak2 = exp(-pow((vUv.x - 0.82) * 22.0, 2.0)) * 0.20;
+          float shimmer = 0.85 + 0.15 * sin(vUv.y * 8.0 - uTime * 0.9);
+
+          vec3 rimCol = mix(vec3(0.45, 0.92, 0.78), vec3(0.95, 0.78, 0.42), vUv.y * 0.35);
+          vec3 col = mix(vec3(0.12, 0.36, 0.30), rimCol, clamp(fresnel + streak1 + streak2, 0.0, 1.0));
+          float alpha = clamp(0.06 + fresnel * 0.58 + (streak1 + streak2) * shimmer, 0.0, 0.72);
+
+          gl_FragColor = vec4(col, alpha);
+        }
+      `,
+    });
+    const outerGlassRod = new THREE.Mesh(outerGlassGeom, outerGlassMat);
+    outerGlassRod.renderOrder = 2;
+    spiralRoot.add(outerGlassRod);
+
     // 2. BOTANICAL & COIN CORAL CLUSTERS AROUND SPINE (GPU Points)
     const flowerCount = isMobile ? 450 : 950;
     const fPos = new Float32Array(flowerCount * 3);
@@ -681,11 +728,12 @@
       camera.position.y = lerp(camera.position.y, mouseNY * 0.32, 0.06);
       camera.lookAt(0, 0, 0);
 
-      // Luminous Spine + Botanicals + Aurora Backdrop
+      // Luminous Spine + Outer Glass Rod + Botanicals + Aurora Backdrop
       bgPlaneMat.uniforms.uTime.value = t;
       bgPlaneMat.uniforms.uScroll.value = currentP;
       spineGroup.rotation.y = currentP * Math.PI * 1.4 + t * 0.10;
       coreRodMat.uniforms.uTime.value = t;
+      outerGlassMat.uniforms.uTime.value = t;
       flowers.rotation.y = spineGroup.rotation.y * 0.9;
       flowerMat.uniforms.uTime.value = t;
       dustMat.uniforms.uTime.value = t;
