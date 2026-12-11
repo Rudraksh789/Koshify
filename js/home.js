@@ -37,12 +37,14 @@
     const boxHeadline = document.getElementById('box-headline');
     const boxBody = document.getElementById('box-body');
     const boxStats = document.getElementById('box-stats');
+    const boxLogin = document.getElementById('box-login');
 
     const cLogo = document.getElementById('cursor-logo');
     const cHeadline = document.getElementById('cursor-headline');
     const cBody = document.getElementById('cursor-body');
     const cStats = document.getElementById('cursor-stats');
     const cBg = document.getElementById('cursor-bg');
+    const cLogin = document.getElementById('cursor-login');
 
     // Center wordmark vertically for Kf -> Koshify intro
     const wmRect = wordmark.getBoundingClientRect();
@@ -68,13 +70,13 @@
       bgFrame.classList.add('is-visible');
       orbs.forEach((o) => o.classList.add('is-visible'));
 
-      [boxHeadline, boxBody, boxStats].forEach((box) => {
+      [boxHeadline, boxBody, boxStats, boxLogin].forEach((box) => {
         if (!box) return;
         box.querySelector('.selection-frame')?.classList.add('is-drawing', 'is-done');
         box.querySelector('.box-inner')?.classList.add('is-revealed');
       });
 
-      [cLogo, cHeadline, cBody, cStats, cBg].forEach((c) => c?.classList.remove('is-active'));
+      [cLogo, cHeadline, cBody, cStats, cBg, cLogin].forEach((c) => c?.classList.remove('is-active'));
 
       if (window.KoshifyLiquid) {
         window.KoshifyLiquid.start();
@@ -98,6 +100,7 @@
     const h1Rect = boxHeadline.getBoundingClientRect();
     const bodyRect = boxBody.getBoundingClientRect();
     const statsRect = boxStats.getBoundingClientRect();
+    const loginRect = boxLogin ? boxLogin.getBoundingClientRect() : null;
     lockup.classList.remove('is-settled');
     void lockup.offsetHeight;
     lockup.style.transition = '';
@@ -241,6 +244,18 @@
         { x: vw * 0.3, y: vh + 60 },
         { x: vw + 80, y: vh + 60 }
       );
+
+      if (cLogin && boxLogin && loginRect) {
+        updateBoxCursor(
+          cLogin,
+          boxLogin,
+          loginRect,
+          elapsed,
+          2350,
+          { x: vw + 60, y: -40 },
+          { x: vw + 80, y: loginRect.bottom + 20 }
+        );
+      }
 
       if (elapsed < TOTAL_DURATION) {
         requestAnimationFrame(tick);

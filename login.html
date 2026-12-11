@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Koshify | Portal Login</title>
+  <meta
+    name="description"
+    content="Sign in to the Koshify Student or Parent Portal using your school-issued 9-digit Student ID and 4-digit PIN."
+  />
+  <meta name="theme-color" content="#0B1613" />
+  <meta name="apple-mobile-web-app-title" content="Koshify" />
+  <link rel="apple-touch-icon" sizes="180x180" href="Assets/Favicon/apple-touch-icon.png" />
+  <link rel="icon" type="image/png" sizes="32x32" href="Assets/Favicon/favicon-32x32.png" />
+  <link rel="icon" type="image/png" sizes="16x16" href="Assets/Favicon/favicon-16x16.png" />
+  <link rel="shortcut icon" href="Assets/Favicon/favicon.ico" />
+  <link rel="manifest" href="Assets/Favicon/site.webmanifest" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Fredoka:wght@600;700&family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="css/login.css" />
+</head>
+<body class="is-locked">
+  <!-- Background transitions smoothly from Warm Parchment (#F8F7F4) -> Deep Dark Emerald/Midnight -->
+  <div class="login-bg" aria-hidden="true">
+    <div class="login-bg-dark" id="login-bg-dark">
+      <div class="bg-orb bg-orb--emerald"></div>
+      <div class="bg-orb bg-orb--gold"></div>
+    </div>
+  </div>
+
+  <!-- Minimal Top-Right Back Home Link (appears once ready) -->
+  <a href="index.html" class="back-home-btn" id="back-home-btn" aria-label="Back to Home">
+    <span>←</span>
+    <span>Back to Home</span>
+  </a>
+
+  <!-- Main Stage -->
+  <main class="login-stage">
+    <!-- Left Intro & Brand Anchor: Kf -> Koshify -> closes back to Kf while moving left -->
+    <section class="brand-stage" id="brand-stage">
+      <div class="wordmark" id="login-wordmark" aria-label="Koshify">
+        <span class="wm-char">K</span><span class="wm-char wm-char--mid">o</span><span class="wm-char wm-char--mid">s</span><span class="wm-char wm-char--mid">h</span><span class="wm-char wm-char--i"><span class="wm-i-stem"><span class="wm-i-mask">i</span><span class="wm-gold-dot"></span></span></span><span class="wm-char">f</span><span class="wm-char wm-char--mid">y</span>
+      </div>
+
+      <div class="brand-caption" id="brand-caption">
+        <span class="brand-pill" id="brand-pill">
+          <span class="brand-pill-dot"></span>
+          <span id="brand-pill-text">Student Learning Space</span>
+        </span>
+        <h1 class="brand-title" id="brand-title">Build Smart Money Habits Every Day</h1>
+        <p class="brand-desc" id="brand-desc">
+          Interactive 15-minute daily micro-sessions designed to cultivate real-world financial awareness, disciplined saving, and thoughtful decision-making.
+        </p>
+      </div>
+    </section>
+
+    <!-- Right Frosted Glass Login Box (expands from right-center) -->
+    <section class="frosted-login-box" id="frosted-login-box" aria-label="Portal Sign In">
+      <div class="login-box-header">
+        <h2 class="login-heading" id="form-heading">Sign In to Your Portal</h2>
+        <p class="login-sub" id="form-subheading">
+          Select your portal role below and enter your school-issued Student ID and 4-digit PIN.
+        </p>
+      </div>
+
+      <!-- Animated Role Switcher -->
+      <div class="role-switcher" role="tablist" aria-label="Portal Role">
+        <div class="role-slider" id="role-slider"></div>
+        <button type="button" class="role-btn is-selected" id="role-btn-student" data-role="student" role="tab" aria-selected="true">
+          Student Portal
+        </button>
+        <button type="button" class="role-btn" id="role-btn-parent" data-role="parent" role="tab" aria-selected="false">
+          Parent Portal
+        </button>
+      </div>
+
+      <!-- Form -->
+      <form id="portal-login-form" class="login-form" novalidate>
+        <div class="field-group">
+          <label for="input-student-id" class="field-label" id="label-id">Student ID (9 Digits)</label>
+          <input
+            id="input-student-id"
+            type="text"
+            inputmode="numeric"
+            maxlength="9"
+            autocomplete="off"
+            placeholder="Enter 9-Digit Student ID"
+            class="field-input"
+            required
+          />
+        </div>
+
+        <div class="field-group">
+          <label for="input-password" class="field-label" id="label-pin">4-Digit Password / PIN</label>
+          <div class="pin-wrap">
+            <input
+              id="input-password"
+              type="password"
+              inputmode="numeric"
+              maxlength="4"
+              autocomplete="off"
+              placeholder="Enter 4-Digit PIN"
+              class="field-input field-input--pin"
+              required
+            />
+            <button type="button" class="eye-btn" id="toggle-pin-btn" aria-label="Show or hide PIN">
+              <svg id="eye-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" />
+                <circle cx="12" cy="12" r="3" />
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="login-alert" id="login-alert" role="alert" hidden></div>
+
+        <button type="submit" class="submit-btn" id="login-submit-btn">
+          <span id="login-submit-text">Launch Student Portal</span>
+          <span aria-hidden="true">→</span>
+        </button>
+      </form>
+
+      <div class="login-box-footer">
+        <a href="privacy-policy.html">Privacy Policy</a>
+        <span>·</span>
+        <a href="terms-and-conditions.html">Terms &amp; Conditions</a>
+        <span>·</span>
+        <a href="contact.html">Need Help?</a>
+      </div>
+    </section>
+  </main>
+
+  <script src="js/login.js"></script>
+</body>
+</html>
