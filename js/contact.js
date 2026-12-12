@@ -63,6 +63,7 @@
     const sheetHero = document.getElementById('sheet-hero');
     const heroStack = document.getElementById('hero-stack');
     const sheetSocials = document.getElementById('sheet-socials');
+    const socialsInner = sheetSocials?.querySelector('.sheet-inner');
     const socialsHead = document.getElementById('socials-head');
     const longCards = Array.from(document.querySelectorAll('.long-card'));
 
@@ -92,6 +93,7 @@
 
     let rafId = null;
     let curHeroOverlap = 0;
+    let curSocialsOverlap = 0;
     let curFinaleP = 0;
 
     function requestTick() {
@@ -133,11 +135,16 @@
         card.style.transform = `translate3d(${tx.toFixed(1)}px, ${ty.toFixed(1)}px, 0) rotate(${rot.toFixed(2)}deg) scale(${(0.92 + 0.08 * p).toFixed(3)})`;
       });
 
-      // 3. Feedback sheet overlap & form entrance (works backwards!)
-      if (sheetFeedback && sheetSocials) {
+      // 3. Feedback sheet overlaps sticky Join the Community sheet (scales & dims just like hero!)
+      if (sheetFeedback && sheetSocials && socialsInner) {
         const fr = sheetFeedback.getBoundingClientRect();
-        const overlapP = clamp01((vh - fr.top) / vh);
-        sheetSocials.style.transform = `scale(${(1 - overlapP * 0.035).toFixed(4)})`;
+        const tgtSocialsOverlap = clamp01((vh - fr.top) / vh);
+        curSocialsOverlap = lerp(curSocialsOverlap, tgtSocialsOverlap, 0.16);
+        const sScale = 1 - curSocialsOverlap * 0.08;
+        const sOpacity = 1 - curSocialsOverlap * 0.74;
+        socialsInner.style.transform = `translate3d(0, ${(-curSocialsOverlap * 44).toFixed(1)}px, 0) scale(${sScale.toFixed(3)})`;
+        socialsInner.style.opacity = sOpacity.toFixed(3);
+        if (Math.abs(tgtSocialsOverlap - curSocialsOverlap) > 0.001) needsMore = true;
       }
 
       if (feedbackHead) {

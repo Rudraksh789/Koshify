@@ -436,7 +436,14 @@ body.is-unlocked {
 }
 
 .overlap-sheet--dark {
+  position: sticky;
+  top: 0;
   z-index: 3;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: clamp(78px, 10vh, 96px) clamp(20px, 5vw, 64px) clamp(32px, 5vh, 48px);
   background:
     radial-gradient(circle at 80% 18%, rgba(22, 101, 82, 0.30) 0%, transparent 50%),
     radial-gradient(circle at 18% 82%, rgba(229, 169, 59, 0.14) 0%, transparent 52%),
@@ -444,9 +451,29 @@ body.is-unlocked {
   color: #F8F7F4;
 }
 
+.overlap-sheet--dark .sheet-inner {
+  width: 100%;
+  will-change: transform, opacity;
+}
+
+.overlap-sheet--dark .sheet-head {
+  margin-bottom: clamp(16px, 2.5vh, 24px);
+}
+
+.overlap-sheet--dark .sheet-title {
+  font-size: clamp(1.75rem, 3.2vw, 2.5rem);
+}
+
+.overlap-sheet--dark .sheet-sub {
+  margin-top: 6px;
+  font-size: clamp(0.88rem, 1.1vw, 0.98rem);
+}
+
 .overlap-sheet--light {
+  position: relative;
   z-index: 4;
-  margin-top: -36px;
+  min-height: 100vh;
+  margin-top: 0;
   background: var(--parchment);
   color: var(--ink);
   border-top: 1.5px solid rgba(22, 101, 82, 0.16);
@@ -503,7 +530,7 @@ body.is-unlocked {
 .long-cards-stack {
   display: flex;
   flex-direction: column;
-  gap: 18px;
+  gap: 11px;
 }
 
 .long-card {
@@ -512,16 +539,16 @@ body.is-unlocked {
   display: grid;
   grid-template-columns: auto 1fr auto;
   align-items: center;
-  gap: clamp(16px, 3vw, 28px);
-  padding: clamp(20px, 2.8vw, 28px) clamp(22px, 3.2vw, 34px);
-  border-radius: 24px;
+  gap: clamp(14px, 2.2vw, 22px);
+  padding: clamp(12px, 1.5vh, 16px) clamp(18px, 2.4vw, 26px);
+  border-radius: 18px;
   text-decoration: none;
   color: #F8F7F4;
   background: rgba(255, 255, 255, 0.06);
   backdrop-filter: blur(18px);
   -webkit-backdrop-filter: blur(18px);
   border: 1.5px solid rgba(255, 255, 255, 0.14);
-  box-shadow: 0 20px 48px rgba(0, 0, 0, 0.28);
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.25);
   will-change: transform, opacity;
   transition: border-color 0.28s ease, box-shadow 0.3s ease, background-color 0.28s ease;
 }
@@ -551,9 +578,9 @@ body.is-unlocked {
 }
 
 .long-card-icon {
-  width: 56px;
-  height: 56px;
-  border-radius: 16px;
+  width: 44px;
+  height: 44px;
+  border-radius: 13px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -561,8 +588,8 @@ body.is-unlocked {
 }
 
 .long-card-icon svg {
-  width: 26px;
-  height: 26px;
+  width: 21px;
+  height: 21px;
 }
 
 .long-card-icon--emerald {
@@ -601,22 +628,22 @@ body.is-unlocked {
 .long-card-title {
   font-family: 'Plus Jakarta Sans', sans-serif;
   font-weight: 800;
-  font-size: clamp(1.15rem, 1.9vw, 1.45rem);
+  font-size: clamp(1.02rem, 1.45vw, 1.24rem);
   color: #F8F7F4;
 }
 
 .long-card-desc {
-  margin-top: 4px;
-  font-size: 0.9rem;
-  line-height: 1.5;
+  margin-top: 2px;
+  font-size: 0.84rem;
+  line-height: 1.42;
   color: rgba(248, 247, 244, 0.72);
 }
 
 .long-card-cta {
-  padding: 10px 18px;
+  padding: 8px 15px;
   border-radius: 999px;
   font-family: 'Plus Jakarta Sans', sans-serif;
-  font-size: 13px;
+  font-size: 12.5px;
   font-weight: 700;
   background: rgba(255, 255, 255, 0.10);
   color: #F8F7F4;
@@ -636,6 +663,10 @@ body.is-unlocked {
 }
 
 @media (max-width: 680px) {
+  .overlap-sheet--dark {
+    position: relative;
+    min-height: auto;
+  }
   .long-card {
     grid-template-columns: auto 1fr;
   }
