@@ -76,16 +76,24 @@
     const frostedFooter = document.getElementById('frosted-footer');
     const splitNav = document.getElementById('split-nav');
 
-    // Cursor spotlight on long social cards
+    // Cursor spotlight on long social cards (rAF-throttled)
     longCards.forEach((card) => {
+      let spotRaf = 0;
+      let lastE = null;
       card.addEventListener(
         'mousemove',
         (e) => {
-          const r = card.getBoundingClientRect();
-          const mx = (((e.clientX - r.left) / Math.max(1, r.width)) * 100).toFixed(1);
-          const my = (((e.clientY - r.top) / Math.max(1, r.height)) * 100).toFixed(1);
-          card.style.setProperty('--mx', `${mx}%`);
-          card.style.setProperty('--my', `${my}%`);
+          lastE = e;
+          if (spotRaf) return;
+          spotRaf = requestAnimationFrame(() => {
+            spotRaf = 0;
+            if (!lastE) return;
+            const r = card.getBoundingClientRect();
+            const mx = (((lastE.clientX - r.left) / Math.max(1, r.width)) * 100).toFixed(1);
+            const my = (((lastE.clientY - r.top) / Math.max(1, r.height)) * 100).toFixed(1);
+            card.style.setProperty('--mx', `${mx}%`);
+            card.style.setProperty('--my', `${my}%`);
+          });
         },
         { passive: true }
       );
@@ -93,6 +101,9 @@
 
     let rafId = null;
     let lastTime = 0;
+    let vh = window.innerHeight;
+    let finScrollable = finaleTrack ? Math.max(1, finaleTrack.offsetHeight - vh) : 1;
+
     let curHeroOverlap = 0;
     let curSocialsOverlap = 0;
     let curSocRad = 44;
@@ -100,10 +111,19 @@
     let curFinaleP = 0;
     let lastSocRad = '';
     let lastFbRad = '';
+    let lastHeroVal = -1;
+    let lastSocVal = -1;
+    let lastFinVal = -1;
     let lastHeadP = -1;
     let lastCardsP = -1;
     let lastFbHeadP = -1;
     let lastFbCardP = -1;
+
+    function updateMetrics() {
+      vh = window.innerHeight;
+      finScrollable = finaleTrack ? Math.max(1, finaleTrack.offsetHeight - vh) : 1;
+      requestTick();
+    }
 
     function requestTick() {
       if (!rafId) {
@@ -116,7 +136,6 @@
       const dt = Math.min(0.05, Math.max(0.001, (now - lastTime) * 0.001));
       lastTime = now;
       const alpha = 1 - Math.exp(-14 * dt);
-      const vh = window.innerHeight;
       let needsMore = false;
 
       // ---- PHASE A: BATCH ALL DOM READS FIRST (Zero forced synchronous reflows!) ----
@@ -125,25 +144,28 @@
       const fbHeadTop = feedbackHead ? feedbackHead.getBoundingClientRect().top : vh;
       const fbCardTop = feedbackCard ? feedbackCard.getBoundingClientRect().top : vh;
       const finTop = finaleTrack ? finaleTrack.getBoundingClientRect().top : vh;
-      const finScrollable = finaleTrack ? Math.max(1, finaleTrack.offsetHeight - vh) : 1;
 
       // ---- PHASE B: BATCH ALL DOM WRITES ----
       // 1. Sheet 1 scales down & dims as Sheet 2 overlaps it (reverses backwards on scroll up!)
       if (sheetSocials && sheetHero && heroStack) {
         const tgtOverlap = clamp01((vh - srTop) / vh);
         curHeroOverlap = lerp(curHeroOverlap, tgtOverlap, alpha);
-        const hScale = 1 - curHeroOverlap * 0.08;
-        const hOpacity = 1 - curHeroOverlap * 0.72;
-        heroStack.style.transform = `translate3d(0, ${(-curHeroOverlap * 48).toFixed(1)}px, 0) scale(${hScale.toFixed(3)})`;
-        heroStack.style.opacity = hOpacity.toFixed(3);
+        if (Math.abs(curHeroOverlap - lastHeroVal) > 0.0004) {
+          lastHeroVal = curHeroOverlap;
+          const hScale = 1 - curHeroOverlap * 0.08;
+          const hOpacity = 1 - curHeroOverlap * 0.72;
+          heroStack.style.transform = `translate3d(0, ${(-curHeroOverlap * 48).toFixed(1)}px, 0) scale(${hScale.toFixed(3)})`;
+          heroStack.style.opacity = hOpacity.toFixed(3);
+        }
         if (Math.abs(tgtOverlap - curHeroOverlap) > 0.001) needsMore = true;
       }
 
-      // 2. Smoothly flatten rounded top corners across top 55% of viewport as sheet docks (60fps dt-lerped)
+      // 2. Smoothly flatten rounded top corners across top 55% of viewport as sheet docks
       if (sheetSocials) {
         const tgtSocRad = easeOutCubic(clamp01(srTop / (vh * 0.55))) * 44;
         curSocRad = lerp(curSocRad, tgtSocRad, alpha);
-        const rad = `${curSocRad.toFixed(1)}px`;
+        const snapped = Math.round(curSocRad * 2) / 2;
+        const rad = `${snapped}px`;
         if (rad !== lastSocRad) {
           lastSocRad = rad;
           sheetSocials.style.borderTopLeftRadius = rad;
@@ -182,7 +204,8 @@
       if (sheetFeedback && sheetSocials && socialsInner) {
         const tgtFbRad = easeOutCubic(clamp01(frTop / (vh * 0.55))) * 44;
         curFbRad = lerp(curFbRad, tgtFbRad, alpha);
-        const fbRad = `${curFbRad.toFixed(1)}px`;
+        const snappedFb = Math.round(curFbRad * 2) / 2;
+        const fbRad = `${snappedFb}px`;
         if (fbRad !== lastFbRad) {
           lastFbRad = fbRad;
           sheetFeedback.style.borderTopLeftRadius = fbRad;
@@ -192,10 +215,13 @@
 
         const tgtSocialsOverlap = clamp01((vh - frTop) / vh);
         curSocialsOverlap = lerp(curSocialsOverlap, tgtSocialsOverlap, alpha);
-        const sScale = 1 - curSocialsOverlap * 0.08;
-        const sOpacity = 1 - curSocialsOverlap * 0.74;
-        socialsInner.style.transform = `translate3d(0, ${(-curSocialsOverlap * 44).toFixed(1)}px, 0) scale(${sScale.toFixed(3)})`;
-        socialsInner.style.opacity = sOpacity.toFixed(3);
+        if (Math.abs(curSocialsOverlap - lastSocVal) > 0.0004) {
+          lastSocVal = curSocialsOverlap;
+          const sScale = 1 - curSocialsOverlap * 0.08;
+          const sOpacity = 1 - curSocialsOverlap * 0.74;
+          socialsInner.style.transform = `translate3d(0, ${(-curSocialsOverlap * 44).toFixed(1)}px, 0) scale(${sScale.toFixed(3)})`;
+          socialsInner.style.opacity = sOpacity.toFixed(3);
+        }
         if (Math.abs(tgtSocialsOverlap - curSocialsOverlap) > 0.001) needsMore = true;
       }
 
@@ -222,17 +248,20 @@
         const tgtF = clamp01(-finTop / finScrollable);
         curFinaleP = lerp(curFinaleP, tgtF, alpha);
 
-        const riseP = easeOutCubic(clamp01((curFinaleP - 0.14) / 0.80));
-        frostedFooter.style.transform = `translate3d(0, ${((1 - riseP) * 105).toFixed(2)}%, 0)`;
+        if (Math.abs(curFinaleP - lastFinVal) > 0.0003) {
+          lastFinVal = curFinaleP;
+          const riseP = easeOutCubic(clamp01((curFinaleP - 0.14) / 0.80));
+          frostedFooter.style.transform = `translate3d(0, ${((1 - riseP) * 105).toFixed(2)}%, 0)`;
 
-        const tScale = 1 - riseP * 0.12;
-        const tShiftY = -riseP * 34;
-        treasureWrap.style.transform = `translate3d(0, ${tShiftY.toFixed(1)}px, 0) scale(${tScale.toFixed(3)})`;
+          const tScale = 1 - riseP * 0.12;
+          const tShiftY = -riseP * 34;
+          treasureWrap.style.transform = `translate3d(0, ${tShiftY.toFixed(1)}px, 0) scale(${tScale.toFixed(3)})`;
 
-        if (splitNav && document.body.classList.contains('is-unlocked')) {
-          const shouldShow = curFinaleP < 0.16;
-          if (splitNav.classList.contains('is-active') !== shouldShow) {
-            splitNav.classList.toggle('is-active', shouldShow);
+          if (splitNav && document.body.classList.contains('is-unlocked')) {
+            const shouldShow = curFinaleP < 0.16;
+            if (splitNav.classList.contains('is-active') !== shouldShow) {
+              splitNav.classList.toggle('is-active', shouldShow);
+            }
           }
         }
 
@@ -247,7 +276,7 @@
     }
 
     window.addEventListener('scroll', requestTick, { passive: true });
-    window.addEventListener('resize', requestTick, { passive: true });
+    window.addEventListener('resize', updateMetrics, { passive: true });
     requestTick();
   }
 
