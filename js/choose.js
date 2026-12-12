@@ -233,9 +233,9 @@
       }
       if (clockWrap) {
         const isMobile = window.innerWidth <= 820;
-        const baseScale = isMobile ? 0.95 : 1 - moveLeftP * 0.06;
+        const baseScale = isMobile ? 0.95 : 1 - moveLeftP * 0.13;
         const cScale = (0.82 + 0.18 * clockEnter) * baseScale;
-        const leftPull = isMobile ? 0 : moveLeftP * Math.min(64, window.innerWidth * 0.042);
+        const leftPull = isMobile ? 0 : moveLeftP * Math.min(82, window.innerWidth * 0.052);
         const cX = clockCenterDx * (1 - moveLeftP) - leftPull;
         const cY = (1 - clockEnter) * 32;
         clockWrap.style.transform = `translate3d(${cX.toFixed(1)}px, ${cY.toFixed(1)}px, 0) scale(${cScale.toFixed(3)})`;

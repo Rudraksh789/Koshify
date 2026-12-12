@@ -417,10 +417,10 @@ body.is-unlocked {
   inset: 0;
   width: 100%;
   display: grid;
-  grid-template-columns: 0.88fr 1.12fr;
+  grid-template-columns: 0.80fr 1.20fr;
   align-items: center;
-  gap: clamp(12px, 2.2vw, 36px);
-  padding: 84px clamp(16px, 3vw, 48px) 32px;
+  gap: clamp(12px, 2vw, 28px);
+  padding: 84px clamp(16px, 2.5vw, 40px) 32px;
   opacity: 0;
   pointer-events: none;
   will-change: transform, opacity;
@@ -464,6 +464,8 @@ body.is-unlocked {
 }
 
 .only-line {
+  width: 100%;
+  text-align: center;
   min-height: clamp(2.8rem, 5.2vw, 5.2rem);
   font-family: 'Plus Jakarta Sans', sans-serif;
   font-weight: 800;
@@ -480,6 +482,8 @@ body.is-unlocked {
 
 /* Different colour + different elastic spring animation + even larger for "every day" */
 .everyday-line {
+  width: 100%;
+  text-align: center;
   font-family: 'Fredoka', sans-serif;
   font-weight: 700;
   font-size: clamp(3.5rem, 7.1vw, 7.4rem);
