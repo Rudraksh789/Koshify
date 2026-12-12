@@ -434,11 +434,11 @@ body.is-unlocked {
   contain: layout style;
 }
 
-/* Delay spacer sits behind sticky Join the Community so Feedback overlaps it cleanly after a pause */
+/* Delay spacer sits behind sticky sheets so the next sheet overlaps after a deliberate pause */
 .sheet-delay {
   position: relative;
   z-index: 2;
-  height: 45vh;
+  height: 85vh;
   pointer-events: none;
 }
 
@@ -478,7 +478,8 @@ body.is-unlocked {
 }
 
 .overlap-sheet--light {
-  position: relative;
+  position: sticky;
+  top: 0;
   z-index: 4;
   min-height: 100vh;
   margin-top: 0;
@@ -486,6 +487,10 @@ body.is-unlocked {
   background: var(--parchment);
   color: var(--ink);
   border-top: 1.5px solid rgba(22, 101, 82, 0.16);
+}
+
+.overlap-sheet--light .sheet-inner {
+  will-change: transform, opacity;
 }
 
 .overlap-sheet--light .sheet-head {
@@ -679,7 +684,8 @@ body.is-unlocked {
   .sheet-delay {
     display: none;
   }
-  .overlap-sheet--dark {
+  .overlap-sheet--dark,
+  .overlap-sheet--light {
     position: relative;
     min-height: auto;
   }
