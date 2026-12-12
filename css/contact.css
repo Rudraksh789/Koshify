@@ -416,7 +416,6 @@ body.is-unlocked {
   border-radius: 40px 40px 0 0;
   padding: clamp(72px, 11vh, 110px) clamp(20px, 5vw, 64px) clamp(84px, 12vh, 130px);
   box-shadow: 0 -12px 32px rgba(0, 0, 0, 0.14);
-  contain: layout style;
 }
 
 /* Delay spacer sits behind sticky sheets so the next sheet overlaps after a deliberate pause */
@@ -462,8 +461,15 @@ body.is-unlocked {
   font-size: clamp(0.88rem, 1.1vw, 0.98rem);
 }
 
-.overlap-sheet--light {
+.feedback-track {
   position: relative;
+  z-index: 4;
+  min-height: 165vh;
+}
+
+.overlap-sheet--light {
+  position: sticky;
+  top: 0;
   z-index: 4;
   min-height: 100vh;
   margin-top: 0;
@@ -664,6 +670,9 @@ body.is-unlocked {
   .sheet-delay {
     display: none;
   }
+  .feedback-track {
+    min-height: auto;
+  }
   .overlap-sheet--dark,
   .overlap-sheet--light {
     position: relative;
@@ -806,15 +815,6 @@ body.is-unlocked {
   .fb-row {
     grid-template-columns: 1fr;
   }
-}
-
-/* Delay after Feedback form before Treasure Box + Footer appear (non-overlapping) */
-.feedback-delay {
-  position: relative;
-  z-index: 4;
-  height: 65vh;
-  background: var(--parchment);
-  pointer-events: none;
 }
 
 /* ================= FINALE: GIANT TREASURE BOX + RISING FROSTED FOOTER ================= */

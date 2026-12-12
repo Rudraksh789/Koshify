@@ -126,9 +126,9 @@
         if (Math.abs(tgtOverlap - curHeroOverlap) > 0.001) needsMore = true;
       }
 
-      // 2. Smoothly flatten rounded top corners proportionally to scroll speed (75% vh -> 0)
+      // 2. Smoothly flatten rounded top corners across top 45% of viewport as sheet docks
       if (sheetSocials) {
-        const radP = clamp01(srTop / (vh * 0.75));
+        const radP = clamp01(srTop / (vh * 0.45));
         const rad = `${(radP * 40).toFixed(1)}px`;
         if (rad !== lastSocRad) {
           lastSocRad = rad;
@@ -157,9 +157,9 @@
         }
       }
 
-      // 3. Feedback sheet overlaps sticky Join the Community sheet & flattens corners proportionally to scroll speed
+      // 3. Feedback sheet overlaps sticky Join the Community sheet & flattens corners across top 45% of viewport
       if (sheetFeedback && sheetSocials && socialsInner) {
-        const fbRadP = clamp01(frTop / (vh * 0.75));
+        const fbRadP = clamp01(frTop / (vh * 0.45));
         const fbRad = `${(fbRadP * 40).toFixed(1)}px`;
         if (fbRad !== lastFbRad) {
           lastFbRad = fbRad;
