@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Koshify | School Admin Dashboard</title>
+  <meta name="theme-color" content="#F8F7F4" />
+  <meta name="apple-mobile-web-app-title" content="Koshify" />
+  <link rel="apple-touch-icon" sizes="180x180" href="Assets/Favicon/apple-touch-icon.png" />
+  <link rel="icon" type="image/png" sizes="32x32" href="Assets/Favicon/favicon-32x32.png" />
+  <link rel="icon" type="image/png" sizes="16x16" href="Assets/Favicon/favicon-16x16.png" />
+  <link rel="shortcut icon" href="Assets/Favicon/favicon.ico" />
+  <link rel="manifest" href="Assets/Favicon/site.webmanifest" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Fredoka:wght@600;700&family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="css/admin.css" />
+</head>
+<body>
+  <!-- ================= MINIMALIST TOP HEADER ================= -->
+  <header class="adm-header">
+    <div class="adm-header-inner">
+      <div class="brand-block">
+        <a href="index.html" class="brand-circle" title="Koshify Home" aria-label="Koshify Home">
+          <img src="Assets/Logo/initials.png" alt="Koshify" class="brand-circle-img" />
+        </a>
+        <div class="brand-meta">
+          <span class="brand-name">Koshify</span>
+          <span class="school-meta">
+            <span class="mono-tag">#<span id="admin-header-school-id">----</span></span>
+            <span>·</span>
+            <span id="admin-header-school-name">School Admin</span>
+          </span>
+        </div>
+      </div>
+
+      <button type="button" id="admin-logout-btn" class="btn-signout">Sign Out</button>
+    </div>
+  </header>
+
+  <!-- ================= MAIN WORKSPACE ================= -->
+  <main class="adm-main">
+    <div id="admin-toast" class="toast-banner" hidden></div>
+
+    <!-- Top Title + Primary Action Row -->
+    <section class="workspace-head">
+      <div class="workspace-title-group">
+        <h1 class="workspace-title">Student Directory</h1>
+        <span class="count-pill">
+          <span class="live-dot" aria-hidden="true"></span>
+          <span id="admin-total-count">0</span> Enrolled
+        </span>
+      </div>
+
+      <button type="button" id="btn-register-student" class="btn-primary">
+        <span>+ Register Student</span>
+      </button>
+    </section>
+
+    <!-- Minimalist Filter Strip -->
+    <section class="filter-bar" aria-label="Filter Students">
+      <div class="filter-field">
+        <label for="filter-class">Class</label>
+        <select id="filter-class">
+          <option value="ALL" selected>All Classes</option>
+          <option value="01">Class 01</option>
+          <option value="02">Class 02</option>
+          <option value="06">Class 06</option>
+          <option value="07">Class 07</option>
+          <option value="08">Class 08</option>
+          <option value="09">Class 09</option>
+          <option value="10">Class 10</option>
+        </select>
+      </div>
+
+      <div class="filter-field">
+        <label for="filter-section">Section</label>
+        <select id="filter-section">
+          <option value="ALL">All Sections</option>
+          <option value="A">Section A</option>
+          <option value="B">Section B</option>
+          <option value="C">Section C</option>
+          <option value="D">Section D</option>
+        </select>
+      </div>
+
+      <div class="filter-field">
+        <label for="filter-sort">Sort By</label>
+        <select id="filter-sort">
+          <option value="id_asc">Student ID</option>
+          <option value="roll_asc">Roll No. (Low → High)</option>
+          <option value="roll_desc">Roll No. (High → Low)</option>
+          <option value="name_asc">Name (A → Z)</option>
+          <option value="name_desc">Name (Z → A)</option>
+          <option value="sec_asc">Section (A → D)</option>
+        </select>
+      </div>
+
+      <div class="filter-field filter-field--search">
+        <label for="filter-search">Search</label>
+        <input id="filter-search" type="text" placeholder="Name, ID, or mobile..." />
+      </div>
+    </section>
+
+    <!-- Students Directory Table -->
+    <section class="table-panel">
+      <div class="table-scroll">
+        <table class="adm-table">
+          <thead>
+            <tr>
+              <th>Student</th>
+              <th>ID &amp; PIN</th>
+              <th>Class</th>
+              <th>Roll</th>
+              <th>Parent &amp; PIN</th>
+              <th>Progress</th>
+              <th class="th-right">Actions</th>
+            </tr>
+          </thead>
+          <tbody id="admin-students-tbody"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <!-- ================= MODAL 1: ADD / EDIT STUDENT ================= -->
+  <div id="modal-student-form" class="modal-backdrop" hidden>
+    <div class="modal-card modal-card--wide" role="dialog" aria-modal="true" aria-labelledby="form-modal-title">
+      <div class="modal-head">
+        <div>
+          <span class="modal-kicker">School #<span id="form-school-id-display">----</span></span>
+          <h2 id="form-modal-title" class="modal-title">Register New Student</h2>
+        </div>
+        <button type="button" id="close-form-modal-btn" class="modal-close" aria-label="Close">✕</button>
+      </div>
+
+      <form id="admin-student-form" class="modal-form" novalidate>
+        <input type="hidden" id="edit-mode-flag" value="add" />
+
+        <div id="readonly-id-banner" class="locked-id-bar" hidden>
+          <span>Permanent Student ID</span>
+          <strong id="form-student-id-display" class="mono-tag"></strong>
+        </div>
+
+        <div class="field-group">
+          <label for="form-student-name">Student Full Name *</label>
+          <input id="form-student-name" type="text" required maxlength="100" placeholder="e.g. Aarav Sharma" />
+        </div>
+
+        <div class="field-group">
+          <label>Gender *</label>
+          <div class="gender-grid">
+            <label class="gender-option">
+              <input type="radio" name="studentGender" id="form-gender-boy" value="boy" />
+              <span>Boy</span>
+            </label>
+            <label class="gender-option">
+              <input type="radio" name="studentGender" id="form-gender-girl" value="girl" checked />
+              <span>Girl</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="triple-row">
+          <div class="field-group">
+            <label for="form-student-class">Class *</label>
+            <select id="form-student-class">
+              <option value="01" selected>Class 01</option>
+              <option value="02">Class 02</option>
+              <option value="06">Class 06</option>
+              <option value="07">Class 07</option>
+              <option value="08">Class 08</option>
+              <option value="09">Class 09</option>
+              <option value="10">Class 10</option>
+            </select>
+          </div>
+
+          <div class="field-group">
+            <label for="form-student-section">Section *</label>
+            <select id="form-student-section">
+              <option value="A" selected>A</option>
+              <option value="B">B</option>
+              <option value="C">C</option>
+              <option value="D">D</option>
+            </select>
+          </div>
+
+          <div class="field-group">
+            <label for="form-student-roll">Roll No. *</label>
+            <input id="form-student-roll" type="number" min="1" max="9999" value="1" required />
+          </div>
+        </div>
+
+        <div class="double-row">
+          <div class="field-group">
+            <label for="form-parent-name">Parent Full Name *</label>
+            <input id="form-parent-name" type="text" required maxlength="100" placeholder="e.g. Rajesh Sharma" />
+          </div>
+
+          <div class="field-group">
+            <label for="form-parent-mobile">Parent Mobile (10 Digits) *</label>
+            <input id="form-parent-mobile" type="tel" pattern="[0-9]{10}" maxlength="10" required placeholder="9876543210" />
+          </div>
+        </div>
+
+        <div id="form-error-alert" class="form-error" hidden></div>
+
+        <div class="modal-actions">
+          <button type="button" id="cancel-form-modal-btn" class="btn-secondary">Cancel</button>
+          <button type="submit" id="form-submit-btn" class="btn-primary">Register &amp; Generate PINs</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ================= MODAL 2: CREDENTIALS & PIN VIEW ================= -->
+  <div id="modal-credentials-view" class="modal-backdrop" hidden>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="cred-modal-name">
+      <div class="modal-head">
+        <div class="cred-head-user">
+          <div id="cred-modal-avatar-ring" class="avatar-ring">
+            <div id="cred-modal-avatar-inner" class="avatar-inner"></div>
+          </div>
+          <div>
+            <h2 id="cred-modal-name" class="modal-title">Student Name</h2>
+            <span id="cred-modal-class-info" class="modal-sub">Class 01 · Section A · Roll #1</span>
+          </div>
+        </div>
+        <button type="button" id="close-cred-modal-btn" class="modal-close" aria-label="Close">✕</button>
+      </div>
+
+      <div class="cred-grid">
+        <div class="cred-box cred-box--full">
+          <span>Student ID</span>
+          <strong id="cred-modal-id" class="mono-val">---------</strong>
+        </div>
+        <div class="cred-box">
+          <span>Student PIN</span>
+          <strong id="cred-modal-student-pin" class="mono-val mono-val--gold">----</strong>
+        </div>
+        <div class="cred-box">
+          <span>Parent PIN</span>
+          <strong id="cred-modal-parent-pin" class="mono-val mono-val--emerald">----</strong>
+        </div>
+      </div>
+
+      <div class="cred-parent-meta">
+        <span>Parent: <strong id="cred-modal-parent-name">-</strong></span>
+        <span id="cred-modal-parent-mobile" class="mono-tag">-</span>
+      </div>
+
+      <p id="cred-modal-pin-note" class="cred-note">
+        Official credentials for school records. Reset both PINs anytime if forgotten.
+      </p>
+
+      <div class="modal-actions">
+        <button type="button" id="btn-reset-pins" class="btn-gold">Reset Both PINs</button>
+        <button type="button" id="done-cred-modal-btn" class="btn-secondary">Done</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= MODAL 3: DELETE CONFIRMATION ================= -->
+  <div id="modal-delete-confirm" class="modal-backdrop" hidden>
+    <div class="modal-card modal-card--danger" role="dialog" aria-modal="true" aria-labelledby="delete-modal-title">
+      <h2 id="delete-modal-title" class="modal-title">Delete Student Record?</h2>
+      <p class="delete-desc">
+        Permanently remove <strong id="delete-target-name">Student</strong>
+        (<span id="delete-target-id" class="mono-tag">---------</span>) and all learning progress?
+      </p>
+
+      <div class="modal-actions">
+        <button type="button" id="cancel-delete-btn" class="btn-secondary">Cancel</button>
+        <button type="button" id="confirm-delete-btn" class="btn-danger-solid">Delete Student</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+  <script src="js/firebase-config.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>
