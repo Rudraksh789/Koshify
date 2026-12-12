@@ -450,7 +450,7 @@ body.is-unlocked {
   display: flex;
   flex-direction: column;
   justify-content: flex-start;
-  padding: clamp(92px, 12vh, 118px) clamp(20px, 5vw, 64px) clamp(36px, 5vh, 52px);
+  padding: clamp(88px, 11.5vh, 110px) clamp(20px, 5vw, 64px) clamp(28px, 4vh, 44px);
   background:
     radial-gradient(circle at 80% 18%, rgba(22, 101, 82, 0.30) 0%, transparent 50%),
     radial-gradient(circle at 18% 82%, rgba(229, 169, 59, 0.14) 0%, transparent 52%),
@@ -460,11 +460,12 @@ body.is-unlocked {
 
 .overlap-sheet--dark .sheet-inner {
   width: 100%;
+  max-width: 1080px;
   will-change: transform, opacity;
 }
 
 .overlap-sheet--dark .sheet-head {
-  margin-bottom: clamp(20px, 3vh, 30px);
+  margin-bottom: clamp(22px, 3.2vh, 34px);
 }
 
 .overlap-sheet--dark .sheet-title {
@@ -537,7 +538,7 @@ body.is-unlocked {
 .long-cards-stack {
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  gap: clamp(14px, 2.1vh, 22px);
 }
 
 .long-card {
@@ -546,9 +547,9 @@ body.is-unlocked {
   display: grid;
   grid-template-columns: auto 1fr auto;
   align-items: center;
-  gap: clamp(14px, 2.2vw, 22px);
-  padding: clamp(16px, 2.1vh, 21px) clamp(20px, 2.6vw, 28px);
-  border-radius: 20px;
+  gap: clamp(16px, 2.5vw, 26px);
+  padding: clamp(20px, 2.9vh, 28px) clamp(24px, 3vw, 34px);
+  border-radius: 22px;
   text-decoration: none;
   color: #F8F7F4;
   background: rgba(255, 255, 255, 0.06);
@@ -585,9 +586,9 @@ body.is-unlocked {
 }
 
 .long-card-icon {
-  width: 48px;
-  height: 48px;
-  border-radius: 14px;
+  width: 56px;
+  height: 56px;
+  border-radius: 16px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -595,8 +596,8 @@ body.is-unlocked {
 }
 
 .long-card-icon svg {
-  width: 21px;
-  height: 21px;
+  width: 25px;
+  height: 25px;
 }
 
 .long-card-icon--emerald {
@@ -635,7 +636,7 @@ body.is-unlocked {
 .long-card-title {
   font-family: 'Plus Jakarta Sans', sans-serif;
   font-weight: 800;
-  font-size: clamp(1.02rem, 1.45vw, 1.24rem);
+  font-size: clamp(1.12rem, 1.7vw, 1.38rem);
   color: #F8F7F4;
 }
 
@@ -647,10 +648,10 @@ body.is-unlocked {
 }
 
 .long-card-cta {
-  padding: 8px 15px;
+  padding: 10px 20px;
   border-radius: 999px;
   font-family: 'Plus Jakarta Sans', sans-serif;
-  font-size: 12.5px;
+  font-size: 13.5px;
   font-weight: 700;
   background: rgba(255, 255, 255, 0.10);
   color: #F8F7F4;

@@ -135,7 +135,7 @@
 
       longCards.forEach((card) => {
         const r = card.getBoundingClientRect();
-        const p = easeOutCubic(clamp01((vh * 0.95 - r.top) / (vh * 0.40)));
+        const p = easeOutCubic(clamp01((vh * 0.96 - r.top) / (vh * 0.25)));
         const dir = card.dataset.dir === 'right' ? 1 : -1;
         const tx = (1 - p) * 56 * dir;
         const ty = (1 - p) * 28;
