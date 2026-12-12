@@ -16,7 +16,6 @@
 }
 
 html {
-  scroll-behavior: smooth;
   overflow-x: clip;
 }
 
@@ -431,8 +430,8 @@ body.is-unlocked {
   position: relative;
   border-radius: 40px 40px 0 0;
   padding: clamp(72px, 11vh, 110px) clamp(20px, 5vw, 64px) clamp(84px, 12vh, 130px);
-  box-shadow: 0 -28px 70px rgba(0, 0, 0, 0.18);
-  will-change: transform;
+  box-shadow: 0 -12px 32px rgba(0, 0, 0, 0.14);
+  contain: layout style;
 }
 
 /* Delay spacer sits behind sticky Join the Community so Feedback overlaps it cleanly after a pause */
@@ -483,9 +482,14 @@ body.is-unlocked {
   z-index: 4;
   min-height: 100vh;
   margin-top: 0;
+  padding: clamp(114px, 14.5vh, 146px) clamp(20px, 5vw, 64px) clamp(64px, 9vh, 96px);
   background: var(--parchment);
   color: var(--ink);
   border-top: 1.5px solid rgba(22, 101, 82, 0.16);
+}
+
+.overlap-sheet--light .sheet-head {
+  margin-bottom: clamp(22px, 3vh, 32px);
 }
 
 .sheet-inner {

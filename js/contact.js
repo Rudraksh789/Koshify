@@ -95,6 +95,8 @@
     let curHeroOverlap = 0;
     let curSocialsOverlap = 0;
     let curFinaleP = 0;
+    let lastSocRad = '';
+    let lastFbRad = '';
 
     function requestTick() {
       if (!rafId) rafId = requestAnimationFrame(render);
@@ -104,11 +106,19 @@
       const vh = window.innerHeight;
       let needsMore = false;
 
+      // ---- PHASE A: BATCH ALL DOM READS FIRST (Zero forced synchronous reflows!) ----
+      const srTop = sheetSocials ? sheetSocials.getBoundingClientRect().top : vh;
+      const frTop = sheetFeedback ? sheetFeedback.getBoundingClientRect().top : vh;
+      const fbHeadTop = feedbackHead ? feedbackHead.getBoundingClientRect().top : vh;
+      const fbCardTop = feedbackCard ? feedbackCard.getBoundingClientRect().top : vh;
+      const finTop = finaleTrack ? finaleTrack.getBoundingClientRect().top : vh;
+      const finScrollable = finaleTrack ? Math.max(1, finaleTrack.offsetHeight - vh) : 1;
+
+      // ---- PHASE B: BATCH ALL DOM WRITES ----
       // 1. Sheet 1 scales down & dims as Sheet 2 overlaps it (reverses backwards on scroll up!)
       if (sheetSocials && sheetHero && heroStack) {
-        const sr = sheetSocials.getBoundingClientRect();
-        const tgtOverlap = clamp01((vh - sr.top) / vh);
-        curHeroOverlap = lerp(curHeroOverlap, tgtOverlap, 0.16);
+        const tgtOverlap = clamp01((vh - srTop) / vh);
+        curHeroOverlap = lerp(curHeroOverlap, tgtOverlap, 0.22);
         const hScale = 1 - curHeroOverlap * 0.08;
         const hOpacity = 1 - curHeroOverlap * 0.72;
         heroStack.style.transform = `translate3d(0, ${(-curHeroOverlap * 48).toFixed(1)}px, 0) scale(${hScale.toFixed(3)})`;
@@ -116,24 +126,26 @@
         if (Math.abs(tgtOverlap - curHeroOverlap) > 0.001) needsMore = true;
       }
 
-      // 2. Keep 40px rounded top corners while rising, smoothly flatten in final 80px at top: 0
+      // 2. Keep 40px rounded top corners while rising, flatten earlier (last 160px) before docking
       if (sheetSocials) {
-        const srTop = sheetSocials.getBoundingClientRect().top;
-        const radP = clamp01(srTop / 80);
+        const radP = clamp01(srTop / 160);
         const rad = `${(radP * 40).toFixed(1)}px`;
-        sheetSocials.style.borderTopLeftRadius = rad;
-        sheetSocials.style.borderTopRightRadius = rad;
+        if (rad !== lastSocRad) {
+          lastSocRad = rad;
+          sheetSocials.style.borderTopLeftRadius = rad;
+          sheetSocials.style.borderTopRightRadius = rad;
+        }
       }
 
       // 2b. Socials header + 5 long cards cascade smoothly & settle 100% straight when sheet docks
       if (socialsHead && sheetSocials) {
-        const srTop = sheetSocials.getBoundingClientRect().top;
         const headP = easeOutCubic(clamp01((vh * 0.92 - srTop) / (vh * 0.42)));
         socialsHead.style.opacity = headP.toFixed(3);
         socialsHead.style.transform = `translate3d(0, ${((1 - headP) * 34).toFixed(1)}px, 0) scale(${(0.95 + 0.05 * headP).toFixed(3)})`;
 
         const baseP = clamp01((vh * 0.95 - srTop) / (vh * 0.72));
-        longCards.forEach((card, idx) => {
+        for (let idx = 0; idx < longCards.length; idx++) {
+          const card = longCards[idx];
           const stagger = idx * 0.08;
           const p = easeOutCubic(clamp01((baseP - stagger) / (1 - stagger)));
           const dir = card.dataset.dir === 'right' ? 1 : -1;
@@ -142,19 +154,21 @@
           const rot = (1 - p) * 2 * dir;
           card.style.opacity = p.toFixed(3);
           card.style.transform = `translate3d(${tx.toFixed(1)}px, ${ty.toFixed(1)}px, 0) rotate(${rot.toFixed(2)}deg) scale(${(0.93 + 0.07 * p).toFixed(3)})`;
-        });
+        }
       }
 
-      // 3. Feedback sheet overlaps sticky Join the Community sheet & flattens top corners in final 80px
+      // 3. Feedback sheet overlaps sticky Join the Community sheet & flattens top corners in last 160px
       if (sheetFeedback && sheetSocials && socialsInner) {
-        const fr = sheetFeedback.getBoundingClientRect();
-        const fbRadP = clamp01(fr.top / 80);
+        const fbRadP = clamp01(frTop / 160);
         const fbRad = `${(fbRadP * 40).toFixed(1)}px`;
-        sheetFeedback.style.borderTopLeftRadius = fbRad;
-        sheetFeedback.style.borderTopRightRadius = fbRad;
+        if (fbRad !== lastFbRad) {
+          lastFbRad = fbRad;
+          sheetFeedback.style.borderTopLeftRadius = fbRad;
+          sheetFeedback.style.borderTopRightRadius = fbRad;
+        }
 
-        const tgtSocialsOverlap = clamp01((vh - fr.top) / vh);
-        curSocialsOverlap = lerp(curSocialsOverlap, tgtSocialsOverlap, 0.16);
+        const tgtSocialsOverlap = clamp01((vh - frTop) / vh);
+        curSocialsOverlap = lerp(curSocialsOverlap, tgtSocialsOverlap, 0.22);
         const sScale = 1 - curSocialsOverlap * 0.08;
         const sOpacity = 1 - curSocialsOverlap * 0.74;
         socialsInner.style.transform = `translate3d(0, ${(-curSocialsOverlap * 44).toFixed(1)}px, 0) scale(${sScale.toFixed(3)})`;
@@ -163,25 +177,21 @@
       }
 
       if (feedbackHead) {
-        const r = feedbackHead.getBoundingClientRect();
-        const p = easeOutCubic(clamp01((vh * 0.92 - r.top) / (vh * 0.40)));
+        const p = easeOutCubic(clamp01((vh * 0.92 - fbHeadTop) / (vh * 0.40)));
         feedbackHead.style.opacity = p.toFixed(3);
         feedbackHead.style.transform = `translate3d(0, ${((1 - p) * 34).toFixed(1)}px, 0)`;
       }
 
       if (feedbackCard) {
-        const r = feedbackCard.getBoundingClientRect();
-        const p = easeOutCubic(clamp01((vh * 0.94 - r.top) / (vh * 0.42)));
+        const p = easeOutCubic(clamp01((vh * 0.94 - fbCardTop) / (vh * 0.42)));
         feedbackCard.style.opacity = p.toFixed(3);
         feedbackCard.style.transform = `translate3d(0, ${((1 - p) * 44).toFixed(1)}px, 0) scale(${(0.93 + 0.07 * p).toFixed(3)})`;
       }
 
       // 4. Finale: Giant Treasure Box + Rising Frosted Footer + Reverse Navbar
       if (finaleTrack && treasureWrap && frostedFooter) {
-        const r = finaleTrack.getBoundingClientRect();
-        const scrollable = Math.max(1, finaleTrack.offsetHeight - vh);
-        const tgtF = clamp01(-r.top / scrollable);
-        curFinaleP = lerp(curFinaleP, tgtF, 0.14);
+        const tgtF = clamp01(-finTop / finScrollable);
+        curFinaleP = lerp(curFinaleP, tgtF, 0.20);
 
         const riseP = easeOutCubic(clamp01((curFinaleP - 0.14) / 0.80));
         frostedFooter.style.transform = `translate3d(0, ${((1 - riseP) * 105).toFixed(2)}%, 0)`;
