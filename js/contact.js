@@ -92,17 +92,30 @@
     });
 
     let rafId = null;
+    let lastTime = 0;
     let curHeroOverlap = 0;
     let curSocialsOverlap = 0;
+    let curSocRad = 44;
+    let curFbRad = 44;
     let curFinaleP = 0;
     let lastSocRad = '';
     let lastFbRad = '';
+    let lastHeadP = -1;
+    let lastCardsP = -1;
+    let lastFbHeadP = -1;
+    let lastFbCardP = -1;
 
     function requestTick() {
-      if (!rafId) rafId = requestAnimationFrame(render);
+      if (!rafId) {
+        lastTime = performance.now();
+        rafId = requestAnimationFrame(render);
+      }
     }
 
-    function render() {
+    function render(now) {
+      const dt = Math.min(0.05, Math.max(0.001, (now - lastTime) * 0.001));
+      lastTime = now;
+      const alpha = 1 - Math.exp(-14 * dt);
       const vh = window.innerHeight;
       let needsMore = false;
 
@@ -118,7 +131,7 @@
       // 1. Sheet 1 scales down & dims as Sheet 2 overlaps it (reverses backwards on scroll up!)
       if (sheetSocials && sheetHero && heroStack) {
         const tgtOverlap = clamp01((vh - srTop) / vh);
-        curHeroOverlap = lerp(curHeroOverlap, tgtOverlap, 0.22);
+        curHeroOverlap = lerp(curHeroOverlap, tgtOverlap, alpha);
         const hScale = 1 - curHeroOverlap * 0.08;
         const hOpacity = 1 - curHeroOverlap * 0.72;
         heroStack.style.transform = `translate3d(0, ${(-curHeroOverlap * 48).toFixed(1)}px, 0) scale(${hScale.toFixed(3)})`;
@@ -126,49 +139,59 @@
         if (Math.abs(tgtOverlap - curHeroOverlap) > 0.001) needsMore = true;
       }
 
-      // 2. Smoothly flatten rounded top corners across top 45% of viewport as sheet docks
+      // 2. Smoothly flatten rounded top corners across top 55% of viewport as sheet docks (60fps dt-lerped)
       if (sheetSocials) {
-        const radP = clamp01(srTop / (vh * 0.45));
-        const rad = `${(radP * 40).toFixed(1)}px`;
+        const tgtSocRad = easeOutCubic(clamp01(srTop / (vh * 0.55))) * 44;
+        curSocRad = lerp(curSocRad, tgtSocRad, alpha);
+        const rad = `${curSocRad.toFixed(1)}px`;
         if (rad !== lastSocRad) {
           lastSocRad = rad;
           sheetSocials.style.borderTopLeftRadius = rad;
           sheetSocials.style.borderTopRightRadius = rad;
         }
+        if (Math.abs(tgtSocRad - curSocRad) > 0.05) needsMore = true;
       }
 
       // 2b. Socials header + 5 long cards cascade smoothly & settle 100% straight when sheet docks
       if (socialsHead && sheetSocials) {
         const headP = easeOutCubic(clamp01((vh * 0.92 - srTop) / (vh * 0.42)));
-        socialsHead.style.opacity = headP.toFixed(3);
-        socialsHead.style.transform = `translate3d(0, ${((1 - headP) * 34).toFixed(1)}px, 0) scale(${(0.95 + 0.05 * headP).toFixed(3)})`;
+        if (Math.abs(headP - lastHeadP) > 0.0005) {
+          lastHeadP = headP;
+          socialsHead.style.opacity = headP.toFixed(3);
+          socialsHead.style.transform = `translate3d(0, ${((1 - headP) * 34).toFixed(1)}px, 0) scale(${(0.95 + 0.05 * headP).toFixed(3)})`;
+        }
 
         const baseP = clamp01((vh * 0.95 - srTop) / (vh * 0.72));
-        for (let idx = 0; idx < longCards.length; idx++) {
-          const card = longCards[idx];
-          const stagger = idx * 0.08;
-          const p = easeOutCubic(clamp01((baseP - stagger) / (1 - stagger)));
-          const dir = card.dataset.dir === 'right' ? 1 : -1;
-          const tx = (1 - p) * 52 * dir;
-          const ty = (1 - p) * 26;
-          const rot = (1 - p) * 2 * dir;
-          card.style.opacity = p.toFixed(3);
-          card.style.transform = `translate3d(${tx.toFixed(1)}px, ${ty.toFixed(1)}px, 0) rotate(${rot.toFixed(2)}deg) scale(${(0.93 + 0.07 * p).toFixed(3)})`;
+        if (Math.abs(baseP - lastCardsP) > 0.0005) {
+          lastCardsP = baseP;
+          for (let idx = 0; idx < longCards.length; idx++) {
+            const card = longCards[idx];
+            const stagger = idx * 0.08;
+            const p = easeOutCubic(clamp01((baseP - stagger) / (1 - stagger)));
+            const dir = card.dataset.dir === 'right' ? 1 : -1;
+            const tx = (1 - p) * 52 * dir;
+            const ty = (1 - p) * 26;
+            const rot = (1 - p) * 2 * dir;
+            card.style.opacity = p.toFixed(3);
+            card.style.transform = `translate3d(${tx.toFixed(1)}px, ${ty.toFixed(1)}px, 0) rotate(${rot.toFixed(2)}deg) scale(${(0.93 + 0.07 * p).toFixed(3)})`;
+          }
         }
       }
 
-      // 3. Feedback sheet overlaps sticky Join the Community sheet & flattens corners across top 45% of viewport
+      // 3. Feedback sheet overlaps sticky Join the Community sheet & flattens corners across top 55% of viewport
       if (sheetFeedback && sheetSocials && socialsInner) {
-        const fbRadP = clamp01(frTop / (vh * 0.45));
-        const fbRad = `${(fbRadP * 40).toFixed(1)}px`;
+        const tgtFbRad = easeOutCubic(clamp01(frTop / (vh * 0.55))) * 44;
+        curFbRad = lerp(curFbRad, tgtFbRad, alpha);
+        const fbRad = `${curFbRad.toFixed(1)}px`;
         if (fbRad !== lastFbRad) {
           lastFbRad = fbRad;
           sheetFeedback.style.borderTopLeftRadius = fbRad;
           sheetFeedback.style.borderTopRightRadius = fbRad;
         }
+        if (Math.abs(tgtFbRad - curFbRad) > 0.05) needsMore = true;
 
         const tgtSocialsOverlap = clamp01((vh - frTop) / vh);
-        curSocialsOverlap = lerp(curSocialsOverlap, tgtSocialsOverlap, 0.22);
+        curSocialsOverlap = lerp(curSocialsOverlap, tgtSocialsOverlap, alpha);
         const sScale = 1 - curSocialsOverlap * 0.08;
         const sOpacity = 1 - curSocialsOverlap * 0.74;
         socialsInner.style.transform = `translate3d(0, ${(-curSocialsOverlap * 44).toFixed(1)}px, 0) scale(${sScale.toFixed(3)})`;
@@ -178,20 +201,26 @@
 
       if (feedbackHead) {
         const p = easeOutCubic(clamp01((vh * 0.92 - fbHeadTop) / (vh * 0.40)));
-        feedbackHead.style.opacity = p.toFixed(3);
-        feedbackHead.style.transform = `translate3d(0, ${((1 - p) * 34).toFixed(1)}px, 0)`;
+        if (Math.abs(p - lastFbHeadP) > 0.0005) {
+          lastFbHeadP = p;
+          feedbackHead.style.opacity = p.toFixed(3);
+          feedbackHead.style.transform = `translate3d(0, ${((1 - p) * 34).toFixed(1)}px, 0)`;
+        }
       }
 
       if (feedbackCard) {
         const p = easeOutCubic(clamp01((vh * 0.94 - fbCardTop) / (vh * 0.42)));
-        feedbackCard.style.opacity = p.toFixed(3);
-        feedbackCard.style.transform = `translate3d(0, ${((1 - p) * 44).toFixed(1)}px, 0) scale(${(0.93 + 0.07 * p).toFixed(3)})`;
+        if (Math.abs(p - lastFbCardP) > 0.0005) {
+          lastFbCardP = p;
+          feedbackCard.style.opacity = p.toFixed(3);
+          feedbackCard.style.transform = `translate3d(0, ${((1 - p) * 44).toFixed(1)}px, 0) scale(${(0.93 + 0.07 * p).toFixed(3)})`;
+        }
       }
 
       // 4. Finale: Giant Treasure Box + Rising Frosted Footer + Reverse Navbar (below Feedback, non-overlapping)
       if (finaleTrack && treasureWrap && frostedFooter) {
         const tgtF = clamp01(-finTop / finScrollable);
-        curFinaleP = lerp(curFinaleP, tgtF, 0.20);
+        curFinaleP = lerp(curFinaleP, tgtF, alpha);
 
         const riseP = easeOutCubic(clamp01((curFinaleP - 0.14) / 0.80));
         frostedFooter.style.transform = `translate3d(0, ${((1 - riseP) * 105).toFixed(2)}%, 0)`;

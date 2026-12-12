@@ -1,22 +1,25 @@
 (() => {
   'use strict';
 
-  // 25 x 15 Harder Maze where inner walls spell "4 0 4" in the exact center (cols 6..18, rows 4..10)
+  // 25 x 17 Maze with an isolated "4 0 4" centerpiece (cols 6..18, rows 6..10)
+  // Entry to the center 404 chamber is at (row 12, col 9) and exit is at (row 4, col 19).
   const MAZE_MAP = [
     '#########################',
-    '#S..#.......#.......#...#',
-    '#.#.#.#####.#.#####.#.#.#',
-    '#.#...#...........#...#.#',
-    '#.###.#.#.#.#####.#.#.#.#',
-    '#...#...#.#.#...#.#.#...#',
-    '###.#.#.#.#.#...#.#.#.###',
-    '#...#.#.###.#...#.###...#',
-    '#.#.#.#.....#...#.....#.#',
-    '#.#...#...#.#...#...#.#.#',
-    '#.#####...#.#####...#.#.#',
-    '#.............#.........#',
-    '#.###.#######.#.#####.#.#',
-    '#...#.......#.......#..G#',
+    '#S..#...#.......#.......#',
+    '###.#.#.#.#####.#.#####.#',
+    '#...#.#.......#...#.....#',
+    '#.###.#############.###.#',
+    '#.#.#.................#.#',
+    '#.#.#.#.#..###..#.#.#.#.#',
+    '#...#.#.#..#.#..#.#.#...#',
+    '###.#.###..#.#..###.#.###',
+    '#...#...#..#.#....#.#...#',
+    '#.###.#.#..###....#.#.###',
+    '#...#.#.................#',
+    '###.#.###.###########.#.#',
+    '#.....#...#.......#.....#',
+    '#.#.###.#.#.#####.#.###.#',
+    '#.#.....#.......#.....#G#',
     '#########################',
   ];
 
@@ -181,10 +184,13 @@
     const extrudeX = clamp(-curTiltY * 0.22, -4.5, 4.5);
     const extrudeY = clamp(curTiltX * 0.22 + 3.5, 1.5, 7.5);
 
-    ctx.fillStyle = '#0F493B';
+    const isCenter404 = (r, c) => r >= 6 && r <= 10 && c >= 6 && c <= 18;
+
     for (let r = 0; r < ROWS; r++) {
       for (let c = 0; c < COLS; c++) {
         if (MAZE_MAP[r][c] !== '#') continue;
+        const isOuter = r === 0 || r === ROWS - 1 || c === 0 || c === COLS - 1;
+        ctx.fillStyle = isOuter || isCenter404(r, c) ? '#0F172A' : '#0F493B';
         ctx.fillRect(c * cellW + extrudeX, r * cellH + extrudeY, cellW + 0.5, cellH + 0.5);
       }
     }
@@ -193,10 +199,15 @@
       for (let c = 0; c < COLS; c++) {
         if (MAZE_MAP[r][c] !== '#') continue;
         const isOuter = r === 0 || r === ROWS - 1 || c === 0 || c === COLS - 1;
-        ctx.fillStyle = isOuter ? '#1A2536' : '#166552';
+        const is404 = !isOuter && isCenter404(r, c);
+        ctx.fillStyle = isOuter || is404 ? '#1A2536' : '#166552';
         ctx.fillRect(c * cellW, r * cellH, cellW + 0.6, cellH + 0.6);
 
-        ctx.fillStyle = isOuter ? 'rgba(255,255,255,0.08)' : 'rgba(110, 231, 183, 0.22)';
+        ctx.fillStyle = is404
+          ? 'rgba(229, 169, 59, 0.55)'
+          : isOuter
+            ? 'rgba(255,255,255,0.08)'
+            : 'rgba(110, 231, 183, 0.22)';
         ctx.fillRect(c * cellW, r * cellH, cellW, Math.max(2, cellH * 0.14));
       }
     }
