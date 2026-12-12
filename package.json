@@ -1,0 +1,8 @@
+{
+  "name": "koshify-web",
+  "version": "1.0.0",
+  "description": "Koshify Financial Literacy Platform",
+  "dependencies": {
+    "firebase-admin": "^12.7.0"
+  }
+}
