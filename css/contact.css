@@ -545,21 +545,21 @@ body.is-unlocked {
 .long-card {
   position: relative;
   overflow: hidden;
+  isolation: isolate;
+  backface-visibility: hidden;
   display: grid;
   grid-template-columns: auto 1fr auto;
   align-items: center;
   gap: clamp(16px, 2.5vw, 26px);
-  padding: clamp(20px, 2.9vh, 28px) clamp(24px, 3vw, 34px);
+  padding: clamp(18px, 2.5vh, 25px) clamp(24px, 3vw, 34px);
   border-radius: 22px;
   text-decoration: none;
   color: #F8F7F4;
-  background: rgba(255, 255, 255, 0.06);
-  backdrop-filter: blur(18px);
-  -webkit-backdrop-filter: blur(18px);
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.075) 0%, rgba(255, 255, 255, 0.035) 100%);
   border: 1.5px solid rgba(255, 255, 255, 0.14);
-  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.25);
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.24);
   will-change: transform, opacity;
-  transition: border-color 0.28s ease, box-shadow 0.3s ease, background-color 0.28s ease;
+  transition: border-color 0.28s ease, box-shadow 0.3s ease, background 0.28s ease;
 }
 
 .long-card-sheen {
@@ -577,8 +577,8 @@ body.is-unlocked {
 
 .long-card:hover {
   border-color: rgba(52, 211, 153, 0.68);
-  background: rgba(255, 255, 255, 0.09);
-  box-shadow: 0 26px 58px rgba(0, 0, 0, 0.38), 0 0 30px rgba(22, 101, 82, 0.24);
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.11) 0%, rgba(255, 255, 255, 0.055) 100%);
+  box-shadow: 0 22px 48px rgba(0, 0, 0, 0.36), 0 0 28px rgba(22, 101, 82, 0.24);
 }
 
 .long-card[data-accent="gold"]:hover {

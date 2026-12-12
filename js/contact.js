@@ -116,38 +116,39 @@
         if (Math.abs(tgtOverlap - curHeroOverlap) > 0.001) needsMore = true;
       }
 
-      // 2. Smoothly flatten top rounded corners as Join the Community reaches top: 0
+      // 2. Keep 40px rounded top corners while rising, smoothly flatten in final 80px at top: 0
       if (sheetSocials) {
         const srTop = sheetSocials.getBoundingClientRect().top;
-        const radP = clamp01(srTop / (vh * 0.35));
+        const radP = clamp01(srTop / 80);
         const rad = `${(radP * 40).toFixed(1)}px`;
         sheetSocials.style.borderTopLeftRadius = rad;
         sheetSocials.style.borderTopRightRadius = rad;
       }
 
-      // 2b. Socials header + 5 long cards animate continuously (forwards & backwards!)
-      if (socialsHead) {
-        const r = socialsHead.getBoundingClientRect();
-        const p = easeOutCubic(clamp01((vh * 0.92 - r.top) / (vh * 0.42)));
-        socialsHead.style.opacity = p.toFixed(3);
-        socialsHead.style.transform = `translate3d(0, ${((1 - p) * 38).toFixed(1)}px, 0) scale(${(0.94 + 0.06 * p).toFixed(3)})`;
+      // 2b. Socials header + 5 long cards cascade smoothly & settle 100% straight when sheet docks
+      if (socialsHead && sheetSocials) {
+        const srTop = sheetSocials.getBoundingClientRect().top;
+        const headP = easeOutCubic(clamp01((vh * 0.92 - srTop) / (vh * 0.42)));
+        socialsHead.style.opacity = headP.toFixed(3);
+        socialsHead.style.transform = `translate3d(0, ${((1 - headP) * 34).toFixed(1)}px, 0) scale(${(0.95 + 0.05 * headP).toFixed(3)})`;
+
+        const baseP = clamp01((vh * 0.95 - srTop) / (vh * 0.72));
+        longCards.forEach((card, idx) => {
+          const stagger = idx * 0.08;
+          const p = easeOutCubic(clamp01((baseP - stagger) / (1 - stagger)));
+          const dir = card.dataset.dir === 'right' ? 1 : -1;
+          const tx = (1 - p) * 52 * dir;
+          const ty = (1 - p) * 26;
+          const rot = (1 - p) * 2 * dir;
+          card.style.opacity = p.toFixed(3);
+          card.style.transform = `translate3d(${tx.toFixed(1)}px, ${ty.toFixed(1)}px, 0) rotate(${rot.toFixed(2)}deg) scale(${(0.93 + 0.07 * p).toFixed(3)})`;
+        });
       }
 
-      longCards.forEach((card) => {
-        const r = card.getBoundingClientRect();
-        const p = easeOutCubic(clamp01((vh * 0.96 - r.top) / (vh * 0.25)));
-        const dir = card.dataset.dir === 'right' ? 1 : -1;
-        const tx = (1 - p) * 56 * dir;
-        const ty = (1 - p) * 28;
-        const rot = (1 - p) * 2.2 * dir;
-        card.style.opacity = p.toFixed(3);
-        card.style.transform = `translate3d(${tx.toFixed(1)}px, ${ty.toFixed(1)}px, 0) rotate(${rot.toFixed(2)}deg) scale(${(0.92 + 0.08 * p).toFixed(3)})`;
-      });
-
-      // 3. Feedback sheet overlaps sticky Join the Community sheet & flattens its own top corners on arrival
+      // 3. Feedback sheet overlaps sticky Join the Community sheet & flattens top corners in final 80px
       if (sheetFeedback && sheetSocials && socialsInner) {
         const fr = sheetFeedback.getBoundingClientRect();
-        const fbRadP = clamp01(fr.top / (vh * 0.35));
+        const fbRadP = clamp01(fr.top / 80);
         const fbRad = `${(fbRadP * 40).toFixed(1)}px`;
         sheetFeedback.style.borderTopLeftRadius = fbRad;
         sheetFeedback.style.borderTopRightRadius = fbRad;
