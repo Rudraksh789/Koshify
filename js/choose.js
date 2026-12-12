@@ -118,7 +118,8 @@
     whyWrap?.classList.add('is-lifted');
     await wait(440);
 
-    // 3. "choose Koshify?" types in smoothly below WHY
+    // 3. Cursor fades in, then "choose Koshify?" types in smoothly below WHY
+    caretEl?.classList.add('is-active');
     for (let i = 1; i <= SUB_TEXT.length; i++) {
       if (finished) return;
       if (typedEl) typedEl.textContent = SUB_TEXT.slice(0, i);
@@ -259,7 +260,9 @@
         if (onlyTyped) onlyTyped.textContent = ONLY_TEXT.slice(0, charCount);
       }
       if (onlyCaret) {
-        onlyCaret.classList.toggle('is-hidden', curP < 0.68 || charCount >= ONLY_TEXT.length);
+        const showOnlyCaret = curP >= 0.68 && charCount < ONLY_TEXT.length;
+        onlyCaret.classList.toggle('is-active', showOnlyCaret);
+        onlyCaret.classList.toggle('is-hidden', !showOnlyCaret);
       }
 
       // ---- PHASE D (0.88 -> 1.00): "every day" POPS IN WITH DIFFERENT COLOR & ANIMATION ----

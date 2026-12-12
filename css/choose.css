@@ -29,7 +29,7 @@ body.is-locked {
 }
 
 body.is-unlocked {
-  overflow-y: auto;
+  overflow-y: visible;
   pointer-events: auto;
 }
 
@@ -295,26 +295,26 @@ body.is-unlocked {
 }
 
 .why-wrap {
-  transform: translate3d(0, 34px, 0);
+  transform: translate3d(0, 46px, 0);
   transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
   will-change: transform;
 }
 
 .why-wrap.is-lifted {
-  transform: translate3d(0, -14px, 0);
+  transform: translate3d(0, -16px, 0);
 }
 
-/* Big bold condensed font for WHY, highlighted in gold/emerald */
+/* Big bold condensed font for WHY, highlighted in gold */
 .why-word {
   font-family: 'Bebas Neue', sans-serif;
   font-weight: 400;
-  font-size: clamp(6.8rem, 20vw, 15.5rem);
-  line-height: 0.84;
+  font-size: clamp(10rem, 34vw, 26rem);
+  line-height: 0.80;
   letter-spacing: 0.04em;
   color: var(--gold);
   text-shadow:
-    0 0 42px rgba(229, 169, 59, 0.36),
-    0 18px 42px rgba(0, 0, 0, 0.45);
+    0 0 48px rgba(229, 169, 59, 0.38),
+    0 20px 48px rgba(0, 0, 0, 0.48);
   opacity: 0;
   transform: translate3d(0, 28px, 0) scale(0.84);
   transition:
@@ -329,7 +329,7 @@ body.is-unlocked {
 }
 
 .choose-sub-wrap {
-  min-height: clamp(3rem, 7vw, 5.2rem);
+  min-height: clamp(3.8rem, 10vw, 8.2rem);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -339,18 +339,24 @@ body.is-unlocked {
 .choose-sub {
   font-family: 'Fredoka', sans-serif;
   font-weight: 700;
-  font-size: clamp(2.1rem, 5.8vw, 4.4rem);
-  line-height: 1.08;
+  font-size: clamp(2.8rem, 9vw, 7.4rem);
+  line-height: 1.04;
   letter-spacing: -0.015em;
   color: var(--parchment);
-  text-shadow: 0 10px 28px rgba(0, 0, 0, 0.36);
+  text-shadow: 0 12px 32px rgba(0, 0, 0, 0.40);
 }
 
 .type-caret {
   display: inline-block;
-  margin-left: 3px;
+  margin-left: 4px;
   color: var(--gold);
   font-weight: 400;
+  opacity: 0;
+  transition: opacity 0.28s ease;
+}
+
+.type-caret.is-active {
+  opacity: 1;
   animation: caretBlink 0.78s step-end infinite;
 }
 
