@@ -143,7 +143,6 @@
     const clockArc = document.getElementById('clock-arc');
     const minuteHand = document.getElementById('minute-hand');
     const hourHand = document.getElementById('hour-hand');
-    const timerPill = document.getElementById('clock-timer-pill');
 
     const onlyTyped = document.getElementById('only-typed');
     const onlyCaret = document.getElementById('only-caret');
@@ -152,19 +151,34 @@
     const ARC_CIRCUMFERENCE = 540.35; // 2 * pi * 86
     let vh = window.innerHeight;
     let trackScrollable = track ? Math.max(1, track.offsetHeight - vh) : 1;
+    let clockCenterDx = 0;
 
     let tgtP = 0;
     let curP = 0;
     let rafId = null;
     let lastTime = 0;
-    let lastClockMin = -1;
     let lastOnlyCount = -1;
+
+    function computeClockCenterOffset() {
+      if (!clockWrap) return;
+      if (window.innerWidth <= 820) {
+        clockCenterDx = 0;
+        return;
+      }
+      const prev = clockWrap.style.transform;
+      clockWrap.style.transform = 'none';
+      const r = clockWrap.getBoundingClientRect();
+      clockCenterDx = window.innerWidth / 2 - (r.left + r.width / 2);
+      clockWrap.style.transform = prev;
+    }
 
     function updateMetrics() {
       vh = window.innerHeight;
       trackScrollable = track ? Math.max(1, track.offsetHeight - vh) : 1;
+      computeClockCenterOffset();
       onScroll();
     }
+    computeClockCenterOffset();
 
     function onScroll() {
       if (!track) return;
@@ -206,18 +220,22 @@
         }
       }
 
-      // ---- PHASE B (0.28 -> 0.70): CLOCK ENTERS & 15 MINUTES ELAPSE (0 -> 90 deg) ----
-      const clockEnter = easeOutCubic(clamp01((curP - 0.26) / 0.14));
+      // ---- PHASE B (0.26 -> 0.60): CLOCK ENTERS DEAD-CENTER & 15 MINUTES ELAPSE (0 -> 90 deg) ----
+      const clockEnter = easeOutCubic(clamp01((curP - 0.26) / 0.12));
+      // Short delay (0.60 -> 0.64), then smoothly slides left (0.64 -> 0.74)
+      const moveLeftP = easeOutCubic(clamp01((curP - 0.64) / 0.10));
+
       if (clockStage) {
         clockStage.style.opacity = clockEnter.toFixed(3);
       }
       if (clockWrap) {
-        const cScale = 0.84 + 0.16 * clockEnter;
+        const cScale = 0.82 + 0.18 * clockEnter;
+        const cX = clockCenterDx * (1 - moveLeftP);
         const cY = (1 - clockEnter) * 32;
-        clockWrap.style.transform = `translate3d(0, ${cY.toFixed(1)}px, 0) scale(${cScale.toFixed(3)})`;
+        clockWrap.style.transform = `translate3d(${cX.toFixed(1)}px, ${cY.toFixed(1)}px, 0) scale(${cScale.toFixed(3)})`;
       }
 
-      const clockSweep = clamp01((curP - 0.36) / 0.32); // 0 -> 1 = 0 -> 15 mins
+      const clockSweep = clamp01((curP - 0.34) / 0.26); // 0 -> 1 = 0 -> 15 mins
       const deg = clockSweep * 90;
       const rad = (deg * Math.PI) / 180;
 
@@ -228,7 +246,6 @@
         hourHand.setAttribute('transform', `rotate(${(clockSweep * 7.5).toFixed(2)} 120 120)`);
       }
       if (clockArc) {
-        // 90 deg is 1/4 of circle
         const arcLen = (deg / 360) * ARC_CIRCUMFERENCE;
         clockArc.setAttribute('stroke-dashoffset', (ARC_CIRCUMFERENCE - arcLen).toFixed(2));
       }
@@ -242,32 +259,22 @@
         }
       }
 
-      if (timerPill) {
-        const totalSec = Math.round(clockSweep * 900);
-        if (totalSec !== lastClockMin) {
-          lastClockMin = totalSec;
-          const mm = String(Math.floor(totalSec / 60)).padStart(2, '0');
-          const ss = String(totalSec % 60).padStart(2, '0');
-          timerPill.textContent = `${mm}:${ss} / 15:00`;
-        }
-      }
-
-      // ---- PHASE C (0.68 -> 0.86): "Only 15 minutes" TYPES IN ----
-      const typeP = clamp01((curP - 0.68) / 0.16);
+      // ---- PHASE C (0.74 -> 0.87): "Only 15 minutes" TYPES IN ON THE RIGHT ----
+      const typeP = clamp01((curP - 0.74) / 0.13);
       const charCount = Math.floor(typeP * ONLY_TEXT.length);
       if (charCount !== lastOnlyCount) {
         lastOnlyCount = charCount;
         if (onlyTyped) onlyTyped.textContent = ONLY_TEXT.slice(0, charCount);
       }
       if (onlyCaret) {
-        const showOnlyCaret = curP >= 0.68 && charCount < ONLY_TEXT.length;
+        const showOnlyCaret = curP >= 0.74 && charCount < ONLY_TEXT.length;
         onlyCaret.classList.toggle('is-active', showOnlyCaret);
         onlyCaret.classList.toggle('is-hidden', !showOnlyCaret);
       }
 
-      // ---- PHASE D (0.88 -> 1.00): "every day" POPS IN WITH DIFFERENT COLOR & ANIMATION ----
+      // ---- PHASE D (0.89 -> 1.00): "every day" POPS IN EVEN LARGER BELOW ----
       if (everydayLine) {
-        everydayLine.classList.toggle('is-popped', curP >= 0.87);
+        everydayLine.classList.toggle('is-popped', curP >= 0.89);
       }
 
       if (Math.abs(tgtP - curP) > 0.0005) {
