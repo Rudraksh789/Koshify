@@ -331,6 +331,7 @@ body.is-unlocked {
 .hw-line {
   flex: 1;
   height: 2.5px;
+  margin-top: clamp(10px, 1.4vw, 18px);
   border-radius: 999px;
   transform: scaleX(0);
   transform-origin: left center;
@@ -338,13 +339,13 @@ body.is-unlocked {
 }
 
 .hw-line--left {
-  background: linear-gradient(90deg, rgba(229, 169, 59, 0.92) 0%, rgba(22, 101, 82, 0.95) 100%);
+  background: linear-gradient(90deg, rgba(229, 169, 59, 0.92) 0%, #0F4C3C 100%);
   box-shadow: 0 0 14px rgba(22, 101, 82, 0.25);
   transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .hw-line--right {
-  background: linear-gradient(90deg, rgba(22, 101, 82, 0.95) 0%, rgba(229, 169, 59, 0.92) 100%);
+  background: linear-gradient(90deg, #0F4C3C 0%, rgba(229, 169, 59, 0.92) 100%);
   box-shadow: 0 0 14px rgba(22, 101, 82, 0.25);
   transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
 }
@@ -355,7 +356,8 @@ body.is-unlocked {
 
 .contact-us-title {
   flex: 0 0 auto;
-  padding: 6px clamp(16px, 2.5vw, 34px);
+  padding: 0 0.04em;
+  margin: 0 -0.06em;
   font-family: 'Great Vibes', cursive;
   font-weight: 400;
   font-size: clamp(3.6rem, 8.6vw, 7.6rem);
