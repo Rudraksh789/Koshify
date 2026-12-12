@@ -530,7 +530,7 @@ body.is-unlocked {
 .long-cards-stack {
   display: flex;
   flex-direction: column;
-  gap: 11px;
+  gap: 14px;
 }
 
 .long-card {
@@ -540,7 +540,7 @@ body.is-unlocked {
   grid-template-columns: auto 1fr auto;
   align-items: center;
   gap: clamp(14px, 2.2vw, 22px);
-  padding: clamp(12px, 1.5vh, 16px) clamp(18px, 2.4vw, 26px);
+  padding: clamp(14px, 1.8vh, 18px) clamp(20px, 2.6vw, 28px);
   border-radius: 18px;
   text-decoration: none;
   color: #F8F7F4;
