@@ -62,17 +62,19 @@
     const ticksGroup = document.getElementById('clock-ticks');
     if (!ticksGroup) return;
     let html = '';
+    const cx = 130;
+    const cy = 156;
     for (let i = 0; i < 60; i++) {
       const isHour = i % 5 === 0;
       const angle = (i * 6 * Math.PI) / 180;
-      const rOuter = 94;
-      const rInner = isHour ? 83 : 89;
-      const x1 = (120 + Math.sin(angle) * rInner).toFixed(1);
-      const y1 = (120 - Math.cos(angle) * rInner).toFixed(1);
-      const x2 = (120 + Math.sin(angle) * rOuter).toFixed(1);
-      const y2 = (120 - Math.cos(angle) * rOuter).toFixed(1);
-      const stroke = isHour ? 'rgba(248, 247, 244, 0.72)' : 'rgba(248, 247, 244, 0.22)';
-      const width = isHour ? '2.4' : '1.1';
+      const rOuter = 104;
+      const rInner = isHour ? 92 : 98;
+      const x1 = (cx + Math.sin(angle) * rInner).toFixed(1);
+      const y1 = (cy - Math.cos(angle) * rInner).toFixed(1);
+      const x2 = (cx + Math.sin(angle) * rOuter).toFixed(1);
+      const y2 = (cy - Math.cos(angle) * rOuter).toFixed(1);
+      const stroke = isHour ? 'rgba(248, 247, 244, 0.78)' : 'rgba(248, 247, 244, 0.24)';
+      const width = isHour ? '2.6' : '1.2';
       html += `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${stroke}" stroke-width="${width}" stroke-linecap="round" />`;
     }
     ticksGroup.innerHTML = html;
@@ -148,7 +150,8 @@
     const onlyCaret = document.getElementById('only-caret');
     const everydayLine = document.getElementById('everyday-line');
 
-    const ARC_CIRCUMFERENCE = 540.35; // 2 * pi * 86
+    const ARC_CIRCUMFERENCE = 590.62; // 2 * pi * 94
+    const plunger = document.getElementById('stopwatch-plunger');
     let vh = window.innerHeight;
     let trackScrollable = track ? Math.max(1, track.offsetHeight - vh) : 1;
     let clockCenterDx = 0;
@@ -229,7 +232,9 @@
         clockStage.style.opacity = clockEnter.toFixed(3);
       }
       if (clockWrap) {
-        const cScale = 0.82 + 0.18 * clockEnter;
+        const isMobile = window.innerWidth <= 820;
+        const baseScale = isMobile ? 0.95 : 1 - moveLeftP * 0.32;
+        const cScale = (0.82 + 0.18 * clockEnter) * baseScale;
         const cX = clockCenterDx * (1 - moveLeftP);
         const cY = (1 - clockEnter) * 32;
         clockWrap.style.transform = `translate3d(${cX.toFixed(1)}px, ${cY.toFixed(1)}px, 0) scale(${cScale.toFixed(3)})`;
@@ -239,11 +244,15 @@
       const deg = clockSweep * 90;
       const rad = (deg * Math.PI) / 180;
 
+      if (plunger) {
+        const press = clockSweep > 0.01 ? 4 : 0;
+        plunger.setAttribute('transform', `translate(0 ${press})`);
+      }
       if (minuteHand) {
-        minuteHand.setAttribute('transform', `rotate(${deg.toFixed(2)} 120 120)`);
+        minuteHand.setAttribute('transform', `rotate(${deg.toFixed(2)} 130 156)`);
       }
       if (hourHand) {
-        hourHand.setAttribute('transform', `rotate(${(clockSweep * 7.5).toFixed(2)} 120 120)`);
+        hourHand.setAttribute('transform', `rotate(${(clockSweep * 7.5).toFixed(2)} 130 156)`);
       }
       if (clockArc) {
         const arcLen = (deg / 360) * ARC_CIRCUMFERENCE;
@@ -251,11 +260,11 @@
       }
       if (clockSector) {
         if (deg <= 0.1) {
-          clockSector.setAttribute('d', 'M 120 120 L 120 34 A 86 86 0 0 1 120 34 Z');
+          clockSector.setAttribute('d', 'M 130 156 L 130 62 A 94 94 0 0 1 130 62 Z');
         } else {
-          const ex = (120 + 86 * Math.sin(rad)).toFixed(2);
-          const ey = (120 - 86 * Math.cos(rad)).toFixed(2);
-          clockSector.setAttribute('d', `M 120 120 L 120 34 A 86 86 0 0 1 ${ex} ${ey} Z`);
+          const ex = (130 + 94 * Math.sin(rad)).toFixed(2);
+          const ey = (156 - 94 * Math.cos(rad)).toFixed(2);
+          clockSector.setAttribute('d', `M 130 156 L 130 62 A 94 94 0 0 1 ${ex} ${ey} Z`);
         }
       }
 

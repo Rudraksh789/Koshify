@@ -76,53 +76,74 @@
         </div>
       </div>
 
-      <!-- STAGE 2: ANALOG 15-MINUTE CLOCK + "Only 15 minutes" + "every day" -->
+      <!-- STAGE 2: FULL-PAGE STOPWATCH + "Only 15 minutes" + "every day" -->
       <div class="clock-stage" id="clock-stage" aria-hidden="true">
         <div class="clock-wrap" id="clock-wrap">
           <div class="clock-aura"></div>
-          <svg class="analog-clock" viewBox="0 0 240 240" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <svg class="analog-clock" viewBox="0 0 260 286" fill="none" xmlns="http://www.w3.org/2000/svg">
             <defs>
               <radialGradient id="clockFaceGrad" cx="50%" cy="42%" r="60%">
                 <stop offset="0%" stop-color="#14322B" />
-                <stop offset="100%" stop-color="#081411" />
+                <stop offset="100%" stop-color="#06100D" />
               </radialGradient>
-              <linearGradient id="sweepGrad" x1="120" y1="30" x2="210" y2="120" gradientUnits="userSpaceOnUse">
-                <stop offset="0%" stop-color="#34D399" stop-opacity="0.34" />
-                <stop offset="100%" stop-color="#E5A93B" stop-opacity="0.48" />
+              <linearGradient id="sweepGrad" x1="130" y1="48" x2="228" y2="156" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#34D399" stop-opacity="0.36" />
+                <stop offset="100%" stop-color="#E5A93B" stop-opacity="0.52" />
+              </linearGradient>
+              <linearGradient id="crownGrad" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#FDE68A" />
+                <stop offset="100%" stop-color="#B47814" />
               </linearGradient>
             </defs>
 
-            <!-- Outer Rim -->
-            <circle cx="120" cy="120" r="108" fill="url(#clockFaceGrad)" stroke="rgba(229, 169, 59, 0.45)" stroke-width="2.5" />
-            <circle cx="120" cy="120" r="98" stroke="rgba(255, 255, 255, 0.08)" stroke-width="1" />
+            <!-- Top Stopwatch Crown & Plunger -->
+            <rect x="118" y="20" width="24" height="18" rx="3" fill="#1A2536" stroke="rgba(229, 169, 59, 0.55)" stroke-width="2" />
+            <rect id="stopwatch-plunger" x="108" y="8" width="44" height="14" rx="6" fill="url(#crownGrad)" />
+            <line x1="118" y1="12" x2="118" y2="18" stroke="rgba(7,17,15,0.35)" stroke-width="1.5" />
+            <line x1="130" y1="12" x2="130" y2="18" stroke="rgba(7,17,15,0.35)" stroke-width="1.5" />
+            <line x1="142" y1="12" x2="142" y2="18" stroke="rgba(7,17,15,0.35)" stroke-width="1.5" />
+
+            <!-- Angled Side Lap/Reset Pusher (2 o'clock) -->
+            <g transform="rotate(42 130 156)">
+              <rect x="122" y="26" width="16" height="14" rx="3" fill="#1A2536" stroke="rgba(229, 169, 59, 0.5)" stroke-width="1.8" />
+              <rect x="116" y="18" width="28" height="10" rx="4" fill="url(#crownGrad)" />
+            </g>
+
+            <!-- Outer Stopwatch Bezel & Face -->
+            <circle cx="130" cy="156" r="118" fill="#0B1915" stroke="rgba(229, 169, 59, 0.65)" stroke-width="3.5" />
+            <circle cx="130" cy="156" r="110" fill="url(#clockFaceGrad)" stroke="rgba(255, 255, 255, 0.10)" stroke-width="1.2" />
+            <circle cx="130" cy="156" r="76" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1" stroke-dasharray="3 4" />
 
             <!-- 15-Minute Elapsed Sector Arc (0 -> 90 deg) -->
-            <path id="clock-sector" d="M 120 120 L 120 34 A 86 86 0 0 1 120 34 Z" fill="url(#sweepGrad)" />
+            <path id="clock-sector" d="M 130 156 L 130 62 A 94 94 0 0 1 130 62 Z" fill="url(#sweepGrad)" />
             <circle
               id="clock-arc"
-              cx="120"
-              cy="120"
-              r="86"
+              cx="130"
+              cy="156"
+              r="94"
               stroke="#E5A93B"
-              stroke-width="4"
+              stroke-width="4.5"
               stroke-linecap="round"
-              stroke-dasharray="540.35"
-              stroke-dashoffset="540.35"
-              transform="rotate(-90 120 120)"
+              stroke-dasharray="590.62"
+              stroke-dashoffset="590.62"
+              transform="rotate(-90 130 156)"
             />
 
-            <!-- Hour & Minute Ticks (populated via JS for crisp precision) -->
+            <!-- 60 Stopwatch Ticks (populated via JS) -->
             <g id="clock-ticks"></g>
 
-            <!-- Hour Hand (near 12) -->
-            <line id="hour-hand" x1="120" y1="120" x2="120" y2="68" stroke="#F8F7F4" stroke-width="5.5" stroke-linecap="round" />
+            <!-- Subtle Inner Hour Reference Hand -->
+            <line id="hour-hand" x1="130" y1="156" x2="130" y2="106" stroke="rgba(248, 247, 244, 0.55)" stroke-width="4" stroke-linecap="round" />
 
-            <!-- Minute Hand (sweeps 12 -> 3 = 15 minutes) -->
-            <line id="minute-hand" x1="120" y1="120" x2="120" y2="42" stroke="#E5A93B" stroke-width="4" stroke-linecap="round" />
+            <!-- Stopwatch Sweep Hand with Counterweight Tail -->
+            <g id="minute-hand">
+              <line x1="130" y1="178" x2="130" y2="66" stroke="#E5A93B" stroke-width="4" stroke-linecap="round" />
+              <circle cx="130" cy="176" r="4.5" fill="#E5A93B" />
+            </g>
 
-            <!-- Center Pin -->
-            <circle cx="120" cy="120" r="8" fill="#E5A93B" />
-            <circle cx="120" cy="120" r="3.5" fill="#07110F" />
+            <!-- Center Hub -->
+            <circle cx="130" cy="156" r="9" fill="#E5A93B" />
+            <circle cx="130" cy="156" r="4" fill="#07110F" />
           </svg>
         </div>
 
