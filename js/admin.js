@@ -9,7 +9,6 @@
   let studentsUnsubscribe = null;
 
   const tbodyEl = document.getElementById('admin-students-tbody');
-  const totalCountEl = document.getElementById('admin-total-count');
   const summaryTotalEl = document.getElementById('summary-total-students');
   const summaryClassesEl = document.getElementById('summary-class-counts');
   const toastEl = document.getElementById('admin-toast');
@@ -192,7 +191,6 @@
         (snapshot) => {
           studentsCache = [];
           snapshot.forEach((doc) => studentsCache.push(doc.data()));
-          if (totalCountEl) totalCountEl.textContent = String(studentsCache.length);
           updateSummaryBox();
           renderTable();
         },
