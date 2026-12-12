@@ -310,11 +310,11 @@ body.is-unlocked {
 }
 
 .need-help-display.is-top {
-  opacity: 0.76;
+  opacity: 0.36;
   transform: translate3d(0, 0, 0) scaleX(1.02) scaleY(1.72);
 }
 
-/* Full-width right -> center cursive "contact us" -> utmost left line */
+/* Full-width utmost left -> center cursive "contact us" -> utmost right line */
 .contact-sub-hero {
   position: absolute;
   top: 50%;
@@ -333,20 +333,20 @@ body.is-unlocked {
   height: 2.5px;
   border-radius: 999px;
   transform: scaleX(0);
-  transform-origin: right center;
+  transform-origin: left center;
   will-change: transform;
 }
 
-.hw-line--right {
-  background: linear-gradient(90deg, rgba(255, 255, 255, 0.96) 0%, rgba(229, 169, 59, 0.92) 100%);
-  box-shadow: 0 0 18px rgba(16, 42, 34, 0.45);
-  transition: transform 0.52s cubic-bezier(0.22, 1, 0.36, 1);
+.hw-line--left {
+  background: linear-gradient(90deg, rgba(229, 169, 59, 0.92) 0%, rgba(22, 101, 82, 0.95) 100%);
+  box-shadow: 0 0 14px rgba(22, 101, 82, 0.25);
+  transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.hw-line--left {
-  background: linear-gradient(90deg, rgba(229, 169, 59, 0.92) 0%, rgba(255, 255, 255, 0.96) 100%);
-  box-shadow: 0 0 18px rgba(16, 42, 34, 0.45);
-  transition: transform 0.58s cubic-bezier(0.22, 1, 0.36, 1);
+.hw-line--right {
+  background: linear-gradient(90deg, rgba(22, 101, 82, 0.95) 0%, rgba(229, 169, 59, 0.92) 100%);
+  box-shadow: 0 0 14px rgba(22, 101, 82, 0.25);
+  transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .hw-line.is-drawn {
@@ -361,16 +361,17 @@ body.is-unlocked {
   font-size: clamp(3.6rem, 8.6vw, 7.6rem);
   line-height: 1.08;
   text-transform: lowercase;
-  color: #FFFFFF;
+  color: #0F4C3C;
   letter-spacing: 0.015em;
   text-shadow:
-    0 4px 24px rgba(14, 38, 30, 0.72),
-    0 2px 8px rgba(14, 38, 30, 0.55);
-  clip-path: inset(0 0 0 100%);
+    0 2px 18px rgba(248, 247, 244, 0.95),
+    0 0 32px rgba(248, 247, 244, 0.9),
+    0 6px 22px rgba(15, 76, 60, 0.22);
+  clip-path: inset(0 100% 0 0);
   opacity: 0;
   transition:
-    clip-path 0.85s cubic-bezier(0.25, 0.85, 0.35, 1),
-    opacity 0.25s ease;
+    clip-path 1.35s cubic-bezier(0.25, 0.85, 0.35, 1),
+    opacity 0.35s ease;
   will-change: clip-path, opacity;
 }
 
