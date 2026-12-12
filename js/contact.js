@@ -68,7 +68,6 @@
     const longCards = Array.from(document.querySelectorAll('.long-card'));
 
     const sheetFeedback = document.getElementById('sheet-feedback');
-    const feedbackInner = sheetFeedback?.querySelector('.sheet-inner');
     const feedbackHead = document.getElementById('feedback-head');
     const feedbackCard = document.getElementById('feedback-form');
 
@@ -95,7 +94,6 @@
     let rafId = null;
     let curHeroOverlap = 0;
     let curSocialsOverlap = 0;
-    let curFeedbackOverlap = 0;
     let curFinaleP = 0;
     let lastSocRad = '';
     let lastFbRad = '';
@@ -128,9 +126,9 @@
         if (Math.abs(tgtOverlap - curHeroOverlap) > 0.001) needsMore = true;
       }
 
-      // 2. Keep 40px rounded top corners while rising, flatten earlier (last 160px) before docking
+      // 2. Smoothly flatten rounded top corners proportionally to scroll speed (75% vh -> 0)
       if (sheetSocials) {
-        const radP = clamp01(srTop / 160);
+        const radP = clamp01(srTop / (vh * 0.75));
         const rad = `${(radP * 40).toFixed(1)}px`;
         if (rad !== lastSocRad) {
           lastSocRad = rad;
@@ -159,9 +157,9 @@
         }
       }
 
-      // 3. Feedback sheet overlaps sticky Join the Community sheet & flattens top corners in last 160px
+      // 3. Feedback sheet overlaps sticky Join the Community sheet & flattens corners proportionally to scroll speed
       if (sheetFeedback && sheetSocials && socialsInner) {
-        const fbRadP = clamp01(frTop / 160);
+        const fbRadP = clamp01(frTop / (vh * 0.75));
         const fbRad = `${(fbRadP * 40).toFixed(1)}px`;
         if (fbRad !== lastFbRad) {
           lastFbRad = fbRad;
@@ -190,17 +188,7 @@
         feedbackCard.style.transform = `translate3d(0, ${((1 - p) * 44).toFixed(1)}px, 0) scale(${(0.93 + 0.07 * p).toFixed(3)})`;
       }
 
-      // 4. Finale overlaps sticky Feedback sheet cleanly (scales & dims) + Treasure Box + Frosted Footer
-      if (finaleTrack && sheetFeedback && feedbackInner) {
-        const tgtFbOverlap = clamp01((vh - finTop) / vh);
-        curFeedbackOverlap = lerp(curFeedbackOverlap, tgtFbOverlap, 0.22);
-        const fScale = 1 - curFeedbackOverlap * 0.08;
-        const fOpacity = 1 - curFeedbackOverlap * 0.72;
-        feedbackInner.style.transform = `translate3d(0, ${(-curFeedbackOverlap * 44).toFixed(1)}px, 0) scale(${fScale.toFixed(3)})`;
-        feedbackInner.style.opacity = fOpacity.toFixed(3);
-        if (Math.abs(tgtFbOverlap - curFeedbackOverlap) > 0.001) needsMore = true;
-      }
-
+      // 4. Finale: Giant Treasure Box + Rising Frosted Footer + Reverse Navbar (below Feedback, non-overlapping)
       if (finaleTrack && treasureWrap && frostedFooter) {
         const tgtF = clamp01(-finTop / finScrollable);
         curFinaleP = lerp(curFinaleP, tgtF, 0.20);

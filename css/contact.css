@@ -478,8 +478,7 @@ body.is-unlocked {
 }
 
 .overlap-sheet--light {
-  position: sticky;
-  top: 0;
+  position: relative;
   z-index: 4;
   min-height: 100vh;
   margin-top: 0;
@@ -487,10 +486,6 @@ body.is-unlocked {
   background: var(--parchment);
   color: var(--ink);
   border-top: 1.5px solid rgba(22, 101, 82, 0.16);
-}
-
-.overlap-sheet--light .sheet-inner {
-  will-change: transform, opacity;
 }
 
 .overlap-sheet--light .sheet-head {
