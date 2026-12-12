@@ -467,7 +467,7 @@ body.is-unlocked {
 }
 
 .overlap-sheet--dark .sheet-head {
-  margin-bottom: clamp(22px, 3.2vh, 34px);
+  margin-bottom: clamp(34px, 4.8vh, 52px);
 }
 
 .overlap-sheet--dark .sheet-title {
