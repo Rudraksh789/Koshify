@@ -5,7 +5,6 @@
   let schoolsCache = [];
   let pendingSchoolId = null;
   let schoolsUnsubscribe = null;
-  let displayedSchoolCount = 0;
 
   const pinGate = document.getElementById('master-pin-gate');
   const dashboard = document.getElementById('master-dashboard');
@@ -17,7 +16,6 @@
   const unlockText = document.getElementById('master-unlock-text');
 
   const toastBox = document.getElementById('master-toast');
-  const kpiTotalEl = document.getElementById('kpi-total-schools');
   const tbodyEl = document.getElementById('schools-table-tbody');
 
   const createForm = document.getElementById('create-school-form');
@@ -59,51 +57,11 @@
   wireEyeToggle('toggle-new-pass-btn', newPassInput);
   wireEyeToggle('toggle-reset-pass-btn', resetPassInput);
 
-  // Subtle radial sheen on KPI cards (rAF-throttled)
-  document.querySelectorAll('.kpi-card').forEach((card) => {
-    let raf = 0;
-    let lastE = null;
-    card.addEventListener(
-      'mousemove',
-      (e) => {
-        lastE = e;
-        if (raf) return;
-        raf = requestAnimationFrame(() => {
-          raf = 0;
-          if (!lastE) return;
-          const r = card.getBoundingClientRect();
-          card.style.setProperty('--mx', `${(((lastE.clientX - r.left) / Math.max(1, r.width)) * 100).toFixed(1)}%`);
-          card.style.setProperty('--my', `${(((lastE.clientY - r.top) / Math.max(1, r.height)) * 100).toFixed(1)}%`);
-        });
-      },
-      { passive: true }
-    );
-  });
-
   function showToast(msg, tone = 'emerald') {
     if (!toastBox) return;
     toastBox.className = `toast-banner toast-banner--${tone}`;
     toastBox.innerHTML = `<span>${escapeHtml(msg)}</span><span class="mono-id" style="font-size:11px;opacity:0.7;">${new Date().toLocaleTimeString()}</span>`;
     toastBox.hidden = false;
-  }
-
-  function animateSchoolCount(target) {
-    if (!kpiTotalEl) return;
-    const start = displayedSchoolCount;
-    if (start === target) {
-      kpiTotalEl.textContent = String(target);
-      return;
-    }
-    const startTime = performance.now();
-    const duration = 420;
-    function step(now) {
-      const p = Math.min(1, (now - startTime) / duration);
-      const eased = 1 - Math.pow(1 - p, 3);
-      displayedSchoolCount = Math.round(start + (target - start) * eased);
-      kpiTotalEl.textContent = String(displayedSchoolCount);
-      if (p < 1) requestAnimationFrame(step);
-    }
-    requestAnimationFrame(step);
   }
 
   async function getIdToken() {
@@ -145,7 +103,6 @@
             <td class="td-id">${sid}</td>
             <td>
               <div class="td-name">${sname}</div>
-              <div class="td-sub">Institutional School Unit</div>
             </td>
             <td>
               <span class="status-chip">Hashed in Firestore</span>
@@ -168,7 +125,6 @@
       (snapshot) => {
         schoolsCache = [];
         snapshot.forEach((doc) => schoolsCache.push(doc.data()));
-        animateSchoolCount(schoolsCache.length);
         renderSchoolsTable();
       },
       () => {
