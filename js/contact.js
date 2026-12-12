@@ -116,7 +116,16 @@
         if (Math.abs(tgtOverlap - curHeroOverlap) > 0.001) needsMore = true;
       }
 
-      // 2. Socials header + 4 long cards animate continuously (forwards & backwards!)
+      // 2. Smoothly flatten top rounded corners as Join the Community reaches top: 0
+      if (sheetSocials) {
+        const srTop = sheetSocials.getBoundingClientRect().top;
+        const radP = clamp01(srTop / (vh * 0.35));
+        const rad = `${(radP * 40).toFixed(1)}px`;
+        sheetSocials.style.borderTopLeftRadius = rad;
+        sheetSocials.style.borderTopRightRadius = rad;
+      }
+
+      // 2b. Socials header + 5 long cards animate continuously (forwards & backwards!)
       if (socialsHead) {
         const r = socialsHead.getBoundingClientRect();
         const p = easeOutCubic(clamp01((vh * 0.92 - r.top) / (vh * 0.42)));
@@ -135,9 +144,14 @@
         card.style.transform = `translate3d(${tx.toFixed(1)}px, ${ty.toFixed(1)}px, 0) rotate(${rot.toFixed(2)}deg) scale(${(0.92 + 0.08 * p).toFixed(3)})`;
       });
 
-      // 3. Feedback sheet overlaps sticky Join the Community sheet (scales & dims just like hero!)
+      // 3. Feedback sheet overlaps sticky Join the Community sheet & flattens its own top corners on arrival
       if (sheetFeedback && sheetSocials && socialsInner) {
         const fr = sheetFeedback.getBoundingClientRect();
+        const fbRadP = clamp01(fr.top / (vh * 0.35));
+        const fbRad = `${(fbRadP * 40).toFixed(1)}px`;
+        sheetFeedback.style.borderTopLeftRadius = fbRad;
+        sheetFeedback.style.borderTopRightRadius = fbRad;
+
         const tgtSocialsOverlap = clamp01((vh - fr.top) / vh);
         curSocialsOverlap = lerp(curSocialsOverlap, tgtSocialsOverlap, 0.16);
         const sScale = 1 - curSocialsOverlap * 0.08;

@@ -331,7 +331,6 @@ body.is-unlocked {
 .hw-line {
   flex: 1;
   height: 2.5px;
-  margin-top: clamp(10px, 1.4vw, 18px);
   border-radius: 999px;
   transform: scaleX(0);
   transform-origin: left center;
@@ -339,13 +338,13 @@ body.is-unlocked {
 }
 
 .hw-line--left {
-  background: linear-gradient(90deg, rgba(229, 169, 59, 0.92) 0%, #0F4C3C 100%);
+  background: linear-gradient(90deg, rgba(229, 169, 59, 0.92) 0%, rgba(22, 101, 82, 0.95) 100%);
   box-shadow: 0 0 14px rgba(22, 101, 82, 0.25);
   transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .hw-line--right {
-  background: linear-gradient(90deg, #0F4C3C 0%, rgba(229, 169, 59, 0.92) 100%);
+  background: linear-gradient(90deg, rgba(22, 101, 82, 0.95) 0%, rgba(229, 169, 59, 0.92) 100%);
   box-shadow: 0 0 14px rgba(22, 101, 82, 0.25);
   transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
 }
@@ -356,8 +355,7 @@ body.is-unlocked {
 
 .contact-us-title {
   flex: 0 0 auto;
-  padding: 0 0.04em;
-  margin: 0 -0.06em;
+  padding: 6px clamp(16px, 2.5vw, 34px);
   font-family: 'Great Vibes', cursive;
   font-weight: 400;
   font-size: clamp(3.6rem, 8.6vw, 7.6rem);
@@ -437,6 +435,13 @@ body.is-unlocked {
   will-change: transform;
 }
 
+/* Delay track keeps Join the Community pinned cleanly before Feedback slides over */
+.socials-track {
+  position: relative;
+  z-index: 3;
+  min-height: 155vh;
+}
+
 .overlap-sheet--dark {
   position: sticky;
   top: 0;
@@ -444,8 +449,8 @@ body.is-unlocked {
   min-height: 100vh;
   display: flex;
   flex-direction: column;
-  justify-content: center;
-  padding: clamp(78px, 10vh, 96px) clamp(20px, 5vw, 64px) clamp(32px, 5vh, 48px);
+  justify-content: flex-start;
+  padding: clamp(92px, 12vh, 118px) clamp(20px, 5vw, 64px) clamp(36px, 5vh, 52px);
   background:
     radial-gradient(circle at 80% 18%, rgba(22, 101, 82, 0.30) 0%, transparent 50%),
     radial-gradient(circle at 18% 82%, rgba(229, 169, 59, 0.14) 0%, transparent 52%),
@@ -459,7 +464,7 @@ body.is-unlocked {
 }
 
 .overlap-sheet--dark .sheet-head {
-  margin-bottom: clamp(16px, 2.5vh, 24px);
+  margin-bottom: clamp(20px, 3vh, 30px);
 }
 
 .overlap-sheet--dark .sheet-title {
@@ -542,8 +547,8 @@ body.is-unlocked {
   grid-template-columns: auto 1fr auto;
   align-items: center;
   gap: clamp(14px, 2.2vw, 22px);
-  padding: clamp(14px, 1.8vh, 18px) clamp(20px, 2.6vw, 28px);
-  border-radius: 18px;
+  padding: clamp(16px, 2.1vh, 21px) clamp(20px, 2.6vw, 28px);
+  border-radius: 20px;
   text-decoration: none;
   color: #F8F7F4;
   background: rgba(255, 255, 255, 0.06);
@@ -580,9 +585,9 @@ body.is-unlocked {
 }
 
 .long-card-icon {
-  width: 44px;
-  height: 44px;
-  border-radius: 13px;
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -665,6 +670,9 @@ body.is-unlocked {
 }
 
 @media (max-width: 680px) {
+  .socials-track {
+    min-height: auto;
+  }
   .overlap-sheet--dark {
     position: relative;
     min-height: auto;
