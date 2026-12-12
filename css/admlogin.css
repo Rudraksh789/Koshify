@@ -236,21 +236,24 @@ body.is-dark .login-bg-dark {
 /* ================= MAIN SPLIT STAGE ================= */
 .login-stage {
   position: relative;
-  z-index: 2;
+  z-index: 5;
   min-height: 100vh;
-  max-width: 1220px;
+  max-width: 1320px;
   margin: 0 auto;
-  padding: 104px clamp(24px, 5vw, 64px) 48px;
+  padding: clamp(72px, 10vh, 96px) clamp(24px, 5vw, 64px) 40px;
   display: grid;
-  grid-template-columns: 1fr 1.05fr;
+  grid-template-columns: 1fr 1.02fr;
+  gap: clamp(56px, 8vw, 130px);
   align-items: center;
-  gap: clamp(32px, 5vw, 72px);
 }
 
 .brand-stage {
+  position: relative;
   display: flex;
+  flex-direction: column;
   align-items: center;
   justify-content: center;
+  text-align: center;
 }
 
 .wordmark {
@@ -258,66 +261,71 @@ body.is-dark .login-bg-dark {
   align-items: baseline;
   font-family: 'Fredoka', sans-serif;
   font-weight: 700;
-  font-size: clamp(3.6rem, 7.6vw, 6.2rem);
+  font-size: clamp(4.6rem, 9.5vw, 7.4rem);
   line-height: 1;
   letter-spacing: -0.025em;
   color: var(--ink);
   opacity: 0;
-  transform: translate3d(var(--wm-dx, 0px), var(--wm-dy, 0px), 0) scale(1.45);
+  transform: translate3d(var(--wm-dx, 0px), var(--wm-dy, 0px), 0) scale(0.88);
   transition:
-    opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1),
-    transform 0.9s cubic-bezier(0.22, 1, 0.36, 1),
-    color 0.7s ease;
+    opacity 0.35s ease,
+    transform 0.85s cubic-bezier(0.22, 1, 0.36, 1),
+    color 0.75s ease;
   will-change: transform, opacity;
   user-select: none;
 }
 
 .wordmark.is-visible {
   opacity: 1;
+  transform: translate3d(var(--wm-dx, 0px), var(--wm-dy, 0px), 0) scale(1);
 }
 
 .wordmark.is-left {
-  transform: translate3d(0, 0, 0) scale(1.38);
+  transform: translate3d(-1.5vw, 0, 0) scale(1.82);
+}
+
+body.is-dark .wordmark {
   color: #F8F7F4;
 }
 
 .wm-char {
   display: inline-block;
+  position: relative;
+  transition:
+    max-width 0.72s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.45s ease,
+    transform 0.72s cubic-bezier(0.22, 1, 0.36, 1);
+  overflow: hidden;
+  vertical-align: baseline;
 }
 
 .wm-char--mid {
   max-width: 0;
   opacity: 0;
-  overflow: hidden;
-  transform: translateX(-8px);
-  transition:
-    max-width 0.72s cubic-bezier(0.22, 1, 0.36, 1),
-    opacity 0.45s ease,
-    transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+  transform: scaleX(0.4);
 }
 
 .wordmark.is-expanded .wm-char--mid {
-  max-width: 1.2em;
+  max-width: 1.1em;
   opacity: 1;
-  transform: translateX(0);
+  transform: scaleX(1);
 }
 
 .wm-char--i {
-  position: relative;
+  overflow: visible;
+}
+
+.wm-i-stem {
   display: inline-block;
-  max-width: 0;
-  opacity: 0;
-  overflow: hidden;
-  transition: max-width 0.72s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.45s ease;
+  position: relative;
 }
 
-.wordmark.is-expanded .wm-char--i {
-  max-width: 0.6em;
-  opacity: 1;
+.wm-i-mask {
+  display: inline-block;
+  clip-path: inset(38% 0 0 0);
+  transition: opacity 0.4s ease;
 }
 
-.wm-i-stem { position: relative; display: inline-block; }
-.wm-i-mask { display: inline-block; clip-path: inset(38% 0 0 0); }
 .wm-gold-dot {
   position: absolute;
   width: 0.19em;
@@ -327,6 +335,21 @@ body.is-dark .login-bg-dark {
   top: 0.11em;
   left: 50%;
   transform: translateX(-50%);
+  transition: all 0.72s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.wordmark:not(.is-expanded) .wm-char--i {
+  max-width: 0;
+  opacity: 1;
+}
+
+.wordmark:not(.is-expanded) .wm-i-mask {
+  opacity: 0;
+}
+
+.wordmark:not(.is-expanded) .wm-gold-dot {
+  left: 0.62em;
+  top: 0.13em;
 }
 
 /* ================= FROSTED GLASS ADMIN BOX ================= */
