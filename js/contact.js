@@ -6,10 +6,12 @@
   const easeOutCubic = (t) => 1 - Math.pow(1 - clamp01(t), 3);
   const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 
-  // ================= 1. OPENING INTRO (Full-page "Need Help?" -> "Contact Us" centered on top + bottom scroll cue -> Navbar + Unlock) =================
+  // ================= 1. OPENING INTRO (Full-page "Need Help?" -> Right line -> cursive "contact us" -> Left line -> Scroll Unlock) =================
   async function runOpening() {
     const needHelp = document.getElementById('need-help-display');
-    const subHero = document.getElementById('contact-sub-hero');
+    const lineRight = document.getElementById('hw-line-right');
+    const contactTitle = document.getElementById('contact-us-title');
+    const lineLeft = document.getElementById('hw-line-left');
     const scrollCue = document.getElementById('scroll-cue');
     const splitNav = document.getElementById('split-nav');
 
@@ -18,30 +20,40 @@
       if (finished) return;
       finished = true;
       needHelp?.classList.add('is-in', 'is-top');
-      subHero?.classList.add('is-visible');
+      lineRight?.classList.add('is-drawn');
+      contactTitle?.classList.add('is-written');
+      lineLeft?.classList.add('is-drawn');
       scrollCue?.classList.add('is-visible');
       splitNav?.classList.add('is-active');
       document.body.classList.remove('is-locked');
       document.body.classList.add('is-unlocked');
     }
 
-    const failsafe = setTimeout(unlock, 2800);
+    const failsafe = setTimeout(unlock, 3400);
 
     try {
       await Promise.race([document.fonts.ready, wait(1000)]);
     } catch (_) {}
 
+    // 1. Huge full-page "Need Help?" appears
     await wait(80);
     needHelp?.classList.add('is-in');
-    await wait(650);
+    await wait(620);
 
-    // Soften "Need Help?" into full-page backdrop & reveal "Contact Us" centered on top + bottom scroll cue
+    // 2. Slightly soften "Need Help?" (stays rich & bold) as line enters from the utmost right
     needHelp?.classList.add('is-top');
-    await wait(240);
-    subHero?.classList.add('is-visible');
-    scrollCue?.classList.add('is-visible');
-    await wait(400);
+    lineRight?.classList.add('is-drawn');
+    await wait(440);
 
+    // 3. Handwriting cursive "contact us" writes out from right to left in the center
+    contactTitle?.classList.add('is-written');
+    await wait(760);
+
+    // 4. Line continues from "contact us" all the way to the utmost left
+    lineLeft?.classList.add('is-drawn');
+    await wait(520);
+
+    // 5. Scroll cue appears at bottom, navbar enters, and scroll unlocks
     clearTimeout(failsafe);
     unlock();
   }
