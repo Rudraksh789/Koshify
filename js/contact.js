@@ -201,7 +201,10 @@
         treasureWrap.style.transform = `translate3d(0, ${tShiftY.toFixed(1)}px, 0) scale(${tScale.toFixed(3)})`;
 
         if (splitNav && document.body.classList.contains('is-unlocked')) {
-          splitNav.classList.toggle('is-active', curFinaleP < 0.16);
+          const shouldShow = curFinaleP < 0.16;
+          if (splitNav.classList.contains('is-active') !== shouldShow) {
+            splitNav.classList.toggle('is-active', shouldShow);
+          }
         }
 
         if (Math.abs(tgtF - curFinaleP) > 0.0005) needsMore = true;
