@@ -273,80 +273,81 @@ body.is-unlocked {
   position: relative;
   z-index: 2;
   width: 100%;
-  padding: 0 clamp(20px, 4vw, 48px);
+  min-height: 62vh;
+  padding: 0 clamp(14px, 3vw, 36px);
   display: flex;
-  flex-direction: column;
   align-items: center;
+  justify-content: center;
   text-align: center;
 }
 
-/* Full-width "Need Help?" in Syne (NOT Fredoka!) */
+/* Full-page tall condensed "Need Help?" in Bebas Neue / Oswald */
 .need-help-display {
   width: 100%;
-  font-family: 'Syne', 'Plus Jakarta Sans', sans-serif;
-  font-weight: 800;
-  font-size: clamp(3.4rem, 12.2vw, 11rem);
-  line-height: 0.92;
-  letter-spacing: -0.04em;
+  font-family: 'Bebas Neue', 'Oswald', sans-serif;
+  font-weight: 400;
+  font-size: clamp(6.4rem, 22vw, 22.5rem);
+  line-height: 0.84;
+  letter-spacing: 0.015em;
   text-align: center;
-  background: linear-gradient(120deg, var(--ink) 0%, var(--emerald) 55%, var(--gold) 100%);
+  white-space: nowrap;
+  background: linear-gradient(135deg, var(--ink) 0%, var(--emerald) 55%, var(--gold) 100%);
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
   opacity: 0;
-  /* Starts centered on screen, then glides up to top-most position */
-  transform: translate3d(0, var(--nh-offset-y, 90px), 0) scale(0.86);
+  transform: translate3d(0, 0, 0) scaleX(0.94) scaleY(1.25);
   transition:
-    opacity 0.65s ease,
-    transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+    opacity 0.7s ease,
+    transform 0.95s cubic-bezier(0.22, 1, 0.36, 1);
   will-change: transform, opacity;
+  user-select: none;
 }
 
 .need-help-display.is-in {
-  opacity: 1;
-  transform: translate3d(0, var(--nh-offset-y, 90px), 0) scale(1);
+  opacity: 0.92;
+  transform: translate3d(0, 0, 0) scaleX(1) scaleY(1.42);
 }
 
 .need-help-display.is-top {
-  opacity: 1;
-  transform: translate3d(0, 0, 0) scale(1);
+  opacity: 0.16;
+  transform: translate3d(0, 0, 0) scaleX(1.02) scaleY(1.48);
 }
 
 .contact-sub-hero {
-  margin-top: clamp(18px, 3vh, 32px);
-  max-width: 660px;
+  position: absolute;
+  inset: 0;
+  z-index: 3;
   display: flex;
-  flex-direction: column;
   align-items: center;
-  gap: 14px;
+  justify-content: center;
+  pointer-events: none;
   opacity: 0;
-  transform: translateY(28px) scale(0.95);
+  transform: scale(0.88);
   transition:
     opacity 0.7s ease,
-    transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+    transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .contact-sub-hero.is-visible {
   opacity: 1;
-  transform: translateY(0) scale(1);
+  transform: scale(1);
 }
 
 .contact-us-title {
   font-family: 'Plus Jakarta Sans', sans-serif;
   font-weight: 800;
-  font-size: clamp(2rem, 4.2vw, 3.3rem);
+  font-size: clamp(2.5rem, 5.8vw, 4.8rem);
   color: var(--ink);
-  letter-spacing: -0.025em;
-}
-
-.contact-us-desc {
-  font-size: clamp(0.96rem, 1.3vw, 1.12rem);
-  line-height: 1.65;
-  color: var(--muted-ink);
+  letter-spacing: -0.03em;
+  text-shadow: 0 10px 36px rgba(248, 247, 244, 0.95);
 }
 
 .scroll-cue {
-  margin-top: 12px;
+  position: absolute;
+  bottom: clamp(22px, 3.8vh, 40px);
+  left: 50%;
+  z-index: 4;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -356,6 +357,24 @@ body.is-unlocked {
   letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--emerald);
+  opacity: 0;
+  transform: translateX(-50%) translateY(16px);
+  transition:
+    opacity 0.6s ease,
+    transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.scroll-cue.is-visible {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+@media (max-width: 560px) {
+  .need-help-display {
+    font-size: 27vw;
+    white-space: normal;
+    line-height: 0.86;
+  }
 }
 
 .scroll-cue-line {
@@ -412,7 +431,7 @@ body.is-unlocked {
 }
 
 .sheet-title {
-  font-family: 'Syne', 'Plus Jakarta Sans', sans-serif;
+  font-family: 'Plus Jakarta Sans', sans-serif;
   font-weight: 800;
   font-size: clamp(2rem, 4vw, 3.1rem);
   letter-spacing: -0.025em;

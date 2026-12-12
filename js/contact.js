@@ -6,10 +6,11 @@
   const easeOutCubic = (t) => 1 - Math.pow(1 - clamp01(t), 3);
   const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 
-  // ================= 1. OPENING INTRO ("Need Help?" center -> top + "Contact Us" -> Navbar + Unlock) =================
+  // ================= 1. OPENING INTRO (Full-page "Need Help?" -> "Contact Us" centered on top + bottom scroll cue -> Navbar + Unlock) =================
   async function runOpening() {
     const needHelp = document.getElementById('need-help-display');
     const subHero = document.getElementById('contact-sub-hero');
+    const scrollCue = document.getElementById('scroll-cue');
     const splitNav = document.getElementById('split-nav');
 
     let finished = false;
@@ -18,6 +19,7 @@
       finished = true;
       needHelp?.classList.add('is-in', 'is-top');
       subHero?.classList.add('is-visible');
+      scrollCue?.classList.add('is-visible');
       splitNav?.classList.add('is-active');
       document.body.classList.remove('is-locked');
       document.body.classList.add('is-unlocked');
@@ -29,22 +31,16 @@
       await Promise.race([document.fonts.ready, wait(1000)]);
     } catch (_) {}
 
-    if (needHelp) {
-      const r = needHelp.getBoundingClientRect();
-      const centerOffset = window.innerHeight / 2 - (r.top + r.height / 2);
-      needHelp.style.setProperty('--nh-offset-y', `${centerOffset.toFixed(1)}px`);
-      void needHelp.offsetHeight;
-    }
-
     await wait(80);
     needHelp?.classList.add('is-in');
     await wait(650);
 
-    // Move "Need Help?" to top-most & reveal "Contact Us" below in center
+    // Soften "Need Help?" into full-page backdrop & reveal "Contact Us" centered on top + bottom scroll cue
     needHelp?.classList.add('is-top');
-    await wait(320);
+    await wait(240);
     subHero?.classList.add('is-visible');
-    await wait(380);
+    scrollCue?.classList.add('is-visible');
+    await wait(400);
 
     clearTimeout(failsafe);
     unlock();
