@@ -10,6 +10,8 @@
 
   const tbodyEl = document.getElementById('admin-students-tbody');
   const totalCountEl = document.getElementById('admin-total-count');
+  const summaryTotalEl = document.getElementById('summary-total-students');
+  const summaryClassesEl = document.getElementById('summary-class-counts');
   const toastEl = document.getElementById('admin-toast');
 
   const filterClass = document.getElementById('filter-class');
@@ -150,6 +152,23 @@
       .join('');
   }
 
+  function updateSummaryBox() {
+    if (summaryTotalEl) summaryTotalEl.textContent = String(studentsCache.length);
+    if (!summaryClassesEl) return;
+
+    const classes = ['01', '02', '06', '07', '08', '09', '10'];
+    const counts = Object.fromEntries(classes.map((c) => [c, 0]));
+    for (const s of studentsCache) {
+      const cls = String(s.studentClass || '01').trim().padStart(2, '0');
+      counts[cls] = (counts[cls] || 0) + 1;
+    }
+
+    summaryClassesEl.innerHTML = Object.keys(counts)
+      .sort()
+      .map((cls) => `<span class="class-stat-chip">Class ${escapeHtml(cls)} <strong>${counts[cls]}</strong></span>`)
+      .join('');
+  }
+
   async function initDashboard() {
     const idEl = document.getElementById('admin-header-school-id');
     const nameEl = document.getElementById('admin-header-school-name');
@@ -174,6 +193,7 @@
           studentsCache = [];
           snapshot.forEach((doc) => studentsCache.push(doc.data()));
           if (totalCountEl) totalCountEl.textContent = String(studentsCache.length);
+          updateSummaryBox();
           renderTable();
         },
         () => showToast('Permission denied or error fetching students.', 'rose')
