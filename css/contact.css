@@ -435,11 +435,12 @@ body.is-unlocked {
   will-change: transform;
 }
 
-/* Delay track keeps Join the Community pinned cleanly before Feedback slides over */
-.socials-track {
+/* Delay spacer sits behind sticky Join the Community so Feedback overlaps it cleanly after a pause */
+.sheet-delay {
   position: relative;
-  z-index: 3;
-  min-height: 155vh;
+  z-index: 2;
+  height: 45vh;
+  pointer-events: none;
 }
 
 .overlap-sheet--dark {
@@ -671,8 +672,8 @@ body.is-unlocked {
 }
 
 @media (max-width: 680px) {
-  .socials-track {
-    min-height: auto;
+  .sheet-delay {
+    display: none;
   }
   .overlap-sheet--dark {
     position: relative;
