@@ -32,7 +32,7 @@
     {
       href: 'choose.html',
       index: '04 · WHY KOSHIFY',
-      title: 'Why Choose Koshify',
+      title: 'Why Choose Koshify?',
       desc: 'A 15-minute daily school habit built for clarity, retention, and real life.',
       cta: 'See Why →',
       tint: '#155E50',

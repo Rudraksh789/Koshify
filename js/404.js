@@ -1,19 +1,23 @@
 (() => {
   'use strict';
 
-  // 21 x 11 Maze where the inner walls spell "4 0 4"
+  // 25 x 15 Harder Maze where inner walls spell "4 0 4"
   const MAZE_MAP = [
-    '#####################',
-    '#S.....#......#.....#',
-    '#.#..#..####..#..#..#',
-    '#.#..#..#..#..#..#..#',
-    '#.####..#..#..####..#',
-    '#....#..#..#.....#..#',
-    '#....#..####.....#..#',
-    '#.##.#........##.#..#',
-    '#....#..####........#',
-    '#...........#......G#',
-    '#####################',
+    '#########################',
+    '#S..#.....#.....#.....#.#',
+    '#.#.#.###.#.###.#.###.#.#',
+    '#.#...#...#...#...#...#.#',
+    '#.###.#.#..#.####.#.#.#.#',
+    '#.....#.#..#.#..#.#.#...#',
+    '###.#.#.####.#..#.###.###',
+    '#...#......#.#..#...#...#',
+    '#.#####.##.#.####.#.###.#',
+    '#.#...#.#.........#.....#',
+    '#.#.#.#.####.####.#####.#',
+    '#...#......#.#..........#',
+    '#.########.#.#.########.#',
+    '#..........#..........G.#',
+    '#########################',
   ];
 
   const ROWS = MAZE_MAP.length;
@@ -49,58 +53,53 @@
   resize();
   window.addEventListener('resize', resize);
 
-  // Ball state in grid coordinates
-  const ball = { x: 1.5, y: 1.5, vx: 0, vy: 0, radius: 0.31 };
-  let goal = { x: 19.5, y: 9.5 };
+  const ball = { x: 1.5, y: 1.5, vx: 0, vy: 0, radius: 0.30 };
+  let startPos = { x: 1.5, y: 1.5 };
+  let goal = { x: 22.5, y: 13.5 };
   let won = false;
 
-  // Locate S and G
   for (let r = 0; r < ROWS; r++) {
     for (let c = 0; c < COLS; c++) {
       if (MAZE_MAP[r][c] === 'S') {
-        ball.x = c + 0.5;
-        ball.y = r + 0.5;
+        startPos = { x: c + 0.5, y: r + 0.5 };
+        ball.x = startPos.x;
+        ball.y = startPos.y;
       } else if (MAZE_MAP[r][c] === 'G') {
         goal = { x: c + 0.5, y: r + 0.5 };
       }
     }
   }
 
+  let targetTiltX = 0;
+  let targetTiltY = 0;
+  let curTiltX = 0;
+  let curTiltY = 0;
+
   function resetGame() {
     won = false;
-    ball.x = 1.5;
-    ball.y = 1.5;
+    ball.x = startPos.x;
+    ball.y = startPos.y;
     ball.vx = 0;
     ball.vy = 0;
     if (winOverlay) winOverlay.hidden = true;
   }
   btnReplay?.addEventListener('click', resetGame);
 
-  // Tilt state driven by mouse (or touch / arrow keys)
-  let targetTiltX = 10; // gentle forward tilt by default
-  let targetTiltY = 0;
-  let curTiltX = 10;
-  let curTiltY = 0;
+  function handlePointer(clientX, clientY) {
+    if (won) return;
+    const nx = (clientX / Math.max(1, window.innerWidth)) * 2 - 1;
+    const ny = (clientY / Math.max(1, window.innerHeight)) * 2 - 1;
+    targetTiltY = clamp(nx * 18, -18, 18);
+    // Moving cursor up (ny < 0) gives negative tiltX so ball rolls UP; cursor down rolls DOWN
+    targetTiltX = clamp(ny * 18, -18, 18);
+  }
 
-  window.addEventListener(
-    'mousemove',
-    (e) => {
-      const nx = (e.clientX / Math.max(1, window.innerWidth)) * 2 - 1;
-      const ny = (e.clientY / Math.max(1, window.innerHeight)) * 2 - 1;
-      targetTiltY = clamp(nx * 18, -18, 18);
-      targetTiltX = clamp(-ny * 16 + 6, -16, 20);
-    },
-    { passive: true }
-  );
-
+  window.addEventListener('mousemove', (e) => handlePointer(e.clientX, e.clientY), { passive: true });
   window.addEventListener(
     'touchmove',
     (e) => {
       if (e.touches && e.touches[0]) {
-        const nx = (e.touches[0].clientX / Math.max(1, window.innerWidth)) * 2 - 1;
-        const ny = (e.touches[0].clientY / Math.max(1, window.innerHeight)) * 2 - 1;
-        targetTiltY = clamp(nx * 18, -18, 18);
-        targetTiltX = clamp(-ny * 16 + 6, -16, 20);
+        handlePointer(e.touches[0].clientX, e.touches[0].clientY);
       }
     },
     { passive: true }
@@ -137,8 +136,8 @@
 
           const vn = ball.vx * nx + ball.vy * ny;
           if (vn < 0) {
-            ball.vx -= 1.35 * vn * nx;
-            ball.vy -= 1.35 * vn * ny;
+            ball.vx -= 1.25 * vn * nx;
+            ball.vy -= 1.25 * vn * ny;
           }
         }
       }
@@ -164,7 +163,7 @@
     }
     ctx.stroke();
 
-    // Goal Tile (Emerald Treasure Pad)
+    // Goal Tile
     const gx = goal.x * cellW;
     const gy = goal.y * cellH;
     const pulse = 0.78 + 0.22 * Math.sin(time * 4.0);
@@ -178,11 +177,10 @@
     ctx.arc(gx, gy, Math.min(cellW, cellH) * 0.24, 0, Math.PI * 2);
     ctx.fill();
 
-    // 3D Extruded Walls (depth offset responds slightly to tilt!)
-    const extrudeX = clamp(-curTiltY * 0.25, -5, 5);
-    const extrudeY = clamp(curTiltX * 0.28 + 3, 2, 8);
+    // 3D Extruded Walls
+    const extrudeX = clamp(-curTiltY * 0.22, -4.5, 4.5);
+    const extrudeY = clamp(curTiltX * 0.22 + 3.5, 1.5, 7.5);
 
-    // Draw extruded shadow/side faces first
     ctx.fillStyle = '#0F493B';
     for (let r = 0; r < ROWS; r++) {
       for (let c = 0; c < COLS; c++) {
@@ -191,7 +189,6 @@
       }
     }
 
-    // Draw crisp top faces (highlight inner "404" blocks subtly in Sprout Teal/Emerald)
     for (let r = 0; r < ROWS; r++) {
       for (let c = 0; c < COLS; c++) {
         if (MAZE_MAP[r][c] !== '#') continue;
@@ -199,7 +196,6 @@
         ctx.fillStyle = isOuter ? '#1A2536' : '#166552';
         ctx.fillRect(c * cellW, r * cellH, cellW + 0.6, cellH + 0.6);
 
-        // Top highlight bevel
         ctx.fillStyle = isOuter ? 'rgba(255,255,255,0.08)' : 'rgba(110, 231, 183, 0.22)';
         ctx.fillRect(c * cellW, r * cellH, cellW, Math.max(2, cellH * 0.14));
       }
@@ -210,13 +206,11 @@
     const by = ball.y * cellH;
     const br = ball.radius * Math.min(cellW, cellH);
 
-    // Ball drop shadow
     ctx.fillStyle = 'rgba(26, 37, 54, 0.24)';
     ctx.beginPath();
     ctx.arc(bx + extrudeX * 0.6, by + extrudeY * 0.6, br * 0.95, 0, Math.PI * 2);
     ctx.fill();
 
-    // Coin Gold gradient sphere
     const grad = ctx.createRadialGradient(bx - br * 0.3, by - br * 0.3, br * 0.1, bx, by, br);
     grad.addColorStop(0, '#FDE68A');
     grad.addColorStop(0.55, '#E5A93B');
@@ -227,7 +221,7 @@
     ctx.fill();
 
     ctx.strokeStyle = '#166552';
-    ctx.lineWidth = 1.6;
+    ctx.lineWidth = 1.5;
     ctx.stroke();
   }
 
@@ -235,17 +229,21 @@
   function loop(now) {
     const t = (now - startTime) * 0.001;
 
+    if (won) {
+      targetTiltX = 0;
+      targetTiltY = 0;
+    }
+
     curTiltX = lerp(curTiltX, targetTiltX, 0.10);
     curTiltY = lerp(curTiltY, targetTiltY, 0.10);
 
-    board.style.transform = `rotateX(${curTiltX.toFixed(2)}deg) rotateY(${curTiltY.toFixed(2)}deg)`;
+    board.style.transform = `rotateX(${(-curTiltX * 0.7).toFixed(2)}deg) rotateY(${curTiltY.toFixed(2)}deg)`;
 
     if (!won) {
-      // Gravity proportional to board tilt
-      const gx = (curTiltY / 18) * 0.013;
-      const gy = ((curTiltX - 4) / 18) * 0.013;
-      ball.vx = clamp((ball.vx + gx) * 0.94, -0.22, 0.22);
-      ball.vy = clamp((ball.vy + gy) * 0.94, -0.22, 0.22);
+      const gx = (curTiltY / 18) * 0.014;
+      const gy = (curTiltX / 18) * 0.014;
+      ball.vx = clamp((ball.vx + gx) * 0.94, -0.20, 0.20);
+      ball.vy = clamp((ball.vy + gy) * 0.94, -0.20, 0.20);
 
       ball.x += ball.vx;
       ball.y += ball.vy;

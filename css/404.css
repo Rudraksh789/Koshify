@@ -140,7 +140,7 @@ html, body {
 .maze-board {
   position: relative;
   width: 100%;
-  aspect-ratio: 21 / 11;
+  aspect-ratio: 25 / 15;
   border-radius: 24px;
   padding: 12px;
   background: linear-gradient(145deg, #FFFFFF, #EFECE4);
