@@ -217,16 +217,6 @@ body.is-unlocked {
   will-change: transform, opacity;
 }
 
-.hero-grid-bg {
-  position: absolute;
-  inset: 0;
-  background-image:
-    linear-gradient(to right, rgba(26, 37, 54, 0.035) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(26, 37, 54, 0.035) 1px, transparent 1px);
-  background-size: 56px 56px;
-  pointer-events: none;
-}
-
 .hero-orb {
   position: absolute;
   border-radius: 50%;
@@ -446,7 +436,7 @@ body.is-unlocked {
   display: flex;
   flex-direction: column;
   justify-content: flex-start;
-  padding: clamp(78px, 10vh, 104px) clamp(20px, 5vw, 64px) clamp(24px, 3.5vh, 40px);
+  padding: clamp(108px, 14vh, 138px) clamp(20px, 5vw, 64px) clamp(28px, 4vh, 44px);
   background:
     radial-gradient(circle at 80% 18%, rgba(22, 101, 82, 0.30) 0%, transparent 50%),
     radial-gradient(circle at 18% 82%, rgba(229, 169, 59, 0.14) 0%, transparent 52%),
