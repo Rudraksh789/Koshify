@@ -235,7 +235,8 @@
         const isMobile = window.innerWidth <= 820;
         const baseScale = isMobile ? 0.95 : 1 - moveLeftP * 0.13;
         const cScale = (0.82 + 0.18 * clockEnter) * baseScale;
-        const cX = clockCenterDx * (1 - moveLeftP);
+        const rightNudge = isMobile ? 0 : moveLeftP * Math.min(48, window.innerWidth * 0.032);
+        const cX = clockCenterDx * (1 - moveLeftP) + rightNudge;
         const cY = (1 - clockEnter) * 32;
         clockWrap.style.transform = `translate3d(${cX.toFixed(1)}px, ${cY.toFixed(1)}px, 0) scale(${cScale.toFixed(3)})`;
       }
