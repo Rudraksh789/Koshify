@@ -721,16 +721,34 @@
     updateScrollTargets();
 
     const startTime = performance.now();
+    let spiralRaf = 0;
+    function wakeSpiral() {
+      if (!spiralRaf && !document.hidden) {
+        spiralRaf = requestAnimationFrame(animate);
+      }
+    }
+    window.addEventListener('scroll', wakeSpiral, { passive: true });
+    document.addEventListener('visibilitychange', () => {
+      if (!document.hidden && (isVisible || currentFade >= 0.01 || targetFade >= 0.01)) {
+        wakeSpiral();
+      }
+    });
+
     function animate(now) {
-      requestAnimationFrame(animate);
-      if (!isVisible && currentFade < 0.01) return;
+      if (document.hidden || (!isVisible && currentFade < 0.01 && targetFade < 0.01)) {
+        spiralRaf = 0;
+        return;
+      }
 
       const t = (now - startTime) * 0.001;
       currentP = lerp(currentP, targetP, 0.09);
       currentFade = lerp(currentFade, targetFade, 0.14);
 
       sticky.style.opacity = currentFade.toFixed(3);
-      if (currentFade < 0.01) return;
+      if (currentFade < 0.01) {
+        spiralRaf = 0;
+        return;
+      }
 
       // Subtle camera parallax
       camera.position.x = lerp(camera.position.x, mouseNX * 0.5, 0.06);
@@ -780,9 +798,10 @@
       });
 
       renderer.render(scene, camera);
+      spiralRaf = requestAnimationFrame(animate);
     }
 
-    requestAnimationFrame(animate);
+    wakeSpiral();
   }
 
   window.KoshifySpiral3D = { init: initSpiral3D };

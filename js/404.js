@@ -41,11 +41,11 @@
   let ch = 0;
   let cellW = 0;
   let cellH = 0;
-  let dpr = Math.min(window.devicePixelRatio || 1, 2);
+  let dpr = Math.min(window.devicePixelRatio || 1, 1.5);
 
   function resize() {
     const r = canvas.getBoundingClientRect();
-    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    dpr = Math.min(window.devicePixelRatio || 1, 1.5);
     cw = r.width;
     ch = r.height;
     canvas.width = Math.floor(cw * dpr);
@@ -237,7 +237,12 @@
   }
 
   const startTime = performance.now();
+  let mazeRaf = 0;
   function loop(now) {
+    if (document.hidden) {
+      mazeRaf = 0;
+      return;
+    }
     const t = (now - startTime) * 0.001;
 
     if (won) {
@@ -267,8 +272,11 @@
     }
 
     drawMaze(t);
-    requestAnimationFrame(loop);
+    mazeRaf = requestAnimationFrame(loop);
   }
 
-  requestAnimationFrame(loop);
+  document.addEventListener('visibilitychange', () => {
+    if (!document.hidden && !mazeRaf) mazeRaf = requestAnimationFrame(loop);
+  });
+  mazeRaf = requestAnimationFrame(loop);
 })();

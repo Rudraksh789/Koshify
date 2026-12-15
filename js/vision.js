@@ -17,7 +17,7 @@
     if (!gl) return;
 
     function resize() {
-      const dpr = Math.min(window.devicePixelRatio || 1, 1.25);
+      const dpr = Math.min(window.devicePixelRatio || 1, 0.75);
       canvas.width = Math.floor(window.innerWidth * dpr);
       canvas.height = Math.floor(window.innerHeight * dpr);
       gl.viewport(0, 0, canvas.width, canvas.height);
@@ -103,12 +103,25 @@
 
     const uTime = gl.getUniformLocation(prog, 'u_time');
     const start = performance.now();
+    let bgRaf = 0;
     function render(now) {
+      if (document.hidden || window.__visionBgHidden) {
+        bgRaf = 0;
+        return;
+      }
       gl.uniform1f(uTime, (now - start) * 0.001);
       gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
-      requestAnimationFrame(render);
+      bgRaf = requestAnimationFrame(render);
     }
-    requestAnimationFrame(render);
+    window.__wakeVisionBg = () => {
+      if (!bgRaf && !document.hidden && !window.__visionBgHidden) {
+        bgRaf = requestAnimationFrame(render);
+      }
+    };
+    document.addEventListener('visibilitychange', () => {
+      if (!document.hidden) window.__wakeVisionBg();
+    });
+    bgRaf = requestAnimationFrame(render);
   }
 
   // ================= 2. OPENING TYPING HERO (LOCKED -> UNLOCKED) =================
@@ -285,6 +298,11 @@
       if (finaleTrack && parchmentWash && treasureWrap && frostedFooter) {
         const bgWashP = easeInOutCubic(clamp01(curF / 0.24));
         parchmentWash.style.opacity = bgWashP.toFixed(3);
+        const hiddenNow = bgWashP >= 0.99;
+        if (window.__visionBgHidden !== hiddenNow) {
+          window.__visionBgHidden = hiddenNow;
+          if (!hiddenNow && window.__wakeVisionBg) window.__wakeVisionBg();
+        }
 
         const tEnter = easeOutCubic(clamp01((curF - 0.08) / 0.24));
         const riseP = easeOutCubic(clamp01((curF - 0.36) / 0.58));

@@ -349,19 +349,25 @@
     const trail = Array.from({ length: 7 }, () => ({ x: 0.5, y: 0.5, vx: 0, vy: 0 }));
     let pointer = { lastX: 0.5, lastY: 0.5, active: false };
     let rafRunning = false;
+    let cachedRect = liquidCanvas.getBoundingClientRect();
+
+    function updateCanvasRect() {
+      cachedRect = liquidCanvas.getBoundingClientRect();
+    }
+    window.addEventListener('resize', updateCanvasRect, { passive: true });
+    window.addEventListener('scroll', updateCanvasRect, { passive: true });
 
     function wakeLiquid() {
-      if (!rafRunning) {
+      if (!rafRunning && !document.hidden) {
         rafRunning = true;
         requestAnimationFrame(render);
       }
     }
 
     function onPointerMove(clientX, clientY) {
-      const rect = liquidCanvas.getBoundingClientRect();
-      if (rect.bottom < 0 || rect.top > window.innerHeight) return;
-      const nx = clamp01((clientX - rect.left) / Math.max(1, rect.width));
-      const ny = clamp01((clientY - rect.top) / Math.max(1, rect.height));
+      if (cachedRect.bottom < 0 || cachedRect.top > window.innerHeight) return;
+      const nx = clamp01((clientX - cachedRect.left) / Math.max(1, cachedRect.width));
+      const ny = clamp01((clientY - cachedRect.top) / Math.max(1, cachedRect.height));
       if (!pointer.active) {
         pointer.lastX = nx;
         pointer.lastY = ny;

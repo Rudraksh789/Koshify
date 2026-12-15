@@ -257,16 +257,24 @@
       </div>
     `;
 
-    // Cursor spotlight on newly rendered unit cards
+    // Cursor spotlight on newly rendered unit cards (rAF-throttled)
     stageEl.querySelectorAll('.unit-card').forEach((card) => {
+      let spotRaf = 0;
+      let lastE = null;
       card.addEventListener(
         'mousemove',
         (e) => {
-          const r = card.getBoundingClientRect();
-          const mx = (((e.clientX - r.left) / Math.max(1, r.width)) * 100).toFixed(1);
-          const my = (((e.clientY - r.top) / Math.max(1, r.height)) * 100).toFixed(1);
-          card.style.setProperty('--mx', `${mx}%`);
-          card.style.setProperty('--my', `${my}%`);
+          lastE = e;
+          if (spotRaf) return;
+          spotRaf = requestAnimationFrame(() => {
+            spotRaf = 0;
+            if (!lastE) return;
+            const r = card.getBoundingClientRect();
+            const mx = (((lastE.clientX - r.left) / Math.max(1, r.width)) * 100).toFixed(1);
+            const my = (((lastE.clientY - r.top) / Math.max(1, r.height)) * 100).toFixed(1);
+            card.style.setProperty('--mx', `${mx}%`);
+            card.style.setProperty('--my', `${my}%`);
+          });
         },
         { passive: true }
       );
@@ -289,16 +297,27 @@
     let targetP = 0;
     let currentP = 0;
     let rafId = null;
+    let lastTime = 0;
+    let scrollable = Math.max(1, finaleTrack.offsetHeight - window.innerHeight);
+
+    function updateMetrics() {
+      scrollable = Math.max(1, finaleTrack.offsetHeight - window.innerHeight);
+      updateTarget();
+    }
 
     function updateTarget() {
       const rect = finaleTrack.getBoundingClientRect();
-      const scrollable = Math.max(1, finaleTrack.offsetHeight - window.innerHeight);
       targetP = clamp01(-rect.top / scrollable);
-      if (!rafId) rafId = requestAnimationFrame(renderFinale);
+      if (!rafId) {
+        lastTime = performance.now();
+        rafId = requestAnimationFrame(renderFinale);
+      }
     }
 
-    function renderFinale() {
-      currentP = lerp(currentP, targetP, 0.14);
+    function renderFinale(now) {
+      const dt = Math.min(0.05, Math.max(0.001, (now - lastTime) * 0.001));
+      lastTime = now;
+      currentP = lerp(currentP, targetP, 1 - Math.exp(-12 * dt));
 
       const riseP = 1 - Math.pow(1 - clamp01((currentP - 0.14) / 0.80), 3);
       const footerY = (1 - riseP) * 105;
@@ -320,7 +339,7 @@
     }
 
     window.addEventListener('scroll', updateTarget, { passive: true });
-    window.addEventListener('resize', updateTarget, { passive: true });
+    window.addEventListener('resize', updateMetrics, { passive: true });
     updateTarget();
   }
 
