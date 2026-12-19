@@ -83,7 +83,7 @@
   function startTimerLoops() {
     if (!timerTickHandle) {
       timerTickHandle = setInterval(() => {
-        if (timerFrozen || isLockedOut || document.hidden) return;
+        if (timerFrozen || isLockedOut) return;
         secondsUsedToday = Math.min(DAILY_MAX_SECONDS, secondsUsedToday + 1);
         renderTimerUI();
         syncHeartbeat();
