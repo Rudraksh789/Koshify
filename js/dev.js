@@ -6,6 +6,31 @@
   let activeUser = null;
   let studentsCache = [];
   let selectedStudent = null;
+  let devUnsub = null;
+  let devTickHandle = null;
+
+  function getTodayDateKey() {
+    try {
+      return new Intl.DateTimeFormat('en-CA', {
+        timeZone: 'Asia/Kolkata',
+        year: 'numeric',
+        month: '2-digit',
+        day: '2-digit'
+      }).format(new Date());
+    } catch (_) {
+      const d = new Date();
+      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+    }
+  }
+
+  function getEffectiveSecondsUsed(prog) {
+    if (!prog) return 0;
+    const todayKey = getTodayDateKey();
+    if (prog.dateKey && prog.dateKey !== todayKey && !prog.devModeActive) {
+      return 0;
+    }
+    return Math.min(DAILY_MAX_SECONDS, Math.max(0, Number(prog.secondsUsedToday || 0)));
+  }
 
   const authGate = document.getElementById('dev-auth-gate');
   const workspace = document.getElementById('dev-workspace');
@@ -71,7 +96,7 @@
     }
 
     const prog = selectedStudent.progress || {};
-    const used = Math.min(DAILY_MAX_SECONDS, Math.max(0, Number(prog.secondsUsedToday || 0)));
+    const used = getEffectiveSecondsUsed(prog);
     const remaining = Math.max(0, DAILY_MAX_SECONDS - used);
     const frozen = Boolean(prog.timerFrozen);
 
@@ -97,6 +122,59 @@
     setButtonsDisabled(false);
   }
 
+  function populateSelect() {
+    if (!selectEl) return;
+    if (studentsCache.length === 0) {
+      selectEl.innerHTML = '<option value="">No students found</option>';
+      selectedStudent = null;
+      renderSelectedStudent();
+      return;
+    }
+
+    const prevId = selectedStudent?.studentId;
+    selectEl.innerHTML = studentsCache
+      .map(
+        (s) =>
+          `<option value="${s.studentId}">${s.studentId} — ${s.fullName || s.studentName || 'Student'} (Class ${s.studentClass || '01'} · ${s.section || 'A'})</option>`
+      )
+      .join('');
+
+    selectedStudent =
+      studentsCache.find((s) => s.studentId === prevId) || studentsCache[0];
+    selectEl.value = selectedStudent.studentId;
+    renderSelectedStudent();
+  }
+
+  function startLiveListener() {
+    if (!window.db) return;
+    if (devUnsub) devUnsub();
+    devUnsub = window.db.collection('students').onSnapshot(
+      (snap) => {
+        studentsCache = [];
+        snap.forEach((doc) => {
+          const data = doc.data();
+          studentsCache.push({
+            studentId: data.studentId,
+            fullName: data.fullName || data.studentName || 'Student',
+            studentClass: data.studentClass || '01',
+            section: data.section || 'A',
+            schoolId: data.schoolId || '0001',
+            progress: data.progress || null
+          });
+        });
+        studentsCache.sort((a, b) => String(a.studentId).localeCompare(String(b.studentId)));
+        populateSelect();
+      },
+      () => {}
+    );
+
+    if (!devTickHandle) {
+      devTickHandle = setInterval(() => {
+        if (!document.hidden && selectedStudent) renderSelectedStudent();
+      }, 1000);
+    }
+  }
+
   async function loadStudents() {
     try {
       const token = await getIdToken();
@@ -110,27 +188,7 @@
       }
 
       studentsCache = Array.isArray(data.students) ? data.students : [];
-      if (!selectEl) return;
-
-      if (studentsCache.length === 0) {
-        selectEl.innerHTML = '<option value="">No students found</option>';
-        selectedStudent = null;
-        renderSelectedStudent();
-        return;
-      }
-
-      const prevId = selectedStudent?.studentId;
-      selectEl.innerHTML = studentsCache
-        .map(
-          (s) =>
-            `<option value="${s.studentId}">${s.studentId} — ${s.fullName} (Class ${s.studentClass} · ${s.section})</option>`
-        )
-        .join('');
-
-      selectedStudent =
-        studentsCache.find((s) => s.studentId === prevId) || studentsCache[0];
-      selectEl.value = selectedStudent.studentId;
-      renderSelectedStudent();
+      populateSelect();
     } catch (_) {
       showToast('Network error loading students.', 'rose');
     }
@@ -142,6 +200,7 @@
 
     const nextProgress = {
       ...(selectedStudent.progress || {}),
+      dateKey: getTodayDateKey(),
       ...patch,
       devModeActive: true
     };
@@ -184,6 +243,7 @@
     if (authGate) authGate.hidden = true;
     if (workspace) workspace.hidden = false;
     loadStudents();
+    startLiveListener();
   }
 
   document.getElementById('toggle-dev-pass')?.addEventListener('click', () => {
@@ -227,6 +287,8 @@
   });
 
   document.getElementById('dev-logout-btn')?.addEventListener('click', async () => {
+    if (devUnsub) devUnsub();
+    if (devTickHandle) clearInterval(devTickHandle);
     await window.auth?.signOut().catch(() => {});
     window.location.reload();
   });

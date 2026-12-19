@@ -86,17 +86,8 @@
         if (timerFrozen || isLockedOut || document.hidden) return;
         secondsUsedToday = Math.min(DAILY_MAX_SECONDS, secondsUsedToday + 1);
         renderTimerUI();
-        if (secondsUsedToday >= DAILY_MAX_SECONDS) {
-          syncHeartbeat();
-        }
+        syncHeartbeat();
       }, 1000);
-    }
-    if (!heartbeatHandle) {
-      heartbeatHandle = setInterval(() => {
-        if (!timerFrozen && !isLockedOut && !document.hidden) {
-          syncHeartbeat();
-        }
-      }, 10000);
     }
   }
 
