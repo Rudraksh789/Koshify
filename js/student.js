@@ -8,40 +8,11 @@
   const stageTitle = document.getElementById('stage-title');
   const stagePlaceholder = document.getElementById('stage-placeholder');
   const logoutBtn = document.getElementById('btn-student-logout');
-  const lockoutModal = document.getElementById('multi-device-lockout-modal');
-  const lockoutLogoutBtn = document.getElementById('btn-lockout-logout');
 
   if (!sidebar || !toggleBtn) return;
 
-  // ================= AUTH GUARD & TAB-ISOLATED SESSION LOCK =================
+  // ================= AUTH GUARD =================
   let activeStudentUnsub = null;
-
-  function getClientSessionId() {
-    const key = 'koshify_client_session_id';
-    try {
-      let sid = sessionStorage.getItem(key);
-      if (!sid) {
-        sid = `web_${Date.now()}_${Math.random().toString(36).slice(2, 10)}`;
-        sessionStorage.setItem(key, sid);
-      }
-      return sid;
-    } catch (_) {
-      return `web_${Date.now()}_${Math.random().toString(36).slice(2, 10)}`;
-    }
-  }
-
-  function evaluateConcurrentSessions(studentData) {
-    const activeSessions = studentData?.progress?.activeSessions;
-    if (!activeSessions || typeof activeSessions !== 'object') return;
-    const mySid = getClientSessionId();
-    const now = Date.now();
-    const hasOtherActive = Object.entries(activeSessions).some(([sid, info]) => {
-      if (sid === mySid || !info) return false;
-      const lastSeen = Number(info.lastSeen || info.updatedAt || 0);
-      return lastSeen > 0 && now - lastSeen < 120000;
-    });
-    if (lockoutModal) lockoutModal.hidden = !hasOtherActive;
-  }
 
   async function logoutSession() {
     if (typeof activeStudentUnsub === 'function') {
@@ -108,7 +79,6 @@
               }
               const data = snap.data();
               window.CURRENT_STUDENT = data;
-              evaluateConcurrentSessions(data);
             },
             () => {}
           );
@@ -181,7 +151,6 @@
   });
 
   logoutBtn?.addEventListener('click', logoutSession);
-  lockoutLogoutBtn?.addEventListener('click', logoutSession);
 
   // Position sliding pill cleanly on initial load & resize
   const initialActive = navItems.find((b) => b.classList.contains('is-active')) || navItems[0];
