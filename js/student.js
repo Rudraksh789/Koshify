@@ -20,10 +20,26 @@
   // ================= DAILY 15-MINUTE TIMER & LOCKOUT =================
   const DAILY_MAX_SECONDS = 900;
   let secondsUsedToday = 0;
+  let baseSecondsAtAnchor = 0;
+  let anchorWallMs = 0;
   let timerFrozen = false;
+  let timerWorker = null;
   let timerTickHandle = null;
-  let heartbeatHandle = null;
   let isLockedOut = false;
+
+  function resetAnchor(sec) {
+    baseSecondsAtAnchor = sec;
+    anchorWallMs = Date.now();
+  }
+
+  function advanceFromWallClock() {
+    if (timerFrozen || isLockedOut || !anchorWallMs) return;
+    const elapsed = Math.floor((Date.now() - anchorWallMs) / 1000);
+    if (elapsed <= 0) return;
+    secondsUsedToday = Math.min(DAILY_MAX_SECONDS, baseSecondsAtAnchor + elapsed);
+    renderTimerUI();
+    syncHeartbeat();
+  }
 
   function getTodayDateKey() {
     try {
@@ -81,24 +97,25 @@
   }
 
   function startTimerLoops() {
-    if (!timerTickHandle) {
-      timerTickHandle = setInterval(() => {
-        if (timerFrozen || isLockedOut) return;
-        secondsUsedToday = Math.min(DAILY_MAX_SECONDS, secondsUsedToday + 1);
-        renderTimerUI();
-        syncHeartbeat();
-      }, 1000);
+    if (timerWorker || timerTickHandle) return;
+    // Use an inline Web Worker so Chrome/Edge do not throttle ticks when tab is inactive
+    try {
+      const blob = new Blob(['setInterval(() => postMessage(1), 1000);'], { type: 'application/javascript' });
+      timerWorker = new Worker(URL.createObjectURL(blob));
+      timerWorker.onmessage = () => advanceFromWallClock();
+    } catch (_) {
+      timerTickHandle = setInterval(() => advanceFromWallClock(), 1000);
     }
   }
 
   function stopTimerLoops() {
+    if (timerWorker) {
+      timerWorker.terminate();
+      timerWorker = null;
+    }
     if (timerTickHandle) {
       clearInterval(timerTickHandle);
       timerTickHandle = null;
-    }
-    if (heartbeatHandle) {
-      clearInterval(heartbeatHandle);
-      heartbeatHandle = null;
     }
   }
 
@@ -176,12 +193,22 @@
               }
               const prog = data.progress || {};
               const todayKey = getTodayDateKey();
-              if (prog.dateKey && prog.dateKey !== todayKey && !prog.devModeActive) {
-                secondsUsedToday = 0;
-              } else {
-                secondsUsedToday = Math.min(DAILY_MAX_SECONDS, Math.max(0, Number(prog.secondsUsedToday || 0)));
+              const incomingUsed =
+                !prog.dateKey || prog.dateKey !== todayKey
+                  ? 0
+                  : Math.min(DAILY_MAX_SECONDS, Math.max(0, Number(prog.secondsUsedToday || 0)));
+              const incomingFrozen = Boolean(prog.timerFrozen);
+
+              // Sync anchor cleanly when dev overrides or on initial load / freeze toggle
+              if (
+                !anchorWallMs ||
+                incomingFrozen !== timerFrozen ||
+                Math.abs(incomingUsed - secondsUsedToday) > 2
+              ) {
+                secondsUsedToday = incomingUsed;
+                resetAnchor(secondsUsedToday);
               }
-              timerFrozen = Boolean(prog.timerFrozen);
+              timerFrozen = incomingFrozen;
               renderTimerUI();
               startTimerLoops();
             },
@@ -259,6 +286,9 @@
   lockoutLogoutBtn?.addEventListener('click', logoutSession);
   window.addEventListener('beforeunload', () => {
     syncHeartbeat();
+  });
+  document.addEventListener('visibilitychange', () => {
+    if (!document.hidden) advanceFromWallClock();
   });
 
   // Position sliding pill cleanly on initial load & resize

@@ -26,10 +26,20 @@
   function getEffectiveSecondsUsed(prog) {
     if (!prog) return 0;
     const todayKey = getTodayDateKey();
-    if (prog.dateKey && prog.dateKey !== todayKey && !prog.devModeActive) {
+    if (!prog.dateKey || prog.dateKey !== todayKey) {
       return 0;
     }
-    return Math.min(DAILY_MAX_SECONDS, Math.max(0, Number(prog.secondsUsedToday || 0)));
+    const baseUsed = Math.min(DAILY_MAX_SECONDS, Math.max(0, Number(prog.secondsUsedToday || 0)));
+    if (prog.timerFrozen || baseUsed >= DAILY_MAX_SECONDS) return baseUsed;
+
+    const hb = Number(prog.studentHeartbeat || 0);
+    if (hb > 0) {
+      const sinceHbSec = Math.floor((Date.now() - hb) / 1000);
+      if (sinceHbSec > 0 && sinceHbSec <= 120) {
+        return Math.min(DAILY_MAX_SECONDS, baseUsed + sinceHbSec);
+      }
+    }
+    return baseUsed;
   }
 
   const authGate = document.getElementById('dev-auth-gate');
@@ -201,6 +211,7 @@
     const nextProgress = {
       ...(selectedStudent.progress || {}),
       dateKey: getTodayDateKey(),
+      studentHeartbeat: 0,
       ...patch,
       devModeActive: true
     };
