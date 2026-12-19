@@ -53,10 +53,12 @@ module.exports = async (req, res) => {
       }
       resolvedSeconds = Math.min(900, Math.max(0, resolvedSeconds));
 
+      const isOffline = Boolean(body.offline);
       await studentRef.update({
         "progress.secondsUsedToday": resolvedSeconds,
         "progress.dateKey": todayKey,
-        "progress.studentHeartbeat": Date.now(),
+        "progress.studentOnline": !isOffline,
+        "progress.studentHeartbeat": isOffline ? 0 : Date.now(),
         "progress.lastSyncTime": new Date().toLocaleTimeString("en-IN", { timeZone: "Asia/Kolkata" })
       });
 
@@ -64,7 +66,8 @@ module.exports = async (req, res) => {
         success: true,
         studentId,
         secondsUsedToday: resolvedSeconds,
-        dateKey: todayKey
+        dateKey: todayKey,
+        studentOnline: !isOffline
       });
     }
 

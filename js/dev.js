@@ -30,12 +30,12 @@
       return 0;
     }
     const baseUsed = Math.min(DAILY_MAX_SECONDS, Math.max(0, Number(prog.secondsUsedToday || 0)));
-    if (prog.timerFrozen || baseUsed >= DAILY_MAX_SECONDS) return baseUsed;
+    if (prog.timerFrozen || prog.studentOnline === false || baseUsed >= DAILY_MAX_SECONDS) return baseUsed;
 
     const hb = Number(prog.studentHeartbeat || 0);
     if (hb > 0) {
       const sinceHbSec = Math.floor((Date.now() - hb) / 1000);
-      if (sinceHbSec > 0 && sinceHbSec <= 120) {
+      if (sinceHbSec > 0 && sinceHbSec <= 15) {
         return Math.min(DAILY_MAX_SECONDS, baseUsed + sinceHbSec);
       }
     }
@@ -211,6 +211,7 @@
     const nextProgress = {
       ...(selectedStudent.progress || {}),
       dateKey: getTodayDateKey(),
+      studentOnline: false,
       studentHeartbeat: 0,
       ...patch,
       devModeActive: true

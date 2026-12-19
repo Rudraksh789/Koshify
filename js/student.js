@@ -75,7 +75,7 @@
     if (lockoutModal) lockoutModal.hidden = !shouldLock;
   }
 
-  async function syncHeartbeat() {
+  async function syncHeartbeat(isOffline = false) {
     const user = window.auth?.currentUser;
     const sid = window.CURRENT_AUTH?.studentId;
     if (!user || !sid) return;
@@ -83,6 +83,7 @@
       const token = await user.getIdToken();
       await fetch('/api/student-save-progress', {
         method: 'POST',
+        keepalive: isOffline,
         headers: {
           'Content-Type': 'application/json',
           Authorization: `Bearer ${token}`
@@ -90,7 +91,8 @@
         body: JSON.stringify({
           action: 'heartbeat',
           studentId: sid,
-          secondsUsedToday
+          secondsUsedToday,
+          offline: Boolean(isOffline)
         })
       });
     } catch (_) {}
@@ -128,6 +130,9 @@
       try { activeStudentUnsub(); } catch (_) {}
       activeStudentUnsub = null;
     }
+    try {
+      await syncHeartbeat(true);
+    } catch (_) {}
     try {
       await window.auth?.signOut();
     } catch (_) {}
@@ -285,7 +290,7 @@
   logoutBtn?.addEventListener('click', logoutSession);
   lockoutLogoutBtn?.addEventListener('click', logoutSession);
   window.addEventListener('beforeunload', () => {
-    syncHeartbeat();
+    syncHeartbeat(true);
   });
   document.addEventListener('visibilitychange', () => {
     if (!document.hidden) advanceFromWallClock();
