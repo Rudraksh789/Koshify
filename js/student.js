@@ -8,13 +8,114 @@
   const stageTitle = document.getElementById('stage-title');
   const stagePlaceholder = document.getElementById('stage-placeholder');
   const logoutBtn = document.getElementById('btn-student-logout');
+  const lockoutModal = document.getElementById('daily-lockout-modal');
+  const lockoutLogoutBtn = document.getElementById('btn-lockout-logout');
+  const lockoutNameEl = document.getElementById('lockout-student-name');
+  const timerPill = document.getElementById('timer-pill');
+  const timerText = document.getElementById('header-timer-text');
+  const timerBar = document.getElementById('header-timer-bar');
 
   if (!sidebar || !toggleBtn) return;
+
+  // ================= DAILY 15-MINUTE TIMER & LOCKOUT =================
+  const DAILY_MAX_SECONDS = 900;
+  let secondsUsedToday = 0;
+  let timerFrozen = false;
+  let timerTickHandle = null;
+  let heartbeatHandle = null;
+  let isLockedOut = false;
+
+  function getTodayDateKey() {
+    try {
+      return new Intl.DateTimeFormat('en-CA', {
+        timeZone: 'Asia/Kolkata',
+        year: 'numeric',
+        month: '2-digit',
+        day: '2-digit'
+      }).format(new Date());
+    } catch (_) {
+      const d = new Date();
+      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+    }
+  }
+
+  function renderTimerUI() {
+    const remaining = Math.max(0, DAILY_MAX_SECONDS - secondsUsedToday);
+    const mm = String(Math.floor(remaining / 60)).padStart(2, '0');
+    const ss = String(remaining % 60).padStart(2, '0');
+    if (timerText) timerText.textContent = `${mm}:${ss}`;
+
+    const pct = (remaining / DAILY_MAX_SECONDS) * 100;
+    if (timerBar) timerBar.style.width = `${pct.toFixed(1)}%`;
+
+    if (timerPill) {
+      timerPill.classList.toggle('is-frozen', timerFrozen);
+      timerPill.classList.toggle('is-danger', !timerFrozen && remaining <= 60);
+      timerPill.classList.toggle('is-warning', !timerFrozen && remaining > 60 && remaining <= 180);
+    }
+
+    const shouldLock = !timerFrozen && remaining <= 0;
+    isLockedOut = shouldLock;
+    if (lockoutModal) lockoutModal.hidden = !shouldLock;
+  }
+
+  async function syncHeartbeat() {
+    const user = window.auth?.currentUser;
+    const sid = window.CURRENT_AUTH?.studentId;
+    if (!user || !sid) return;
+    try {
+      const token = await user.getIdToken();
+      await fetch('/api/student-save-progress', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Authorization: `Bearer ${token}`
+        },
+        body: JSON.stringify({
+          action: 'heartbeat',
+          studentId: sid,
+          secondsUsedToday
+        })
+      });
+    } catch (_) {}
+  }
+
+  function startTimerLoops() {
+    if (!timerTickHandle) {
+      timerTickHandle = setInterval(() => {
+        if (timerFrozen || isLockedOut || document.hidden) return;
+        secondsUsedToday = Math.min(DAILY_MAX_SECONDS, secondsUsedToday + 1);
+        renderTimerUI();
+        if (secondsUsedToday >= DAILY_MAX_SECONDS) {
+          syncHeartbeat();
+        }
+      }, 1000);
+    }
+    if (!heartbeatHandle) {
+      heartbeatHandle = setInterval(() => {
+        if (!timerFrozen && !isLockedOut && !document.hidden) {
+          syncHeartbeat();
+        }
+      }, 10000);
+    }
+  }
+
+  function stopTimerLoops() {
+    if (timerTickHandle) {
+      clearInterval(timerTickHandle);
+      timerTickHandle = null;
+    }
+    if (heartbeatHandle) {
+      clearInterval(heartbeatHandle);
+      heartbeatHandle = null;
+    }
+  }
 
   // ================= AUTH GUARD =================
   let activeStudentUnsub = null;
 
   async function logoutSession() {
+    stopTimerLoops();
     if (typeof activeStudentUnsub === 'function') {
       try { activeStudentUnsub(); } catch (_) {}
       activeStudentUnsub = null;
@@ -79,6 +180,19 @@
               }
               const data = snap.data();
               window.CURRENT_STUDENT = data;
+              if (lockoutNameEl) {
+                lockoutNameEl.textContent = data.fullName || data.studentName || 'Explorer';
+              }
+              const prog = data.progress || {};
+              const todayKey = getTodayDateKey();
+              if (prog.dateKey && prog.dateKey !== todayKey && !prog.devModeActive) {
+                secondsUsedToday = 0;
+              } else {
+                secondsUsedToday = Math.min(DAILY_MAX_SECONDS, Math.max(0, Number(prog.secondsUsedToday || 0)));
+              }
+              timerFrozen = Boolean(prog.timerFrozen);
+              renderTimerUI();
+              startTimerLoops();
             },
             () => {}
           );
@@ -151,6 +265,10 @@
   });
 
   logoutBtn?.addEventListener('click', logoutSession);
+  lockoutLogoutBtn?.addEventListener('click', logoutSession);
+  window.addEventListener('beforeunload', () => {
+    syncHeartbeat();
+  });
 
   // Position sliding pill cleanly on initial load & resize
   const initialActive = navItems.find((b) => b.classList.contains('is-active')) || navItems[0];

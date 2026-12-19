@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Koshify | Dev Console</title>
+  <meta name="theme-color" content="#07110F" />
+  <meta name="apple-mobile-web-app-title" content="Koshify" />
+  <link rel="apple-touch-icon" sizes="180x180" href="Assets/Favicon/apple-touch-icon.png" />
+  <link rel="icon" type="image/png" sizes="32x32" href="Assets/Favicon/favicon-32x32.png" />
+  <link rel="icon" type="image/png" sizes="16x16" href="Assets/Favicon/favicon-16x16.png" />
+  <link rel="shortcut icon" href="Assets/Favicon/favicon.ico" />
+  <link rel="manifest" href="Assets/Favicon/site.webmanifest" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Fredoka:wght@600;700&family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="css/dev.css" />
+</head>
+<body>
+  <!-- ================= MASTER PASSWORD GATE ================= -->
+  <div id="dev-auth-gate" class="gate-shell">
+    <main class="gate-card">
+      <div class="brand-row brand-row--center">
+        <span class="brand-circle">
+          <img src="Assets/Logo/initials.png" alt="Koshify" class="brand-circle-img" />
+        </span>
+        <div>
+          <div class="brand-name">Koshify</div>
+          <div class="brand-sub">Dev Console</div>
+        </div>
+      </div>
+
+      <form id="dev-login-form" class="gate-form" novalidate>
+        <label for="dev-password-input" class="field-label">Master Password</label>
+        <div class="input-wrap">
+          <input
+            id="dev-password-input"
+            type="password"
+            placeholder="Enter password"
+            autocomplete="off"
+            required
+          />
+          <button type="button" id="toggle-dev-pass" class="eye-btn" aria-label="Show or hide password">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z" />
+              <circle cx="12" cy="12" r="3" />
+            </svg>
+          </button>
+        </div>
+
+        <div id="dev-login-error" class="error-box" hidden></div>
+        <button type="submit" id="dev-unlock-btn" class="btn-primary btn-full">Unlock</button>
+      </form>
+    </main>
+  </div>
+
+  <!-- ================= DEV WORKSPACE ================= -->
+  <div id="dev-workspace" class="dev-shell" hidden>
+    <header class="dev-header">
+      <div class="dev-header-inner">
+        <div class="brand-row">
+          <span class="brand-circle">
+            <img src="Assets/Logo/initials.png" alt="Koshify" class="brand-circle-img" />
+          </span>
+          <div>
+            <div class="brand-name brand-name--dark">Koshify</div>
+            <div class="brand-sub brand-sub--dark">Dev Console</div>
+          </div>
+        </div>
+        <button type="button" id="dev-logout-btn" class="btn-lock">Lock</button>
+      </div>
+    </header>
+
+    <main class="dev-main">
+      <div id="dev-toast" class="toast-banner" hidden></div>
+
+      <!-- Student Selector -->
+      <section class="panel">
+        <label for="dev-student-select" class="field-label">Select Student</label>
+        <div class="select-row">
+          <select id="dev-student-select">
+            <option value="">Loading students...</option>
+          </select>
+          <button type="button" id="dev-refresh-btn" class="btn-secondary">Refresh</button>
+        </div>
+      </section>
+
+      <!-- Student Details Cards -->
+      <section class="details-grid" aria-label="Selected Student Details">
+        <div class="detail-card">
+          <span class="detail-label">Student ID</span>
+          <strong id="dev-info-id" class="detail-value mono">-</strong>
+        </div>
+        <div class="detail-card">
+          <span class="detail-label">Name</span>
+          <strong id="dev-info-name" class="detail-value">-</strong>
+        </div>
+        <div class="detail-card">
+          <span class="detail-label">Class</span>
+          <strong id="dev-info-class" class="detail-value">-</strong>
+        </div>
+        <div class="detail-card">
+          <span class="detail-label">Time Left</span>
+          <strong id="dev-info-time" class="detail-value mono gold">15:00</strong>
+        </div>
+        <div class="detail-card">
+          <span class="detail-label">Status</span>
+          <strong id="dev-info-status" class="detail-value emerald">Active</strong>
+        </div>
+      </section>
+
+      <!-- Time Controls ONLY -->
+      <section class="panel">
+        <h2 class="panel-title">Timer Controls</h2>
+        <div class="time-buttons-grid">
+          <button type="button" id="btn-time-reset" class="time-btn time-btn--emerald" disabled>Reset to 15:00</button>
+          <button type="button" id="btn-time-10s" class="time-btn time-btn--gold" disabled>Set 00:10 Left</button>
+          <button type="button" id="btn-time-lock" class="time-btn time-btn--rose" disabled>Lock Now (00:00)</button>
+          <button type="button" id="btn-time-freeze" class="time-btn time-btn--ink" disabled>Freeze Timer</button>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+  <script src="js/firebase-config.js"></script>
+  <script src="js/dev.js"></script>
+</body>
+</html>

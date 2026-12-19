@@ -452,6 +452,7 @@ body.is-verifying .student-layout {
 
 /* ================= MAIN STAGE SHELL ================= */
 .student-stage {
+  position: relative;
   flex: 1;
   min-height: 100vh;
   margin-left: calc(var(--sb-open) + 28px);
@@ -460,6 +461,179 @@ body.is-verifying .student-layout {
   align-items: center;
   justify-content: center;
   transition: margin-left 0.48s var(--sb-ease);
+}
+
+/* ================= TOP-RIGHT TIMER PILL ================= */
+.timer-pill {
+  position: fixed;
+  top: 20px;
+  right: 22px;
+  z-index: 35;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 16px;
+  border-radius: 999px;
+  background: var(--white);
+  border: 1.5px solid rgba(22, 101, 82, 0.22);
+  box-shadow: 0 10px 26px rgba(26, 37, 54, 0.08);
+  color: var(--ink);
+  transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.timer-icon {
+  width: 18px;
+  height: 18px;
+  color: var(--gold);
+  flex-shrink: 0;
+}
+
+.timer-text {
+  font-family: 'DM Mono', monospace;
+  font-weight: 500;
+  font-size: 14px;
+  letter-spacing: 0.04em;
+  color: var(--ink);
+  min-width: 46px;
+  text-align: center;
+}
+
+.timer-track {
+  width: 68px;
+  height: 6px;
+  border-radius: 999px;
+  background: rgba(26, 37, 54, 0.09);
+  overflow: hidden;
+}
+
+.timer-fill {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--emerald), var(--teal));
+  transition: width 0.5s linear, background 0.3s ease;
+}
+
+.timer-pill.is-warning {
+  border-color: rgba(229, 169, 59, 0.55);
+}
+
+.timer-pill.is-warning .timer-fill {
+  background: linear-gradient(90deg, #E5A93B, #F59E0B);
+}
+
+.timer-pill.is-danger {
+  border-color: rgba(220, 38, 38, 0.45);
+}
+
+.timer-pill.is-danger .timer-fill {
+  background: #DC2626;
+}
+
+.timer-pill.is-frozen {
+  border-color: rgba(2, 132, 199, 0.45);
+}
+
+.timer-pill.is-frozen .timer-icon {
+  color: #0284C7;
+}
+
+.timer-pill.is-frozen .timer-fill {
+  background: #0284C7;
+}
+
+/* ================= DAILY TIMER LOCKOUT MODAL ================= */
+.lockout-backdrop[hidden] {
+  display: none !important;
+}
+
+.lockout-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background: rgba(7, 17, 15, 0.88);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.lockout-card {
+  width: min(440px, 100%);
+  padding: 34px 28px;
+  border-radius: 28px;
+  background: var(--white);
+  border: 2px solid var(--gold);
+  box-shadow: 0 28px 64px rgba(0, 0, 0, 0.40);
+  text-align: center;
+  animation: fadeRise 0.38s var(--sb-ease);
+}
+
+.lockout-icon {
+  width: 60px;
+  height: 60px;
+  border-radius: 18px;
+  margin: 0 auto 14px;
+  background: rgba(229, 169, 59, 0.16);
+  color: #B47814;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.lockout-icon svg {
+  width: 28px;
+  height: 28px;
+}
+
+.lockout-badge {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: rgba(22, 101, 82, 0.10);
+  color: var(--emerald);
+  font-family: 'DM Mono', monospace;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  margin-bottom: 10px;
+}
+
+.lockout-title {
+  font-family: 'Fredoka', sans-serif;
+  font-weight: 700;
+  font-size: 1.7rem;
+  color: var(--ink);
+}
+
+.lockout-desc {
+  margin-top: 8px;
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--muted);
+}
+
+.lockout-btn {
+  margin-top: 22px;
+  width: 100%;
+  padding: 13px 20px;
+  border: none;
+  border-radius: 999px;
+  background: linear-gradient(135deg, var(--emerald), var(--teal));
+  color: var(--white);
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 10px 22px rgba(22, 101, 82, 0.28);
+  transition: transform 0.22s ease;
+}
+
+.lockout-btn:hover {
+  transform: translateY(-2px);
 }
 
 .sidebar.is-collapsed ~ .student-stage {

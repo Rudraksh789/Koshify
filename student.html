@@ -147,11 +147,44 @@
 
     <!-- ================= MAIN STAGE SHELL (READY FOR NEXT STEP) ================= -->
     <main class="student-stage" id="student-stage">
+      <!-- Top-Right 15-Minute Daily Timer Pill -->
+      <div class="timer-pill" id="timer-pill" title="Daily 15-minute learning timer">
+        <svg class="timer-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="10" y1="2" x2="14" y2="2" />
+          <line x1="12" y1="14" x2="15" y2="11" />
+          <circle cx="12" cy="14" r="8" />
+        </svg>
+        <span class="timer-text" id="header-timer-text">15:00</span>
+        <span class="timer-track" aria-hidden="true">
+          <span class="timer-fill" id="header-timer-bar" style="width: 100%;"></span>
+        </span>
+      </div>
+
       <div class="stage-placeholder" id="stage-placeholder">
         <span class="stage-badge" id="stage-badge">Student Portal</span>
         <h1 class="stage-title" id="stage-title">Dashboard</h1>
       </div>
     </main>
+  </div>
+
+  <!-- ================= DAILY 15-MINUTE TIMER LOCKOUT MODAL ================= -->
+  <div id="daily-lockout-modal" class="lockout-backdrop" hidden>
+    <div class="lockout-card" role="dialog" aria-modal="true" aria-labelledby="lockout-title">
+      <div class="lockout-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M5 22h14" />
+          <path d="M5 2h14" />
+          <path d="M17 22v-4.172a2 2 0 0 0-.586-1.414L12 12l-4.414 4.414A2 2 0 0 0 7 17.828V22" />
+          <path d="M7 2v4.172a2 2 0 0 0 .586 1.414L12 12l4.414-4.414A2 2 0 0 0 17 6.172V2" />
+        </svg>
+      </div>
+      <span class="lockout-badge">Daily Goal Complete</span>
+      <h2 id="lockout-title" class="lockout-title">15 Minutes Done!</h2>
+      <p class="lockout-desc">
+        Great job today, <strong id="lockout-student-name">Explorer</strong>! Daily learning is capped at <strong>15 minutes</strong>. Come back tomorrow!
+      </p>
+      <button type="button" id="btn-lockout-logout" class="lockout-btn">Return to Login</button>
+    </div>
   </div>
 
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
