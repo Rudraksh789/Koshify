@@ -76,7 +76,9 @@
     const alertBox = document.getElementById('login-alert');
     const form = document.getElementById('portal-login-form');
 
+    let selectedRole = 'student';
     function setRole(role) {
+      selectedRole = role;
       const isParent = role === 'parent';
       slider?.classList.toggle('is-parent', isParent);
       btnStudent?.classList.toggle('is-selected', !isParent);
@@ -108,7 +110,7 @@
       pinInput.type = pinInput.type === 'password' ? 'text' : 'password';
     });
 
-    form?.addEventListener('submit', (e) => {
+    form?.addEventListener('submit', async (e) => {
       e.preventDefault();
       const idVal = (idInput?.value || '').trim();
       const pinVal = (pinInput?.value || '').trim();
@@ -120,9 +122,39 @@
         }
         return;
       }
-      if (alertBox) {
-        alertBox.textContent = 'Portal authentication will connect to your school backend once deployed.';
-        alertBox.hidden = false;
+
+      if (alertBox) alertBox.hidden = true;
+      if (submitBtn) submitBtn.disabled = true;
+      if (submitText) submitText.textContent = 'Verifying...';
+
+      try {
+        const res = await fetch('/api/student-login', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ studentId: idVal, pin: pinVal, role: selectedRole })
+        });
+        const data = await res.json().catch(() => ({}));
+
+        if (!res.ok) {
+          if (alertBox) {
+            alertBox.textContent = data.error || 'Invalid Student ID or PIN.';
+            alertBox.hidden = false;
+          }
+          if (submitBtn) submitBtn.disabled = false;
+          if (submitText) submitText.textContent = selectedRole === 'parent' ? 'Launch Parent Portal' : 'Launch Student Portal';
+          return;
+        }
+
+        if (window.firebaseAuthReady) await window.firebaseAuthReady;
+        await window.auth.signInWithCustomToken(data.token);
+        window.location.href = selectedRole === 'parent' ? 'parent.html' : 'student.html';
+      } catch (_) {
+        if (alertBox) {
+          alertBox.textContent = 'Unable to connect to authentication service. Please try again.';
+          alertBox.hidden = false;
+        }
+        if (submitBtn) submitBtn.disabled = false;
+        if (submitText) submitText.textContent = selectedRole === 'parent' ? 'Launch Parent Portal' : 'Launch Student Portal';
       }
     });
   }

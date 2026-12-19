@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
   <title>Koshify | Student Portal</title>
   <meta name="theme-color" content="#166552" />
   <meta name="apple-mobile-web-app-title" content="Koshify" />
@@ -19,7 +20,7 @@
   />
   <link rel="stylesheet" href="css/student.css" />
 </head>
-<body>
+<body class="is-verifying">
   <div class="student-layout" id="student-layout">
     <!-- ================= COLLAPSIBLE LEFT SIDEBAR ================= -->
     <aside class="sidebar" id="student-sidebar" aria-label="Student Portal Navigation">
@@ -153,6 +154,20 @@
     </main>
   </div>
 
+  <!-- ================= MULTIPLE LOGINS LOCKOUT MODAL ================= -->
+  <div id="multi-device-lockout-modal" class="lockout-backdrop" hidden>
+    <div class="lockout-card" role="dialog" aria-modal="true" aria-labelledby="multi-device-title">
+      <div class="lockout-badge">Active on Another Device</div>
+      <h2 id="multi-device-title" class="lockout-title">Multiple Logins Detected</h2>
+      <p class="lockout-desc">You are logged in on more than one device. Log out of the other device to continue.</p>
+      <button type="button" id="btn-lockout-logout" class="lockout-btn">Return to Login Portal</button>
+    </div>
+  </div>
+
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+  <script src="js/firebase-config.js"></script>
   <script src="js/student.js"></script>
 </body>
 </html>
