@@ -267,7 +267,6 @@
     document.getElementById('cred-modal-class-info').textContent = `Class ${student.studentClass} · Section ${student.section} · Roll #${student.rollNo || student.rollNumber || '1'}`;
     document.getElementById('cred-modal-parent-name').textContent = student.parentName || '-';
     document.getElementById('cred-modal-parent-mobile').textContent = `+91 ${student.parentMobile || '-'}`;
-    document.getElementById('cred-modal-pin-note').textContent = 'Official credentials for school records. Reset both PINs anytime if forgotten.';
 
     if (credModal) credModal.hidden = false;
   }
@@ -411,7 +410,6 @@
       }
       document.getElementById('cred-modal-student-pin').textContent = data.studentPin;
       document.getElementById('cred-modal-parent-pin').textContent = data.parentPin;
-      document.getElementById('cred-modal-pin-note').textContent = 'PINs successfully reset and active immediately.';
       showToast(`PINs reset for ${activeCredId}.`, 'emerald');
     } catch (_) {
       showToast('Failed to reset PINs.', 'rose');
