@@ -1,7 +1,8 @@
 /**
- * Koshify Cinematic Story Player (Master Controller)
- * Video-like auto-playing engine synced to durationMs or Web Speech API female narrator.
- * Flow: Animated Story -> Interactive Playground -> Quick Check (stops cleanly at score card).
+ * Koshify Story Player (Master Controller)
+ * Auto-playing visual story engine — NO voiceover, captions ALWAYS ON.
+ * Scene duration automatically scales with the length of the caption text.
+ * Supports Previous/Next buttons between story scenes AND between all 3 sections.
  * ZERO hardcoded story text or quiz content allowed inside /core.
  */
 (function (global) {
@@ -21,20 +22,13 @@
     return `${basePath}/assets/icons/${name}.svg`;
   }
 
-  function pickFemaleEnglishVoice() {
-    if (!('speechSynthesis' in global)) return null;
-    const voices = global.speechSynthesis.getVoices() || [];
-    if (!voices.length) return null;
-    const isFemale = (v) => /female|heera|neerja|priya|kavya|samantha|zira|karen|tessa|moira|aria|jenny|sonia|libby|google uk english female|google us english/i.test(v.name);
-    return (
-      voices.find((v) => /en[-_]IN/i.test(v.lang) && isFemale(v)) ||
-      voices.find((v) => /en[-_]IN/i.test(v.lang)) ||
-      voices.find((v) => /google us english/i.test(v.name)) ||
-      voices.find((v) => /samantha|zira/i.test(v.name)) ||
-      voices.find((v) => /^en/i.test(v.lang) && isFemale(v)) ||
-      voices.find((v) => /^en/i.test(v.lang)) ||
-      voices[0]
-    );
+  /** Compute comfortable reading duration (ms) from caption word count */
+  function computeSceneDurationMs(scene) {
+    const text = String(scene?.narration || '').trim();
+    if (!text) return Math.max(4500, scene?.durationMs || 6000);
+    const words = text.split(/\s+/).filter(Boolean).length;
+    // ~2.4 words/sec (~420ms per word) + 2200ms buffer for animations & reading
+    return Math.max(4500, Math.round(words * 420 + 2200));
   }
 
   async function loadJSON(url) {
@@ -43,7 +37,7 @@
     return res.json();
   }
 
-  function renderPlayground(containerEl, pg, onFinish) {
+  function renderPlayground(containerEl, pg, { onPrevSection, onNextSection }) {
     const items = Array.isArray(pg?.items) ? pg.items : [];
     const mode = pg?.mode || 'threat-test';
     containerEl.innerHTML = '';
@@ -57,7 +51,7 @@
     head.innerHTML = `
       <div>
         <h2 class="k-card-title">${pg.heading || 'Interactive Playground'}</h2>
-        <p class="k-card-sub">${pg.instruction || 'Complete the activity below to unlock the Quick Check.'}</p>
+        <p class="k-card-sub">${pg.instruction || 'Complete the activity below to continue to the Quick Check.'}</p>
       </div>
       <span class="k-score-pill" data-role="pg-progress">0 / ${items.length} Done</span>
     `;
@@ -72,14 +66,14 @@
     const footer = document.createElement('div');
     footer.className = 'k-qc-footer';
     footer.innerHTML = `
-      <span></span>
-      <button type="button" class="k-btn k-btn-primary" data-role="to-quiz" disabled>Start Quick Check →</button>
+      <button type="button" class="k-btn" data-role="back-story">← Back to Story</button>
+      <button type="button" class="k-btn k-btn-primary" data-role="to-quiz">Next: Quick Check →</button>
     `;
     shell.appendChild(footer);
 
     const progressEl = head.querySelector('[data-role="pg-progress"]');
-    const toQuizBtn = footer.querySelector('[data-role="to-quiz"]');
-    toQuizBtn.addEventListener('click', () => onFinish && onFinish());
+    footer.querySelector('[data-role="back-story"]').addEventListener('click', () => onPrevSection && onPrevSection());
+    footer.querySelector('[data-role="to-quiz"]').addEventListener('click', () => onNextSection && onNextSection());
 
     if (mode === 'ordered-drill') {
       const selected = [];
@@ -105,9 +99,6 @@
             feedback.classList.remove('k-hidden', 'is-bad');
             feedback.classList.add('is-good');
             feedback.textContent = `Step ${expectedOrder} locked in! ${step.feedback || ''}`;
-            if (selected.length === items.length) {
-              toQuizBtn.disabled = false;
-            }
           } else {
             feedback.classList.remove('k-hidden', 'is-good');
             feedback.classList.add('is-bad');
@@ -121,7 +112,6 @@
       return;
     }
 
-    // Standard multi-item choice modes: threat-test, card-builder, passbook-audit, payment-race
     let completed = 0;
     items.forEach((item, idx) => {
       const card = document.createElement('div');
@@ -153,7 +143,6 @@
               solved = true;
               completed += 1;
               progressEl.textContent = `${completed} / ${items.length} Done`;
-              if (completed === items.length) toQuizBtn.disabled = false;
             }
           } else {
             btn.classList.add('is-wrong');
@@ -287,7 +276,6 @@
       return;
     }
 
-    // Default: Visual props row
     const props = scene.visualProps || [];
     if (props.length) {
       const row = document.createElement('div');
@@ -313,7 +301,7 @@
       mountId = 'koshify-app',
       storyUrl = './story.json',
       flashcardsUrl = './flashcards.json',
-      coreBasePath = '../../../..',
+      coreBasePath = '/koshify-sessions',
       limitMinutes = 15
     } = options || {};
 
@@ -325,8 +313,11 @@
       loadJSON(flashcardsUrl).catch(() => ({ questions: [] }))
     ]);
 
-    const scenes = Array.isArray(story.scenes) ? story.scenes : [];
-    const totalMs = scenes.reduce((sum, s) => sum + (s.durationMs || 9000), 0);
+    const scenes = (Array.isArray(story.scenes) ? story.scenes : []).map((s) => ({
+      ...s,
+      computedDurationMs: computeSceneDurationMs(s)
+    }));
+    const totalMs = scenes.reduce((sum, s) => sum + s.computedDurationMs, 0);
     document.title = `${story.title || 'Session'} | Koshify`;
 
     // Detect embedded mode inside student.html iframe (parent already shows the locked timer pill)
@@ -336,20 +327,19 @@
       timerGuard.start();
     }
 
+    let cleanupActiveStory = null;
+
     root.innerHTML = `
       <div class="k-app">
         <header class="k-header"${isEmbedded ? ' style="padding-right:0;"' : ''}>
           <div>
-            <div class="k-brand-row">
-              <span class="k-badge">${story.badge || `Class ${story.classLevel || ''} · Session ${story.sessionId || ''}`}</span>
-              <h1 class="k-title">${story.title || 'Session'}</h1>
-            </div>
+            <h1 class="k-title">${story.title || 'Session'}</h1>
             ${story.subtitle ? `<p class="k-subtitle">${story.subtitle}</p>` : ''}
           </div>
-          <nav class="k-phase-tabs" aria-label="Session phases">
-            <span class="k-phase-pill is-active" data-phase="story">1. Story</span>
-            <span class="k-phase-pill" data-phase="playground">2. Playground</span>
-            <span class="k-phase-pill" data-phase="quiz">3. Quick Check</span>
+          <nav class="k-phase-tabs" aria-label="Session sections">
+            <button type="button" class="k-phase-pill is-active" data-phase="story" style="cursor:pointer;">1. Story</button>
+            <button type="button" class="k-phase-pill" data-phase="playground" style="cursor:pointer;">2. Playground</button>
+            <button type="button" class="k-phase-pill" data-phase="quiz" style="cursor:pointer;">3. Quick Check</button>
           </nav>
         </header>
         <main data-role="main"></main>
@@ -367,18 +357,28 @@
       });
     };
 
+    const goToPhase = (phase) => {
+      if (cleanupActiveStory) {
+        cleanupActiveStory();
+        cleanupActiveStory = null;
+      }
+      if (phase === 'story') startStory();
+      else if (phase === 'playground') startPlayground();
+      else if (phase === 'quiz') startQuiz();
+    };
+
+    root.querySelectorAll('.k-phase-pill').forEach((btn) => {
+      btn.addEventListener('click', () => goToPhase(btn.dataset.phase));
+    });
+
     function startStory() {
       setPhaseTab('story');
       let sceneIdx = 0;
-      let isPlaying = false;
-      let started = false;
-      let voiceOn = true;
-      let ccOn = true;
+      let isPlaying = true;
       let speed = 1;
       let sceneElapsed = 0;
       let tickTimer = null;
       let sceneTimeout = null;
-      let hideCtrlTimer = null;
       let lastTick = 0;
 
       mainEl.innerHTML = `
@@ -392,10 +392,10 @@
             <div class="k-subtitle-bar" data-role="sub-bar">
               <div class="k-subtitle-pill" data-role="sub-text"></div>
             </div>
-            <div class="k-play-gate" data-role="play-gate">
-              <button type="button" class="k-play-gate-btn" aria-label="Play story">▶</button>
-              <span class="k-play-gate-label">Play Animated Story</span>
-            </div>
+          </div>
+          <div class="k-qc-footer">
+            <span></span>
+            <button type="button" class="k-btn k-btn-primary" data-role="skip-to-pg">Next: Playground →</button>
           </div>
         </div>
       `;
@@ -408,92 +408,71 @@
       const overlayEl = stage.querySelector('[data-role="overlay"]');
       const subBar = stage.querySelector('[data-role="sub-bar"]');
       const subText = stage.querySelector('[data-role="sub-text"]');
-      const playGate = stage.querySelector('[data-role="play-gate"]');
 
-      function stopSpeech() {
-        if ('speechSynthesis' in global) {
-          global.speechSynthesis.cancel();
-        }
-      }
+      mainEl.querySelector('[data-role="skip-to-pg"]').addEventListener('click', () => {
+        goToPhase(story.playground ? 'playground' : 'quiz');
+      });
 
       function clearTimers() {
         if (tickTimer) { clearInterval(tickTimer); tickTimer = null; }
         if (sceneTimeout) { clearTimeout(sceneTimeout); sceneTimeout = null; }
       }
 
-      function scheduleHideControls() {
-        clearTimeout(hideCtrlTimer);
-        stage.classList.remove('controls-hidden');
-        if (isPlaying) {
-          hideCtrlTimer = setTimeout(() => {
-            if (isPlaying) stage.classList.add('controls-hidden');
-          }, 2600);
-        }
-      }
-
-      stage.addEventListener('mousemove', scheduleHideControls);
-      stage.addEventListener('click', () => {
-        if (!started) return;
-        scheduleHideControls();
-      });
+      cleanupActiveStory = () => {
+        isPlaying = false;
+        clearTimers();
+      };
 
       const controls = global.KoshifyUIControls.createVideoControls({
         sceneCount: scenes.length,
         onTogglePlay: () => {
-          if (!started) { beginPlayback(); return; }
-          if (isPlaying) pause();
-          else resume();
+          if (isPlaying) {
+            isPlaying = false;
+            clearTimers();
+            controls.setPlaying(false);
+          } else {
+            isPlaying = true;
+            controls.setPlaying(true);
+            playScene(sceneIdx, true);
+          }
+        },
+        onPrevScene: () => {
+          if (sceneIdx > 0) {
+            sceneIdx -= 1;
+            sceneElapsed = 0;
+            playScene(sceneIdx, false);
+          }
+        },
+        onNextScene: () => {
+          advanceScene();
         },
         onRestart: () => {
-          stopSpeech();
-          clearTimers();
           sceneIdx = 0;
           sceneElapsed = 0;
           isPlaying = true;
-          started = true;
-          playGate.classList.add('k-hidden');
           controls.setPlaying(true);
-          playScene(0);
+          playScene(0, false);
         },
         onSeekScene: (idx) => {
-          stopSpeech();
-          clearTimers();
           sceneIdx = Math.max(0, Math.min(scenes.length - 1, idx));
           sceneElapsed = 0;
-          if (!started) {
-            started = true;
-            playGate.classList.add('k-hidden');
-          }
           isPlaying = true;
           controls.setPlaying(true);
-          playScene(sceneIdx);
-        },
-        onToggleVoice: () => {
-          voiceOn = !voiceOn;
-          controls.setVoice(voiceOn);
-          if (!voiceOn) stopSpeech();
-        },
-        onToggleSubtitles: () => {
-          ccOn = !ccOn;
-          controls.setSubtitles(ccOn);
-          subBar.classList.toggle('k-hidden', !ccOn);
+          playScene(sceneIdx, false);
         },
         onToggleSpeed: () => {
           speed = speed === 1 ? 1.25 : 1;
           controls.setSpeed(speed);
-        },
-        onToggleFullscreen: () => {
-          if (document.fullscreenElement) document.exitFullscreen?.();
-          else stage.requestFullscreen?.();
+          if (isPlaying) playScene(sceneIdx, true);
         }
       });
       stage.appendChild(controls.el);
-      controls.setPlaying(false);
+      controls.setPlaying(true);
 
       function updateScrubber() {
         const scene = scenes[sceneIdx];
-        const dur = (scene?.durationMs || 9000);
-        const priorMs = scenes.slice(0, sceneIdx).reduce((s, x) => s + (x.durationMs || 9000), 0);
+        const dur = scene?.computedDurationMs || 6000;
+        const priorMs = scenes.slice(0, sceneIdx).reduce((s, x) => s + x.computedDurationMs, 0);
         controls.setProgress({
           sceneIndex: sceneIdx,
           sceneProgress: dur ? sceneElapsed / dur : 0,
@@ -504,46 +483,19 @@
 
       function advanceScene() {
         clearTimers();
-        stopSpeech();
         if (sceneIdx < scenes.length - 1) {
           sceneIdx += 1;
           sceneElapsed = 0;
-          playScene(sceneIdx);
+          playScene(sceneIdx, false);
         } else {
-          isPlaying = false;
-          controls.setPlaying(false);
-          if (story.playground) {
-            startPlayground();
-          } else {
-            startQuiz();
-          }
-        }
-      }
-
-      function speakNarration(text, onDone) {
-        if (!voiceOn || !text || !('speechSynthesis' in global)) {
-          return false;
-        }
-        try {
-          stopSpeech();
-          const utter = new SpeechSynthesisUtterance(text);
-          const voice = pickFemaleEnglishVoice();
-          if (voice) utter.voice = voice;
-          utter.rate = 0.95 * speed;
-          utter.pitch = 1.05;
-          utter.onend = () => { if (isPlaying) onDone(); };
-          utter.onerror = () => { /* timer fallback continues */ };
-          global.speechSynthesis.speak(utter);
-          return true;
-        } catch {
-          return false;
+          goToPhase(story.playground ? 'playground' : 'quiz');
         }
       }
 
       function renderSceneVisuals(idx) {
         const scene = scenes[idx];
         if (!scene) return;
-        const durSec = (scene.durationMs || 9000) / 1000 / speed;
+        const durSec = (scene.computedDurationMs || 6000) / 1000 / speed;
 
         bgEl.src = resolveBg(coreBasePath, scene.background);
         global.KoshifyAnimations.runCamera(scene.cameraPreset || 'kenBurnsSlow', bgEl, durSec);
@@ -552,7 +504,7 @@
         }
         global.KoshifyAnimations.runFx(scene.fxPreset, fxEl);
 
-        badgeEl.textContent = `Scene ${scene.sceneId || idx + 1} · ${scene.title || ''}`;
+        badgeEl.textContent = `Scene ${scene.sceneId || idx + 1} / ${scenes.length} · ${scene.title || ''}`;
 
         charsEl.innerHTML = '';
         (scene.characters || []).forEach((c, ci) => {
@@ -564,69 +516,54 @@
 
         renderOverlay(overlayEl, scene, coreBasePath);
         subText.textContent = scene.narration || '';
-        subBar.classList.toggle('k-hidden', !ccOn || !scene.narration);
+        subBar.classList.toggle('k-hidden', !scene.narration);
+
+        controls.setNavState({
+          isFirst: idx === 0,
+          isLast: idx === scenes.length - 1
+        });
       }
 
-      function playScene(idx) {
+      function playScene(idx, resumeOnly) {
         clearTimers();
-        renderSceneVisuals(idx);
+        if (!resumeOnly) renderSceneVisuals(idx);
         const scene = scenes[idx];
         if (!scene) return;
 
-        const durMs = (scene.durationMs || 9000) / speed;
+        const durMs = scene.computedDurationMs || 6000;
+        const remainingMs = Math.max(400, (durMs - sceneElapsed) / speed);
+
+        updateScrubber();
         lastTick = Date.now();
-        tickTimer = setInterval(() => {
-          if (!isPlaying) return;
-          const now = Date.now();
-          sceneElapsed += (now - lastTick) * speed;
-          lastTick = now;
-          updateScrubber();
-        }, 120);
 
-        const spoke = speakNarration(scene.narration, () => {
-          sceneTimeout = setTimeout(advanceScene, 350);
-        });
+        if (isPlaying) {
+          tickTimer = setInterval(() => {
+            if (!isPlaying) return;
+            const now = Date.now();
+            sceneElapsed += (now - lastTick) * speed;
+            lastTick = now;
+            updateScrubber();
+          }, 120);
 
-        // Safety timer fallback when muted or speechSynthesis doesn't fire onend
-        sceneTimeout = setTimeout(advanceScene, spoke ? Math.max(durMs, 22000 / speed) : durMs);
-        scheduleHideControls();
+          sceneTimeout = setTimeout(advanceScene, remainingMs);
+        }
       }
 
-      function pause() {
-        isPlaying = false;
-        clearTimers();
-        stopSpeech();
-        controls.setPlaying(false);
-        stage.classList.remove('controls-hidden');
-      }
-
-      function resume() {
-        isPlaying = true;
-        controls.setPlaying(true);
-        playScene(sceneIdx);
-      }
-
-      function beginPlayback() {
-        started = true;
-        isPlaying = true;
-        playGate.classList.add('k-hidden');
-        controls.setPlaying(true);
-        playScene(sceneIdx);
-      }
-
-      playGate.addEventListener('click', beginPlayback);
-      renderSceneVisuals(0);
-      updateScrubber();
+      playScene(0, false);
     }
 
     function startPlayground() {
       setPhaseTab('playground');
-      renderPlayground(mainEl, story.playground, () => startQuiz());
+      renderPlayground(mainEl, story.playground || { items: [] }, {
+        onPrevSection: () => goToPhase('story'),
+        onNextSection: () => goToPhase('quiz')
+      });
     }
 
     function startQuiz() {
       setPhaseTab('quiz');
       global.KoshifyFlashcardEngine.mount(mainEl, flashcards, {
+        onPrevSection: () => goToPhase(story.playground ? 'playground' : 'story'),
         onComplete(score, total) {
           if (window.parent && window.parent !== window) {
             window.parent.postMessage({

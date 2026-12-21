@@ -1747,7 +1747,7 @@ body.is-verifying .student-layout {
   align-items: center;
   justify-content: space-between;
   gap: 14px;
-  padding: 16px 206px 16px 22px;
+  padding: 16px 236px 16px 22px;
   border-bottom: 1px solid var(--border);
   background: var(--parchment);
 }
@@ -2409,6 +2409,7 @@ body.is-verifying .student-layout {
   }
   .player-header {
     flex-wrap: wrap;
+    padding: 58px 16px 14px;
   }
 }
 

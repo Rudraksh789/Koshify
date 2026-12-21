@@ -6,7 +6,7 @@
 (function (global) {
   const LETTERS = ['A', 'B', 'C', 'D'];
 
-  function mount(containerEl, data, { onComplete } = {}) {
+  function mount(containerEl, data, { onPrevSection, onComplete } = {}) {
     const questions = Array.isArray(data?.questions) ? data.questions : [];
     const heading = data?.heading || 'Quick Check';
     let index = 0;
@@ -44,7 +44,9 @@
           <div class="k-qc-options" data-role="options"></div>
           <div class="k-feedback-box k-hidden" data-role="feedback"></div>
           <div class="k-qc-footer">
-            <span></span>
+            <button type="button" class="k-btn" data-role="prev-q">
+              ${index === 0 ? '← Back to Playground' : '← Prev Question'}
+            </button>
             <button type="button" class="k-btn k-btn-primary k-hidden" data-role="next">
               ${index === questions.length - 1 ? 'See Score →' : 'Next Question →'}
             </button>
@@ -55,7 +57,17 @@
       const optsEl = shell.querySelector('[data-role="options"]');
       const feedbackEl = shell.querySelector('[data-role="feedback"]');
       const scoreEl = shell.querySelector('[data-role="score"]');
+      const prevBtn = shell.querySelector('[data-role="prev-q"]');
       const nextBtn = shell.querySelector('[data-role="next"]');
+
+      prevBtn.addEventListener('click', () => {
+        if (index > 0) {
+          index -= 1;
+          renderQuestion();
+        } else if (typeof onPrevSection === 'function') {
+          onPrevSection();
+        }
+      });
 
       opts.forEach((optText, i) => {
         const btn = document.createElement('button');
@@ -96,13 +108,18 @@
     function renderResult() {
       shell.innerHTML = `
         <div class="k-qc-result">
-          <span class="k-badge">${heading}</span>
           <div class="k-qc-score-big">${score} / ${questions.length}</div>
           <h2 class="k-card-title">${score === questions.length ? 'Perfect Score!' : 'Quick Check Complete'}</h2>
           <p class="k-card-sub">You answered ${score} out of ${questions.length} questions correctly.</p>
-          <button type="button" class="k-btn k-btn-primary" data-role="retry">↻ Retry Quick Check</button>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center;">
+            <button type="button" class="k-btn" data-role="back-pg">← Back to Playground</button>
+            <button type="button" class="k-btn k-btn-primary" data-role="retry">↻ Retry Quick Check</button>
+          </div>
         </div>
       `;
+      shell.querySelector('[data-role="back-pg"]').addEventListener('click', () => {
+        if (typeof onPrevSection === 'function') onPrevSection();
+      });
       shell.querySelector('[data-role="retry"]').addEventListener('click', () => {
         index = 0;
         score = 0;

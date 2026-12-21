@@ -1,7 +1,8 @@
 /**
  * Koshify UI Controls
- * 1. Permanently locked top-right 15-minute .timer-pill (matches student.html/.css exactly)
- * 2. Video-style player controls bar (Play/Pause, Restart, Scrubber, Time, Voice, Subtitles, Speed, Fullscreen)
+ * 1. Permanently locked top-right 15-minute .timer-pill (matches student.html/.css)
+ * 2. Clean story controls bar (Prev, Play/Pause, Next, Restart, Scrubber, Time, Speed)
+ *    No voiceover, no caption toggle (always on), no fullscreen button.
  */
 (function (global) {
   function formatTime(totalSec) {
@@ -95,12 +96,11 @@
   function createVideoControls({
     sceneCount = 1,
     onTogglePlay,
+    onPrevScene,
+    onNextScene,
     onRestart,
     onSeekScene,
-    onToggleVoice,
-    onToggleSubtitles,
-    onToggleSpeed,
-    onToggleFullscreen
+    onToggleSpeed
   }) {
     const bar = document.createElement('div');
     bar.className = 'k-video-controls';
@@ -113,32 +113,30 @@
       <div class="k-scrubber" data-role="scrubber">${segsHtml}</div>
       <div class="k-vc-row">
         <div class="k-vc-group">
+          <button type="button" class="k-vc-btn" data-role="prev" title="Previous scene">← Prev</button>
           <button type="button" class="k-vc-btn is-active" data-role="play">⏸ Pause</button>
-          <button type="button" class="k-vc-btn" data-role="restart" title="Restart video">↻</button>
-          <span class="k-vc-time" data-role="time">00:00 / 00:00</span>
+          <button type="button" class="k-vc-btn" data-role="next" title="Next scene">Next →</button>
+          <button type="button" class="k-vc-btn" data-role="restart" title="Restart story">↻</button>
         </div>
         <div class="k-vc-group">
-          <button type="button" class="k-vc-btn is-active" data-role="voice" title="Toggle narrator voice">🔊 Voice</button>
-          <button type="button" class="k-vc-btn is-active" data-role="cc" title="Toggle subtitles">CC</button>
+          <span class="k-vc-time" data-role="time">00:00 / 00:00</span>
           <button type="button" class="k-vc-btn" data-role="speed" title="Playback speed">1x</button>
-          <button type="button" class="k-vc-btn" data-role="fullscreen" title="Fullscreen">⛶</button>
         </div>
       </div>
     `;
 
+    const prevBtn = bar.querySelector('[data-role="prev"]');
     const playBtn = bar.querySelector('[data-role="play"]');
+    const nextBtn = bar.querySelector('[data-role="next"]');
     const timeEl = bar.querySelector('[data-role="time"]');
-    const voiceBtn = bar.querySelector('[data-role="voice"]');
-    const ccBtn = bar.querySelector('[data-role="cc"]');
     const speedBtn = bar.querySelector('[data-role="speed"]');
     const segFills = Array.from(bar.querySelectorAll('.k-scrub-seg-fill'));
 
+    prevBtn.addEventListener('click', (e) => { e.stopPropagation(); onPrevScene && onPrevScene(); });
     playBtn.addEventListener('click', (e) => { e.stopPropagation(); onTogglePlay && onTogglePlay(); });
+    nextBtn.addEventListener('click', (e) => { e.stopPropagation(); onNextScene && onNextScene(); });
     bar.querySelector('[data-role="restart"]').addEventListener('click', (e) => { e.stopPropagation(); onRestart && onRestart(); });
-    voiceBtn.addEventListener('click', (e) => { e.stopPropagation(); onToggleVoice && onToggleVoice(); });
-    ccBtn.addEventListener('click', (e) => { e.stopPropagation(); onToggleSubtitles && onToggleSubtitles(); });
     speedBtn.addEventListener('click', (e) => { e.stopPropagation(); onToggleSpeed && onToggleSpeed(); });
-    bar.querySelector('[data-role="fullscreen"]').addEventListener('click', (e) => { e.stopPropagation(); onToggleFullscreen && onToggleFullscreen(); });
 
     bar.querySelectorAll('.k-scrub-seg').forEach((seg) => {
       seg.addEventListener('click', (e) => {
@@ -154,15 +152,13 @@
         playBtn.textContent = playing ? '⏸ Pause' : '▶ Play';
         playBtn.classList.toggle('is-active', playing);
       },
-      setVoice(enabled) {
-        voiceBtn.textContent = enabled ? '🔊 Voice' : '🔇 Muted';
-        voiceBtn.classList.toggle('is-active', enabled);
-      },
-      setSubtitles(enabled) {
-        ccBtn.classList.toggle('is-active', enabled);
-      },
       setSpeed(rate) {
         speedBtn.textContent = `${rate}x`;
+      },
+      setNavState({ isFirst, isLast }) {
+        prevBtn.disabled = Boolean(isFirst);
+        prevBtn.style.opacity = isFirst ? '0.45' : '1';
+        nextBtn.textContent = isLast ? 'Playground →' : 'Next →';
       },
       setProgress({ sceneIndex, sceneProgress, elapsedMs, totalMs }) {
         segFills.forEach((fill, idx) => {
