@@ -181,7 +181,9 @@
         schoolId: claims.schoolId
       };
 
+      sessionProgress = loadLocalSessions();
       document.body.classList.remove('is-verifying');
+      restoreResumeScreen();
       const cur = navItems.find((b) => b.classList.contains('is-active')) || navItems[0];
       if (cur) moveActivePill(cur);
 
@@ -223,6 +225,10 @@
               }
               renderTimerUI();
               renderCurriculum();
+              if (!didRestoreFromServer && !activeSession && prog.lastScreen) {
+                didRestoreFromServer = true;
+                restoreLastScreenFromData(prog.lastScreen);
+              }
               startTimerLoops();
             },
             () => {}
@@ -264,12 +270,68 @@
     });
 
     if (tab === 'curriculum') renderCurriculum();
+    saveLastScreenState(tab, activeSession ? activeSession.id : null, activePhase);
   }
 
   // ================= CURRICULUM & SESSION PLAYER =================
   const SESSION_IDS = [1, 2, 3, 4, 5];
-  const LOCAL_PROGRESS_KEY = 'koshify_c6_progress';
+  const LOCAL_PROGRESS_KEY_BASE = 'koshify_c6_progress';
+  const LOCAL_SCREEN_KEY_BASE = 'koshify_last_screen';
   let sessionProgress = loadLocalSessions();
+  let didRestoreFromServer = false;
+  let midProgressDebounce = null;
+
+  function getStudentScopedKey(base) {
+    const sid = window.CURRENT_AUTH?.studentId;
+    return sid ? `${base}_${sid}` : base;
+  }
+
+  function saveLastScreenState(tab, sessionId = null, phase = 'story') {
+    try {
+      localStorage.setItem(getStudentScopedKey(LOCAL_SCREEN_KEY_BASE), JSON.stringify({
+        tab: tab || 'dashboard',
+        sessionId: sessionId || null,
+        phase: phase || 'story',
+        savedAt: Date.now()
+      }));
+    } catch (_) {}
+  }
+
+  function loadLastScreenState() {
+    try {
+      const raw = localStorage.getItem(getStudentScopedKey(LOCAL_SCREEN_KEY_BASE));
+      return raw ? JSON.parse(raw) : null;
+    } catch (_) {
+      return null;
+    }
+  }
+
+  function getCurrentTab() {
+    const cur = navItems.find((b) => b.classList.contains('is-active'));
+    return cur ? cur.dataset.tab : 'dashboard';
+  }
+
+  function restoreLastScreenFromData(screen) {
+    if (!screen || typeof screen !== 'object') return;
+    if (screen.tab && tabPanels[screen.tab]) {
+      setActiveTab(screen.tab);
+    }
+    if (screen.sessionId && window.KOSHIFY_SESSIONS?.[Number(screen.sessionId)]) {
+      const sid = Number(screen.sessionId);
+      const saved = sessionProgress[String(sid)]?.inProgress;
+      if (!sessionProgress[String(sid)]?.completed || saved) {
+        openSessionPlayer(sid, true);
+      }
+    }
+  }
+
+  function restoreResumeScreen() {
+    const localScreen = loadLastScreenState();
+    if (localScreen) {
+      didRestoreFromServer = true;
+      restoreLastScreenFromData(localScreen);
+    }
+  }
 
   const currRingFill = document.getElementById('curr-ring-fill');
   const currRingPct = document.getElementById('curr-ring-pct');
@@ -296,7 +358,7 @@
 
   function loadLocalSessions() {
     try {
-      const raw = localStorage.getItem(LOCAL_PROGRESS_KEY);
+      const raw = localStorage.getItem(getStudentScopedKey(LOCAL_PROGRESS_KEY_BASE));
       return raw ? JSON.parse(raw) : {};
     } catch (_) {
       return {};
@@ -305,7 +367,7 @@
 
   function saveLocalSessions() {
     try {
-      localStorage.setItem(LOCAL_PROGRESS_KEY, JSON.stringify(sessionProgress));
+      localStorage.setItem(getStudentScopedKey(LOCAL_PROGRESS_KEY_BASE), JSON.stringify(sessionProgress));
     } catch (_) {}
   }
 
@@ -313,14 +375,93 @@
     Object.keys(serverSessions).forEach((id) => {
       const s = serverSessions[id];
       const prev = sessionProgress[id] || {};
-      if (s && s.completed) {
-        sessionProgress[id] = {
-          completed: true,
-          stars: Math.max(Number(prev.stars || 0), Number(s.stars || 0))
-        };
+      if (!s || typeof s !== 'object') return;
+      const merged = {
+        completed: Boolean(prev.completed || s.completed),
+        stars: Math.max(Number(prev.stars || 0), Number(s.stars || 0))
+      };
+      if (!merged.completed) {
+        const localIn = prev.inProgress;
+        const serverIn = s.inProgress;
+        if (localIn && serverIn) {
+          merged.inProgress = (Number(serverIn.savedAt || 0) > Number(localIn.savedAt || 0)) ? serverIn : localIn;
+        } else if (serverIn || localIn) {
+          merged.inProgress = serverIn || localIn;
+        }
       }
+      sessionProgress[id] = merged;
     });
     saveLocalSessions();
+  }
+
+  function saveCurrentMidProgress() {
+    if (!activeSession) return;
+    const sid = String(activeSession.id);
+    const prev = sessionProgress[sid] || {};
+    const inProgData = {
+      phase: activePhase,
+      activityState: JSON.parse(JSON.stringify(activityState || {})),
+      quizAnswers: Object.assign({}, quizAnswers || {}),
+      savedAt: Date.now()
+    };
+
+    sessionProgress[sid] = {
+      completed: Boolean(prev.completed),
+      stars: Number(prev.stars || 0),
+      inProgress: inProgData
+    };
+    saveLocalSessions();
+    saveLastScreenState(getCurrentTab(), activeSession.id, activePhase);
+
+    if (midProgressDebounce) clearTimeout(midProgressDebounce);
+    midProgressDebounce = setTimeout(async () => {
+      const user = window.auth?.currentUser;
+      const studentId = window.CURRENT_AUTH?.studentId;
+      if (!user || !studentId || !activeSession) return;
+      try {
+        const token = await user.getIdToken();
+        await fetch('/api/student-save-progress', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            Authorization: `Bearer ${token}`
+          },
+          body: JSON.stringify({
+            action: 'save-mid-progress',
+            studentId,
+            sessionId: activeSession.id,
+            tab: getCurrentTab(),
+            inProgress: inProgData
+          })
+        });
+      } catch (_) {}
+    }, 400);
+  }
+
+  async function clearMidProgress(sessionId) {
+    const sid = String(sessionId);
+    if (sessionProgress[sid]) {
+      delete sessionProgress[sid].inProgress;
+      saveLocalSessions();
+    }
+    const user = window.auth?.currentUser;
+    const studentId = window.CURRENT_AUTH?.studentId;
+    if (!user || !studentId) return;
+    try {
+      const token = await user.getIdToken();
+      await fetch('/api/student-save-progress', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Authorization: `Bearer ${token}`
+        },
+        body: JSON.stringify({
+          action: 'clear-mid-progress',
+          studentId,
+          sessionId: Number(sessionId)
+        })
+      });
+    } catch (_) {}
   }
 
   async function saveSessionCompletion(sessionId, stars) {
@@ -328,6 +469,7 @@
     const best = Math.max(Number(prev.stars || 0), stars);
     sessionProgress[String(sessionId)] = { completed: true, stars: best };
     saveLocalSessions();
+    clearMidProgress(sessionId);
     renderCurriculum();
 
     const user = window.auth?.currentUser;
@@ -417,7 +559,7 @@
           <div class="sc-foot">
             ${
               isUnlocked
-                ? `<button type="button" class="sc-action-btn" data-open-session="${id}">${isDone ? 'Replay' : 'Start'}</button>`
+                ? `<button type="button" class="sc-action-btn" data-open-session="${id}">${isDone ? 'Replay' : prog.inProgress ? 'Resume' : 'Start'}</button>`
                 : `<span class="sc-lock-hint">Complete S${id - 1}</span>`
             }
           </div>
@@ -442,7 +584,8 @@
         : `Next: Session ${nextId} — ${targetSession.title}`;
     }
     if (currHeroCta) {
-      currHeroCta.textContent = completedCount === SESSION_IDS.length ? 'Replay' : completedCount > 0 ? 'Continue' : 'Start';
+      const nextHasResume = Boolean(sessionProgress[String(nextId)]?.inProgress);
+      currHeroCta.textContent = completedCount === SESSION_IDS.length ? 'Replay' : nextHasResume ? 'Resume' : completedCount > 0 ? 'Continue' : 'Start';
       currHeroCta.dataset.openSession = String(nextId);
     }
 
@@ -482,26 +625,46 @@
   });
 
   // ================= SESSION PLAYER ENGINE =================
-  function openSessionPlayer(sessionId) {
+  function openSessionPlayer(sessionId, resumeSaved = true) {
     const s = window.KOSHIFY_SESSIONS?.[sessionId];
     if (!s || !playerModal) return;
     activeSession = s;
-    activePhase = 'story';
-    quizAnswers = {};
-    activityState = {};
+    const saved = resumeSaved ? sessionProgress[String(sessionId)]?.inProgress : null;
+    if (saved && !sessionProgress[String(sessionId)]?.completed) {
+      activePhase = PHASE_ORDER.includes(saved.phase) ? saved.phase : 'story';
+      activityState = saved.activityState && typeof saved.activityState === 'object'
+        ? JSON.parse(JSON.stringify(saved.activityState))
+        : {};
+      quizAnswers = saved.quizAnswers && typeof saved.quizAnswers === 'object'
+        ? Object.assign({}, saved.quizAnswers)
+        : {};
+    } else {
+      activePhase = 'story';
+      quizAnswers = {};
+      activityState = {};
+    }
     if (playerTitle) playerTitle.textContent = `Session ${s.id}: ${s.title}`;
     playerModal.hidden = false;
+    saveLastScreenState(getCurrentTab(), s.id, activePhase);
     renderPlayerPhase();
   }
 
   function closeSessionPlayer() {
+    if (activeSession && !sessionProgress[String(activeSession.id)]?.completed) {
+      saveCurrentMidProgress();
+    }
     if (playerModal) playerModal.hidden = true;
     activeSession = null;
+    saveLastScreenState(getCurrentTab(), null, 'story');
+    renderCurriculum();
   }
 
   function setPhase(phase) {
     if (!PHASE_ORDER.includes(phase)) return;
     activePhase = phase;
+    if (activeSession && !sessionProgress[String(activeSession.id)]?.completed) {
+      saveCurrentMidProgress();
+    }
     renderPlayerPhase();
   }
 
@@ -670,25 +833,31 @@
       `;
     }
     if (act.type === 'spot-penalty') {
+      const solved = activityState.solvedAccs || {};
+      const allSolved = Object.keys(solved).length >= act.accounts.length;
       return `
         <h3 class="phase-heading">${act.heading}</h3>
         <p class="phase-desc">${act.instruction}</p>
         <div class="penalty-grid">
-          ${act.accounts.map((acc) => `
+          ${act.accounts.map((acc) => {
+            const isSolved = Boolean(solved[acc.id]);
+            return `
             <div class="penalty-card" data-acc-id="${acc.id}">
               <div class="penalty-name">${acc.name}</div>
               <div class="penalty-bal">₹${acc.balance}</div>
               <div class="penalty-opts">
-                ${acc.options.map((opt) => `<button type="button" class="choice-btn" data-penalty-acc="${acc.id}" data-penalty-val="${opt}">₹${opt}</button>`).join('')}
+                ${acc.options.map((opt) => `<button type="button" class="choice-btn ${isSolved && opt === 0 ? 'is-right' : ''}" data-penalty-acc="${acc.id}" data-penalty-val="${opt}">₹${opt}</button>`).join('')}
               </div>
-              <div class="inline-feedback" data-penalty-fb="${acc.id}"></div>
+              <div class="inline-feedback" data-penalty-fb="${acc.id}">${isSolved ? 'Correct! ₹0 fine.' : ''}</div>
             </div>
-          `).join('')}
+          `;
+          }).join('')}
         </div>
-        <div class="story-takeaway" id="penalty-summary" hidden>${act.takeaway}</div>
+        <div class="story-takeaway" id="penalty-summary" ${allSolved ? '' : 'hidden'}>${act.takeaway}</div>
       `;
     }
     if (act.type === 'passbook-detective') {
+      const solved = Boolean(activityState.passbookSolved);
       return `
         <h3 class="phase-heading">${act.heading}</h3>
         <p class="phase-desc">${act.instruction}</p>
@@ -701,15 +870,15 @@
                 <td>${r.details}</td>
                 <td class="num-in">${r.moneyIn ? `+₹${r.moneyIn}` : '—'}</td>
                 <td class="num-out">${r.moneyOut ? `−₹${r.moneyOut}` : '—'}</td>
-                <td class="num-bal" id="${r.balance === null ? 'missing-bal-cell' : ''}">${r.balance === null ? '₹ ?' : `₹${r.balance}`}</td>
+                <td class="num-bal" id="${r.balance === null ? 'missing-bal-cell' : ''}">${r.balance === null ? (solved ? `₹${act.correctBalance}` : '₹ ?') : `₹${r.balance}`}</td>
               </tr>
             `).join('')}
           </tbody>
         </table>
         <div class="poll-actions" style="margin-top:16px;flex-wrap:wrap;">
-          ${act.options.map((opt) => `<button type="button" class="choice-btn" data-bal-opt="${opt}">₹${opt}</button>`).join('')}
+          ${act.options.map((opt) => `<button type="button" class="choice-btn ${solved && opt === act.correctBalance ? 'is-right' : ''}" data-bal-opt="${opt}">₹${opt}</button>`).join('')}
         </div>
-        <div class="inline-feedback" id="act-feedback" style="text-align:center;"></div>
+        <div class="inline-feedback" id="act-feedback" style="text-align:center;">${solved ? 'Solved! ₹450 − ₹50 = ₹400.' : ''}</div>
       `;
     }
     if (act.type === 'payment-picker') {
@@ -773,6 +942,7 @@
           }
           setTimeout(() => {
             activityState.pollIdx = idx + 1;
+            saveCurrentMidProgress();
             renderPlayerPhase();
           }, 950);
         });
@@ -794,6 +964,7 @@
           if (ok) {
             solved[accId] = true;
             activityState.solvedAccs = solved;
+            saveCurrentMidProgress();
             if (Object.keys(solved).length >= act.accounts.length) {
               const sum = document.getElementById('penalty-summary');
               if (sum) sum.hidden = false;
@@ -810,7 +981,11 @@
           btn.classList.add(ok ? 'is-right' : 'is-wrong');
           const fb = document.getElementById('act-feedback');
           const cell = document.getElementById('missing-bal-cell');
-          if (ok && cell) cell.textContent = `₹${act.correctBalance}`;
+          if (ok && cell) {
+            cell.textContent = `₹${act.correctBalance}`;
+            activityState.passbookSolved = true;
+            saveCurrentMidProgress();
+          }
           if (fb) {
             fb.textContent = ok ? 'Solved! ₹450 − ₹50 = ₹400.' : 'Check the row above: ₹450 − ₹50 = ?';
             fb.classList.toggle('is-error', !ok);
@@ -833,6 +1008,7 @@
           }
           setTimeout(() => {
             activityState.payIdx = idx + 1;
+            saveCurrentMidProgress();
             renderPlayerPhase();
           }, 1100);
         });
@@ -849,6 +1025,7 @@
           if (id === nextExpected) {
             picked.push(id);
             activityState.drillPicked = picked;
+            saveCurrentMidProgress();
             renderPlayerPhase();
             if (picked.length === act.correctOrder.length) {
               const fb2 = document.getElementById('act-feedback');
@@ -918,6 +1095,8 @@
             if (quizAnswers[idx] === q.correct) score += 1;
           });
           saveSessionCompletion(s.id, Math.max(1, score));
+        } else {
+          saveCurrentMidProgress();
         }
         renderPlayerPhase();
       });

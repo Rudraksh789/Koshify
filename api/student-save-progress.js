@@ -71,6 +71,43 @@ module.exports = async (req, res) => {
       });
     }
 
+    if (body.action === "save-mid-progress") {
+      const sessionId = Number(body.sessionId);
+      const inProg = body.inProgress;
+      if (!Number.isInteger(sessionId) || sessionId < 1 || sessionId > 100 || !inProg || typeof inProg !== "object") {
+        return res.status(400).json({ error: "Invalid mid-session progress payload." });
+      }
+      await studentRef.update({
+        [`progress.sessions.${sessionId}.inProgress`]: {
+          phase: String(inProg.phase || "story"),
+          activityState: inProg.activityState && typeof inProg.activityState === "object" ? inProg.activityState : {},
+          quizAnswers: inProg.quizAnswers && typeof inProg.quizAnswers === "object" ? inProg.quizAnswers : {},
+          savedAt: Date.now()
+        },
+        "progress.lastScreen": {
+          tab: String(body.tab || "curriculum"),
+          sessionId,
+          phase: String(inProg.phase || "story"),
+          savedAt: Date.now()
+        },
+        updatedAt: new Date().toISOString()
+      });
+      return res.status(200).json({ success: true, sessionId });
+    }
+
+    if (body.action === "clear-mid-progress") {
+      const sessionId = Number(body.sessionId);
+      if (!Number.isInteger(sessionId) || sessionId < 1 || sessionId > 100) {
+        return res.status(400).json({ error: "Invalid sessionId." });
+      }
+      const { FieldValue } = require("firebase-admin").firestore;
+      await studentRef.update({
+        [`progress.sessions.${sessionId}.inProgress`]: FieldValue.delete(),
+        updatedAt: new Date().toISOString()
+      });
+      return res.status(200).json({ success: true, sessionId });
+    }
+
     if (body.action === "complete_session") {
       const sessionId = Number(body.sessionId);
       const stars = Math.min(3, Math.max(1, Number(body.stars || 1)));
