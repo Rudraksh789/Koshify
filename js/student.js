@@ -344,13 +344,29 @@
   }
 
   const DAILY_NEW_SESSION_LIMIT = 1;
+  let lastCheckedISTDay = getTodayDateKeyIST();
   function getNewSessionsCompletedToday() {
     const today = getTodayDateKeyIST();
-    return SESSION_IDS.filter((id) => {
+    const count = SESSION_IDS.filter((id) => {
       const p = sessionProgress[String(id)];
       return Boolean(p?.completed) && toISTDateKey(p?.completedAt) === today;
     }).length;
+    return Math.min(DAILY_NEW_SESSION_LIMIT, count);
   }
+
+  // Automatically reset both the 15-min timer and daily session limit at 12:00 AM IST
+  setInterval(() => {
+    const nowDay = getTodayDateKeyIST();
+    if (nowDay !== lastCheckedISTDay) {
+      lastCheckedISTDay = nowDay;
+      secondsUsedToday = 0;
+      baseSecondsAtAnchor = 0;
+      anchorWallMs = Date.now();
+      isLockedOut = false;
+      if (typeof renderTimerUI === 'function') renderTimerUI();
+      if (typeof renderCurriculum === 'function') renderCurriculum();
+    }
+  }, 30000);
 
   const dailyLimitModal = document.getElementById('daily-session-limit-modal');
   const dailyLimitOkBtn = document.getElementById('daily-limit-ok-btn');
@@ -843,8 +859,8 @@
       const doneToday = getNewSessionsCompletedToday();
       const reached = doneToday >= DAILY_NEW_SESSION_LIMIT;
       currDailyLimitEl.textContent = reached
-        ? `Daily limit reached (${doneToday} / ${DAILY_NEW_SESSION_LIMIT} today) · Replays open`
-        : `Daily limit: ${doneToday} / ${DAILY_NEW_SESSION_LIMIT} new session today`;
+        ? 'Daily limit reached'
+        : `Daily limit: ${doneToday} / ${DAILY_NEW_SESSION_LIMIT}`;
       currDailyLimitEl.classList.toggle('is-reached', reached);
     }
     if (currStarsCount) currStarsCount.textContent = `${totalStars} / ${SESSION_IDS.length * 3}`;
