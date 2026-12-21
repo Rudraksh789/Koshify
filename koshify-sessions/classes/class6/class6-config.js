@@ -17,6 +17,11 @@ window.KOSHIFY_CLASS6_CONFIG = {
     { sessionId: 7, slug: 'session-07', unit: 1, title: 'Introductory Savings Interest', subtitle: 'The Bonus Seed', duration: '15 min', thumbnail: 'rupee.svg', path: './sessions/session-07/index.html', unlockOrder: 7 },
     { sessionId: 8, slug: 'session-08', unit: 1, title: 'Checking Your Balance With a Parent', subtitle: 'Mini-Audit', duration: '15 min', thumbnail: 'scam-alert.svg', path: './sessions/session-08/index.html', unlockOrder: 8 },
     { sessionId: 9, slug: 'session-09', unit: 1, title: 'Unit 1 Rapid Recap: Banking Basics', subtitle: '5 Smart Skills Unlocked', duration: '15 min', thumbnail: 'upi.svg', path: './sessions/session-09/index.html', unlockOrder: 9 },
-    { sessionId: 10, slug: 'session-10', unit: 1, title: 'Junior Banking Explorer', subtitle: 'Unit 1 Check-In', duration: '15 min', thumbnail: 'bank-vault.svg', path: './sessions/session-10/index.html', unlockOrder: 10 }
+    { sessionId: 10, slug: 'session-10', unit: 1, title: 'Junior Banking Explorer', subtitle: 'Unit 1 Check-In', duration: '15 min', thumbnail: 'bank-vault.svg', path: './sessions/session-10/index.html', unlockOrder: 10 },
+    { sessionId: 11, slug: 'session-11', unit: 2, title: 'Before Money Existed: The Barter System', subtitle: 'Direct Swaps & Deadlocks', duration: '15 min', thumbnail: 'rupee-transfer.svg', path: './sessions/session-11/index.html', unlockOrder: 11 },
+    { sessionId: 12, slug: 'session-12', unit: 2, title: 'Early Commodity Money & Metal Coins', subtitle: 'From Shells to Stamped Metal', duration: '15 min', thumbnail: 'rupee.svg', path: './sessions/session-12/index.html', unlockOrder: 12 },
+    { sessionId: 13, slug: 'session-13', unit: 2, title: 'The Birth of Paper Banknotes & Central Banks', subtitle: 'Light Notes, Legal Tender', duration: '15 min', thumbnail: 'passbook.svg', path: './sessions/session-13/index.html', unlockOrder: 13 },
+    { sessionId: 14, slug: 'session-14', unit: 2, title: 'Security Features on Currency Notes', subtitle: 'Spotting Real vs. Fake', duration: '15 min', thumbnail: 'scam-alert.svg', path: './sessions/session-14/index.html', unlockOrder: 14 },
+    { sessionId: 15, slug: 'session-15', unit: 2, title: 'The Currency & Trade Museum Lab', subtitle: 'Mid-Unit Consolidation', duration: '15 min', thumbnail: 'bank-vault.svg', path: './sessions/session-15/index.html', unlockOrder: 15 }
   ]
 };

@@ -1,0 +1,55 @@
+{
+  "heading": "Quick Check · Commodity Money & Coins",
+  "questions": [
+    {
+      "q": "Which items were used as early commodity money in ancient times?",
+      "options": [
+        "Cowrie shells, salt, and grain",
+        "Plastic cards and QR stickers",
+        "Paper receipts and digital apps"
+      ],
+      "correct": "A",
+      "explain": "Shells, salt, and grain were widely used before metal coins."
+    },
+    {
+      "q": "Why did metal coins replace fragile items like shells or grain?",
+      "options": [
+        "Metal lasts longer and carries easily",
+        "Metal grows naturally on farm trees",
+        "Metal disappears after one week"
+      ],
+      "correct": "A",
+      "explain": "Metal coins are durable, compact, and do not spoil."
+    },
+    {
+      "q": "Why did ancient kings stamp their seal onto metal coins?",
+      "options": [
+        "To guarantee exact weight and purity",
+        "To make the coins melt faster",
+        "To hide the coin inside pockets"
+      ],
+      "correct": "A",
+      "explain": "Official seals built trust in each coin's weight and purity."
+    },
+    {
+      "q": "Which quality makes a material good for use as money?",
+      "options": [
+        "Durable, portable, and divisible",
+        "Heavy, fragile, and quick to rot",
+        "Free to copy at any home desk"
+      ],
+      "correct": "A",
+      "explain": "Good money lasts long, moves easily, and divides cleanly."
+    },
+    {
+      "q": "What are modern coins in our pockets made of today?",
+      "options": [
+        "Durable metal alloys from the state",
+        "Soft clay baked in the sunlight",
+        "Pressed paper sheets from shops"
+      ],
+      "correct": "A",
+      "explain": "Governments mint modern coins using strong metal alloys."
+    }
+  ]
+}

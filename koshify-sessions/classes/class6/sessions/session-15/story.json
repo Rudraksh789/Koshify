@@ -1,0 +1,100 @@
+{
+  "sessionId": 15,
+  "classLevel": 6,
+  "unit": 2,
+  "title": "The Currency & Trade Museum Lab",
+  "subtitle": "Mid-Unit Consolidation",
+  "durationMinutes": 15,
+  "scenes": [
+    {
+      "sceneId": 1,
+      "title": "3,000 Years in Four Stops",
+      "background": "classroom",
+      "cameraPreset": "kenBurnsSlow",
+      "characters": [
+        { "id": "aarav", "position": "left", "emotion": "happy" },
+        { "id": "diya", "position": "right", "emotion": "happy" }
+      ],
+      "speaker": "Caption",
+      "visualProps": [
+        { "id": "rupee-transfer", "label": "Barter", "animation": "cardFlipIn", "variant": "warn" },
+        { "id": "rupee", "label": "Coins", "animation": "cardFlipIn", "variant": "safe" },
+        { "id": "passbook", "label": "Banknotes", "animation": "cardFlipIn", "variant": "safe" },
+        { "id": "upi", "label": "Digital", "animation": "cardFlipIn", "variant": "safe" }
+      ],
+      "caption": "Welcome to the Currency Museum Lab—tracing 3,000 years of money in four stops!"
+    },
+    {
+      "sceneId": 2,
+      "title": "Accessible Currency Design",
+      "background": "classroom",
+      "cameraPreset": "kenBurnsSlow",
+      "characters": [
+        { "id": "diya", "position": "left", "emotion": "explaining" }
+      ],
+      "speaker": "Diya",
+      "visualProps": [
+        { "id": "shield", "label": "Tactile Markings", "sub": "Plus varying note sizes", "animation": "popBubble", "variant": "safe" }
+      ],
+      "caption": "Raised tactile markings and different note sizes even help visually impaired users identify notes by touch."
+    },
+    {
+      "sceneId": 3,
+      "title": "Built to Defeat Fakes",
+      "background": "classroom",
+      "cameraPreset": "kenBurnsSlow",
+      "characters": [
+        { "id": "aarav", "position": "right", "emotion": "confident" }
+      ],
+      "speaker": "Aarav",
+      "visualProps": [
+        { "id": "bank-vault", "label": "Cotton-Rag Paper", "sub": "Watermark • Thread • Law", "animation": "shieldLockIn", "variant": "safe" }
+      ],
+      "caption": "Official currency uses cotton-rag paper, watermarks, security threads, and legal backing—not regular ink!"
+    },
+    {
+      "sceneId": 4,
+      "title": "Why Money Beats Barter",
+      "background": "classroom",
+      "cameraPreset": "irisZoomOut",
+      "fxPreset": ["sparkleBurst"],
+      "characters": [
+        { "id": "aarav", "position": "left", "emotion": "happy" },
+        { "id": "diya", "position": "right", "emotion": "happy" }
+      ],
+      "speaker": "Caption",
+      "visualProps": [
+        { "id": "rupee", "label": "Medium of Exchange", "sub": "& Store of Value", "animation": "shieldLockIn", "variant": "safe" }
+      ],
+      "caption": "Money beats barter by acting as a universal medium of exchange and a lasting store of value."
+    }
+  ],
+  "playground": {
+    "mode": "threat-test",
+    "heading": "Museum Puzzle Gauntlet",
+    "instruction": "Clear all 3 museum station checks.",
+    "items": [
+      {
+        "prompt": "Order from oldest to newest:",
+        "options": ["Barter → Coins → Notes → Digital", "Digital → Coins → Barter → Notes", "Coins → Digital → Notes → Barter"],
+        "correctIndex": 0,
+        "explain": "Money evolved from Barter to Coins, then Banknotes, then Digital.",
+        "wrongHint": "Remember: people started by swapping goods directly before coins existed."
+      },
+      {
+        "prompt": "Helps visually impaired people identify notes:",
+        "options": ["Raised tactile markings", "Different note scents", "Glossy plastic wraps"],
+        "correctIndex": 0,
+        "explain": "Raised tactile marks and varying sizes help identify notes by touch.",
+        "wrongHint": "Which feature can you feel with your fingertips?"
+      },
+      {
+        "prompt": "Biggest advantage of money over barter:",
+        "options": ["Universal exchange medium", "Heavier pocket weight", "Faster food spoilage"],
+        "correctIndex": 0,
+        "explain": "Everyone accepts money as a universal medium of exchange and store of value.",
+        "wrongHint": "Think about what makes buying and selling effortless for everyone."
+      }
+    ]
+  }
+}

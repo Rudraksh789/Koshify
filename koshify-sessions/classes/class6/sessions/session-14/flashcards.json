@@ -1,0 +1,55 @@
+{
+  "heading": "Quick Check · Banknote Security Features",
+  "questions": [
+    {
+      "q": "What appears when you hold a genuine banknote up to a light?",
+      "options": [
+        "Watermark and security thread",
+        "A dark solid black rectangle",
+        "A secret cartoon video clip"
+      ],
+      "correct": "A",
+      "explain": "Genuine notes reveal a hidden watermark and embedded security thread."
+    },
+    {
+      "q": "What is raised printing (intaglio) on a genuine banknote?",
+      "options": [
+        "Textured ink felt by fingertips",
+        "Paper stickers glued on corners",
+        "Wet ink smeared across edges"
+      ],
+      "correct": "A",
+      "explain": "Raised intaglio ink feels slightly textured when touched."
+    },
+    {
+      "q": "Why do central banks add color-shifting ink and micro-lettering?",
+      "options": [
+        "To stop fake note printing",
+        "To make notes weigh more",
+        "To turn notes into stickers"
+      ],
+      "correct": "A",
+      "explain": "Layered security features make counterfeiting extremely difficult."
+    },
+    {
+      "q": "What should you do if you receive a suspected counterfeit note?",
+      "options": [
+        "Show a parent or bank branch",
+        "Spend it fast at a small shop",
+        "Copy it on a home printer"
+      ],
+      "correct": "A",
+      "explain": "Never spend a suspected fake note—alert a parent or bank."
+    },
+    {
+      "q": "Why is learning banknote security features useful for students?",
+      "options": [
+        "To recognize genuine currency",
+        "To design personal gift notes",
+        "To avoid using bank accounts"
+      ],
+      "correct": "A",
+      "explain": "Checking clues helps you tell real money apart from fakes."
+    }
+  ]
+}

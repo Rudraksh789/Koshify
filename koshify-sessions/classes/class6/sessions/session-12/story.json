@@ -1,0 +1,109 @@
+{
+  "sessionId": 12,
+  "classLevel": 6,
+  "unit": 2,
+  "title": "Early Commodity Money & Metal Coins",
+  "subtitle": "From Shells to Stamped Metal",
+  "durationMinutes": 15,
+  "scenes": [
+    {
+      "sceneId": 1,
+      "title": "Early Commodity Money",
+      "background": "market",
+      "cameraPreset": "kenBurnsSlow",
+      "characters": [
+        { "id": "diya", "position": "left", "emotion": "explaining" },
+        { "id": "aarav", "position": "right", "emotion": "curious" }
+      ],
+      "speaker": "Diya",
+      "visualProps": [
+        { "id": "rupee", "label": "Cowrie Shells", "animation": "popBubble", "variant": "warn" },
+        { "id": "rupee", "label": "Salt", "animation": "popBubble", "variant": "warn" },
+        { "id": "rupee", "label": "Grain", "animation": "popBubble", "variant": "warn" }
+      ],
+      "caption": "Long before metal coins, people used cowrie shells, salt, and grain as early commodity money."
+    },
+    {
+      "sceneId": 2,
+      "title": "4 Qualities of Good Money",
+      "background": "classroom",
+      "cameraPreset": "kenBurnsSlow",
+      "characters": [
+        { "id": "aarav", "position": "right", "emotion": "thinking" }
+      ],
+      "speaker": "Aarav",
+      "visualProps": [
+        { "id": "shield", "label": "DURABLE", "animation": "cardFlipIn", "variant": "safe" },
+        { "id": "rupee-transfer", "label": "PORTABLE", "animation": "cardFlipIn", "variant": "safe" },
+        { "id": "passbook", "label": "DIVISIBLE", "animation": "cardFlipIn", "variant": "safe" },
+        { "id": "bank-vault", "label": "SCARCE", "animation": "cardFlipIn", "variant": "warn" }
+      ],
+      "caption": "Shells break and grain spoils—so good money needs to be durable, portable, divisible, and scarce."
+    },
+    {
+      "sceneId": 3,
+      "title": "Stamped Metal Coins",
+      "background": "classroom",
+      "cameraPreset": "kenBurnsSlow",
+      "characters": [
+        { "id": "diya", "position": "left", "emotion": "happy" },
+        { "id": "aarav", "position": "right", "emotion": "happy" }
+      ],
+      "speaker": "Diya",
+      "visualProps": [
+        { "id": "rupee", "label": "Stamped Seal", "sub": "Weight & Purity Guaranteed", "animation": "coinDrop", "variant": "safe" }
+      ],
+      "caption": "Ancient rulers stamped their seal onto gold, silver, and copper coins so everyone trusted their value."
+    },
+    {
+      "sceneId": 4,
+      "title": "Modern Alloy Coins",
+      "background": "home",
+      "cameraPreset": "irisZoomOut",
+      "fxPreset": ["sparkleBurst"],
+      "characters": [
+        { "id": "aarav", "position": "left", "emotion": "happy" }
+      ],
+      "speaker": "Caption",
+      "visualProps": [
+        { "id": "shield", "label": "Modern Coins", "sub": "Durable Metal Alloys", "animation": "shieldLockIn", "variant": "safe" }
+      ],
+      "caption": "Today, our pocket coins are still made of durable metal alloys issued by the government."
+    }
+  ],
+  "playground": {
+    "mode": "card-builder",
+    "heading": "Qualities of Good Money Sorter",
+    "instruction": "Sort each item into Good Money Material or Poor Money Material.",
+    "items": [
+      {
+        "prompt": "Stamped metal coin:",
+        "options": ["Good Money Material", "Poor Money Material"],
+        "correctIndex": 0,
+        "explain": "Stamped metal coins are durable, portable, and trusted.",
+        "wrongHint": "Think about whether metal lasts a long time and carries easily."
+      },
+      {
+        "prompt": "Fresh ripe banana:",
+        "options": ["Good Money Material", "Poor Money Material"],
+        "correctIndex": 1,
+        "explain": "Fresh fruit spoils quickly, making it poor money.",
+        "wrongHint": "Bananas rot within days!"
+      },
+      {
+        "prompt": "Ice cube in summer:",
+        "options": ["Good Money Material", "Poor Money Material"],
+        "correctIndex": 1,
+        "explain": "Ice melts away and cannot store value.",
+        "wrongHint": "Would an ice cube survive in your pocket?"
+      },
+      {
+        "prompt": "Durable alloy rupee coin:",
+        "options": ["Good Money Material", "Poor Money Material"],
+        "correctIndex": 0,
+        "explain": "Modern alloy coins last decades and have standard value.",
+        "wrongHint": "Alloy coins are specifically built to be durable money!"
+      }
+    ]
+  }
+}

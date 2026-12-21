@@ -1,0 +1,101 @@
+{
+  "sessionId": 11,
+  "classLevel": 6,
+  "unit": 2,
+  "title": "Before Money Existed: The Barter System",
+  "subtitle": "Direct Swaps & Deadlocks",
+  "durationMinutes": 15,
+  "scenes": [
+    {
+      "sceneId": 1,
+      "title": "How Did Old Markets Trade?",
+      "background": "market",
+      "cameraPreset": "kenBurnsSlow",
+      "characters": [
+        { "id": "aarav", "position": "left", "emotion": "confused" },
+        { "id": "diya", "position": "right", "emotion": "calm" }
+      ],
+      "speaker": "Aarav",
+      "visualProps": [
+        { "id": "rupee-transfer", "label": "Sack of Rice ⇄ Shoes", "sub": "No coins or notes?", "animation": "popBubble", "variant": "warn" }
+      ],
+      "caption": "Before coins or notes existed, how did people buy shoes or rice at a market?"
+    },
+    {
+      "sceneId": 2,
+      "title": "Double Coincidence of Wants",
+      "background": "market",
+      "cameraPreset": "kenBurnsSlow",
+      "characters": [
+        { "id": "aarav", "position": "left", "emotion": "thinking" },
+        { "id": "diya", "position": "right", "emotion": "explaining" }
+      ],
+      "speaker": "Diya",
+      "visualProps": [
+        { "id": "passbook", "label": "BARTER SYSTEM", "sub": "Direct Swap • No Money", "animation": "cardFlipIn", "variant": "safe" }
+      ],
+      "caption": "Through barter! Both traders had to want the exact item the other person was offering."
+    },
+    {
+      "sceneId": 3,
+      "title": "Why Barter Breaks Down",
+      "background": "market",
+      "cameraPreset": "kenBurnsSlow",
+      "characters": [
+        { "id": "aarav", "position": "left", "emotion": "shocked" },
+        { "id": "diya", "position": "right", "emotion": "explaining" }
+      ],
+      "speaker": "Aarav",
+      "overlay": {
+        "type": "split-screen",
+        "left": { "title": "Live Goat ≠ 3 Loaves", "subtitle": "Hard to divide equally" },
+        "right": { "title": "Fresh Fruit", "subtitle": "Spoils before a trade" }
+      },
+      "caption": "Try splitting a live goat for three loaves of bread—or trading fruit before it spoils!"
+    },
+    {
+      "sceneId": 4,
+      "title": "Why Money Was Invented",
+      "background": "classroom",
+      "cameraPreset": "irisZoomOut",
+      "fxPreset": ["sparkleBurst"],
+      "characters": [
+        { "id": "aarav", "position": "left", "emotion": "happy" },
+        { "id": "diya", "position": "right", "emotion": "happy" }
+      ],
+      "speaker": "Diya",
+      "visualProps": [
+        { "id": "rupee", "label": "MONEY", "sub": "Easy • Fair • Measurable Trade", "animation": "shieldLockIn", "variant": "safe" }
+      ],
+      "caption": "That is why societies invented money—to make buying, selling, and measuring value fair for everyone."
+    }
+  ],
+  "playground": {
+    "mode": "threat-test",
+    "heading": "Barter Village Deadlock",
+    "instruction": "Solve all 3 barter market puzzles.",
+    "items": [
+      {
+        "prompt": "Maya has rice and wants shoes. Leo has shoes and wants firewood. Why can't they swap?",
+        "options": ["No double coincidence", "Too many coins", "Shoes are expired"],
+        "correctIndex": 0,
+        "explain": "Barter requires both traders to want each other's exact item.",
+        "wrongHint": "Look at what each trader wants — do their needs match?"
+      },
+      {
+        "prompt": "Trading 1 live cow for 2 apples fails because:",
+        "options": ["Cannot divide equally", "Apples cost ₹500", "Cows live online"],
+        "correctIndex": 0,
+        "explain": "Big items like livestock cannot be split fairly for tiny trades.",
+        "wrongHint": "You can't slice a live cow to match 2 apples!"
+      },
+      {
+        "prompt": "What solves every barter deadlock instantly?",
+        "options": ["Using shared money", "Trading faster", "Hiding the fruit"],
+        "correctIndex": 0,
+        "explain": "Shared money lets anyone sell for value and buy what they need later.",
+        "wrongHint": "What universal tool removes the need to match exact items?"
+      }
+    ]
+  }
+}

@@ -1,0 +1,55 @@
+{
+  "heading": "Quick Check · Currency & Trade Museum Lab",
+  "questions": [
+    {
+      "q": "Which order lists money from oldest to newest?",
+      "options": [
+        "Barter → Coins → Notes → Digital",
+        "Digital → Notes → Coins → Barter",
+        "Notes → Barter → Digital → Coins"
+      ],
+      "correct": "A",
+      "explain": "Trade evolved from barter to coins, paper notes, and digital transfers."
+    },
+    {
+      "q": "Maya has rice and wants shoes; Leo has shoes and wants firewood. Why can't they swap directly?",
+      "options": [
+        "No double coincidence of wants",
+        "Neither trader knows the price",
+        "Shoes expire after two days"
+      ],
+      "correct": "A",
+      "explain": "Barter fails when both traders don't want each other's item."
+    },
+    {
+      "q": "Which feature helps visually impaired users identify banknote values by touch?",
+      "options": [
+        "Raised marks and varying sizes",
+        "Different printed note scents",
+        "Glowing neon paper borders"
+      ],
+      "correct": "A",
+      "explain": "Tactile raised markings and distinct sizes make notes easy to feel."
+    },
+    {
+      "q": "Why can't a regular home color printer make real banknotes?",
+      "options": [
+        "Special paper, marks, and law",
+        "Home printers run out of blue",
+        "Printers reject rupee symbols"
+      ],
+      "correct": "A",
+      "explain": "Real banknotes require special cotton-rag paper, security features, and legal backing."
+    },
+    {
+      "q": "What is money's biggest advantage over the barter system?",
+      "options": [
+        "Universal exchange and value store",
+        "Making bags heavier to carry",
+        "Limiting trade to one village"
+      ],
+      "correct": "A",
+      "explain": "Money works everywhere as both a medium of exchange and a store of value."
+    }
+  ]
+}

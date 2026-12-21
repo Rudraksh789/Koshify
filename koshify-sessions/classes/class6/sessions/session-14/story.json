@@ -1,0 +1,100 @@
+{
+  "sessionId": 14,
+  "classLevel": 6,
+  "unit": 2,
+  "title": "Security Features on Currency Notes",
+  "subtitle": "Spotting Real vs. Fake",
+  "durationMinutes": 15,
+  "scenes": [
+    {
+      "sceneId": 1,
+      "title": "Why Can't Anyone Print Money?",
+      "background": "home",
+      "cameraPreset": "kenBurnsSlow",
+      "characters": [
+        { "id": "aarav", "position": "left", "emotion": "curious" },
+        { "id": "diya", "position": "right", "emotion": "calm" }
+      ],
+      "speaker": "Aarav",
+      "visualProps": [
+        { "id": "rupee", "label": "Official Banknote", "sub": "Packed with hidden security", "animation": "popBubble", "variant": "safe" }
+      ],
+      "caption": "Why can't someone just print real money on a regular home color printer?"
+    },
+    {
+      "sceneId": 2,
+      "title": "Hold Up to the Light",
+      "background": "home",
+      "cameraPreset": "kenBurnsSlow",
+      "characters": [
+        { "id": "diya", "position": "right", "emotion": "explaining" }
+      ],
+      "speaker": "Diya",
+      "visualProps": [
+        { "id": "shield", "label": "Watermark", "sub": "Visible in light", "animation": "cardFlipIn", "variant": "safe" },
+        { "id": "shield", "label": "Security Thread", "sub": "Runs across the note", "animation": "cardFlipIn", "variant": "safe" }
+      ],
+      "caption": "Hold a genuine note to the light—you'll see a hidden watermark and a continuous security thread!"
+    },
+    {
+      "sceneId": 3,
+      "title": "Touch, Tilt & Micro-Text",
+      "background": "classroom",
+      "cameraPreset": "kenBurnsSlow",
+      "characters": [
+        { "id": "diya", "position": "left", "emotion": "explaining" },
+        { "id": "aarav", "position": "right", "emotion": "thinking" }
+      ],
+      "speaker": "Diya",
+      "visualProps": [
+        { "id": "passbook", "label": "Raised Ink", "sub": "Feel with fingertips", "animation": "popBubble", "variant": "safe" },
+        { "id": "upi", "label": "Color-Shifting Ink", "sub": "Changes when tilted", "animation": "popBubble", "variant": "warn" },
+        { "id": "qr-code", "label": "Micro-Lettering", "sub": "Tiny sharp text", "animation": "popBubble", "variant": "safe" }
+      ],
+      "caption": "Real notes also use raised intaglio ink you can feel, color-shifting ink, and tiny micro-lettering."
+    },
+    {
+      "sceneId": 4,
+      "title": "Suspected Fake Note?",
+      "background": "home",
+      "cameraPreset": "irisZoomOut",
+      "characters": [
+        { "id": "aarav", "position": "left", "emotion": "calm" },
+        { "id": "diya", "position": "right", "emotion": "warning" }
+      ],
+      "speaker": "Diya",
+      "visualProps": [
+        { "id": "scam-alert", "label": "Suspected Fake Note", "sub": "Show Parent or Bank", "animation": "shieldLockIn", "variant": "danger" }
+      ],
+      "caption": "If you ever suspect a fake note, show a parent or bank branch—never pass it to someone else."
+    }
+  ],
+  "playground": {
+    "mode": "threat-test",
+    "heading": "Banknote Detective Lab",
+    "instruction": "Inspect each security clue and choose the right answer.",
+    "items": [
+      {
+        "prompt": "Hold the note up toward a bright light. What should appear?",
+        "options": ["Watermark & security thread", "A blank white box", "A glowing phone app"],
+        "correctIndex": 0,
+        "explain": "Genuine notes reveal a hidden watermark and security thread against light.",
+        "wrongHint": "Look for built-in light-reveal security features."
+      },
+      {
+        "prompt": "Run your fingertips across the portrait and value number. What do you feel?",
+        "options": ["Raised intaglio ink", "A smooth paper sticker", "Wet paint marks"],
+        "correctIndex": 0,
+        "explain": "Intaglio printing leaves textured ink you can gently feel.",
+        "wrongHint": "Real notes have raised printing you can touch."
+      },
+      {
+        "prompt": "What should you do with a suspected counterfeit note?",
+        "options": ["Tell a parent or bank", "Spend it very quickly", "Trade it at school"],
+        "correctIndex": 0,
+        "explain": "Never pass a suspected fake note to others—report it to a parent or bank.",
+        "wrongHint": "Always alert a trusted adult or bank branch."
+      }
+    ]
+  }
+}

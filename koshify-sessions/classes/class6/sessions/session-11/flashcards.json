@@ -1,0 +1,55 @@
+{
+  "heading": "Quick Check · The Barter System",
+  "questions": [
+    {
+      "q": "What is the Barter System?",
+      "options": [
+        "Direct trade of goods for goods",
+        "Paying with a plastic debit card",
+        "Saving cash inside a bank vault"
+      ],
+      "correct": "A",
+      "explain": "Barter swaps goods or services directly without using money."
+    },
+    {
+      "q": "What does 'double coincidence of wants' mean?",
+      "options": [
+        "Finding two old silver coins together",
+        "Both traders want each other's item",
+        "Paying double for the same product"
+      ],
+      "correct": "B",
+      "explain": "Both people must want the exact item the other person is offering."
+    },
+    {
+      "q": "Why is trading a live goat for three loaves of bread difficult?",
+      "options": [
+        "A goat cannot be divided equally",
+        "Bread was banned in old markets",
+        "Goats lose all value in daylight"
+      ],
+      "correct": "A",
+      "explain": "Some items cannot be split cleanly to match smaller values."
+    },
+    {
+      "q": "What problem happens when trading perishable foods like milk or fruit?",
+      "options": [
+        "They can spoil before a trade",
+        "They turn into heavy metal coins",
+        "They double in weight each hour"
+      ],
+      "correct": "A",
+      "explain": "Perishable items lose value quickly if you cannot find a buyer in time."
+    },
+    {
+      "q": "Why was money originally invented by societies?",
+      "options": [
+        "To make trade easy and fair",
+        "To stop people from trading",
+        "To replace all food crops"
+      ],
+      "correct": "A",
+      "explain": "Money solves barter deadlocks by acting as a fair, shared measure of value."
+    }
+  ]
+}

@@ -1,0 +1,83 @@
+{
+  "sessionId": 13,
+  "classLevel": 6,
+  "unit": 2,
+  "title": "The Birth of Paper Banknotes & Central Banks",
+  "subtitle": "Light Notes, Legal Tender",
+  "durationMinutes": 15,
+  "scenes": [
+    {
+      "sceneId": 1,
+      "title": "Heavy Coin Chests",
+      "background": "market",
+      "cameraPreset": "kenBurnsSlow",
+      "characters": [
+        { "id": "aarav", "position": "left", "emotion": "confused" },
+        { "id": "diya", "position": "right", "emotion": "calm" }
+      ],
+      "speaker": "Aarav",
+      "overlay": {
+        "type": "split-screen",
+        "left": { "title": "Bag of Coins", "subtitle": "Heavy for long journeys" },
+        "right": { "title": "Paper Banknotes", "subtitle": "Light & easy to carry" }
+      },
+      "caption": "Carrying heavy chests of coins on long trips must have been exhausting!"
+    },
+    {
+      "sceneId": 2,
+      "title": "Switching to Paper Banknotes",
+      "background": "classroom",
+      "cameraPreset": "kenBurnsSlow",
+      "characters": [
+        { "id": "diya", "position": "right", "emotion": "explaining" }
+      ],
+      "speaker": "Diya",
+      "visualProps": [
+        { "id": "passbook", "label": "PAPER BANKNOTES", "sub": "Lightweight • Easy to Carry", "animation": "cardFlipIn", "variant": "safe" }
+      ],
+      "caption": "That is why merchants switched to paper banknotes—lightweight and easy to carry for big payments."
+    },
+    {
+      "sceneId": 3,
+      "title": "RBI & Legal Tender",
+      "background": "classroom",
+      "cameraPreset": "kenBurnsSlow",
+      "characters": [
+        { "id": "aarav", "position": "left", "emotion": "curious" },
+        { "id": "diya", "position": "right", "emotion": "explaining" }
+      ],
+      "speaker": "Diya",
+      "visualProps": [
+        { "id": "bank-vault", "label": "Reserve Bank of India", "sub": "Sole Issuer of Banknotes", "animation": "shieldLockIn", "variant": "safe" },
+        { "id": "shield", "label": "LEGAL TENDER", "sub": "Backed by law", "animation": "shieldLockIn", "variant": "safe" }
+      ],
+      "caption": "In India, only the Reserve Bank of India issues banknotes. That makes them legal tender backed by law."
+    },
+    {
+      "sceneId": 4,
+      "title": "One Shared National Currency",
+      "background": "home",
+      "cameraPreset": "irisZoomOut",
+      "fxPreset": ["sparkleBurst"],
+      "characters": [
+        { "id": "aarav", "position": "left", "emotion": "happy" }
+      ],
+      "speaker": "Aarav",
+      "visualProps": [
+        { "id": "rupee", "label": "Standard Value", "sub": "Same across India", "animation": "coinDrop", "variant": "safe" }
+      ],
+      "caption": "One standard national currency means everyone agrees on the exact value of every rupee note."
+    }
+  ],
+  "playground": {
+    "mode": "ordered-drill",
+    "heading": "Currency Timeline Builder",
+    "instruction": "Tap the 4 stages of money's evolution in order from oldest (1) to newest (4).",
+    "items": [
+      { "id": 3, "order": 3, "label": "Paper Banknotes (Legal Tender)", "feedback": "Paper notes made large payments lightweight and easy to carry." },
+      { "id": 1, "order": 1, "label": "Direct Barter Swap", "feedback": "Trading began by swapping goods directly without money." },
+      { "id": 4, "order": 4, "label": "Digital Bank Transfers", "feedback": "Modern digital transfers move money across cities in seconds!" },
+      { "id": 2, "order": 2, "label": "Commodity & Metal Coins", "feedback": "Shells and stamped metal coins solved many barter problems." }
+    ]
+  }
+}

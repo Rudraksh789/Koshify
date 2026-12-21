@@ -1,0 +1,55 @@
+{
+  "heading": "Quick Check · Paper Banknotes & RBI",
+  "questions": [
+    {
+      "q": "Why did merchants switch from heavy metal coins to paper banknotes?",
+      "options": [
+        "Paper notes are lighter to carry",
+        "Metal coins became invisible fast",
+        "Paper notes never tear in water"
+      ],
+      "correct": "A",
+      "explain": "Banknotes made carrying large values light and convenient."
+    },
+    {
+      "q": "What does 'Legal Tender' mean for a country's official currency?",
+      "options": [
+        "Money recognized by law for debts",
+        "Play money from a board game",
+        "Store coupons given on weekends"
+      ],
+      "correct": "A",
+      "explain": "Legal tender is official money accepted by law for payments."
+    },
+    {
+      "q": "Who has the sole authority to issue official banknotes in India?",
+      "options": [
+        "The Reserve Bank of India (RBI)",
+        "Any local stationery shop owner",
+        "School student council leaders"
+      ],
+      "correct": "A",
+      "explain": "Only India's central bank (RBI) issues official rupee banknotes."
+    },
+    {
+      "q": "What promise is printed on official Indian banknotes?",
+      "options": [
+        "Central bank backing of face value",
+        "A weekly school weather forecast",
+        "A discount code for grocery apps"
+      ],
+      "correct": "A",
+      "explain": "Each note carries the RBI Governor's guarantee of its printed value."
+    },
+    {
+      "q": "How does one standard national currency help a country?",
+      "options": [
+        "Everyone agrees on its exact value",
+        "Each city invents different shells",
+        "Shops stop displaying price tags"
+      ],
+      "correct": "A",
+      "explain": "A shared currency makes buying and selling smooth nationwide."
+    }
+  ]
+}

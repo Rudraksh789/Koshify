@@ -276,16 +276,21 @@
 
   // ================= CURRICULUM & MODULAR /koshify-sessions PLAYER =================
   const SESSION_CATALOG = [
-    { id: 1, title: 'What Is a Bank?', subtitle: 'The Great ₹2,000 Cookie Jar Incident', duration: '15 min', icon: 'bank' },
-    { id: 2, title: 'Student Savings Accounts', subtitle: 'The ₹0 Penalty Mystery', duration: '15 min', icon: 'card' },
-    { id: 3, title: 'Reading a Simple Passbook', subtitle: 'The Diary That Never Forgets', duration: '15 min', icon: 'passbook' },
-    { id: 4, title: 'Cash, Checks & Digital Transfers', subtitle: 'The Three-Lane Payment Race', duration: '15 min', icon: 'transfer' },
-    { id: 5, title: 'Parent Controls & Card Safety', subtitle: 'Operation Freeze', duration: '15 min', icon: 'shield' },
-    { id: 6, title: 'Free Digital Summaries vs. Paper Slips', subtitle: 'Save Paper, Avoid Fees', duration: '15 min', icon: 'passbook' },
-    { id: 7, title: 'Introductory Savings Interest', subtitle: 'The Bonus Seed', duration: '15 min', icon: 'bank' },
-    { id: 8, title: 'Checking Your Balance With a Parent', subtitle: 'Mini-Audit', duration: '15 min', icon: 'shield' },
-    { id: 9, title: 'Unit 1 Rapid Recap: Banking Basics', subtitle: '5 Smart Skills Unlocked', duration: '15 min', icon: 'transfer' },
-    { id: 10, title: 'Junior Banking Explorer', subtitle: 'Unit 1 Check-In', duration: '15 min', icon: 'card' }
+    { id: 1, unit: 1, title: 'What Is a Bank?', subtitle: 'The Great ₹2,000 Cookie Jar Incident', duration: '15 min', icon: 'bank' },
+    { id: 2, unit: 1, title: 'Student Savings Accounts', subtitle: 'The ₹0 Penalty Mystery', duration: '15 min', icon: 'card' },
+    { id: 3, unit: 1, title: 'Reading a Simple Passbook', subtitle: 'The Diary That Never Forgets', duration: '15 min', icon: 'passbook' },
+    { id: 4, unit: 1, title: 'Cash, Checks & Digital Transfers', subtitle: 'The Three-Lane Payment Race', duration: '15 min', icon: 'transfer' },
+    { id: 5, unit: 1, title: 'Parent Controls & Card Safety', subtitle: 'Operation Freeze', duration: '15 min', icon: 'shield' },
+    { id: 6, unit: 1, title: 'Free Digital Summaries vs. Paper Slips', subtitle: 'Save Paper, Avoid Fees', duration: '15 min', icon: 'passbook' },
+    { id: 7, unit: 1, title: 'Introductory Savings Interest', subtitle: 'The Bonus Seed', duration: '15 min', icon: 'bank' },
+    { id: 8, unit: 1, title: 'Checking Your Balance With a Parent', subtitle: 'Mini-Audit', duration: '15 min', icon: 'shield' },
+    { id: 9, unit: 1, title: 'Unit 1 Rapid Recap: Banking Basics', subtitle: '5 Smart Skills Unlocked', duration: '15 min', icon: 'transfer' },
+    { id: 10, unit: 1, title: 'Junior Banking Explorer', subtitle: 'Unit 1 Check-In', duration: '15 min', icon: 'card' },
+    { id: 11, unit: 2, title: 'Before Money Existed: The Barter System', subtitle: 'Direct Swaps & Deadlocks', duration: '15 min', icon: 'transfer' },
+    { id: 12, unit: 2, title: 'Early Commodity Money & Metal Coins', subtitle: 'From Shells to Stamped Metal', duration: '15 min', icon: 'bank' },
+    { id: 13, unit: 2, title: 'The Birth of Paper Banknotes & Central Banks', subtitle: 'Light Notes, Legal Tender', duration: '15 min', icon: 'passbook' },
+    { id: 14, unit: 2, title: 'Security Features on Currency Notes', subtitle: 'Spotting Real vs. Fake', duration: '15 min', icon: 'shield' },
+    { id: 15, unit: 2, title: 'The Currency & Trade Museum Lab', subtitle: 'Mid-Unit Consolidation', duration: '15 min', icon: 'card' }
   ];
   const SESSION_IDS = SESSION_CATALOG.map((c) => c.id);
   const loadedScriptPromises = {};
@@ -704,7 +709,7 @@
     let totalStars = 0;
     const nextId = getNextUnlockedId();
 
-    const cardsHtml = SESSION_CATALOG.map((s) => {
+    function renderSessionCard(s) {
       const id = s.id;
       const prog = sessionProgress[String(id)] || {};
       const isDone = Boolean(prog.completed);
@@ -743,9 +748,20 @@
           </div>
         </div>
       `;
-    }).join('');
+    }
 
-    unit1SessionGrid.innerHTML = cardsHtml;
+    unit1SessionGrid.innerHTML = SESSION_CATALOG.filter((s) => (s.unit || 1) === 1).map((s) => renderSessionCard(s)).join('');
+    const unit2SessionGrid = document.getElementById('unit2-session-grid');
+    const unit2ProgressFill = document.getElementById('unit2-progress-fill');
+    if (unit2SessionGrid) {
+      unit2SessionGrid.innerHTML = SESSION_CATALOG.filter((s) => s.unit === 2).map((s) => renderSessionCard(s)).join('');
+    }
+    const unit1List = SESSION_CATALOG.filter((s) => (s.unit || 1) === 1);
+    const unit2List = SESSION_CATALOG.filter((s) => s.unit === 2);
+    const unit1Done = unit1List.filter((s) => Boolean(sessionProgress[String(s.id)]?.completed)).length;
+    const unit2Done = unit2List.filter((s) => Boolean(sessionProgress[String(s.id)]?.completed)).length;
+    if (unit1ProgressFill) unit1ProgressFill.style.width = `${Math.round((unit1Done / Math.max(1, unit1List.length)) * 100)}%`;
+    if (unit2ProgressFill) unit2ProgressFill.style.width = `${Math.round((unit2Done / Math.max(1, unit2List.length)) * 100)}%`;
 
     const pct = Math.round((completedCount / SESSION_IDS.length) * 100);
     const circ = 314.16;
@@ -762,12 +778,11 @@
       currDailyLimitEl.classList.toggle('is-reached', reached);
     }
     if (currStarsCount) currStarsCount.textContent = `${totalStars} / ${SESSION_IDS.length * 3}`;
-    if (unit1ProgressFill) unit1ProgressFill.style.width = `${pct}%`;
 
     const targetSession = SESSION_CATALOG.find((c) => c.id === nextId);
     if (currGoalLabel && targetSession) {
       currGoalLabel.textContent = completedCount === SESSION_IDS.length
-        ? 'Unit 1 Complete! Replay any session.'
+        ? 'All Units Complete! Replay any session.'
         : `Next: Session ${nextId} — ${targetSession.title}`;
     }
     if (currHeroCta) {
@@ -776,22 +791,24 @@
       currHeroCta.dataset.openSession = String(nextId);
     }
 
-    unit1SessionGrid.querySelectorAll('[data-open-session]').forEach((btn) => {
-      btn.addEventListener('click', (e) => {
-        e.stopPropagation();
-        openSessionPlayer(Number(btn.dataset.openSession));
+    [unit1SessionGrid, unit2SessionGrid].filter(Boolean).forEach((grid) => {
+      grid.querySelectorAll('[data-open-session]').forEach((btn) => {
+        btn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          openSessionPlayer(Number(btn.dataset.openSession));
+        });
       });
-    });
 
-    unit1SessionGrid.querySelectorAll('.session-card:not(.is-locked)').forEach((card) => {
-      card.addEventListener('click', () => {
-        openSessionPlayer(Number(card.dataset.sessionId));
-      });
-      card.addEventListener('keydown', (e) => {
-        if (e.key === 'Enter' || e.key === ' ') {
-          e.preventDefault();
+      grid.querySelectorAll('.session-card:not(.is-locked)').forEach((card) => {
+        card.addEventListener('click', () => {
           openSessionPlayer(Number(card.dataset.sessionId));
-        }
+        });
+        card.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            openSessionPlayer(Number(card.dataset.sessionId));
+          }
+        });
       });
     });
   }

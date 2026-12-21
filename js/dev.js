@@ -78,7 +78,12 @@
     { id: 7, title: 'Savings Interest' },
     { id: 8, title: 'Balance Mini-Audit' },
     { id: 9, title: 'Unit 1 Rapid Recap' },
-    { id: 10, title: 'Banking Explorer' }
+    { id: 10, title: 'Banking Explorer' },
+    { id: 11, title: 'Barter System' },
+    { id: 12, title: 'Coins & Commodities' },
+    { id: 13, title: 'Paper Notes & RBI' },
+    { id: 14, title: 'Note Security' },
+    { id: 15, title: 'Currency Museum Lab' }
   ];
 
   function showToast(msg, tone = 'emerald') {
