@@ -1,0 +1,99 @@
+{
+  "sessionId": 57,
+  "classLevel": 6,
+  "unit": 6,
+  "title": "Unit Pricing Mastery (Price per Gram / Item)",
+  "subtitle": "Finding the True Bargain",
+  "durationMinutes": 15,
+  "scenes": [
+    {
+      "sceneId": 1,
+      "title": "The Unit Price Formula",
+      "background": "classroom",
+      "cameraPreset": "kenBurnsSlow",
+      "characters": [
+        { "id": "diya", "position": "left", "emotion": "explaining" },
+        { "id": "aarav", "position": "right", "emotion": "curious" }
+      ],
+      "speaker": "Diya",
+      "visualProps": [
+        { "id": "passbook", "label": "Unit Price = Total Price ÷ Quantity", "sub": "Compare packs fairly", "animation": "popBubble", "variant": "safe" }
+      ],
+      "caption": "To find the true bargain, divide total price by quantity to get the Unit Price!"
+    },
+    {
+      "sceneId": 2,
+      "title": "Comparing Two Bottles",
+      "background": "market",
+      "cameraPreset": "kenBurnsSlow",
+      "characters": [
+        { "id": "aarav", "position": "left", "emotion": "thinking" }
+      ],
+      "speaker": "Aarav",
+      "overlay": {
+        "type": "split-screen",
+        "left": { "title": "Bottle X: 200ml / 2.00", "subtitle": "1.00 per 100ml" },
+        "right": { "title": "Bottle Y: 500ml / 3.50", "subtitle": "0.70 per 100ml (Better Deal)" }
+      },
+      "caption": "Bottle Y costs 0.70 per 100ml, while Bottle X costs 1.00 per 100ml—Bottle Y is the better deal!"
+    },
+    {
+      "sceneId": 3,
+      "title": "Pencil Pack Comparison",
+      "background": "phone-screen",
+      "cameraPreset": "kenBurnsSlow",
+      "characters": [],
+      "speaker": "Diya",
+      "overlay": {
+        "type": "split-screen",
+        "left": { "title": "Pack 1: 6 for 3.00", "subtitle": "0.50 per pencil" },
+        "right": { "title": "Pack 2: 12 for 4.80", "subtitle": "0.40 per pencil" }
+      },
+      "caption": "12 pencils for 4.80 is 0.40 per pencil—cheaper than 0.50 each in the smaller pack!"
+    },
+    {
+      "sceneId": 4,
+      "title": "Read the Shelf Sticker",
+      "background": "market",
+      "cameraPreset": "irisZoomOut",
+      "fxPreset": ["sparkleBurst"],
+      "characters": [
+        { "id": "aarav", "position": "left", "emotion": "happy" },
+        { "id": "diya", "position": "right", "emotion": "happy" }
+      ],
+      "speaker": "Caption",
+      "visualProps": [
+        { "id": "rupee", "label": "Shelf Sticker Tip", "sub": "Small print below = Unit Price", "animation": "shieldLockIn", "variant": "safe" }
+      ],
+      "caption": "Many supermarkets even print the unit price in small text right on the shelf sticker."
+    }
+  ],
+  "playground": {
+    "mode": "passbook-audit",
+    "heading": "Unit Price Calculator Challenge",
+    "instruction": "Use unit price math to spot the better deal.",
+    "items": [
+      {
+        "prompt": "Bottle X: 200ml for 2.00 (1.00/100ml) vs Bottle Y: 500ml for 3.50 (0.70/100ml). Cheaper?",
+        "options": ["Bottle Y", "Bottle X", "Both equal"],
+        "correctIndex": 0,
+        "explain": "0.70 per 100ml is cheaper than 1.00 per 100ml.",
+        "wrongHint": "Compare the price per 100ml for each bottle."
+      },
+      {
+        "prompt": "Pack 1: 6 pencils for 3.00 vs Pack 2: 12 pencils for 4.80. Better value?",
+        "options": ["Pack 2 (0.40 each)", "Pack 1 (0.50 each)", "Both equal"],
+        "correctIndex": 0,
+        "explain": "4.80 ÷ 12 = 0.40 per pencil, saving 0.10 per pencil vs Pack 1.",
+        "wrongHint": "Divide total price by the number of pencils in each pack."
+      },
+      {
+        "prompt": "How to find unit price per gram?",
+        "options": ["Price ÷ grams", "Price × grams", "Grams ÷ price"],
+        "correctIndex": 0,
+        "explain": "Unit price per gram is always Total Price divided by total grams.",
+        "wrongHint": "You want cost per single gram."
+      }
+    ]
+  }
+}

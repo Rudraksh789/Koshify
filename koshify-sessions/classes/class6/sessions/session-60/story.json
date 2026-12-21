@@ -1,0 +1,97 @@
+{
+  "sessionId": 60,
+  "classLevel": 6,
+  "unit": 6,
+  "title": "Unit 6 Mastery Challenge: The Informed Consumer Inspector",
+  "subtitle": "Audit the Grocery Aisle",
+  "durationMinutes": 15,
+  "scenes": [
+    {
+      "sceneId": 1,
+      "title": "Inspector Mission Briefing",
+      "background": "market",
+      "cameraPreset": "kenBurnsSlow",
+      "characters": [
+        { "id": "aarav", "position": "left", "emotion": "confident" },
+        { "id": "diya", "position": "right", "emotion": "happy" }
+      ],
+      "speaker": "Caption",
+      "visualProps": [
+        { "id": "shield", "label": "UNIT 6 MASTERY", "sub": "Informed Consumer Inspector", "animation": "popBubble", "variant": "safe" }
+      ],
+      "caption": "Audit four grocery aisle products: unmask slack fill, compare unit rates, and beat ad tricks!"
+    },
+    {
+      "sceneId": 2,
+      "title": "Cereal Unit Price Audit",
+      "background": "phone-screen",
+      "cameraPreset": "kenBurnsSlow",
+      "characters": [],
+      "speaker": "Diya",
+      "overlay": {
+        "type": "split-screen",
+        "left": { "title": "Brand A: 250g / 4.00", "subtitle": "1.60 per 100g" },
+        "right": { "title": "Brand B: 400g / 4.00", "subtitle": "1.00 per 100g (+60% more)" }
+      },
+      "caption": "Brand B gives 60% more cereal for the exact same 4.00 price!"
+    },
+    {
+      "sceneId": 3,
+      "title": "Store Flour & Impulse Check",
+      "background": "market",
+      "cameraPreset": "kenBurnsSlow",
+      "characters": [
+        { "id": "aarav", "position": "left", "emotion": "happy" }
+      ],
+      "speaker": "Aarav",
+      "visualProps": [
+        { "id": "rupee", "label": "Save 3.00 on 2 Bags!", "sub": "2.00 store vs 3.50 name brand", "animation": "popBubble", "variant": "safe" }
+      ],
+      "caption": "Picking two bags of store-brand flour saves 3.00—and leaving the 20 impulse pen saves even more!"
+    },
+    {
+      "sceneId": 4,
+      "title": "Lock In Unit 6",
+      "background": "classroom",
+      "cameraPreset": "irisZoomOut",
+      "fxPreset": ["sparkleBurst"],
+      "characters": [
+        { "id": "aarav", "position": "left", "emotion": "happy" },
+        { "id": "diya", "position": "right", "emotion": "happy" }
+      ],
+      "speaker": "Caption",
+      "visualProps": [
+        { "id": "shield", "label": "INFORMED CONSUMER INSPECTOR", "sub": "Unit 6 Mastery Badge", "animation": "shieldLockIn", "variant": "safe" }
+      ],
+      "caption": "Complete the inspector audit below to lock in Unit 6!"
+    }
+  ],
+  "playground": {
+    "mode": "threat-test",
+    "heading": "Grocery Aisle Inspector",
+    "instruction": "Pass all three inspector checks to master Unit 6.",
+    "items": [
+      {
+        "prompt": "Brand A (250g for 4.00) vs Brand B (400g for 4.00). Better value?",
+        "options": ["Brand B (1.00/100g)", "Brand A (1.60/100g)", "Both equal"],
+        "correctIndex": 0,
+        "explain": "Same price for 400g instead of 250g gives you 60% more cereal.",
+        "wrongHint": "Both cost 4.00—which bag gives more grams?"
+      },
+      {
+        "prompt": "Store flour 2.00 vs name brand 3.50. Money saved on 2 bags?",
+        "options": ["3.00", "1.50", "5.50"],
+        "correctIndex": 0,
+        "explain": "You save 1.50 per bag, so 2 bags save 2 × 1.50 = 3.00.",
+        "wrongHint": "Remember to multiply the per-bag savings by 2."
+      },
+      {
+        "prompt": "See a 20 light-up pen at checkout triggering impulse. Action?",
+        "options": ["Apply 48-hour rule", "Buy two right away", "Skip budget check"],
+        "correctIndex": 0,
+        "explain": "Waiting 48 hours helps you decide calmly without checkout pressure.",
+        "wrongHint": "Use the cooling-off rule for unplanned wants."
+      }
+    ]
+  }
+}

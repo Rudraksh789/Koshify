@@ -1,0 +1,55 @@
+{
+  "heading": "Quick Check · Packaging Tricks",
+  "questions": [
+    {
+      "q": "What is 'slack fill' in consumer packaging?",
+      "options": [
+        "Empty air inside a large package",
+        "Extra free candy inside a bag",
+        "The legal net weight of cereal"
+      ],
+      "correct": "A",
+      "explain": "Slack fill is empty space left inside a box or bag to make it look larger."
+    },
+    {
+      "q": "Box A is taller (200g) and Box B is shorter (300g). More food?",
+      "options": [
+        "Box B (300g)",
+        "Box A (200g)",
+        "Both hold equal"
+      ],
+      "correct": "A",
+      "explain": "Always compare net weight: 300g holds 100g more than 200g."
+    },
+    {
+      "q": "Which metric legally tells you the exact quantity inside?",
+      "options": [
+        "Net Weight (g/ml)",
+        "Exterior box height",
+        "Front logo width"
+      ],
+      "correct": "A",
+      "explain": "Net Weight states the true weight or volume of the product itself."
+    },
+    {
+      "q": "Does 'Natural' on a snack guarantee it is sugar-free?",
+      "options": [
+        "No, it is often a buzzword",
+        "Yes, 100% sugar-free always",
+        "Yes, approved by school labs"
+      ],
+      "correct": "A",
+      "explain": "Marketing buzzwords can be misleading, so always read the ingredient list."
+    },
+    {
+      "q": "How do smart shoppers evaluate food packages?",
+      "options": [
+        "Check net weight and labels",
+        "Pick the tallest bright box",
+        "Trust front cartoon mascots"
+      ],
+      "correct": "A",
+      "explain": "Checking net weight and nutrition labels gives you the real facts."
+    }
+  ]
+}

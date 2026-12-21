@@ -1,0 +1,84 @@
+{
+  "sessionId": 59,
+  "classLevel": 6,
+  "unit": 6,
+  "title": "Unit 6 Comprehensive Revision",
+  "subtitle": "Smart Consumerism & Ad Psychology",
+  "durationMinutes": 15,
+  "scenes": [
+    {
+      "sceneId": 1,
+      "title": "Four Smart Shopper Pillars",
+      "background": "classroom",
+      "cameraPreset": "kenBurnsSlow",
+      "characters": [
+        { "id": "aarav", "position": "left", "emotion": "confident" },
+        { "id": "diya", "position": "right", "emotion": "happy" }
+      ],
+      "speaker": "Caption",
+      "visualProps": [
+        { "id": "shield", "label": "FUNCTION | 48-HR RULE", "sub": "UNIT PRICE | STORE BRANDS", "animation": "popBubble", "variant": "safe" }
+      ],
+      "caption": "Unit 6 Recap: Function over hype, 48-hour waits, unit math, and smart store brands!"
+    },
+    {
+      "sceneId": 2,
+      "title": "Packaging & Unit Math",
+      "background": "classroom",
+      "cameraPreset": "kenBurnsSlow",
+      "characters": [
+        { "id": "diya", "position": "left", "emotion": "explaining" }
+      ],
+      "speaker": "Diya",
+      "overlay": {
+        "type": "split-screen",
+        "left": { "title": "Slack Fill", "subtitle": "Empty air inside a box" },
+        "right": { "title": "Unit Price", "subtitle": "Price ÷ Grams" }
+      },
+      "caption": "Ignore oversized boxes—check net weight and divide price by grams to compare fairly."
+    },
+    {
+      "sceneId": 3,
+      "title": "Pause & Save More",
+      "background": "classroom",
+      "cameraPreset": "irisZoomOut",
+      "fxPreset": ["sparkleBurst"],
+      "characters": [
+        { "id": "aarav", "position": "right", "emotion": "explaining" }
+      ],
+      "speaker": "Aarav",
+      "visualProps": [
+        { "id": "piggy-bank", "label": "48 Hours + Store Brands", "sub": "= More Savings Every Month", "animation": "shieldLockIn", "variant": "safe" }
+      ],
+      "caption": "Pause 48 hours on wants and choose store brands when quality matches!"
+    }
+  ],
+  "playground": {
+    "mode": "threat-test",
+    "heading": "Smart Shopper Challenge",
+    "instruction": "Review the core Unit 6 consumer skills.",
+    "items": [
+      {
+        "prompt": "Judging an item by its job instead of its logo focuses on:",
+        "options": ["Basic function", "Brand hype", "Slack fill"],
+        "correctIndex": 0,
+        "explain": "Basic function is what a product actually does for you.",
+        "wrongHint": "Focus on usefulness rather than logos or box size."
+      },
+      {
+        "prompt": "Waiting two full days before buying a non-essential want:",
+        "options": ["48-Hour Rule", "Instant Buy", "False Urgency"],
+        "correctIndex": 0,
+        "explain": "The 48-Hour Rule cools off impulse spending.",
+        "wrongHint": "How many hours make two full days?"
+      },
+      {
+        "prompt": "Dividing a package's price by its weight in grams gives:",
+        "options": ["Unit price", "Total profit", "Simple interest"],
+        "correctIndex": 0,
+        "explain": "Unit price lets you compare different package sizes fairly.",
+        "wrongHint": "It measures cost per single unit of weight."
+      }
+    ]
+  }
+}

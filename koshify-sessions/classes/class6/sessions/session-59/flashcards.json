@@ -1,0 +1,55 @@
+{
+  "heading": "Quick Check · Unit 6 Revision",
+  "questions": [
+    {
+      "q": "Judging items by their job rather than logo focuses on:",
+      "options": [
+        "Basic function",
+        "Brand hype",
+        "False urgency"
+      ],
+      "correct": "A",
+      "explain": "Basic function is the real job the item performs."
+    },
+    {
+      "q": "Waiting two full days before buying a want is the:",
+      "options": [
+        "48-Hour Cooling-Off Rule",
+        "Instant Buy Rule",
+        "Bandwagon Effect"
+      ],
+      "correct": "A",
+      "explain": "Two full days equals 48 hours to pause and reflect."
+    },
+    {
+      "q": "Dividing package price by weight in grams gives:",
+      "options": [
+        "Unit price",
+        "Total profit",
+        "Net cash flow"
+      ],
+      "correct": "A",
+      "explain": "Unit price shows the true cost per gram or item."
+    },
+    {
+      "q": "Extra empty air inside a large snack bag is called:",
+      "options": [
+        "Slack fill",
+        "Sinking fund",
+        "Unit pricing"
+      ],
+      "correct": "A",
+      "explain": "Slack fill is empty space used to make packaging look bigger."
+    },
+    {
+      "q": "Why are store-brand staples usually cheaper than name brands?",
+      "options": [
+        "Lower ad and celebrity costs",
+        "Boxes are completely empty",
+        "Lower net weight by half"
+      ],
+      "correct": "A",
+      "explain": "Store brands spend far less on national ads and endorsements."
+    }
+  ]
+}

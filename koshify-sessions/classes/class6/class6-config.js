@@ -62,6 +62,11 @@ window.KOSHIFY_CLASS6_CONFIG = {
     { sessionId: 52, slug: 'session-52', unit: 6, title: 'Peer Pressure & The Bandwagon Effect', subtitle: 'Buying for Yourself, Not the Crowd', duration: '15 min', thumbnail: 'scam-alert.svg', path: './sessions/session-52/index.html', unlockOrder: 52 },
     { sessionId: 53, slug: 'session-53', unit: 6, title: 'The 48-Hour Cooling-Off Rule', subtitle: 'Pause Before You Buy', duration: '15 min', thumbnail: 'shield.svg', path: './sessions/session-53/index.html', unlockOrder: 53 },
     { sessionId: 54, slug: 'session-54', unit: 6, title: 'Commercial Advertising Deconstructed', subtitle: '4 Common Marketing Tactics', duration: '15 min', thumbnail: 'upi.svg', path: './sessions/session-54/index.html', unlockOrder: 54 },
-    { sessionId: 55, slug: 'session-55', unit: 6, title: 'The Mall Temptation Gauntlet', subtitle: 'Mid-Unit Consolidation', duration: '15 min', thumbnail: 'rupee.svg', path: './sessions/session-55/index.html', unlockOrder: 55 }
+    { sessionId: 55, slug: 'session-55', unit: 6, title: 'The Mall Temptation Gauntlet', subtitle: 'Mid-Unit Consolidation', duration: '15 min', thumbnail: 'rupee.svg', path: './sessions/session-55/index.html', unlockOrder: 55 },
+    { sessionId: 56, slug: 'session-56', unit: 6, title: 'Packaging Tricks: Big Boxes & Misleading Labels', subtitle: 'Spotting Slack Fill & Buzzwords', duration: '15 min', thumbnail: 'scam-alert.svg', path: './sessions/session-56/index.html', unlockOrder: 56 },
+    { sessionId: 57, slug: 'session-57', unit: 6, title: 'Unit Pricing Mastery (Price per Gram / Item)', subtitle: 'Finding the True Bargain', duration: '15 min', thumbnail: 'passbook.svg', path: './sessions/session-57/index.html', unlockOrder: 57 },
+    { sessionId: 58, slug: 'session-58', unit: 6, title: 'Store Brands vs. Name Brands: The Price Gap', subtitle: 'Paying Less for Equal Quality', duration: '15 min', thumbnail: 'rupee.svg', path: './sessions/session-58/index.html', unlockOrder: 58 },
+    { sessionId: 59, slug: 'session-59', unit: 6, title: 'Unit 6 Comprehensive Revision', subtitle: 'Smart Consumerism & Ad Psychology', duration: '15 min', thumbnail: 'bank-vault.svg', path: './sessions/session-59/index.html', unlockOrder: 59 },
+    { sessionId: 60, slug: 'session-60', unit: 6, title: 'Unit 6 Mastery Challenge: The Informed Consumer Inspector', subtitle: 'Audit the Grocery Aisle', duration: '15 min', thumbnail: 'shield.svg', path: './sessions/session-60/index.html', unlockOrder: 60 }
   ]
 };

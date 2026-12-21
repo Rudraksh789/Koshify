@@ -1,0 +1,99 @@
+{
+  "sessionId": 58,
+  "classLevel": 6,
+  "unit": 6,
+  "title": "Store Brands vs. Name Brands: The Price Gap",
+  "subtitle": "Paying Less for Equal Quality",
+  "durationMinutes": 15,
+  "scenes": [
+    {
+      "sceneId": 1,
+      "title": "Same Ingredients, Lower Price",
+      "background": "market",
+      "cameraPreset": "kenBurnsSlow",
+      "characters": [
+        { "id": "aarav", "position": "left", "emotion": "curious" },
+        { "id": "diya", "position": "right", "emotion": "calm" }
+      ],
+      "speaker": "Aarav",
+      "overlay": {
+        "type": "split-screen",
+        "left": { "title": "Name Brand Oats", "subtitle": "Famous logo & TV ads" },
+        "right": { "title": "Store Brand Oats", "subtitle": "30% cheaper • Same ingredients" }
+      },
+      "caption": "Why are store-brand oats 30% cheaper when the ingredient list is identical?"
+    },
+    {
+      "sceneId": 2,
+      "title": "Skipping Expensive Ads",
+      "background": "classroom",
+      "cameraPreset": "kenBurnsSlow",
+      "characters": [
+        { "id": "diya", "position": "left", "emotion": "explaining" }
+      ],
+      "speaker": "Diya",
+      "visualProps": [
+        { "id": "rupee", "label": "Zero TV Ads", "sub": "Zero celebrity endorsement costs", "animation": "popBubble", "variant": "safe" }
+      ],
+      "caption": "Store brands skip costly TV commercials and celebrity ads—passing those savings straight to you."
+    },
+    {
+      "sceneId": 3,
+      "title": "Often the Same Factory",
+      "background": "market",
+      "cameraPreset": "kenBurnsSlow",
+      "characters": [
+        { "id": "diya", "position": "right", "emotion": "explaining" }
+      ],
+      "speaker": "Diya",
+      "visualProps": [
+        { "id": "bank-vault", "label": "Same Assembly Line", "sub": "Different outer box label", "animation": "popBubble", "variant": "safe" }
+      ],
+      "caption": "Many store-brand staples are even made in the exact same factory as famous name brands."
+    },
+    {
+      "sceneId": 4,
+      "title": "Smart Family Savings",
+      "background": "home",
+      "cameraPreset": "irisZoomOut",
+      "fxPreset": ["sparkleBurst"],
+      "characters": [
+        { "id": "aarav", "position": "left", "emotion": "happy" },
+        { "id": "diya", "position": "right", "emotion": "happy" }
+      ],
+      "speaker": "Caption",
+      "visualProps": [
+        { "id": "shield", "label": "Identical Quality + Lower Price", "sub": "Smart everyday choice", "animation": "shieldLockIn", "variant": "safe" }
+      ],
+      "caption": "Picking store brands for everyday staples saves families substantial money every year."
+    }
+  ],
+  "playground": {
+    "mode": "card-builder",
+    "heading": "Brand vs. Store Brand Audit",
+    "instruction": "Compare store brands and name brands carefully.",
+    "items": [
+      {
+        "prompt": "Store-brand oats are 30% cheaper mainly because:",
+        "options": ["Zero TV & celebrity ads", "Made of cardboard", "Smaller net weight"],
+        "correctIndex": 0,
+        "explain": "Without costly ad campaigns, stores can price staples much lower.",
+        "wrongHint": "Think about what expensive marketing costs name brands pay."
+      },
+      {
+        "prompt": "Ingredients, weight, and quality are identical. Best financial choice?",
+        "options": ["Lower-priced store brand", "Expensive advertised brand", "Skip buying oats"],
+        "correctIndex": 0,
+        "explain": "Paying less for identical quality keeps more money in your budget.",
+        "wrongHint": "If quality and weight match, which choice saves money?"
+      },
+      {
+        "prompt": "Can store brands and name brands share the same factory?",
+        "options": ["Yes, often same line", "Never allowed by law", "Only for toy boxes"],
+        "correctIndex": 0,
+        "explain": "Many manufacturers pack store-brand and name-brand goods on the same lines.",
+        "wrongHint": "Stores often partner with major existing food makers."
+      }
+    ]
+  }
+}

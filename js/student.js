@@ -332,7 +332,12 @@
     { id: 52, unit: 6, title: 'Peer Pressure & The Bandwagon Effect', subtitle: 'Buying for Yourself, Not the Crowd', duration: '15 min', icon: 'shield' },
     { id: 53, unit: 6, title: 'The 48-Hour Cooling-Off Rule', subtitle: 'Pause Before You Buy', duration: '15 min', icon: 'bank' },
     { id: 54, unit: 6, title: 'Commercial Advertising Deconstructed', subtitle: '4 Common Marketing Tactics', duration: '15 min', icon: 'transfer' },
-    { id: 55, unit: 6, title: 'The Mall Temptation Gauntlet', subtitle: 'Mid-Unit Consolidation', duration: '15 min', icon: 'card' }
+    { id: 55, unit: 6, title: 'The Mall Temptation Gauntlet', subtitle: 'Mid-Unit Consolidation', duration: '15 min', icon: 'card' },
+    { id: 56, unit: 6, title: 'Packaging Tricks: Big Boxes & Misleading Labels', subtitle: 'Spotting Slack Fill & Buzzwords', duration: '15 min', icon: 'shield' },
+    { id: 57, unit: 6, title: 'Unit Pricing Mastery (Price per Gram / Item)', subtitle: 'Finding the True Bargain', duration: '15 min', icon: 'passbook' },
+    { id: 58, unit: 6, title: 'Store Brands vs. Name Brands: The Price Gap', subtitle: 'Paying Less for Equal Quality', duration: '15 min', icon: 'transfer' },
+    { id: 59, unit: 6, title: 'Unit 6 Comprehensive Revision', subtitle: 'Smart Consumerism & Ad Psychology', duration: '15 min', icon: 'bank' },
+    { id: 60, unit: 6, title: 'Unit 6 Mastery Challenge: The Informed Consumer Inspector', subtitle: 'Audit the Grocery Aisle', duration: '15 min', icon: 'card' }
   ];
   const SESSION_IDS = SESSION_CATALOG.map((c) => c.id);
   const loadedScriptPromises = {};
@@ -372,10 +377,15 @@
 
   const DAILY_NEW_SESSION_LIMIT = 1;
   let lastCheckedISTDay = getTodayDateKeyIST();
-  let dailySessionOverride = null; // 'reset' | 'locked' | null (expires at 12 AM IST)
+  let dailySessionOverride = null; // 'reset' | 'locked' | 'frozen' | null (reset/locked expire at 12 AM IST; frozen persists until unfrozen)
   let dailySessionOverrideDate = '';
 
+  function isDailySessionLimitFrozen() {
+    return dailySessionOverride === 'frozen';
+  }
+
   function getNewSessionsCompletedToday() {
+    if (isDailySessionLimitFrozen()) return 0;
     const today = getTodayDateKeyIST();
     if (dailySessionOverrideDate === today) {
       if (dailySessionOverride === 'reset') return 0;
@@ -929,11 +939,14 @@
     if (currHeroSub) currHeroSub.textContent = `${completedCount} of ${SESSION_IDS.length} sessions complete`;
     const currDailyLimitEl = document.getElementById('curr-daily-limit');
     if (currDailyLimitEl) {
+      const frozen = isDailySessionLimitFrozen();
       const doneToday = getNewSessionsCompletedToday();
-      const reached = doneToday >= DAILY_NEW_SESSION_LIMIT;
-      currDailyLimitEl.textContent = reached
-        ? 'Daily limit reached'
-        : `Daily limit: ${doneToday} / ${DAILY_NEW_SESSION_LIMIT}`;
+      const reached = !frozen && doneToday >= DAILY_NEW_SESSION_LIMIT;
+      currDailyLimitEl.textContent = frozen
+        ? 'Daily limit: Frozen'
+        : reached
+          ? 'Daily limit reached'
+          : `Daily limit: ${doneToday} / ${DAILY_NEW_SESSION_LIMIT}`;
       currDailyLimitEl.classList.toggle('is-reached', reached);
     }
     if (currStarsCount) currStarsCount.textContent = `${totalStars} / ${SESSION_IDS.length * 3}`;
@@ -994,8 +1007,8 @@
     const id = Number(sessionId);
     const isAlreadyDone = Boolean(sessionProgress[String(id)]?.completed);
 
-    // Enforce 1 new session per day (replays of already-completed sessions are always allowed)
-    if (!isAlreadyDone && getNewSessionsCompletedToday() >= DAILY_NEW_SESSION_LIMIT) {
+    // Enforce 1 new session per day (replays of already-completed sessions and frozen limits are always allowed)
+    if (!isAlreadyDone && !isDailySessionLimitFrozen() && getNewSessionsCompletedToday() >= DAILY_NEW_SESSION_LIMIT) {
       showDailyLimitPopup();
       return;
     }

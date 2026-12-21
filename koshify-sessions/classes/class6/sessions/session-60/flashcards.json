@@ -1,0 +1,55 @@
+{
+  "heading": "Quick Check · Unit 6 Mastery",
+  "questions": [
+    {
+      "q": "Brand A (250g, 4.00) vs. Brand B (400g, 4.00). Better value?",
+      "options": [
+        "Brand B (60% more food)",
+        "Brand A (taller outer box)",
+        "Both offer equal value"
+      ],
+      "correct": "A",
+      "explain": "Brand B gives 150g more cereal for the exact same price."
+    },
+    {
+      "q": "Store flour is 2.00; name brand is 3.50. Saved on 2 bags?",
+      "options": [
+        "1.50",
+        "3.00",
+        "5.50"
+      ],
+      "correct": "B",
+      "explain": "(3.50 − 2.00) × 2 bags = 3.00 saved in total."
+    },
+    {
+      "q": "Checkout impulse strikes on a 20 novelty pen. Smart move?",
+      "options": [
+        "Apply the 48-hour rule",
+        "Buy it before thinking",
+        "Borrow 20 from friends"
+      ],
+      "correct": "A",
+      "explain": "Cooling off for 48 hours protects your budget from impulse buys."
+    },
+    {
+      "q": "'Drink this soda to become fastest in school!' is:",
+      "options": [
+        "Advertising exaggeration",
+        "Verified medical science",
+        "Official Olympic advice"
+      ],
+      "correct": "A",
+      "explain": "Ads often exaggerate claims to trigger emotional buying."
+    },
+    {
+      "q": "What defines an informed consumer?",
+      "options": [
+        "Uses facts, math, and calm",
+        "Buys whatever ads display",
+        "Picks largest bright boxes"
+      ],
+      "correct": "A",
+      "explain": "Informed consumers check net weight, unit price, and real needs."
+    }
+  ]
+}

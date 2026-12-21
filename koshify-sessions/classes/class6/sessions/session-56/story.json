@@ -1,0 +1,99 @@
+{
+  "sessionId": 56,
+  "classLevel": 6,
+  "unit": 6,
+  "title": "Packaging Tricks: Big Boxes & Misleading Labels",
+  "subtitle": "Spotting Slack Fill & Buzzwords",
+  "durationMinutes": 15,
+  "scenes": [
+    {
+      "sceneId": 1,
+      "title": "Tall Box vs. Compact Box",
+      "background": "market",
+      "cameraPreset": "kenBurnsSlow",
+      "characters": [
+        { "id": "aarav", "position": "left", "emotion": "confused" },
+        { "id": "diya", "position": "right", "emotion": "calm" }
+      ],
+      "speaker": "Aarav",
+      "overlay": {
+        "type": "split-screen",
+        "left": { "title": "Box A (Tall)", "subtitle": "200g cereal inside" },
+        "right": { "title": "Box B (Compact)", "subtitle": "300g cereal inside" }
+      },
+      "caption": "Wait—Box A is twice as tall as Box B, so why does Box B hold 100g more cereal?"
+    },
+    {
+      "sceneId": 2,
+      "title": "What Is Slack Fill?",
+      "background": "classroom",
+      "cameraPreset": "kenBurnsSlow",
+      "characters": [
+        { "id": "diya", "position": "left", "emotion": "explaining" }
+      ],
+      "speaker": "Diya",
+      "visualProps": [
+        { "id": "scam-alert", "label": "SLACK FILL", "sub": "Empty space inside a big package", "animation": "popBubble", "variant": "alert" }
+      ],
+      "caption": "That's slack fill—empty air inside a big box or bag meant to look larger on store shelves."
+    },
+    {
+      "sceneId": 3,
+      "title": "Check Net Weight First",
+      "background": "home",
+      "cameraPreset": "kenBurnsSlow",
+      "characters": [
+        { "id": "aarav", "position": "left", "emotion": "thinking" }
+      ],
+      "speaker": "Aarav",
+      "visualProps": [
+        { "id": "passbook", "label": "Check NET WEIGHT", "sub": "Read grams (g) / ml + ingredients", "animation": "popBubble", "variant": "safe" }
+      ],
+      "caption": "Always check Net Weight in grams or milliliters—never judge food by the height of the box!"
+    },
+    {
+      "sceneId": 4,
+      "title": "Watch Out for Buzzwords",
+      "background": "home",
+      "cameraPreset": "irisZoomOut",
+      "fxPreset": ["sparkleBurst"],
+      "characters": [
+        { "id": "diya", "position": "right", "emotion": "warning" },
+        { "id": "aarav", "position": "left", "emotion": "calm" }
+      ],
+      "speaker": "Diya",
+      "visualProps": [
+        { "id": "shield", "label": "\"NATURAL\" = Buzzword", "sub": "Always read the ingredient panel!", "animation": "shieldLockIn", "variant": "alert" }
+      ],
+      "caption": "Buzzwords like 'Natural' do not guarantee a snack is healthy—always read the ingredient panel."
+    }
+  ],
+  "playground": {
+    "mode": "threat-test",
+    "heading": "Packaging Inspector Lab",
+    "instruction": "Inspect each packaging clue and pick the accurate answer.",
+    "items": [
+      {
+        "prompt": "Empty space inside a large snack box to look bigger is:",
+        "options": ["Slack fill", "Net weight", "Unit price"],
+        "correctIndex": 0,
+        "explain": "Slack fill is empty space inside packaging that makes it look bigger on shelves.",
+        "wrongHint": "Look at the term for empty air inside a package."
+      },
+      {
+        "prompt": "Box A (tall) holds 200g; Box B (short) holds 300g. More food?",
+        "options": ["Box B (300g)", "Box A (200g)", "Both equal"],
+        "correctIndex": 0,
+        "explain": "300g is more food than 200g regardless of how tall the box is.",
+        "wrongHint": "Compare the grams inside, not the outer height."
+      },
+      {
+        "prompt": "Which label legally shows the exact quantity inside?",
+        "options": ["Net Weight", "Box Height", "Mascot Size"],
+        "correctIndex": 0,
+        "explain": "Net Weight in grams or milliliters tells you the exact quantity inside.",
+        "wrongHint": "Which measurement is required by law on food packages?"
+      }
+    ]
+  }
+}

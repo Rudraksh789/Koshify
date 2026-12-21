@@ -65,10 +65,11 @@
   const btnFreeze = document.getElementById('btn-time-freeze');
   const btnSessionLimitReset = document.getElementById('btn-session-limit-reset');
   const btnSessionLimitLock = document.getElementById('btn-session-limit-lock');
+  const btnSessionLimitFreeze = document.getElementById('btn-session-limit-freeze');
   const btnSessionsCompleteAll = document.getElementById('btn-sessions-complete-all');
   const btnSessionsResetAll = document.getElementById('btn-sessions-reset-all');
   const sessionsGrid = document.getElementById('dev-sessions-grid');
-  const timeButtons = [btnReset, btn10s, btnLock, btnFreeze, btnSessionLimitReset, btnSessionLimitLock, btnSessionsCompleteAll, btnSessionsResetAll];
+  const timeButtons = [btnReset, btn10s, btnLock, btnFreeze, btnSessionLimitReset, btnSessionLimitLock, btnSessionLimitFreeze, btnSessionsCompleteAll, btnSessionsResetAll];
 
   const DEV_SESSIONS = [
     { id: 1, title: 'What Is a Bank?' },
@@ -125,7 +126,12 @@
     { id: 52, title: 'Bandwagon Effect' },
     { id: 53, title: '48-Hour Rule' },
     { id: 54, title: 'Ad Tactics' },
-    { id: 55, title: 'Mall Gauntlet' }
+    { id: 55, title: 'Mall Gauntlet' },
+    { id: 56, title: 'Packaging Tricks' },
+    { id: 57, title: 'Unit Pricing' },
+    { id: 58, title: 'Store vs. Name Brand' },
+    { id: 59, title: 'Unit 6 Revision' },
+    { id: 60, title: 'Unit 6 Mastery' }
   ];
 
   function showToast(msg, tone = 'emerald') {
@@ -192,6 +198,8 @@
     }
 
     if (btnFreeze) btnFreeze.textContent = frozen ? 'Unfreeze Timer' : 'Freeze Timer';
+    const sessionLimitFrozen = selectedStudent?.progress?.dailySessionOverride === 'frozen';
+    if (btnSessionLimitFreeze) btnSessionLimitFreeze.textContent = sessionLimitFrozen ? 'Unfreeze Limit' : 'Freeze Limit';
     setButtonsDisabled(false);
     renderSessionsPanel();
   }
@@ -456,6 +464,18 @@
       { dailySessionOverride: 'locked', dailySessionOverrideDate: getTodayDateKey() },
       'Daily session limit locked (1 / 1 for today).',
       'rose'
+    );
+  });
+
+  btnSessionLimitFreeze?.addEventListener('click', () => {
+    const currentlyFrozen = selectedStudent?.progress?.dailySessionOverride === 'frozen';
+    saveProgressUpdate(
+      {
+        dailySessionOverride: currentlyFrozen ? null : 'frozen',
+        dailySessionOverrideDate: ''
+      },
+      !currentlyFrozen ? 'Daily session limit frozen.' : 'Daily session limit unfrozen.',
+      !currentlyFrozen ? 'gold' : 'emerald'
     );
   });
 

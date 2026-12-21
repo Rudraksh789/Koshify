@@ -1,0 +1,55 @@
+{
+  "heading": "Quick Check · Unit Pricing Mastery",
+  "questions": [
+    {
+      "q": "Bottle X (1.00/100ml) vs. Bottle Y (0.70/100ml). Cheaper per 100ml?",
+      "options": [
+        "Bottle Y",
+        "Bottle X",
+        "Both equal"
+      ],
+      "correct": "A",
+      "explain": "Bottle Y costs 0.30 less for every 100ml."
+    },
+    {
+      "q": "How do you calculate unit price for an item sold in grams?",
+      "options": [
+        "Divide price by total grams",
+        "Multiply price by total grams",
+        "Add price and box height"
+      ],
+      "correct": "A",
+      "explain": "Dividing total price by total grams gives the cost of one gram."
+    },
+    {
+      "q": "Pack 1: 6 pencils for 3.00. Pack 2: 12 for 4.80. Better value?",
+      "options": [
+        "Pack 2 (0.40 each)",
+        "Pack 1 (0.50 each)",
+        "Both equal value"
+      ],
+      "correct": "A",
+      "explain": "0.40 per pencil beats 0.50 per pencil in cost per item."
+    },
+    {
+      "q": "Where do supermarkets often print the calculated unit price?",
+      "options": [
+        "Small print on shelf sticker",
+        "Large banner on store roof",
+        "Inside the parking receipt"
+      ],
+      "correct": "A",
+      "explain": "Most shelf tags list unit price in smaller text beneath the total price."
+    },
+    {
+      "q": "Checking unit prices helps shoppers avoid:",
+      "options": [
+        "Overpaying for small packs",
+        "Learning basic division math",
+        "Checking shelf stickers"
+      ],
+      "correct": "A",
+      "explain": "Unit prices reveal when smaller packs actually cost more per gram."
+    }
+  ]
+}

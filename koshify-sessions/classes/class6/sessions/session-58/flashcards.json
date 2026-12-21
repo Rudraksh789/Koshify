@@ -1,0 +1,55 @@
+{
+  "heading": "Quick Check · Store Brands vs. Name Brands",
+  "questions": [
+    {
+      "q": "What is a 'Store Brand' (private label) product?",
+      "options": [
+        "Made under the store's own name",
+        "A fake counterfeit market item",
+        "An imported luxury gift box"
+      ],
+      "correct": "A",
+      "explain": "Store brands are products sold under the retailer's own label."
+    },
+    {
+      "q": "Why are store-brand oats often 30% cheaper than name brands?",
+      "options": [
+        "Zero TV ads or celebrity fees",
+        "Made from lower-grade paper",
+        "Missing key nutrition labels"
+      ],
+      "correct": "A",
+      "explain": "Store brands avoid expensive national advertising campaigns."
+    },
+    {
+      "q": "Can store brands be made in the same factory as name brands?",
+      "options": [
+        "Yes, often on the same lines",
+        "No, strictly banned by law",
+        "Only for plastic stationery"
+      ],
+      "correct": "A",
+      "explain": "Many staple foods are produced by the same manufacturers under different labels."
+    },
+    {
+      "q": "When ingredients, weight, and quality match, pick:",
+      "options": [
+        "The lower-priced store brand",
+        "The priciest advertised brand",
+        "Whichever box is tallest"
+      ],
+      "correct": "A",
+      "explain": "Choosing the lower price for identical quality is smart budgeting."
+    },
+    {
+      "q": "Switching everyday staples to store brands helps families:",
+      "options": [
+        "Save on annual grocery bills",
+        "Reduce overall food quality",
+        "Spend more on TV commercials"
+      ],
+      "correct": "A",
+      "explain": "Small savings on recurring staples add up significantly over a year."
+    }
+  ]
+}
