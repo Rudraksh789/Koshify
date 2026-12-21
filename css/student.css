@@ -899,10 +899,28 @@ body.is-verifying .student-layout {
   border-color: rgba(22, 101, 82, 0.36);
 }
 
+.unit-card.is-done {
+  background: linear-gradient(180deg, #F0FAF6 0%, #E7F6F0 100%);
+  border-color: rgba(22, 101, 82, 0.42);
+}
+
+.unit-card.is-done .unit-icon {
+  background: var(--emerald);
+  color: var(--white);
+}
+
+.unit-card.is-done .unit-title {
+  color: var(--emerald);
+}
+
 .unit-card.is-locked {
-  opacity: 0.72;
+  opacity: 0.68;
   background: #F4F5F7;
   border-color: rgba(26, 37, 54, 0.10);
+}
+
+.unit-card.is-locked .unit-header {
+  cursor: not-allowed;
 }
 
 .unit-header {

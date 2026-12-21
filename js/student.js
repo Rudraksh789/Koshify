@@ -760,8 +760,42 @@
     const unit2List = SESSION_CATALOG.filter((s) => s.unit === 2);
     const unit1Done = unit1List.filter((s) => Boolean(sessionProgress[String(s.id)]?.completed)).length;
     const unit2Done = unit2List.filter((s) => Boolean(sessionProgress[String(s.id)]?.completed)).length;
+    const unit1Cleared = unit1List.length > 0 && unit1List.every((s) => {
+      const p = sessionProgress[String(s.id)];
+      return Boolean(p?.completed) && Number(p?.stars || 0) >= MIN_STARS_TO_UNLOCK;
+    });
+    const unit2Cleared = unit2List.length > 0 && unit2List.every((s) => {
+      const p = sessionProgress[String(s.id)];
+      return Boolean(p?.completed) && Number(p?.stars || 0) >= MIN_STARS_TO_UNLOCK;
+    });
     if (unit1ProgressFill) unit1ProgressFill.style.width = `${Math.round((unit1Done / Math.max(1, unit1List.length)) * 100)}%`;
     if (unit2ProgressFill) unit2ProgressFill.style.width = `${Math.round((unit2Done / Math.max(1, unit2List.length)) * 100)}%`;
+
+    // Sync unit card states: completed = green & minimized, current = open, locked = greyed out & non-expandable
+    const unitStates = [
+      { num: 1, done: unit1Cleared, locked: false },
+      { num: 2, done: unit2Cleared, locked: !unit1Cleared }
+    ];
+    unitStates.forEach(({ num, done, locked }) => {
+      const card = document.querySelector(`.unit-card[data-unit="${num}"]`);
+      if (!card) return;
+      const header = card.querySelector('.unit-header');
+      card.classList.toggle('is-done', done);
+      card.classList.toggle('is-locked', locked);
+      if (header) {
+        header.disabled = locked;
+        header.setAttribute('aria-disabled', String(locked));
+      }
+      if (locked) {
+        card.classList.remove('is-open');
+        if (header) header.setAttribute('aria-expanded', 'false');
+      } else if (!card.dataset.userToggled) {
+        // Default on open/refresh: completed units minimized, current unit expanded
+        const shouldOpen = !done;
+        card.classList.toggle('is-open', shouldOpen);
+        if (header) header.setAttribute('aria-expanded', String(shouldOpen));
+      }
+    });
 
     const pct = Math.round((completedCount / SESSION_IDS.length) * 100);
     const circ = 314.16;
@@ -818,11 +852,12 @@
     openSessionPlayer(id);
   });
 
-  // Accordion toggle
-  document.querySelectorAll('.unit-card:not(.is-locked) .unit-header').forEach((header) => {
+  // Accordion toggle (respects locked units & records manual user toggles)
+  document.querySelectorAll('.unit-card .unit-header').forEach((header) => {
     header.addEventListener('click', () => {
       const card = header.closest('.unit-card');
-      if (!card) return;
+      if (!card || card.classList.contains('is-locked')) return;
+      card.dataset.userToggled = '1';
       const isOpen = card.classList.toggle('is-open');
       header.setAttribute('aria-expanded', String(isOpen));
     });
