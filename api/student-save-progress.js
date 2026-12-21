@@ -77,18 +77,17 @@ module.exports = async (req, res) => {
       if (!Number.isInteger(sessionId) || sessionId < 1 || sessionId > 100 || !inProg || typeof inProg !== "object") {
         return res.status(400).json({ error: "Invalid mid-session progress payload." });
       }
+      const cleanInProg = Object.assign({}, inProg, {
+        phase: String(inProg.phase || "story"),
+        savedAt: Date.now()
+      });
       await studentRef.update({
-        [`progress.sessions.${sessionId}.inProgress`]: {
-          phase: String(inProg.phase || "story"),
-          activityState: inProg.activityState && typeof inProg.activityState === "object" ? inProg.activityState : {},
-          quizAnswers: inProg.quizAnswers && typeof inProg.quizAnswers === "object" ? inProg.quizAnswers : {},
-          savedAt: Date.now()
-        },
+        [`progress.sessions.${sessionId}.inProgress`]: cleanInProg,
         "progress.lastScreen": {
           tab: String(body.tab || "curriculum"),
           sessionId,
-          phase: String(inProg.phase || "story"),
-          savedAt: Date.now()
+          phase: cleanInProg.phase,
+          savedAt: cleanInProg.savedAt
         },
         updatedAt: new Date().toISOString()
       });
@@ -119,19 +118,24 @@ module.exports = async (req, res) => {
         : {};
       const prev = existingSessions[String(sessionId)] || {};
       const bestStars = Math.max(Number(prev.stars || 0), stars);
+      // Preserve original completedAt on replay so replays never consume today's new-session slot
+      const completedAt = (prev.completed && prev.completedAt)
+        ? prev.completedAt
+        : (Number(body.completedAt) || Date.now());
 
       await studentRef.update({
         [`progress.sessions.${sessionId}`]: {
           completed: true,
           stars: bestStars,
-          completedAt: Date.now()
+          completedAt
         }
       });
 
       return res.status(200).json({
         success: true,
         sessionId,
-        stars: bestStars
+        stars: bestStars,
+        completedAt
       });
     }
 

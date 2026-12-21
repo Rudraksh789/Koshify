@@ -419,17 +419,7 @@
       const total = Math.max(1, Number(data.total || 3));
       const score = Math.max(0, Number(data.score || 0));
       const stars = score === total ? 3 : score >= Math.ceil(total * 0.66) ? 2 : 1;
-      sessionProgress[String(sid)] = {
-        completed: true,
-        stars: Math.max(Number(prev.stars || 0), stars),
-        score,
-        total,
-        // Preserve original completedAt on replay so replays never consume today's new-session slot
-        completedAt: prev.completed && prev.completedAt ? prev.completedAt : new Date().toISOString()
-      };
-      saveLocalSessions();
-      clearMidProgress(sid);
-      renderCurriculum();
+      saveSessionCompletion(sid, stars, { score, total });
     }
   });
 
@@ -554,6 +544,13 @@
         completed: Boolean(prev.completed || s.completed),
         stars: Math.max(Number(prev.stars || 0), Number(s.stars ?? s.score ?? 0))
       };
+      // Preserve earliest/existing completedAt so the daily 1-new-session limit survives refresh & sync
+      if (merged.completed) {
+        const localAt = prev.completedAt ? new Date(prev.completedAt).getTime() : 0;
+        const serverAt = s.completedAt ? new Date(s.completedAt).getTime() : 0;
+        if (localAt && serverAt) merged.completedAt = Math.min(localAt, serverAt);
+        else if (serverAt || localAt) merged.completedAt = serverAt || localAt;
+      }
       if (!merged.completed) {
         const localIn = prev.inProgress;
         const serverIn = s.inProgress;
@@ -638,10 +635,20 @@
     } catch (_) {}
   }
 
-  async function saveSessionCompletion(sessionId, stars) {
-    const prev = sessionProgress[String(sessionId)] || {};
+  async function saveSessionCompletion(sessionId, stars, meta = {}) {
+    const key = String(sessionId);
+    const prev = sessionProgress[key] || {};
     const best = Math.max(Number(prev.stars || 0), stars);
-    sessionProgress[String(sessionId)] = { completed: true, stars: best };
+    const completedAt = (prev.completed && prev.completedAt)
+      ? new Date(prev.completedAt).getTime()
+      : Date.now();
+    sessionProgress[key] = {
+      completed: true,
+      stars: best,
+      score: meta.score ?? prev.score,
+      total: meta.total ?? prev.total,
+      completedAt
+    };
     saveLocalSessions();
     clearMidProgress(sessionId);
     renderCurriculum();
@@ -660,8 +667,9 @@
         body: JSON.stringify({
           action: 'complete_session',
           studentId: sid,
-          sessionId,
-          stars: best
+          sessionId: Number(sessionId),
+          stars: best,
+          completedAt
         })
       });
     } catch (_) {}
