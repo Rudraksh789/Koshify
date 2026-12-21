@@ -1,0 +1,687 @@
+/* Cinematic 16:9 Video Stage with Layered Z-Index Depth */
+.k-stage-shell {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.k-stage {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: var(--k-radius-lg);
+  overflow: hidden;
+  background: #0D1622;
+  box-shadow: var(--k-shadow-lg);
+  border: 2px solid rgba(26, 37, 54, 0.16);
+  user-select: none;
+}
+
+/* Subtle cinema vignette */
+.k-stage::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  background: radial-gradient(ellipse at center, transparent 58%, rgba(10, 16, 26, 0.42) 100%);
+}
+
+/* LAYER 0: Backdrop (overscan crop removes bottom-right Gemini watermark cleanly) */
+.k-stage-bg-wrap {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  background: #0D1622;
+}
+
+.k-stage-bg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: left top;
+  transform: scale(1.13);
+  transform-origin: top left;
+  will-change: transform, opacity;
+  filter: brightness(0.92) contrast(1.03);
+}
+
+/* LAYER 1: Atmospheric FX Canvas */
+.k-fx-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.k-fx-rain {
+  position: absolute;
+  inset: -20%;
+  background-image: repeating-linear-gradient(
+    -75deg,
+    transparent 0 28px,
+    rgba(186, 230, 253, 0.34) 28px 30px,
+    transparent 30px 72px
+  );
+  background-size: 240px 240px;
+  animation: kRainFall 0.65s linear infinite;
+}
+
+.k-fx-grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(36, 130, 107, 0.14) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(36, 130, 107, 0.14) 1px, transparent 1px);
+  background-size: 42px 42px;
+  animation: kGridPulse 3.6s ease-in-out infinite;
+}
+
+.k-fx-frost {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at center, transparent 35%, rgba(165, 243, 252, 0.42) 100%);
+  box-shadow: inset 0 0 80px rgba(6, 182, 212, 0.45);
+}
+
+.k-fx-lightning {
+  position: absolute;
+  inset: 0;
+  background: rgba(255, 255, 255, 0.85);
+  opacity: 0;
+}
+
+.k-fx-ring {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 240px;
+  height: 240px;
+  margin: -120px 0 0 -120px;
+  border-radius: 50%;
+  border: 4px solid var(--k-gold);
+  animation: kAlertRing 1.8s ease-out infinite;
+}
+
+.k-fx-sparkles span {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--k-gold);
+  box-shadow: 0 0 12px var(--k-gold);
+}
+
+@keyframes kRainFall {
+  from { background-position: 0 0; }
+  to { background-position: -90px 240px; }
+}
+
+@keyframes kGridPulse {
+  0%, 100% { opacity: 0.28; }
+  50% { opacity: 0.62; }
+}
+
+@keyframes kAlertRing {
+  0% { transform: scale(0.45); opacity: 0.9; }
+  100% { transform: scale(2.1); opacity: 0; }
+}
+
+/* LAYER 2: Character Rigs & Visual Props */
+.k-characters-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.k-char {
+  position: absolute;
+  bottom: 10%;
+  height: 58%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  transform-origin: bottom center;
+  will-change: transform, opacity;
+}
+
+.k-char-left { left: 5%; }
+.k-char-center { left: 50%; transform: translateX(-50%); }
+.k-char-right { right: 5%; }
+
+.k-char-img {
+  height: 100%;
+  width: auto;
+  max-width: 220px;
+  object-fit: contain;
+  border-radius: 14px;
+  filter: drop-shadow(0 12px 24px rgba(0, 0, 0, 0.35));
+}
+
+.k-char-img--blend {
+  mix-blend-mode: multiply;
+  background: rgba(255, 255, 255, 0.9);
+  padding: 6px;
+}
+
+.k-char-label {
+  margin-bottom: 6px;
+  padding: 2px 10px;
+  border-radius: 999px;
+  background: rgba(26, 37, 54, 0.85);
+  color: #fff;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+}
+
+/* LAYER 3: Kinetic Overlays (Cards, Split Screen, Ledger, Racetrack, Stamps, Toggle, SMS) */
+.k-overlay-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 44px 7% 96px;
+  gap: 14px;
+  pointer-events: none;
+}
+
+.k-scene-badge {
+  position: absolute;
+  top: 14px;
+  left: 16px;
+  z-index: 4;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: rgba(13, 22, 34, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  color: #fff;
+  font-size: 0.75rem;
+  font-weight: 700;
+  backdrop-filter: blur(8px);
+}
+
+.k-props-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  flex-wrap: wrap;
+}
+
+.k-prop-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 14px 18px;
+  border-radius: 16px;
+  background: rgba(16, 26, 38, 0.82);
+  border: 1.5px solid rgba(255, 255, 255, 0.18);
+  color: #fff;
+  backdrop-filter: blur(10px);
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.36);
+  min-width: 112px;
+  text-align: center;
+}
+
+.k-prop-card img {
+  width: clamp(46px, 6.5vw, 72px);
+  height: clamp(46px, 6.5vw, 72px);
+  object-fit: contain;
+}
+
+.k-prop-card--warn {
+  border-color: var(--k-gold);
+  background: rgba(120, 53, 15, 0.78);
+}
+
+.k-prop-card--danger {
+  border-color: var(--k-rose);
+  background: rgba(136, 19, 55, 0.82);
+}
+
+.k-prop-card--safe {
+  border-color: var(--k-teal);
+  background: rgba(22, 101, 82, 0.82);
+}
+
+.k-prop-label {
+  font-family: var(--k-font-display);
+  font-size: clamp(0.75rem, 1.3vw, 0.92rem);
+  font-weight: 700;
+  color: #F8F7F4;
+}
+
+.k-prop-sub {
+  font-size: 0.72rem;
+  color: rgba(248, 247, 244, 0.82);
+}
+
+/* Split Screen Comparison */
+.k-split-grid {
+  width: 100%;
+  max-width: 780px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.k-split-panel {
+  border-radius: 18px;
+  padding: 20px 18px;
+  color: #fff;
+  backdrop-filter: blur(10px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 8px;
+  border: 2px solid rgba(255, 255, 255, 0.22);
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.35);
+}
+
+.k-split-panel--danger {
+  background: rgba(136, 19, 55, 0.84);
+  border-color: #FB7185;
+}
+
+.k-split-panel--safe {
+  background: rgba(16, 76, 61, 0.88);
+  border-color: #34D399;
+}
+
+.k-split-title {
+  font-family: var(--k-font-display);
+  font-size: clamp(0.95rem, 1.8vw, 1.2rem);
+  font-weight: 800;
+}
+
+.k-split-meta {
+  font-size: clamp(0.78rem, 1.3vw, 0.92rem);
+  opacity: 0.92;
+}
+
+/* Myth-Buster Stamp */
+.k-stamp-wrap {
+  position: relative;
+  padding: 20px 30px;
+  border-radius: 18px;
+  background: rgba(15, 23, 42, 0.88);
+  border: 2px solid rgba(255, 255, 255, 0.2);
+  color: #fff;
+  text-align: center;
+  min-width: 280px;
+  max-width: 560px;
+}
+
+.k-stamp-question {
+  font-family: var(--k-font-display);
+  font-size: clamp(1rem, 2vw, 1.35rem);
+  font-weight: 700;
+}
+
+.k-stamp-badge {
+  display: inline-block;
+  margin-top: 12px;
+  padding: 6px 20px;
+  border: 4px solid #EF4444;
+  color: #EF4444;
+  font-family: var(--k-font-display);
+  font-size: clamp(1.3rem, 2.8vw, 2rem);
+  font-weight: 900;
+  letter-spacing: 0.12em;
+  transform: rotate(-8deg);
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.k-stamp-verdict {
+  margin-top: 10px;
+  font-family: var(--k-font-display);
+  font-size: clamp(1rem, 2vw, 1.25rem);
+  font-weight: 800;
+  color: #34D399;
+}
+
+/* Ledger Table */
+.k-ledger {
+  width: 100%;
+  max-width: 680px;
+  border-radius: 16px;
+  overflow: hidden;
+  background: rgba(13, 22, 34, 0.9);
+  border: 1.5px solid rgba(255, 255, 255, 0.18);
+  color: #fff;
+  font-size: clamp(0.76rem, 1.4vw, 0.95rem);
+}
+
+.k-ledger-row {
+  display: grid;
+  grid-template-columns: 1fr 1.6fr 1fr 1fr;
+  padding: 11px 16px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  align-items: center;
+}
+
+.k-ledger-head {
+  background: rgba(22, 101, 82, 0.72);
+  font-family: var(--k-font-display);
+  font-weight: 800;
+  font-size: 0.78rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.k-ledger-in { color: #34D399; font-weight: 700; }
+.k-ledger-out { color: #FB7185; font-weight: 700; }
+.k-ledger-bal { color: var(--k-gold); font-family: var(--k-font-mono); font-weight: 700; }
+
+/* Racetrack Lanes */
+.k-racetrack {
+  width: 100%;
+  max-width: 780px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.k-lane {
+  position: relative;
+  height: 46px;
+  border-radius: 999px;
+  background: rgba(13, 22, 34, 0.82);
+  border: 1.5px solid rgba(255, 255, 255, 0.16);
+  display: flex;
+  align-items: center;
+  padding: 0 16px;
+  overflow: hidden;
+  color: #fff;
+}
+
+.k-lane-fill {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 0%;
+  border-radius: 999px;
+  opacity: 0.35;
+}
+
+.k-lane-content {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--k-font-display);
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+/* Freeze Toggle & SMS Banner */
+.k-toggle-card {
+  padding: 18px 26px;
+  border-radius: 18px;
+  background: rgba(13, 22, 34, 0.9);
+  border: 2px solid #22D3EE;
+  color: #fff;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  box-shadow: 0 0 34px rgba(6, 182, 212, 0.35);
+}
+
+.k-toggle-track {
+  width: 68px;
+  height: 36px;
+  border-radius: 999px;
+  background: #0891B2;
+  padding: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+}
+
+.k-toggle-knob {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: #fff;
+}
+
+.k-sms-banner {
+  padding: 14px 20px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.96);
+  color: var(--k-ink);
+  border-left: 5px solid var(--k-emerald);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+  font-family: var(--k-font-display);
+  font-weight: 700;
+  font-size: clamp(0.82rem, 1.5vw, 1rem);
+  max-width: 560px;
+}
+
+/* Progress Meter (e.g., Daily Spending Limit) */
+.k-meter-card {
+  width: 100%;
+  max-width: 480px;
+  padding: 18px 22px;
+  border-radius: 16px;
+  background: rgba(13, 22, 34, 0.88);
+  border: 1.5px solid var(--k-gold);
+  color: #fff;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.k-meter-track {
+  width: 100%;
+  height: 14px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.14);
+  overflow: hidden;
+}
+
+.k-meter-fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, var(--k-emerald), var(--k-gold));
+  border-radius: 999px;
+}
+
+/* Center Play Gate (first click unlocks Web Speech API audio) */
+.k-play-gate {
+  position: absolute;
+  inset: 0;
+  z-index: 7;
+  background: rgba(13, 22, 34, 0.56);
+  backdrop-filter: blur(4px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  cursor: pointer;
+}
+
+.k-play-gate-btn {
+  width: 78px;
+  height: 78px;
+  border-radius: 50%;
+  border: 3px solid rgba(255, 255, 255, 0.9);
+  background: var(--k-emerald);
+  color: #fff;
+  font-size: 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding-left: 5px;
+  box-shadow: 0 12px 36px rgba(0, 0, 0, 0.45);
+  transition: transform 0.2s var(--k-ease);
+}
+
+.k-play-gate:hover .k-play-gate-btn {
+  transform: scale(1.08);
+}
+
+.k-play-gate-label {
+  font-family: var(--k-font-display);
+  color: #fff;
+  font-size: 0.98rem;
+  font-weight: 700;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.55);
+}
+
+/* LAYER 4: Synced Bottom Subtitle Bar */
+.k-subtitle-bar {
+  position: absolute;
+  left: 5%;
+  right: 5%;
+  bottom: 58px;
+  z-index: 4;
+  display: flex;
+  justify-content: center;
+  pointer-events: none;
+  transition: bottom 0.28s var(--k-ease), opacity 0.2s ease;
+}
+
+.k-stage.controls-hidden .k-subtitle-bar {
+  bottom: 18px;
+}
+
+.k-subtitle-pill {
+  max-width: 82%;
+  padding: 8px 18px;
+  border-radius: 12px;
+  background: rgba(10, 16, 26, 0.8);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  color: #F8F7F4;
+  font-size: clamp(0.82rem, 1.55vw, 1.02rem);
+  font-weight: 500;
+  line-height: 1.42;
+  text-align: center;
+  backdrop-filter: blur(8px);
+}
+
+/* LAYER 5: Auto-Hiding Video-Style Controls Bar */
+.k-video-controls {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 5;
+  padding: 10px 14px 12px;
+  background: linear-gradient(transparent, rgba(10, 16, 26, 0.92));
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+.k-stage.controls-hidden .k-video-controls {
+  opacity: 0;
+  transform: translateY(10px);
+  pointer-events: none;
+}
+
+.k-scrubber {
+  display: flex;
+  gap: 4px;
+  width: 100%;
+  height: 6px;
+  cursor: pointer;
+}
+
+.k-scrub-seg {
+  flex: 1;
+  height: 100%;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.26);
+  overflow: hidden;
+}
+
+.k-scrub-seg-fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, var(--k-teal), var(--k-gold));
+  border-radius: 999px;
+}
+
+.k-vc-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.k-vc-group {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.k-vc-btn {
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  color: #fff;
+  font-family: var(--k-font-display);
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 5px 10px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+
+.k-vc-btn:hover {
+  background: rgba(255, 255, 255, 0.24);
+}
+
+.k-vc-btn.is-active {
+  background: var(--k-emerald);
+  border-color: var(--k-teal);
+}
+
+.k-vc-time {
+  font-family: var(--k-font-mono);
+  font-size: 0.76rem;
+  color: rgba(255, 255, 255, 0.88);
+  margin-left: 4px;
+}
+
+/* Mobile Adjustments */
+@media (max-width: 640px) {
+  .k-stage {
+    aspect-ratio: 4 / 3;
+  }
+  .k-split-grid {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+  .k-overlay-layer {
+    padding: 40px 5% 88px;
+  }
+  .k-subtitle-pill {
+    max-width: 96%;
+    font-size: 0.78rem;
+    padding: 6px 12px;
+  }
+  .k-vc-btn {
+    padding: 4px 7px;
+    font-size: 0.72rem;
+  }
+}

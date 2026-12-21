@@ -1,0 +1,35 @@
+{
+  "heading": "Quick Check · Parent Controls & Card Safety",
+  "questions": [
+    {
+      "q": "If a family bank card is misplaced at a park, what app feature stops anyone from spending money with it right away?",
+      "options": [
+        "Instant Card Lock / Freeze",
+        "Turning off the phone's Wi-Fi",
+        "Changing the app's background theme"
+      ],
+      "correct": "A",
+      "explain": "Freezing the card blocks every transaction instantly while keeping your savings safe."
+    },
+    {
+      "q": "Why do parents set a small daily spending limit (like ₹200/day) on a student card?",
+      "options": [
+        "To protect against big accidental spending or loss",
+        "To prevent the bank from sending SMS alerts",
+        "Because cards expire if you spend more than ₹200"
+      ],
+      "correct": "A",
+      "explain": "A low daily limit caps risk automatically if a card is lost or misused."
+    },
+    {
+      "q": "What is the main benefit of keeping Instant SMS Alerts turned on for a bank account?",
+      "options": [
+        "They notify parents immediately whenever money enters or leaves the account",
+        "They automatically increase your savings interest rate",
+        "They let you withdraw cash without a card or phone"
+      ],
+      "correct": "A",
+      "explain": "Real-time SMS alerts act like a doorbell so parents spot unexpected activity within seconds."
+    }
+  ]
+}

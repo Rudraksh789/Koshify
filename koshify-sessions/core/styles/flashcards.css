@@ -1,0 +1,251 @@
+/* Interactive Playground & 3-Option Quick Check Styling */
+.k-card-shell {
+  background: var(--k-surface);
+  border: 1px solid var(--k-border);
+  border-radius: var(--k-radius-lg);
+  padding: 26px 22px;
+  box-shadow: var(--k-shadow-md);
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.k-card-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.k-card-title {
+  font-family: var(--k-font-display);
+  font-size: clamp(1.15rem, 2.2vw, 1.4rem);
+  font-weight: 800;
+  color: var(--k-ink);
+}
+
+.k-card-sub {
+  font-size: 0.9rem;
+  color: var(--k-muted);
+  margin-top: 3px;
+}
+
+.k-score-pill {
+  font-family: var(--k-font-mono);
+  font-size: 0.85rem;
+  font-weight: 700;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: var(--k-gold-soft);
+  border: 1.5px solid var(--k-gold);
+  color: var(--k-ink);
+}
+
+/* Playground items */
+.k-pg-item {
+  border: 1.5px solid var(--k-border);
+  border-radius: var(--k-radius-md);
+  padding: 16px;
+  background: var(--k-parchment);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.k-pg-prompt {
+  font-family: var(--k-font-display);
+  font-size: 0.98rem;
+  font-weight: 700;
+  color: var(--k-ink);
+  line-height: 1.4;
+}
+
+.k-pg-options {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.k-opt-btn {
+  flex: 1 1 180px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-align: left;
+  padding: 12px 15px;
+  border-radius: var(--k-radius-sm);
+  border: 2px solid var(--k-border);
+  background: var(--k-surface);
+  color: var(--k-ink);
+  font-family: var(--k-font);
+  font-size: 0.92rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.14s ease, border-color 0.16s ease, background 0.16s ease;
+}
+
+.k-opt-btn:hover:not(:disabled) {
+  border-color: var(--k-emerald);
+  background: #F0F7F4;
+  transform: translateY(-1px);
+}
+
+.k-opt-btn:disabled {
+  cursor: default;
+}
+
+.k-opt-letter {
+  width: 28px;
+  height: 28px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: var(--k-parchment);
+  border: 1.5px solid var(--k-border);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--k-font-display);
+  font-size: 0.8rem;
+  font-weight: 800;
+}
+
+.k-opt-btn.is-correct {
+  border-color: var(--k-success);
+  background: var(--k-success-soft);
+  color: #14532D;
+}
+
+.k-opt-btn.is-correct .k-opt-letter {
+  background: var(--k-success);
+  border-color: var(--k-success);
+  color: #fff;
+}
+
+.k-opt-btn.is-wrong {
+  border-color: var(--k-danger);
+  background: var(--k-danger-soft);
+  color: #7F1D1D;
+}
+
+.k-opt-btn.is-wrong .k-opt-letter {
+  background: var(--k-danger);
+  border-color: var(--k-danger);
+  color: #fff;
+}
+
+.k-feedback-box {
+  padding: 10px 14px;
+  border-radius: var(--k-radius-sm);
+  font-size: 0.88rem;
+  font-weight: 600;
+  line-height: 1.45;
+  background: var(--k-gold-soft);
+  border: 1px solid rgba(229, 169, 59, 0.55);
+  color: var(--k-ink);
+}
+
+.k-feedback-box.is-good {
+  background: var(--k-success-soft);
+  border-color: rgba(22, 163, 74, 0.45);
+  color: #14532D;
+}
+
+.k-feedback-box.is-bad {
+  background: var(--k-danger-soft);
+  border-color: rgba(220, 38, 38, 0.45);
+  color: #7F1D1D;
+}
+
+/* Ordered Drill Steps */
+.k-drill-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.k-drill-btn {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 13px 16px;
+  border-radius: var(--k-radius-sm);
+  border: 2px solid var(--k-border);
+  background: var(--k-surface);
+  color: var(--k-ink);
+  font-size: 0.94rem;
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+}
+
+.k-drill-btn.is-selected {
+  border-color: var(--k-emerald);
+  background: var(--k-success-soft);
+}
+
+.k-drill-num {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--k-emerald);
+  color: #fff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--k-font-mono);
+  font-size: 0.82rem;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+/* Quick Check Slide Transition */
+.k-qc-body {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  animation: kQcSlideIn 0.3s var(--k-ease) both;
+}
+
+@keyframes kQcSlideIn {
+  from { opacity: 0; transform: translateX(18px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+.k-qc-question {
+  font-family: var(--k-font-display);
+  font-size: clamp(1.02rem, 2vw, 1.2rem);
+  font-weight: 800;
+  line-height: 1.4;
+  color: var(--k-ink);
+}
+
+.k-qc-options {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.k-qc-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.k-qc-result {
+  text-align: center;
+  padding: 20px 14px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.k-qc-score-big {
+  font-family: var(--k-font-mono);
+  font-size: 2.2rem;
+  font-weight: 800;
+  color: var(--k-emerald);
+}

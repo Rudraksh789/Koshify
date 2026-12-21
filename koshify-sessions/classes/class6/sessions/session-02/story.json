@@ -1,0 +1,114 @@
+{
+  "sessionId": 2,
+  "classLevel": 6,
+  "unit": 1,
+  "title": "Student Savings Accounts",
+  "subtitle": "The ₹0 Penalty Mystery",
+  "badge": "Class 6 · Session 02",
+  "durationMinutes": 15,
+  "scenes": [
+    {
+      "sceneId": 1,
+      "title": "One ₹100 Note",
+      "durationMs": 14000,
+      "background": "market",
+      "cameraPreset": "kenBurnsSlow",
+      "fxPreset": ["alertRingPulse"],
+      "characters": [
+        { "id": "aarav", "position": "left" }
+      ],
+      "visualProps": [
+        { "id": "rupee", "label": "₹100", "sub": "Will I get fined at ₹0?", "animation": "popBubble", "variant": "warn" }
+      ],
+      "narration": "Aarav walked up to the bank counter with just a single hundred-rupee note. He looked nervous. What if I spend it on a science project and my balance hits zero? Will the bank fine me?"
+    },
+    {
+      "sceneId": 2,
+      "title": "Two Doors",
+      "durationMs": 16000,
+      "background": "classroom",
+      "cameraPreset": "kenBurnsSlow",
+      "fxPreset": [],
+      "characters": [],
+      "overlay": {
+        "type": "split-screen",
+        "left": { "title": "ADULT ACCOUNT", "subtitle": "Min Balance: ₹5,000 • Penalty if lower" },
+        "right": { "title": "STUDENT ZERO-BALANCE", "subtitle": "Min Balance: ₹0 • Penalty: ₹0" }
+      },
+      "narration": "Here is the good news. Regular adult accounts often charge a penalty if your balance drops too low. But a zero-balance student savings account is built specifically for learners like you—even if your balance drops to zero rupees, the penalty is zero."
+    },
+    {
+      "sceneId": 3,
+      "title": "Your Money's Postal Address",
+      "durationMs": 18000,
+      "background": "phone-screen",
+      "cameraPreset": "kenBurnsSlow",
+      "fxPreset": ["neonGridPulse"],
+      "characters": [],
+      "visualProps": [
+        { "id": "card", "label": "4092 8810 3312", "sub": "Unique Account Number", "animation": "cardFlipIn", "variant": "safe" }
+      ],
+      "narration": "When you open this account with a parent, the bank gives you a unique Account Number. Think of it like your home's postal address—except for money. Millions of students might share the same name, so this unique number guarantees every single rupee goes to your vault, and nobody else's."
+    },
+    {
+      "sceneId": 4,
+      "title": "Myth-Buster",
+      "durationMs": 15000,
+      "background": "classroom",
+      "cameraPreset": "kenBurnsSlow",
+      "fxPreset": [],
+      "characters": [],
+      "overlay": {
+        "type": "stamp",
+        "question": "Does the bank own your money?",
+        "stamp": "MYTH!",
+        "verdict": "100% YOURS — The bank is the bodyguard"
+      },
+      "narration": "Wait—if the bank holds your money, does it become the bank's money? Never! That is a total myth. Even inside the bank's vault, every rupee belongs one hundred percent to you, the saver. The bank is simply the bodyguard."
+    },
+    {
+      "sceneId": 5,
+      "title": "Student Welcome Kit",
+      "durationMs": 11000,
+      "background": "home",
+      "cameraPreset": "irisZoomOut",
+      "fxPreset": ["sparkleBurst"],
+      "characters": [
+        { "id": "aarav", "position": "left" },
+        { "id": "diya", "position": "right" }
+      ],
+      "visualProps": [
+        { "id": "passbook", "label": "PASSBOOK", "sub": "Zero penalty worries!", "animation": "shieldLockIn", "variant": "safe" }
+      ],
+      "narration": "With a zero-balance student account and a unique account number, Aarav's savings now have a safe, official home—with zero penalty worries."
+    }
+  ],
+  "playground": {
+    "mode": "card-builder",
+    "heading": "Design Your Vault Card",
+    "instruction": "Tap the correct label for each of the 3 parts of a student vault card.",
+    "items": [
+      {
+        "prompt": "Unique ID that routes money strictly to you:",
+        "options": ["Account Number", "Secret Nickname"],
+        "correctIndex": 0,
+        "explain": "Your Account Number uniquely identifies your account—just like a postal address for money.",
+        "wrongHint": "A nickname isn't unique! Banks rely on your Account Number."
+      },
+      {
+        "prompt": "Fee charged when a student zero-balance account hits ₹0:",
+        "options": ["₹500 Fine", "₹0 Penalty"],
+        "correctIndex": 1,
+        "explain": "Student Zero-Balance accounts charge ₹0 penalty even when the balance is ₹0.",
+        "wrongHint": "Zero-balance accounts are built specifically with no minimum balance fine."
+      },
+      {
+        "prompt": "True owner of the ₹500 inside the student account:",
+        "options": ["The Bank Manager", "You (The Saver)"],
+        "correctIndex": 1,
+        "explain": "Every rupee stays 100% yours; the bank only keeps it safe.",
+        "wrongHint": "The bank is just the bodyguard—you always own your savings!"
+      }
+    ]
+  }
+}

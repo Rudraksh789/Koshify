@@ -1,0 +1,120 @@
+{
+  "sessionId": 4,
+  "classLevel": 6,
+  "unit": 1,
+  "title": "Cash, Checks & Digital Transfers",
+  "subtitle": "The Three-Lane Payment Race",
+  "badge": "Class 6 · Session 04",
+  "durationMinutes": 15,
+  "scenes": [
+    {
+      "sceneId": 1,
+      "title": "The Three-Lane Payment Race",
+      "durationMs": 14000,
+      "background": "market",
+      "cameraPreset": "cameraPanRight",
+      "fxPreset": ["neonGridPulse"],
+      "characters": [],
+      "overlay": {
+        "type": "racetrack",
+        "lanes": [
+          { "label": "Lane 1 · Cash", "tag": "₹500 READY", "color": "#E5A93B", "width": "18%" },
+          { "label": "Lane 2 · Paper Check", "tag": "₹500 READY", "color": "#06B6D4", "width": "18%" },
+          { "label": "Lane 3 · Digital Transfer", "tag": "₹500 READY", "color": "#24826B", "width": "18%" }
+        ]
+      },
+      "narration": "Welcome to the Three-Lane Payment Race! Suppose your family wants to pay five hundred rupees. There are three everyday ways to do it—cash, paper checks, and digital transfers. On your marks… get set… pay!"
+    },
+    {
+      "sceneId": 2,
+      "title": "Lane 1 — Cash",
+      "durationMs": 16000,
+      "background": "market",
+      "cameraPreset": "kenBurnsSlow",
+      "fxPreset": [],
+      "characters": [
+        { "id": "aarav", "position": "left" }
+      ],
+      "visualProps": [
+        { "id": "rupee", "label": "CASH", "sub": "Works offline, no battery needed!", "animation": "slideCharIn", "variant": "warn" }
+      ],
+      "narration": "In Lane One, we have Cash—physical notes and coins. Cash is awesome for quick everyday buys like canteen snacks or auto fare because it works even without internet or phone battery. But if you need to send money across the country, cash is slow."
+    },
+    {
+      "sceneId": 3,
+      "title": "Lane 2 — Paper Check",
+      "durationMs": 16000,
+      "background": "classroom",
+      "cameraPreset": "cameraPanLeft",
+      "fxPreset": [],
+      "characters": [],
+      "visualProps": [
+        { "id": "passbook", "label": "PAPER CHECK", "sub": "SIGN → BANK → 2–3 DAYS", "animation": "cardFlipIn", "variant": "safe" }
+      ],
+      "narration": "In Lane Two, we have the Paper Check. It is a written instruction signed by a parent telling the bank to move money. Checks leave a neat paper trail for big payments, but they are the tortoise of this race—taking two to three working days to clear."
+    },
+    {
+      "sceneId": 4,
+      "title": "Lane 3 — Digital Transfer",
+      "durationMs": 17000,
+      "background": "phone-screen",
+      "cameraPreset": "kenBurnsSlow",
+      "fxPreset": ["neonGridPulse"],
+      "characters": [],
+      "overlay": {
+        "type": "racetrack",
+        "lanes": [
+          { "label": "Lane 1 · Cash", "tag": "Slow long-distance", "color": "#E5A93B", "width": "48%" },
+          { "label": "Lane 2 · Paper Check", "tag": "2–3 Working Days", "color": "#06B6D4", "width": "28%" },
+          { "label": "Lane 3 · Digital Transfer", "tag": "2 SECONDS · PARENT APPROVED", "color": "#10B981", "width": "100%" }
+        ]
+      },
+      "narration": "And in Lane Three… zoom! A Digital Transfer sends money straight from one bank to another in seconds, right across India, with zero bulky wallets. Just remember: in a family, parents or guardians always sign paper checks and approve bank transfers."
+    },
+    {
+      "sceneId": 5,
+      "title": "Finish Line!",
+      "durationMs": 10000,
+      "background": "market",
+      "cameraPreset": "irisZoomOut",
+      "fxPreset": ["sparkleBurst"],
+      "characters": [
+        { "id": "diya", "position": "right" }
+      ],
+      "visualProps": [
+        { "id": "rupee", "label": "Cash", "sub": "Offline", "animation": "popBubble", "variant": "warn" },
+        { "id": "passbook", "label": "Check", "sub": "Paper Trail", "animation": "popBubble", "variant": "safe" },
+        { "id": "upi", "label": "Digital", "sub": "Fastest", "animation": "shieldLockIn", "variant": "safe" }
+      ],
+      "narration": "Every lane has its own superpower—knowing which one fits the moment makes family payments smooth and safe."
+    }
+  ],
+  "playground": {
+    "mode": "payment-race",
+    "heading": "Pick the Best Payment Race",
+    "instruction": "Match each real-world situation to Cash, Paper Check, or Digital Transfer.",
+    "items": [
+      {
+        "prompt": "Buying a ₹20 snack when your phone battery is dead and there's no Wi-Fi:",
+        "options": ["Cash", "Paper Check", "Digital Transfer"],
+        "correctIndex": 0,
+        "explain": "Physical cash works anywhere—even with zero internet or battery!",
+        "wrongHint": "Digital transfers need a phone/internet, and checks take days to clear."
+      },
+      {
+        "prompt": "Sending ₹2,000 urgently to a relative living in another city:",
+        "options": ["Cash", "Paper Check", "Digital Transfer"],
+        "correctIndex": 2,
+        "explain": "Digital transfers move money across cities in seconds.",
+        "wrongHint": "Think about which payment lane finishes in just seconds!"
+      },
+      {
+        "prompt": "Formal signed payment by a parent that leaves a paper trail (2–3 days):",
+        "options": ["Cash", "Paper Check", "Digital Transfer"],
+        "correctIndex": 1,
+        "explain": "Paper checks are formally signed by parents and clear through banks in 2–3 days.",
+        "wrongHint": "Which tool is signed on paper and leaves a formal bank trail?"
+      }
+    ]
+  }
+}

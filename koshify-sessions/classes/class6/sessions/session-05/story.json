@@ -1,0 +1,112 @@
+{
+  "sessionId": 5,
+  "classLevel": 6,
+  "unit": 1,
+  "title": "Parent Controls & Card Safety",
+  "subtitle": "Operation Freeze",
+  "badge": "Class 6 · Session 05",
+  "durationMinutes": 15,
+  "scenes": [
+    {
+      "sceneId": 1,
+      "title": "Red Alert: Card Missing!",
+      "durationMs": 14000,
+      "background": "market",
+      "cameraPreset": "screenShake",
+      "fxPreset": ["alertRingPulse"],
+      "characters": [
+        { "id": "aarav", "position": "left" }
+      ],
+      "visualProps": [
+        { "id": "card", "label": "STUDENT CARD", "sub": "Missing from bag pocket!", "animation": "bounceAlert", "variant": "danger" }
+      ],
+      "narration": "Red alert! After badminton practice, Aarav checks his bag pocket—and his parent's student card is missing! Is his family's savings in danger? Not if they use the three smart card safety tools."
+    },
+    {
+      "sceneId": 2,
+      "title": "Tool 1: Instant Card Lock",
+      "durationMs": 15000,
+      "background": "phone-screen",
+      "cameraPreset": "kenBurnsSlow",
+      "fxPreset": ["frostFreeze"],
+      "characters": [],
+      "overlay": {
+        "type": "toggle",
+        "title": "CARD STATUS: FROZEN",
+        "subtitle": "One tap blocks all spending instantly"
+      },
+      "narration": "Tool number one: Instant Card Lock, or Freeze. With one single tap inside the banking app, parents can freeze a misplaced card right away. Even if someone finds it on the ground, it cannot spend a single rupee."
+    },
+    {
+      "sceneId": 3,
+      "title": "Tool 2: Daily Spending Limit",
+      "durationMs": 15000,
+      "background": "phone-screen",
+      "cameraPreset": "kenBurnsSlow",
+      "fxPreset": ["neonGridPulse"],
+      "characters": [],
+      "overlay": {
+        "type": "meter",
+        "label": "Daily Spending Limit",
+        "valueText": "₹200 / DAY",
+        "width": "40%"
+      },
+      "narration": "Tool number two: Daily Spending Limits. Even before a card is ever lost, parents can set a small daily limit—like two hundred rupees a day. That way, big accidental charges are blocked automatically."
+    },
+    {
+      "sceneId": 4,
+      "title": "Tool 3: Instant SMS Alerts",
+      "durationMs": 15000,
+      "background": "home",
+      "cameraPreset": "kenBurnsSlow",
+      "fxPreset": [],
+      "characters": [],
+      "overlay": {
+        "type": "sms",
+        "text": "SMS Alert: Card Frozen • Balance Safe: ₹1,850"
+      },
+      "narration": "Tool number three: Instant SMS Alerts. Think of these like a doorbell for your bank account. The second any money moves—or even if someone tries to use the card—parents get a message instantly."
+    },
+    {
+      "sceneId": 5,
+      "title": "Card Found — Unfrozen!",
+      "durationMs": 11000,
+      "background": "home",
+      "cameraPreset": "irisZoomOut",
+      "fxPreset": ["sparkleBurst"],
+      "characters": [
+        { "id": "aarav", "position": "left" },
+        { "id": "diya", "position": "right" }
+      ],
+      "visualProps": [
+        { "id": "shield", "label": "ACTIVE & SAFE", "sub": "Balance untouched!", "animation": "shieldLockIn", "variant": "safe" }
+      ],
+      "narration": "Two minutes later, the coach calls—the card was right beside the badminton court! One tap to unfreeze, and everything is back to normal."
+    }
+  ],
+  "playground": {
+    "mode": "ordered-drill",
+    "heading": "60-Second Lost Card Drill",
+    "instruction": "Tap the 3 safety actions in the exact right order (Step 1 → Step 2 → Step 3).",
+    "items": [
+      {
+        "id": 2,
+        "order": 2,
+        "label": "Check Instant SMS Alerts for any unknown charges",
+        "feedback": "Alerts tell you immediately if anyone tried to spend money."
+      },
+      {
+        "id": 1,
+        "order": 1,
+        "label": "Tell parent & tap Instant Card Lock / Freeze",
+        "feedback": "Freezing the card right away stops any unauthorized spending!"
+      },
+      {
+        "id": 3,
+        "order": 3,
+        "label": "Keep Daily Spending Limit low (e.g., ₹200/day) until card is found",
+        "feedback": "Low daily limits protect your savings automatically."
+      }
+    ]
+  }
+}

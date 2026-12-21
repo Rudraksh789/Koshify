@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120">
+  <circle cx="34" cy="60" r="22" fill="#E5A93B" stroke="#1A2536" stroke-width="4"/>
+  <text x="34" y="68" text-anchor="middle" font-family="Arial, sans-serif" font-size="24" font-weight="800" fill="#1A2536">₹</text>
+  <path d="M62 60 H98 M86 48 L100 60 L86 72" fill="none" stroke="#166552" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

@@ -1,0 +1,35 @@
+{
+  "heading": "Quick Check · Reading a Simple Passbook",
+  "questions": [
+    {
+      "q": "Aarav's passbook shows a '+₹200' entry under 'Money In' (Deposit). What happened to his savings?",
+      "options": [
+        "He spent ₹200 at a bookstore",
+        "₹200 was added to his bank account",
+        "The bank charged him a ₹200 fee"
+      ],
+      "correct": "B",
+      "explain": "'Money In' (Deposit) always means money was added to your account."
+    },
+    {
+      "q": "Maya starts with ₹600 in her passbook. She has a 'Money Out' (Withdrawal) of ₹150 and then a 'Money In' (Deposit) of ₹100. What is her Balance Left?",
+      "options": [
+        "₹350",
+        "₹550",
+        "₹750"
+      ],
+      "correct": "B",
+      "explain": "₹600 − ₹150 = ₹450, then ₹450 + ₹100 = ₹550."
+    },
+    {
+      "q": "Why is checking your passbook regularly a smart habit?",
+      "options": [
+        "It helps you track your savings progress and catch any mistakes early",
+        "It adds free bonus cash every time you open the book",
+        "It is required to buy snacks at the school canteen"
+      ],
+      "correct": "A",
+      "explain": "Regular passbook checks keep your savings accurate and transparent."
+    }
+  ]
+}

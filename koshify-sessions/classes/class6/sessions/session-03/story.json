@@ -1,0 +1,119 @@
+{
+  "sessionId": 3,
+  "classLevel": 6,
+  "unit": 1,
+  "title": "Reading a Simple Passbook",
+  "subtitle": "The Diary That Never Forgets",
+  "badge": "Class 6 · Session 03",
+  "durationMinutes": 15,
+  "scenes": [
+    {
+      "sceneId": 1,
+      "title": "Your Money's Personal Diary",
+      "durationMs": 13000,
+      "background": "classroom",
+      "cameraPreset": "kenBurnsSlow",
+      "fxPreset": ["neonGridPulse"],
+      "characters": [
+        { "id": "diya", "position": "right" }
+      ],
+      "visualProps": [
+        { "id": "passbook", "label": "PASSBOOK", "sub": "Inventory log for your money", "animation": "irisZoomOut", "variant": "safe" }
+      ],
+      "narration": "Meet the passbook—your money's personal diary. Every single time a rupee enters or leaves your bank account, this diary writes it down clearly so you never have to guess."
+    },
+    {
+      "sceneId": 2,
+      "title": "The Three Columns",
+      "durationMs": 16000,
+      "background": "classroom",
+      "cameraPreset": "kenBurnsSlow",
+      "fxPreset": [],
+      "characters": [],
+      "visualProps": [
+        { "id": "rupee", "label": "MONEY IN (+)", "sub": "Deposit added", "animation": "cardFlipIn", "variant": "safe" },
+        { "id": "rupee-transfer", "label": "MONEY OUT (−)", "sub": "Withdrawal / spend", "animation": "cardFlipIn", "variant": "danger" },
+        { "id": "bank-vault", "label": "BALANCE LEFT (=)", "sub": "Exact total left", "animation": "cardFlipIn", "variant": "warn" }
+      ],
+      "narration": "A simple passbook only has three big columns you need to watch. Money In, also called a deposit, is anything added to your savings. Money Out, or a withdrawal, is anything you spend or take out. And Balance Left shows the exact total remaining right now."
+    },
+    {
+      "sceneId": 3,
+      "title": "Ledger Step 1: Money In",
+      "durationMs": 15000,
+      "background": "home",
+      "cameraPreset": "kenBurnsSlow",
+      "fxPreset": [],
+      "characters": [],
+      "overlay": {
+        "type": "ledger",
+        "rows": [
+          { "day": "Monday", "detail": "Starting Balance", "change": "—", "balance": "₹400", "kind": "" },
+          { "day": "Wednesday", "detail": "Grandpa Reward", "change": "+₹100", "balance": "₹500", "kind": "in" }
+        ]
+      },
+      "narration": "Let's watch Aarav's passbook in action. On Monday, he starts with four hundred rupees. On Wednesday, Grandpa rewards him with one hundred rupees for helping out. Four hundred plus one hundred equals five hundred rupees left."
+    },
+    {
+      "sceneId": 4,
+      "title": "Ledger Step 2: Money Out",
+      "durationMs": 14000,
+      "background": "market",
+      "cameraPreset": "kenBurnsSlow",
+      "fxPreset": [],
+      "characters": [],
+      "overlay": {
+        "type": "ledger",
+        "rows": [
+          { "day": "Monday", "detail": "Starting Balance", "change": "—", "balance": "₹400", "kind": "" },
+          { "day": "Wednesday", "detail": "Grandpa Reward", "change": "+₹100", "balance": "₹500", "kind": "in" },
+          { "day": "Friday", "detail": "Art Sketchbook", "change": "−₹50", "balance": "₹450", "kind": "out" }
+        ]
+      },
+      "narration": "On Friday, Aarav buys an art sketchbook for fifty rupees—so that is fifty rupees in the Money Out column. Five hundred minus fifty leaves a final balance of four hundred and fifty rupees."
+    },
+    {
+      "sceneId": 5,
+      "title": "Clarity Locked!",
+      "durationMs": 10000,
+      "background": "home",
+      "cameraPreset": "irisZoomOut",
+      "fxPreset": ["sparkleBurst"],
+      "characters": [
+        { "id": "aarav", "position": "left" }
+      ],
+      "visualProps": [
+        { "id": "shield", "label": "Balance: ₹450", "sub": "Tracked & verified!", "animation": "shieldLockIn", "variant": "safe" }
+      ],
+      "narration": "Easy, right? Add Money In, subtract Money Out, and you always know your exact balance."
+    }
+  ],
+  "playground": {
+    "mode": "passbook-audit",
+    "heading": "Passbook Detective Mini-Audit",
+    "instruction": "Calculate and pick the correct 'Balance Left' for each passbook row.",
+    "items": [
+      {
+        "prompt": "Row 1: Start ₹400 + Money In ₹100 → What is the new Balance Left?",
+        "options": ["₹300", "₹500", "₹450"],
+        "correctIndex": 1,
+        "explain": "₹400 + ₹100 = ₹500.",
+        "wrongHint": "Money In (+) increases your balance — add ₹100 to ₹400!"
+      },
+      {
+        "prompt": "Row 2: Balance ₹500 − Money Out ₹150 → What is the new Balance Left?",
+        "options": ["₹350", "₹450", "₹650"],
+        "correctIndex": 0,
+        "explain": "₹500 − ₹150 = ₹350.",
+        "wrongHint": "Money Out (−) subtracts from your balance — take ₹150 away from ₹500."
+      },
+      {
+        "prompt": "Row 3: Balance ₹350 + Money In ₹200 → What is the new Balance Left?",
+        "options": ["₹150", "₹450", "₹550"],
+        "correctIndex": 2,
+        "explain": "₹350 + ₹200 = ₹550.",
+        "wrongHint": "Add the ₹200 deposit to ₹350."
+      }
+    ]
+  }
+}

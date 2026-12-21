@@ -1,0 +1,116 @@
+{
+  "sessionId": 1,
+  "classLevel": 6,
+  "unit": 1,
+  "title": "What Is a Bank?",
+  "subtitle": "The Great ₹2,000 Cookie Jar Incident",
+  "badge": "Class 6 · Session 01",
+  "durationMinutes": 15,
+  "scenes": [
+    {
+      "sceneId": 1,
+      "title": "The Secret Biscuit Tin",
+      "durationMs": 14000,
+      "background": "home",
+      "cameraPreset": "kenBurnsSlow",
+      "fxPreset": ["neonGridPulse"],
+      "characters": [
+        { "id": "aarav", "position": "left" }
+      ],
+      "visualProps": [
+        { "id": "piggy-bank", "label": "₹2,000", "sub": "8 months of savings", "animation": "coinDrop", "variant": "warn" }
+      ],
+      "narration": "Meet Aarav. For eight whole months, he saved every birthday note and Diwali gift—two thousand rupees in total—inside a secret biscuit tin. Nobody knew… until Sunday afternoon."
+    },
+    {
+      "sceneId": 2,
+      "title": "The Monsoon Disaster",
+      "durationMs": 17000,
+      "background": "home",
+      "cameraPreset": "screenShake",
+      "fxPreset": ["monsoonRain", "lightningCrack"],
+      "characters": [
+        { "id": "aarav", "position": "left" }
+      ],
+      "visualProps": [
+        { "id": "rupee", "label": "₹500 × 2", "sub": "Flew into a puddle!", "animation": "noteFlutter", "variant": "danger" },
+        { "id": "scam-alert", "label": "₹200 Note", "sub": "Chewed by the dog!", "animation": "biteMarkSnap", "variant": "danger" }
+      ],
+      "narration": "While Aarav was outside, a younger cousin popped open the biscuit tin looking for snacks, left the window open during a sudden monsoon gust, and two five-hundred-rupee notes flew straight into a puddle—while the family dog grabbed another!"
+    },
+    {
+      "sceneId": 3,
+      "title": "The 3 Enemies of Cash",
+      "durationMs": 15000,
+      "background": "classroom",
+      "cameraPreset": "kenBurnsSlow",
+      "fxPreset": [],
+      "characters": [],
+      "visualProps": [
+        { "id": "scam-alert", "label": "LOSS", "sub": "Accidents & damage", "animation": "cardFlipIn", "variant": "danger" },
+        { "id": "scam-alert", "label": "THEFT", "sub": "Easy to misplace", "animation": "cardFlipIn", "variant": "danger" },
+        { "id": "piggy-bank", "label": "TEMPTATION", "sub": "Too easy to spend", "animation": "cardFlipIn", "variant": "warn" }
+      ],
+      "narration": "This is why grown-ups don't keep big savings in biscuit tins at home. Cash sitting in a drawer faces three enemies: Loss from accidents, Theft, and Temptation—because it is way too easy to crack it open for chips."
+    },
+    {
+      "sceneId": 4,
+      "title": "Home vs. Bank",
+      "durationMs": 19000,
+      "background": "market",
+      "cameraPreset": "kenBurnsSlow",
+      "fxPreset": ["lightningCrack"],
+      "characters": [],
+      "overlay": {
+        "type": "split-screen",
+        "left": { "title": "HOME — Glass Jar", "subtitle": "Fragile cash at risk from rain, loss & theft" },
+        "right": { "title": "BANK — Digital Vault", "subtitle": "Protected with Parent Supervision" }
+      },
+      "narration": "Now compare that to a bank. Think of a bank as a super-secure digital home for your money. Even if you spill water on your desk or misplace your wallet, your two thousand rupees stays safely recorded under your name. And with a parent or guardian supervising it, nobody else can touch it."
+    },
+    {
+      "sceneId": 5,
+      "title": "Vault Locked!",
+      "durationMs": 11000,
+      "background": "market",
+      "cameraPreset": "irisZoomOut",
+      "fxPreset": ["sparkleBurst"],
+      "characters": [
+        { "id": "aarav", "position": "right" }
+      ],
+      "visualProps": [
+        { "id": "bank-vault", "label": "Bank Vault", "sub": "Every rupee safe", "animation": "shieldLockIn", "variant": "safe" },
+        { "id": "shield", "label": "Parent Protected", "sub": "Safe & counted", "animation": "shieldLockIn", "variant": "safe" }
+      ],
+      "narration": "So Aarav made up his mind—it was time to move his savings to a real bank. Every rupee safe, counted, and protected with a parent by his side."
+    }
+  ],
+  "playground": {
+    "mode": "threat-test",
+    "heading": "Save or Risk? Threat Test",
+    "instruction": "Pick the safest place for your money in each real-world scenario.",
+    "items": [
+      {
+        "prompt": "Monsoon & Accidents: Aarav saved ₹2,000 in cash. A sudden monsoon gust blows through an open window and floods the desk. Where is the money safest?",
+        "options": ["Cash Under Mattress", "Piggy Bank / Biscuit Tin", "Bank Account (Parent Supervised)"],
+        "correctIndex": 2,
+        "explain": "Even if water floods your desk, money in a bank stays safely recorded under your name.",
+        "wrongHint": "Physical cash at home can easily be ruined by rain or accidents."
+      },
+      {
+        "prompt": "Theft & Misplacement: You leave your school bag unlocked at a crowded badminton court for 10 minutes. Which option protects your ₹1,500 savings?",
+        "options": ["Cash Under Mattress", "Piggy Bank / Biscuit Tin", "Bank Account (Parent Supervised)"],
+        "correctIndex": 2,
+        "explain": "A parent-supervised bank account keeps your savings safe from theft or misplacement.",
+        "wrongHint": "Cash or tins can be picked up or misplaced easily."
+      },
+      {
+        "prompt": "Temptation to Spend: It's Sunday evening and you really want extra snacks and a toy right now—even though you're saving for a cycle. Which option helps resist temptation?",
+        "options": ["Cash Under Mattress", "Piggy Bank / Biscuit Tin", "Bank Account (Parent Supervised)"],
+        "correctIndex": 2,
+        "explain": "Keeping goal savings in a parent-supervised bank account makes impulse spending much harder.",
+        "wrongHint": "Easy-to-open cash jars make temptation tough to beat!"
+      }
+    ]
+  }
+}

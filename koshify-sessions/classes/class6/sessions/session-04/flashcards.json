@@ -1,0 +1,35 @@
+{
+  "heading": "Quick Check · Cash, Checks & Digital Transfers",
+  "questions": [
+    {
+      "q": "Your family needs to send ₹2,000 urgently to a relative living in another city. Which payment method moves the money the fastest?",
+      "options": [
+        "Sending cash through the post office",
+        "A paper check",
+        "A digital bank transfer"
+      ],
+      "correct": "C",
+      "explain": "Digital transfers move money securely between banks across India in seconds."
+    },
+    {
+      "q": "Which payment method still works even if your phone battery dies and there is no internet?",
+      "options": [
+        "Digital transfer",
+        "Physical cash (notes and coins)",
+        "Online banking app"
+      ],
+      "correct": "B",
+      "explain": "Physical cash works offline anywhere without electricity or internet."
+    },
+    {
+      "q": "Who is authorized to sign a family paper check or approve a bank transfer?",
+      "options": [
+        "Any classmate who asks politely",
+        "A parent or legal guardian",
+        "A shopkeeper alone"
+      ],
+      "correct": "B",
+      "explain": "Only parents or legal guardians can sign checks or approve bank transfers."
+    }
+  ]
+}
