@@ -1,0 +1,55 @@
+{
+  "heading": "Quick Check · Digital Receipts & Transaction IDs",
+  "questions": [
+    {
+      "q": "What is a 'Transaction ID' on a digital receipt?",
+      "options": [
+        "A unique payment reference code",
+        "Your secret four-digit app PIN",
+        "The shop's daily closing time"
+      ],
+      "correct": "A",
+      "explain": "Every payment receives a unique ID for tracking and support."
+    },
+    {
+      "q": "Which details usually appear on a digital payment receipt?",
+      "options": [
+        "Amount, date, status, and ID",
+        "Password, PIN, and OTP code",
+        "Home address and school ID"
+      ],
+      "correct": "A",
+      "explain": "Receipts show transaction details—never secret passwords or PINs."
+    },
+    {
+      "q": "Why is a Transaction ID useful when contacting bank support?",
+      "options": [
+        "Helps locate the exact payment",
+        "Unlocks free shopping coupons",
+        "Resets your phone wallpaper"
+      ],
+      "correct": "A",
+      "explain": "Support teams look up the exact transfer using its unique ID."
+    },
+    {
+      "q": "When is keeping a digital receipt especially helpful?",
+      "options": [
+        "For returns, warranties, checks",
+        "To share your PIN with friends",
+        "To skip tracking pocket money"
+      ],
+      "correct": "A",
+      "explain": "Saved receipts serve as clear proof during returns or disputes."
+    },
+    {
+      "q": "Should you share a full receipt publicly on social media?",
+      "options": [
+        "No, keep payment info private",
+        "Yes, post it in public groups",
+        "Yes, pin it to your profile"
+      ],
+      "correct": "A",
+      "explain": "Receipts contain personal payment details and should stay private."
+    }
+  ]
+}

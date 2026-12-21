@@ -1,0 +1,99 @@
+{
+  "sessionId": 75,
+  "classLevel": 6,
+  "unit": 8,
+  "title": "Mid-Unit Consolidation: Payment Safety Check Lab",
+  "subtitle": "QR, Receipt & Pending Drills",
+  "durationMinutes": 15,
+  "scenes": [
+    {
+      "sceneId": 1,
+      "title": "Safety Check Lab",
+      "background": "market",
+      "cameraPreset": "kenBurnsSlow",
+      "characters": [
+        { "id": "aarav", "position": "left", "emotion": "confident" },
+        { "id": "diya", "position": "right", "emotion": "happy" }
+      ],
+      "speaker": "Caption",
+      "visualProps": [
+        { "id": "shield", "label": "PAYMENT SAFETY CHECK LAB", "sub": "QR • Receipts • Pending Checks", "animation": "popBubble", "variant": "safe" }
+      ],
+      "caption": "Three market scenarios test your QR, receipt, and pending-payment instincts!"
+    },
+    {
+      "sceneId": 2,
+      "title": "Check Name & Digits",
+      "background": "market",
+      "cameraPreset": "kenBurnsSlow",
+      "characters": [
+        { "id": "aarav", "position": "left", "emotion": "thinking" }
+      ],
+      "speaker": "Aarav",
+      "overlay": {
+        "type": "split-screen",
+        "left": { "title": "₹80 ≠ ₹800", "subtitle": "Check digits first" },
+        "right": { "title": "Never PIN to Receive", "subtitle": "PIN sends money only" }
+      },
+      "caption": "Check the merchant name and digits carefully—and never enter a PIN to receive money."
+    },
+    {
+      "sceneId": 3,
+      "title": "Pending & Failed Rules",
+      "background": "phone-screen",
+      "cameraPreset": "kenBurnsSlow",
+      "characters": [],
+      "speaker": "Diya",
+      "overlay": {
+        "type": "split-screen",
+        "left": { "title": "Pending", "subtitle": "Wait & check status" },
+        "right": { "title": "Failed", "subtitle": "Save Transaction ID" }
+      },
+      "caption": "Pause on pending screens, save Transaction IDs, and ask a parent for official support."
+    },
+    {
+      "sceneId": 4,
+      "title": "Checked, Verified, Protected",
+      "background": "classroom",
+      "cameraPreset": "irisZoomOut",
+      "fxPreset": ["sparkleBurst"],
+      "characters": [
+        { "id": "aarav", "position": "left", "emotion": "happy" },
+        { "id": "diya", "position": "right", "emotion": "happy" }
+      ],
+      "speaker": "Caption",
+      "visualProps": [
+        { "id": "shield", "label": "CHECKED • VERIFIED • PROTECTED", "sub": "Ready for the checkout lab!", "animation": "shieldLockIn", "variant": "safe" }
+      ],
+      "caption": "Complete the Payment Safety Check below!"
+    }
+  ],
+  "playground": {
+    "mode": "threat-test",
+    "heading": "3-Step Market Checkout Lab",
+    "instruction": "Solve all three checkout safety checks.",
+    "items": [
+      {
+        "prompt": "Bill is ₹80, screen shows ₹800. Fix before paying:",
+        "options": ["Change to ₹80", "Pay ₹800 now", "Close app"],
+        "correctIndex": 0,
+        "explain": "Always correct extra zeros before entering your PIN.",
+        "wrongHint": "Compare ₹80 with ₹800 carefully!"
+      },
+      {
+        "prompt": "Buyer says: 'Enter your PIN so I can send you ₹100!'",
+        "options": ["Refuse; scam trick", "Enter PIN once", "Share OTP too"],
+        "correctIndex": 0,
+        "explain": "Receiving money never requires entering your secret PIN.",
+        "wrongHint": "You only use a PIN to SEND money."
+      },
+      {
+        "prompt": "Network drops and status reads PENDING:",
+        "options": ["Wait & check history", "Send ₹80 again", "Uninstall app"],
+        "correctIndex": 0,
+        "explain": "Check your payment history before retrying to avoid paying twice.",
+        "wrongHint": "Rushing to pay again risks a double charge."
+      }
+    ]
+  }
+}

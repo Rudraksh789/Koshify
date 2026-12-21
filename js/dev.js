@@ -141,7 +141,12 @@
     { id: 67, title: 'App Permissions' },
     { id: 68, title: 'Safe Logouts' },
     { id: 69, title: 'Unit 7 Revision' },
-    { id: 70, title: 'Unit 7 Mastery' }
+    { id: 70, title: 'Unit 7 Mastery' },
+    { id: 71, title: 'How QR Codes Work' },
+    { id: 72, title: 'Verify Before Paying' },
+    { id: 73, title: 'Digital Receipts' },
+    { id: 74, title: 'Pending Payments' },
+    { id: 75, title: 'Payment Safety Lab' }
   ];
 
   function showToast(msg, tone = 'emerald') {

@@ -1,0 +1,97 @@
+{
+  "sessionId": 72,
+  "classLevel": 6,
+  "unit": 8,
+  "title": "Verify Before You Pay: Name, Amount & Stickers",
+  "subtitle": "Three Calm Seconds Before Confirming",
+  "durationMinutes": 15,
+  "scenes": [
+    {
+      "sceneId": 1,
+      "title": "Two Checks Before Paying",
+      "background": "market",
+      "cameraPreset": "kenBurnsSlow",
+      "characters": [
+        { "id": "aarav", "position": "left", "emotion": "thinking" },
+        { "id": "diya", "position": "right", "emotion": "warning" }
+      ],
+      "speaker": "Diya",
+      "visualProps": [
+        { "id": "shield", "label": "1. Receiver Name • 2. Amount", "sub": "Always verify before confirming", "animation": "popBubble", "variant": "safe" }
+      ],
+      "caption": "Before confirming any payment, pause and verify two things: the receiver's name and the exact amount."
+    },
+    {
+      "sceneId": 2,
+      "title": "Watch Out for Extra Zeros",
+      "background": "phone-screen",
+      "cameraPreset": "kenBurnsSlow",
+      "characters": [],
+      "speaker": "Aarav",
+      "overlay": {
+        "type": "split-screen",
+        "left": { "title": "Bill Amount: ₹50", "subtitle": "Snack cost" },
+        "right": { "title": "Typed: ₹500 (!)", "subtitle": "One extra zero mistake" }
+      },
+      "caption": "One extra zero turns a ₹50 snack into a ₹500 mistake—always double-check the digits!"
+    },
+    {
+      "sceneId": 3,
+      "title": "Spot Tampered QR Stickers",
+      "background": "market",
+      "cameraPreset": "kenBurnsSlow",
+      "characters": [
+        { "id": "diya", "position": "right", "emotion": "explaining" }
+      ],
+      "speaker": "Diya",
+      "visualProps": [
+        { "id": "scam-alert", "label": "Check Sticker Edges", "sub": "Confirm name with shopkeeper", "animation": "popBubble", "variant": "alert" }
+      ],
+      "caption": "Scammers sometimes paste fake QR stickers over real ones—asking the shopkeeper confirms the name matches."
+    },
+    {
+      "sceneId": 4,
+      "title": "Pause 3 Seconds",
+      "background": "market",
+      "cameraPreset": "irisZoomOut",
+      "fxPreset": ["sparkleBurst"],
+      "characters": [
+        { "id": "aarav", "position": "left", "emotion": "happy" },
+        { "id": "diya", "position": "right", "emotion": "happy" }
+      ],
+      "speaker": "Caption",
+      "visualProps": [
+        { "id": "shield", "label": "Pause 3 Seconds", "sub": "Prevent costly mistakes", "animation": "shieldLockIn", "variant": "safe" }
+      ],
+      "caption": "Three calm seconds of checking can prevent big payment mistakes."
+    }
+  ],
+  "playground": {
+    "mode": "threat-test",
+    "heading": "Pre-Pay Spot-the-Error",
+    "instruction": "Catch each error before confirming payment.",
+    "items": [
+      {
+        "prompt": "Bill is ₹50, screen shows ₹500. What should you do?",
+        "options": ["Fix to ₹50 before paying", "Tap Pay right away", "Close the phone"],
+        "correctIndex": 0,
+        "explain": "Always correct the digits before confirming with your PIN.",
+        "wrongHint": "Look closely at the extra zero in ₹500!"
+      },
+      {
+        "prompt": "Shop sign says 'Sharma Books', app shows 'Unknown X9'. Action?",
+        "options": ["Confirm with shopkeeper", "Pay anyway quickly", "Share your OTP"],
+        "correctIndex": 0,
+        "explain": "A mismatched name may mean a fake sticker or wrong QR code.",
+        "wrongHint": "Never pay an unexpected name without checking first."
+      },
+      {
+        "prompt": "Why check the edge of a public QR standee?",
+        "options": ["Spot fake pasted stickers", "See the battery level", "Find hidden discounts"],
+        "correctIndex": 0,
+        "explain": "Scammers sometimes stick a fake QR code directly over a real standee.",
+        "wrongHint": "Could someone have covered the original QR code?"
+      }
+    ]
+  }
+}

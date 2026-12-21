@@ -77,6 +77,11 @@ window.KOSHIFY_CLASS6_CONFIG = {
     { sessionId: 67, slug: 'session-67', unit: 7, title: 'App Permissions & Oversharing Online', subtitle: 'Least Privilege & Private Profiles', duration: '15 min', thumbnail: 'shield.svg', path: './sessions/session-67/index.html', unlockOrder: 67 },
     { sessionId: 68, slug: 'session-68', unit: 7, title: 'Shared Devices, Auto-Lock & Safe Logouts', subtitle: 'Closing Sessions Properly', duration: '15 min', thumbnail: 'passbook.svg', path: './sessions/session-68/index.html', unlockOrder: 68 },
     { sessionId: 69, slug: 'session-69', unit: 7, title: 'Unit 7 Comprehensive Revision', subtitle: 'Digital Safety & Cybersecurity', duration: '15 min', thumbnail: 'bank-vault.svg', path: './sessions/session-69/index.html', unlockOrder: 69 },
-    { sessionId: 70, slug: 'session-70', unit: 7, title: 'Unit 7 Mastery Challenge: Chief Cybersecurity Defender', subtitle: 'Three Final Defense Missions', duration: '15 min', thumbnail: 'shield.svg', path: './sessions/session-70/index.html', unlockOrder: 70 }
+    { sessionId: 70, slug: 'session-70', unit: 7, title: 'Unit 7 Mastery Challenge: Chief Cybersecurity Defender', subtitle: 'Three Final Defense Missions', duration: '15 min', thumbnail: 'shield.svg', path: './sessions/session-70/index.html', unlockOrder: 70 },
+    { sessionId: 71, slug: 'session-71', unit: 8, title: 'How QR Codes & Digital Payments Work', subtitle: 'Scan to Pay, Never to Receive', duration: '15 min', thumbnail: 'qr-code.svg', path: './sessions/session-71/index.html', unlockOrder: 71 },
+    { sessionId: 72, slug: 'session-72', unit: 8, title: 'Verify Before You Pay: Name, Amount & Stickers', subtitle: 'Three Calm Seconds Before Confirming', duration: '15 min', thumbnail: 'scam-alert.svg', path: './sessions/session-72/index.html', unlockOrder: 72 },
+    { sessionId: 73, slug: 'session-73', unit: 8, title: 'Digital Receipts & Transaction IDs', subtitle: 'Proof of Every Payment', duration: '15 min', thumbnail: 'passbook.svg', path: './sessions/session-73/index.html', unlockOrder: 73 },
+    { sessionId: 74, slug: 'session-74', unit: 8, title: 'Pending & Failed Payments: Staying Calm', subtitle: 'Never Rush a Second Payment', duration: '15 min', thumbnail: 'upi.svg', path: './sessions/session-74/index.html', unlockOrder: 74 },
+    { sessionId: 75, slug: 'session-75', unit: 8, title: 'Mid-Unit Consolidation: Payment Safety Check Lab', subtitle: 'QR, Receipt & Pending Drills', duration: '15 min', thumbnail: 'shield.svg', path: './sessions/session-75/index.html', unlockOrder: 75 }
   ]
 };

@@ -1,0 +1,95 @@
+{
+  "sessionId": 73,
+  "classLevel": 6,
+  "unit": 8,
+  "title": "Digital Receipts & Transaction IDs",
+  "subtitle": "Proof of Every Payment",
+  "durationMinutes": 15,
+  "scenes": [
+    {
+      "sceneId": 1,
+      "title": "Anatomy of a Digital Receipt",
+      "background": "phone-screen",
+      "cameraPreset": "kenBurnsSlow",
+      "characters": [],
+      "speaker": "Diya",
+      "visualProps": [
+        { "id": "passbook", "label": "₹120 • SUCCESS", "sub": "12 Aug • Txn ID: TXN984512", "animation": "popBubble", "variant": "safe" }
+      ],
+      "caption": "Every completed digital payment creates a receipt with the amount, date, status, and Transaction ID."
+    },
+    {
+      "sceneId": 2,
+      "title": "What Is a Transaction ID?",
+      "background": "classroom",
+      "cameraPreset": "kenBurnsSlow",
+      "characters": [
+        { "id": "aarav", "position": "left", "emotion": "curious" },
+        { "id": "diya", "position": "right", "emotion": "explaining" }
+      ],
+      "speaker": "Aarav",
+      "visualProps": [
+        { "id": "passbook", "label": "Transaction ID", "sub": "Unique receipt tracking number", "animation": "popBubble", "variant": "safe" }
+      ],
+      "caption": "Think of the Transaction ID like a unique tracking number that helps banks find that exact payment."
+    },
+    {
+      "sceneId": 3,
+      "title": "When to Save Receipts",
+      "background": "home",
+      "cameraPreset": "kenBurnsSlow",
+      "characters": [
+        { "id": "diya", "position": "right", "emotion": "explaining" }
+      ],
+      "speaker": "Diya",
+      "visualProps": [
+        { "id": "shield", "label": "Save Big Receipts", "sub": "Returns • Warranties • Bank checks", "animation": "popBubble", "variant": "safe" }
+      ],
+      "caption": "Saving receipts for important purchases makes returns, warranties, or bank checks simple."
+    },
+    {
+      "sceneId": 4,
+      "title": "Proof of Payment",
+      "background": "home",
+      "cameraPreset": "irisZoomOut",
+      "fxPreset": ["sparkleBurst"],
+      "characters": [
+        { "id": "aarav", "position": "left", "emotion": "happy" },
+        { "id": "diya", "position": "right", "emotion": "happy" }
+      ],
+      "speaker": "Caption",
+      "visualProps": [
+        { "id": "shield", "label": "Proof of Payment", "sub": "= Peace of Mind", "animation": "shieldLockIn", "variant": "safe" }
+      ],
+      "caption": "A quick screenshot or saved receipt keeps clear proof of every big payment."
+    }
+  ],
+  "playground": {
+    "mode": "passbook-audit",
+    "heading": "Receipt Inspector",
+    "instruction": "Read each receipt detail and pick the right answer.",
+    "items": [
+      {
+        "prompt": "Which field uniquely identifies one exact payment for bank support?",
+        "options": ["Transaction ID", "Store logo", "Phone wallpaper"],
+        "correctIndex": 0,
+        "explain": "The Transaction ID uniquely identifies a single transfer in bank records.",
+        "wrongHint": "Look for the unique tracking code on the receipt."
+      },
+      {
+        "prompt": "Receipt says Status: SUCCESS and matches ₹120. Next step?",
+        "options": ["Confirm with shopkeeper", "Pay ₹120 a second time", "Delete the bank app"],
+        "correctIndex": 0,
+        "explain": "Once status is SUCCESS, simply confirm receipt with the shopkeeper.",
+        "wrongHint": "Don't pay again when your receipt already shows SUCCESS."
+      },
+      {
+        "prompt": "When is saving a digital receipt most helpful?",
+        "options": ["Returns and disputes", "Changing phone themes", "Raising Wi-Fi speed"],
+        "correctIndex": 0,
+        "explain": "Receipts prove when and how much you paid for returns or support checks.",
+        "wrongHint": "Think about when you need proof of purchase."
+      }
+    ]
+  }
+}

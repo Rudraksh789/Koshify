@@ -1,0 +1,55 @@
+{
+  "heading": "Quick Check · Payment Safety Check Lab",
+  "questions": [
+    {
+      "q": "Before confirming a QR payment, always check:",
+      "options": [
+        "Receiver name and exact amount",
+        "Store music and bright lights",
+        "Phone wallpaper and battery"
+      ],
+      "correct": "A",
+      "explain": "Always confirm both the merchant name and exact bill amount."
+    },
+    {
+      "q": "Someone says 'Enter your PIN to receive ₹100.' Action?",
+      "options": [
+        "Refuse; PIN is only to pay",
+        "Enter your PIN right away",
+        "Give them your OTP code"
+      ],
+      "correct": "A",
+      "explain": "Anyone asking for your PIN to send you money is trying to steal."
+    },
+    {
+      "q": "A ₹80 payment reads 'PENDING' when the network slows down:",
+      "options": [
+        "Wait and check payment status",
+        "Pay ₹80 a second time now",
+        "Delete your payment history"
+      ],
+      "correct": "A",
+      "explain": "Always check the transaction status before paying again."
+    },
+    {
+      "q": "Which receipt detail helps bank support trace one payment?",
+      "options": [
+        "Transaction ID",
+        "Store logo color",
+        "Your nickname"
+      ],
+      "correct": "A",
+      "explain": "A unique Transaction ID identifies the exact transfer."
+    },
+    {
+      "q": "What keeps digital payments smooth and low-risk for families?",
+      "options": [
+        "Checking details and staying calm",
+        "Tapping Pay as fast as possible",
+        "Sharing receipts on public pages"
+      ],
+      "correct": "A",
+      "explain": "Calm verification protects against both typos and scams."
+    }
+  ]
+}

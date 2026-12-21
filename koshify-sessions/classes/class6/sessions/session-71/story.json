@@ -1,0 +1,103 @@
+{
+  "sessionId": 71,
+  "classLevel": 6,
+  "unit": 8,
+  "title": "How QR Codes & Digital Payments Work",
+  "subtitle": "Scan to Pay, Never to Receive",
+  "durationMinutes": 15,
+  "scenes": [
+    {
+      "sceneId": 1,
+      "title": "What Is a Payment QR Code?",
+      "background": "market",
+      "cameraPreset": "kenBurnsSlow",
+      "characters": [
+        { "id": "aarav", "position": "left", "emotion": "curious" },
+        { "id": "diya", "position": "right", "emotion": "calm" }
+      ],
+      "speaker": "Aarav",
+      "visualProps": [
+        { "id": "qr-code", "label": "QR Standee", "sub": "Stores the shop's payment address", "animation": "popBubble", "variant": "safe" }
+      ],
+      "caption": "How does scanning a square black-and-white pattern know which shopkeeper to pay?"
+    },
+    {
+      "sceneId": 2,
+      "title": "Decoding the Payment Address",
+      "background": "phone-screen",
+      "cameraPreset": "kenBurnsSlow",
+      "characters": [],
+      "speaker": "Diya",
+      "visualProps": [
+        { "id": "upi", "label": "QR → Payment Address", "sub": "Decodes to shop's UPI ID", "animation": "popBubble", "variant": "safe" }
+      ],
+      "caption": "A QR code stores the shop's payment address, so you don't have to type long account numbers."
+    },
+    {
+      "sceneId": 3,
+      "title": "The Golden PIN Rule",
+      "background": "classroom",
+      "cameraPreset": "kenBurnsSlow",
+      "characters": [
+        { "id": "diya", "position": "left", "emotion": "explaining" },
+        { "id": "aarav", "position": "right", "emotion": "thinking" }
+      ],
+      "speaker": "Diya",
+      "visualProps": [
+        { "id": "shield", "label": "Scan to PAY Only", "sub": "Never enter PIN to RECEIVE money", "animation": "shieldLockIn", "variant": "alert" }
+      ],
+      "caption": "Big rule: you only enter a secret PIN to send money—never to receive a payment or prize!"
+    },
+    {
+      "sceneId": 4,
+      "title": "Parent-Supervised Convenience",
+      "background": "market",
+      "cameraPreset": "irisZoomOut",
+      "fxPreset": ["sparkleBurst"],
+      "characters": [
+        { "id": "aarav", "position": "left", "emotion": "happy" },
+        { "id": "diya", "position": "right", "emotion": "happy" }
+      ],
+      "speaker": "Caption",
+      "visualProps": [
+        { "id": "rupee-transfer", "label": "Fast • Exact • Supervised", "sub": "Safe everyday shopping", "animation": "popBubble", "variant": "safe" }
+      ],
+      "caption": "With parent supervision, QR payments make everyday shopping quick and exact."
+    }
+  ],
+  "playground": {
+    "mode": "card-builder",
+    "heading": "QR Fact vs. Myth Sorter",
+    "instruction": "Mark each statement as True or False.",
+    "items": [
+      {
+        "prompt": "A QR code holds the shop's payment address:",
+        "options": ["True", "False"],
+        "correctIndex": 0,
+        "explain": "Scanning simply fills in the shop's payment address automatically.",
+        "wrongHint": "Does a QR code help avoid typing long account details?"
+      },
+      {
+        "prompt": "You must enter your PIN to receive money:",
+        "options": ["False", "True"],
+        "correctIndex": 0,
+        "explain": "You only enter your secret PIN to SEND money, never to receive it.",
+        "wrongHint": "Anyone asking for your PIN to send you money is running a scam."
+      },
+      {
+        "prompt": "Digital payments give exact change automatically:",
+        "options": ["True", "False"],
+        "correctIndex": 0,
+        "explain": "You type the exact bill amount, so no loose change is needed.",
+        "wrongHint": "Can you pay ₹37 exactly without searching for coins?"
+      },
+      {
+        "prompt": "Scanning a QR code sends cash with zero confirmation:",
+        "options": ["False", "True"],
+        "correctIndex": 0,
+        "explain": "You always verify the receiver name, amount, and enter your PIN before sending.",
+        "wrongHint": "Does money leave your account before you confirm the amount and PIN?"
+      }
+    ]
+  }
+}

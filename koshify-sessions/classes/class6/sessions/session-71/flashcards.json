@@ -1,0 +1,55 @@
+{
+  "heading": "Quick Check · How QR Codes Work",
+  "questions": [
+    {
+      "q": "What information does a shop's payment QR code store?",
+      "options": [
+        "The shop's payment address",
+        "Your secret bank card PIN",
+        "Your monthly school grades"
+      ],
+      "correct": "A",
+      "explain": "Payment QR codes encode the merchant's payment address for quick scanning."
+    },
+    {
+      "q": "Do you ever need to enter your secret PIN to RECEIVE money?",
+      "options": [
+        "No, only when sending money",
+        "Yes, for every gift received",
+        "Yes, if the amount is small"
+      ],
+      "correct": "A",
+      "explain": "A PIN authorizes outgoing payments only—never incoming transfers."
+    },
+    {
+      "q": "What is a major advantage of scanning a QR code at a shop?",
+      "options": [
+        "Avoids typing long numbers",
+        "Doubles your bank balance",
+        "Removes the item's price tag"
+      ],
+      "correct": "A",
+      "explain": "QR scanning fills in the recipient details accurately in one step."
+    },
+    {
+      "q": "Stranger sends a QR saying 'Scan and enter PIN to get ₹500 refund':",
+      "options": [
+        "Refuse; it is a payment scam",
+        "Scan it and enter your PIN",
+        "Forward it to all classmates"
+      ],
+      "correct": "A",
+      "explain": "Refunds never require scanning a code and entering your PIN."
+    },
+    {
+      "q": "Who should supervise digital payments for Class 6 students?",
+      "options": [
+        "A parent or legal guardian",
+        "A stranger near the market",
+        "Any older student at school"
+      ],
+      "correct": "A",
+      "explain": "Parents or legal guardians supervise digital financial accounts for minors."
+    }
+  ]
+}

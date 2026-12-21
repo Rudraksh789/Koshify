@@ -1,0 +1,55 @@
+{
+  "heading": "Quick Check · Verify Before You Pay",
+  "questions": [
+    {
+      "q": "What two details should you verify before confirming a digital payment?",
+      "options": [
+        "Receiver name and exact amount",
+        "Phone battery and room light",
+        "Weather report and store color"
+      ],
+      "correct": "A",
+      "explain": "Verifying the name and amount prevents wrong recipients and extra zeros."
+    },
+    {
+      "q": "The bill is ₹50, but your typed amount shows ₹500. First action?",
+      "options": [
+        "Correct it to ₹50 first",
+        "Pay ₹500 and forget it",
+        "Turn off mobile Wi-Fi"
+      ],
+      "correct": "A",
+      "explain": "Fix any digit typo before entering your PIN."
+    },
+    {
+      "q": "Shop is 'Sharma Books', but the app shows 'Random Name 99':",
+      "options": [
+        "Confirm with the shopkeeper",
+        "Tap confirm immediately",
+        "Enter your PIN twice"
+      ],
+      "correct": "A",
+      "explain": "Always verify mismatched recipient names directly with the seller."
+    },
+    {
+      "q": "Why check if a QR standee has a loose sticker pasted on top?",
+      "options": [
+        "Scammers swap real QR codes",
+        "Stickers add bonus cashback",
+        "Shops update prices weekly"
+      ],
+      "correct": "A",
+      "explain": "Tampered stickers divert payments to a scammer's account."
+    },
+    {
+      "q": "Taking three seconds to double-check before paying helps:",
+      "options": [
+        "Prevent costly payment errors",
+        "Slow down bank app updates",
+        "Earn higher savings interest"
+      ],
+      "correct": "A",
+      "explain": "A brief pause stops avoidable mistakes before money leaves."
+    }
+  ]
+}

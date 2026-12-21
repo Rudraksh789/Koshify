@@ -1,0 +1,95 @@
+{
+  "sessionId": 74,
+  "classLevel": 6,
+  "unit": 8,
+  "title": "Pending & Failed Payments: Staying Calm",
+  "subtitle": "Never Rush a Second Payment",
+  "durationMinutes": 15,
+  "scenes": [
+    {
+      "sceneId": 1,
+      "title": "When Payment Says Pending",
+      "background": "phone-screen",
+      "cameraPreset": "kenBurnsSlow",
+      "characters": [],
+      "speaker": "Aarav",
+      "visualProps": [
+        { "id": "scam-alert", "label": "STATUS: PENDING", "sub": "Please wait & check history", "animation": "popBubble", "variant": "alert" }
+      ],
+      "caption": "My payment says 'Pending'—should I quickly pay the shopkeeper a second time?"
+    },
+    {
+      "sceneId": 2,
+      "title": "Risk of Paying Twice",
+      "background": "classroom",
+      "cameraPreset": "kenBurnsSlow",
+      "characters": [
+        { "id": "diya", "position": "left", "emotion": "explaining" },
+        { "id": "aarav", "position": "right", "emotion": "thinking" }
+      ],
+      "speaker": "Diya",
+      "overlay": {
+        "type": "split-screen",
+        "left": { "title": "Pay Again Right Away", "subtitle": "Double charge risk" },
+        "right": { "title": "Wait & Check Status", "subtitle": "Safe, calm move" }
+      },
+      "caption": "No! Paying again right away can charge you twice. Check the status and wait a few minutes first."
+    },
+    {
+      "sceneId": 3,
+      "title": "Failed Payments & Auto-Refunds",
+      "background": "phone-screen",
+      "cameraPreset": "kenBurnsSlow",
+      "characters": [],
+      "speaker": "Diya",
+      "visualProps": [
+        { "id": "passbook", "label": "FAILED (Money Debited)", "sub": "Auto-refund OR share Txn ID with support", "animation": "popBubble", "variant": "safe" }
+      ],
+      "caption": "If a failed payment deducted money, banks typically reverse it automatically—or a parent shares the Transaction ID with support."
+    },
+    {
+      "sceneId": 4,
+      "title": "Pause, Check, Ask",
+      "background": "home",
+      "cameraPreset": "irisZoomOut",
+      "fxPreset": ["sparkleBurst"],
+      "characters": [
+        { "id": "aarav", "position": "left", "emotion": "happy" },
+        { "id": "diya", "position": "right", "emotion": "happy" }
+      ],
+      "speaker": "Caption",
+      "visualProps": [
+        { "id": "shield", "label": "Pause • Check Status • Ask", "sub": "Easy to resolve calmly", "animation": "shieldLockIn", "variant": "safe" }
+      ],
+      "caption": "Staying calm and checking records keeps pending payments easy to resolve."
+    }
+  ],
+  "playground": {
+    "mode": "threat-test",
+    "heading": "Pending Payment Decision Drill",
+    "instruction": "Choose the calm, safe action for each slow-payment situation.",
+    "items": [
+      {
+        "prompt": "App shows PENDING while network is slow. Best first move?",
+        "options": ["Wait & check status", "Pay twice immediately", "Close bank account"],
+        "correctIndex": 0,
+        "explain": "Waiting a few minutes and checking history prevents accidental double payments.",
+        "wrongHint": "Don't rush to send the money a second time."
+      },
+      {
+        "prompt": "Payment says FAILED, money left account. What to save?",
+        "options": ["Screenshot with Txn ID", "Delete app right away", "Share PIN with helper"],
+        "correctIndex": 0,
+        "explain": "Keeping the Transaction ID lets your bank trace and confirm the reversal.",
+        "wrongHint": "What proof will bank support ask for?"
+      },
+      {
+        "prompt": "Still not refunded after a few days? Who handles bank support?",
+        "options": ["Parent via official app", "Random social account", "Unknown caller on phone"],
+        "correctIndex": 0,
+        "explain": "Parents should contact official bank support directly inside the app.",
+        "wrongHint": "Never trust random strangers offering refund help online."
+      }
+    ]
+  }
+}

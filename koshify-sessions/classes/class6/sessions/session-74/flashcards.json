@@ -1,0 +1,55 @@
+{
+  "heading": "Quick Check · Pending & Failed Payments",
+  "questions": [
+    {
+      "q": "A payment screen says 'PENDING'. Why avoid paying again right away?",
+      "options": [
+        "Risk of paying twice by mistake",
+        "It increases the store's prices",
+        "It deletes your phone contacts"
+      ],
+      "correct": "A",
+      "explain": "The first transfer may still succeed, causing a double charge."
+    },
+    {
+      "q": "If a failed payment deducts money, what typically happens?",
+      "options": [
+        "Bank reverses it or investigates",
+        "The money vanishes permanently",
+        "Your account closes that night"
+      ],
+      "correct": "A",
+      "explain": "Failed debits are normally reversed automatically by the bank."
+    },
+    {
+      "q": "What should you save if a failed payment needs bank support?",
+      "options": [
+        "Receipt with the Transaction ID",
+        "A photo of your secret PIN",
+        "An unrelated store flyer"
+      ],
+      "correct": "A",
+      "explain": "Transaction IDs allow official support to trace the failed transfer."
+    },
+    {
+      "q": "Who should contact the bank if a failed refund is delayed?",
+      "options": [
+        "Parent via official support",
+        "A stranger on social media",
+        "An unknown SMS phone link"
+      ],
+      "correct": "A",
+      "explain": "Always use official support channels with a parent or guardian."
+    },
+    {
+      "q": "What mindset works best during a slow or pending payment?",
+      "options": [
+        "Calm, patient, and observant",
+        "Rushed and tapping repeatedly",
+        "Sharing OTPs for faster speed"
+      ],
+      "correct": "A",
+      "explain": "Staying calm prevents double payments and rushed mistakes."
+    }
+  ]
+}
