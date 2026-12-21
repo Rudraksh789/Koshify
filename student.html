@@ -173,11 +173,123 @@
         </span>
       </div>
 
-      <div class="stage-placeholder" id="stage-placeholder">
-        <span class="stage-badge" id="stage-badge">Student Portal</span>
-        <h1 class="stage-title" id="stage-title">Dashboard</h1>
+      <div class="tab-panel is-active" id="tab-dashboard">
+        <h1 class="page-heading">Dashboard</h1>
+      </div>
+
+      <section class="tab-panel" id="tab-curriculum" aria-label="Curriculum" hidden>
+        <div class="curr-head">
+          <h1 class="page-heading">Curriculum</h1>
+        </div>
+
+        <!-- Dark Emerald Progress Hero -->
+        <div class="curr-hero">
+          <div class="hero-ring-wrap" aria-hidden="true">
+            <svg class="hero-ring-svg" viewBox="0 0 120 120">
+              <circle class="hero-ring-track" cx="60" cy="60" r="50" />
+              <circle class="hero-ring-fill" id="curr-ring-fill" cx="60" cy="60" r="50" />
+            </svg>
+            <div class="hero-coin">₹</div>
+            <span class="hero-ring-pct" id="curr-ring-pct">0%</span>
+          </div>
+
+          <div class="hero-info">
+            <h2 class="hero-title">Class 6</h2>
+            <p class="hero-sub" id="curr-hero-sub">0 of 5 sessions complete</p>
+            <div class="hero-goal">
+              <span class="hero-goal-label" id="curr-goal-label">Next: Session 1 — What Is a Bank?</span>
+              <button type="button" class="hero-cta-btn" id="curr-hero-cta">Start</button>
+            </div>
+          </div>
+
+          <div class="hero-stats">
+            <div class="hero-stat-box">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+              <span id="curr-stars-count">0 / 15</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Unit Accordion List -->
+        <div class="unit-list" id="curr-unit-list">
+          <article class="unit-card is-open" data-unit="1">
+            <button type="button" class="unit-header" aria-expanded="true">
+              <span class="unit-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
+                  <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" />
+                </svg>
+              </span>
+              <span class="unit-meta-wrap">
+                <span class="unit-meta">Unit 1 · 5 Sessions</span>
+                <span class="unit-title">Everyday Banking</span>
+              </span>
+              <span class="unit-progress-track" aria-hidden="true">
+                <span class="unit-progress-fill" id="unit1-progress-fill" style="width: 0%;"></span>
+              </span>
+              <span class="unit-chevron" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+              </span>
+            </button>
+            <div class="unit-body">
+              <div class="session-grid" id="unit1-session-grid"></div>
+            </div>
+          </article>
+
+          <article class="unit-card is-locked" data-unit="2">
+            <div class="unit-header is-static">
+              <span class="unit-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />
+                  <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+                </svg>
+              </span>
+              <span class="unit-meta-wrap">
+                <span class="unit-meta">Unit 2</span>
+                <span class="unit-title">Smart Saving Habits</span>
+              </span>
+              <span class="unit-lock-label">Coming Soon</span>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <div class="tab-panel" id="tab-koshai" hidden>
+        <h1 class="page-heading">Kosh AI</h1>
+      </div>
+
+      <div class="tab-panel" id="tab-profile" hidden>
+        <h1 class="page-heading">Your Profile</h1>
       </div>
     </main>
+  </div>
+
+  <!-- ================= INTERACTIVE SESSION PLAYER OVERLAY ================= -->
+  <div id="session-player-modal" class="player-backdrop" hidden>
+    <div class="player-shell" role="dialog" aria-modal="true" aria-labelledby="player-title">
+      <header class="player-header">
+        <div class="player-title-wrap">
+          <h2 id="player-title" class="player-title">Session</h2>
+        </div>
+
+        <nav class="player-phases" aria-label="Session phases">
+          <button type="button" class="phase-step is-active" data-phase="story">1. Story</button>
+          <button type="button" class="phase-step" data-phase="activity">2. Activity</button>
+          <button type="button" class="phase-step" data-phase="quiz">3. Quick Check</button>
+        </nav>
+
+        <button type="button" class="player-close" id="player-close-btn" aria-label="Close session">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </header>
+
+      <div class="player-body" id="player-body"></div>
+
+      <footer class="player-footer">
+        <button type="button" class="player-nav-btn is-secondary" id="player-prev-btn">Back</button>
+        <button type="button" class="player-nav-btn is-primary" id="player-next-btn">Next</button>
+      </footer>
+    </div>
   </div>
 
   <!-- ================= DAILY 15-MINUTE TIMER LOCKOUT MODAL ================= -->
@@ -204,6 +316,11 @@
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
   <script src="js/firebase-config.js"></script>
+  <script src="sessions/class6/session1.js"></script>
+  <script src="sessions/class6/session2.js"></script>
+  <script src="sessions/class6/session3.js"></script>
+  <script src="sessions/class6/session4.js"></script>
+  <script src="sessions/class6/session5.js"></script>
   <script src="js/student.js"></script>
 </body>
 </html>

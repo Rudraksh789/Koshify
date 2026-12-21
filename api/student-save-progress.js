@@ -71,6 +71,33 @@ module.exports = async (req, res) => {
       });
     }
 
+    if (body.action === "complete_session") {
+      const sessionId = Number(body.sessionId);
+      const stars = Math.min(3, Math.max(1, Number(body.stars || 1)));
+      if (!Number.isInteger(sessionId) || sessionId < 1 || sessionId > 100) {
+        return res.status(400).json({ error: "Invalid sessionId." });
+      }
+      const existingSessions = oldProgress.sessions && typeof oldProgress.sessions === "object"
+        ? oldProgress.sessions
+        : {};
+      const prev = existingSessions[String(sessionId)] || {};
+      const bestStars = Math.max(Number(prev.stars || 0), stars);
+
+      await studentRef.update({
+        [`progress.sessions.${sessionId}`]: {
+          completed: true,
+          stars: bestStars,
+          completedAt: Date.now()
+        }
+      });
+
+      return res.status(200).json({
+        success: true,
+        sessionId,
+        stars: bestStars
+      });
+    }
+
     return res.status(400).json({ error: "Unsupported action." });
   } catch (error) {
     console.error("Student save progress error:", error);

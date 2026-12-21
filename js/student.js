@@ -5,8 +5,12 @@
   const toggleBtn = document.getElementById('sidebar-toggle');
   const navItems = Array.from(document.querySelectorAll('.nav-item[data-tab]'));
   const activePill = document.getElementById('nav-active-pill');
-  const stageTitle = document.getElementById('stage-title');
-  const stagePlaceholder = document.getElementById('stage-placeholder');
+  const tabPanels = {
+    dashboard: document.getElementById('tab-dashboard'),
+    curriculum: document.getElementById('tab-curriculum'),
+    koshai: document.getElementById('tab-koshai'),
+    profile: document.getElementById('tab-profile')
+  };
   const logoutBtn = document.getElementById('btn-student-logout');
   const lockoutModal = document.getElementById('daily-lockout-modal');
   const lockoutLogoutBtn = document.getElementById('btn-lockout-logout');
@@ -214,7 +218,11 @@
                 resetAnchor(secondsUsedToday);
               }
               timerFrozen = incomingFrozen;
+              if (prog.sessions && typeof prog.sessions === 'object') {
+                mergeServerSessions(prog.sessions);
+              }
               renderTimerUI();
+              renderCurriculum();
               startTimerLoops();
             },
             () => {}
@@ -224,13 +232,6 @@
       window.location.replace('login.html');
     }
   });
-
-  const TAB_TITLES = {
-    dashboard: 'Dashboard',
-    curriculum: 'Curriculum',
-    koshai: 'Kosh AI',
-    profile: 'Your Profile'
-  };
 
   function moveActivePill(btn) {
     if (!activePill || !btn) return;
@@ -252,15 +253,698 @@
 
     if (targetBtn) moveActivePill(targetBtn);
 
-    if (stageTitle && TAB_TITLES[tab]) {
-      stageTitle.textContent = TAB_TITLES[tab];
-      if (stagePlaceholder) {
-        stagePlaceholder.style.animation = 'none';
-        void stagePlaceholder.offsetHeight;
-        stagePlaceholder.style.animation = '';
+    Object.entries(tabPanels).forEach(([key, panel]) => {
+      if (!panel) return;
+      panel.hidden = key !== tab;
+      if (key === tab) {
+        panel.style.animation = 'none';
+        void panel.offsetHeight;
+        panel.style.animation = '';
       }
+    });
+
+    if (tab === 'curriculum') renderCurriculum();
+  }
+
+  // ================= CURRICULUM & SESSION PLAYER =================
+  const SESSION_IDS = [1, 2, 3, 4, 5];
+  const LOCAL_PROGRESS_KEY = 'koshify_c6_progress';
+  let sessionProgress = loadLocalSessions();
+
+  const currRingFill = document.getElementById('curr-ring-fill');
+  const currRingPct = document.getElementById('curr-ring-pct');
+  const currHeroSub = document.getElementById('curr-hero-sub');
+  const currGoalLabel = document.getElementById('curr-goal-label');
+  const currHeroCta = document.getElementById('curr-hero-cta');
+  const currStarsCount = document.getElementById('curr-stars-count');
+  const unit1ProgressFill = document.getElementById('unit1-progress-fill');
+  const unit1SessionGrid = document.getElementById('unit1-session-grid');
+
+  const playerModal = document.getElementById('session-player-modal');
+  const playerTitle = document.getElementById('player-title');
+  const playerBody = document.getElementById('player-body');
+  const playerCloseBtn = document.getElementById('player-close-btn');
+  const playerPrevBtn = document.getElementById('player-prev-btn');
+  const playerNextBtn = document.getElementById('player-next-btn');
+  const phaseSteps = Array.from(document.querySelectorAll('.phase-step[data-phase]'));
+
+  const PHASE_ORDER = ['story', 'activity', 'quiz'];
+  let activeSession = null;
+  let activePhase = 'story';
+  let quizAnswers = {};
+  let activityState = {};
+
+  function loadLocalSessions() {
+    try {
+      const raw = localStorage.getItem(LOCAL_PROGRESS_KEY);
+      return raw ? JSON.parse(raw) : {};
+    } catch (_) {
+      return {};
     }
   }
+
+  function saveLocalSessions() {
+    try {
+      localStorage.setItem(LOCAL_PROGRESS_KEY, JSON.stringify(sessionProgress));
+    } catch (_) {}
+  }
+
+  function mergeServerSessions(serverSessions) {
+    Object.keys(serverSessions).forEach((id) => {
+      const s = serverSessions[id];
+      const prev = sessionProgress[id] || {};
+      if (s && s.completed) {
+        sessionProgress[id] = {
+          completed: true,
+          stars: Math.max(Number(prev.stars || 0), Number(s.stars || 0))
+        };
+      }
+    });
+    saveLocalSessions();
+  }
+
+  async function saveSessionCompletion(sessionId, stars) {
+    const prev = sessionProgress[String(sessionId)] || {};
+    const best = Math.max(Number(prev.stars || 0), stars);
+    sessionProgress[String(sessionId)] = { completed: true, stars: best };
+    saveLocalSessions();
+    renderCurriculum();
+
+    const user = window.auth?.currentUser;
+    const sid = window.CURRENT_AUTH?.studentId;
+    if (!user || !sid) return;
+    try {
+      const token = await user.getIdToken();
+      await fetch('/api/student-save-progress', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Authorization: `Bearer ${token}`
+        },
+        body: JSON.stringify({
+          action: 'complete_session',
+          studentId: sid,
+          sessionId,
+          stars: best
+        })
+      });
+    } catch (_) {}
+  }
+
+  function getSessionIconSvg(type) {
+    switch (type) {
+      case 'bank':
+        return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10l9-6 9 6"/><path d="M5 10v8M9 10v8M15 10v8M19 10v8"/><path d="M3 18h18"/></svg>';
+      case 'card':
+        return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>';
+      case 'passbook':
+        return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>';
+      case 'transfer':
+        return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg>';
+      case 'shield':
+        return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>';
+      default:
+        return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="8"/></svg>';
+    }
+  }
+
+  function starsSvg(count) {
+    let html = '';
+    for (let i = 1; i <= 3; i += 1) {
+      html += `<svg class="${i <= count ? 'is-lit' : ''}" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>`;
+    }
+    return html;
+  }
+
+  function getNextUnlockedId() {
+    for (const id of SESSION_IDS) {
+      if (!sessionProgress[String(id)]?.completed) return id;
+    }
+    return SESSION_IDS[SESSION_IDS.length - 1];
+  }
+
+  function renderCurriculum() {
+    if (!unit1SessionGrid) return;
+    const sessions = window.KOSHIFY_SESSIONS || {};
+    let completedCount = 0;
+    let totalStars = 0;
+    const nextId = getNextUnlockedId();
+
+    const cardsHtml = SESSION_IDS.map((id) => {
+      const s = sessions[id];
+      if (!s) return '';
+      const prog = sessionProgress[String(id)] || {};
+      const isDone = Boolean(prog.completed);
+      const isUnlocked = id === 1 || Boolean(sessionProgress[String(id - 1)]?.completed) || isDone;
+      const isActive = isUnlocked && !isDone && id === nextId;
+      const stars = Number(prog.stars || 0);
+
+      if (isDone) completedCount += 1;
+      totalStars += stars;
+
+      const stateClass = isDone ? 'is-done' : isActive ? 'is-active' : 'is-locked';
+      return `
+        <div class="session-card ${stateClass}" data-session-id="${id}" ${isUnlocked ? 'role="button" tabindex="0"' : ''}>
+          <div>
+            <div class="sc-top">
+              <span class="sc-icon">${getSessionIconSvg(s.icon)}</span>
+              <span class="sc-stars" aria-label="${stars} out of 3 stars">${starsSvg(stars)}</span>
+            </div>
+            <div class="sc-num">Session ${id} · ${s.duration}</div>
+            <div class="sc-title">${s.title}</div>
+            <div class="sc-sub">${s.subtitle}</div>
+          </div>
+          <div class="sc-foot">
+            ${
+              isUnlocked
+                ? `<button type="button" class="sc-action-btn" data-open-session="${id}">${isDone ? 'Replay' : 'Start'}</button>`
+                : `<span class="sc-lock-hint">Complete S${id - 1}</span>`
+            }
+          </div>
+        </div>
+      `;
+    }).join('');
+
+    unit1SessionGrid.innerHTML = cardsHtml;
+
+    const pct = Math.round((completedCount / SESSION_IDS.length) * 100);
+    const circ = 314.16;
+    if (currRingFill) currRingFill.style.strokeDashoffset = String(circ - (circ * pct) / 100);
+    if (currRingPct) currRingPct.textContent = `${pct}%`;
+    if (currHeroSub) currHeroSub.textContent = `${completedCount} of ${SESSION_IDS.length} sessions complete`;
+    if (currStarsCount) currStarsCount.textContent = `${totalStars} / ${SESSION_IDS.length * 3}`;
+    if (unit1ProgressFill) unit1ProgressFill.style.width = `${pct}%`;
+
+    const targetSession = sessions[nextId];
+    if (currGoalLabel && targetSession) {
+      currGoalLabel.textContent = completedCount === SESSION_IDS.length
+        ? 'Unit 1 Complete! Replay any session.'
+        : `Next: Session ${nextId} — ${targetSession.title}`;
+    }
+    if (currHeroCta) {
+      currHeroCta.textContent = completedCount === SESSION_IDS.length ? 'Replay' : completedCount > 0 ? 'Continue' : 'Start';
+      currHeroCta.dataset.openSession = String(nextId);
+    }
+
+    unit1SessionGrid.querySelectorAll('[data-open-session]').forEach((btn) => {
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        openSessionPlayer(Number(btn.dataset.openSession));
+      });
+    });
+
+    unit1SessionGrid.querySelectorAll('.session-card:not(.is-locked)').forEach((card) => {
+      card.addEventListener('click', () => {
+        openSessionPlayer(Number(card.dataset.sessionId));
+      });
+      card.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          openSessionPlayer(Number(card.dataset.sessionId));
+        }
+      });
+    });
+  }
+
+  currHeroCta?.addEventListener('click', () => {
+    const id = Number(currHeroCta.dataset.openSession || 1);
+    openSessionPlayer(id);
+  });
+
+  // Accordion toggle
+  document.querySelectorAll('.unit-card:not(.is-locked) .unit-header').forEach((header) => {
+    header.addEventListener('click', () => {
+      const card = header.closest('.unit-card');
+      if (!card) return;
+      const isOpen = card.classList.toggle('is-open');
+      header.setAttribute('aria-expanded', String(isOpen));
+    });
+  });
+
+  // ================= SESSION PLAYER ENGINE =================
+  function openSessionPlayer(sessionId) {
+    const s = window.KOSHIFY_SESSIONS?.[sessionId];
+    if (!s || !playerModal) return;
+    activeSession = s;
+    activePhase = 'story';
+    quizAnswers = {};
+    activityState = {};
+    if (playerTitle) playerTitle.textContent = `Session ${s.id}: ${s.title}`;
+    playerModal.hidden = false;
+    renderPlayerPhase();
+  }
+
+  function closeSessionPlayer() {
+    if (playerModal) playerModal.hidden = true;
+    activeSession = null;
+  }
+
+  function setPhase(phase) {
+    if (!PHASE_ORDER.includes(phase)) return;
+    activePhase = phase;
+    renderPlayerPhase();
+  }
+
+  function renderPlayerPhase() {
+    if (!activeSession || !playerBody) return;
+    phaseSteps.forEach((btn) => {
+      btn.classList.toggle('is-active', btn.dataset.phase === activePhase);
+    });
+    const idx = PHASE_ORDER.indexOf(activePhase);
+    if (playerPrevBtn) playerPrevBtn.disabled = idx === 0;
+    if (playerNextBtn) playerNextBtn.textContent = idx === PHASE_ORDER.length - 1 ? 'Finish' : 'Next';
+
+    if (activePhase === 'story') {
+      playerBody.innerHTML = renderStoryPhase(activeSession);
+      bindStoryEvents(activeSession);
+    } else if (activePhase === 'activity') {
+      playerBody.innerHTML = renderActivityPhase(activeSession);
+      bindActivityEvents(activeSession);
+    } else {
+      playerBody.innerHTML = renderQuizPhase(activeSession);
+      bindQuizEvents(activeSession);
+    }
+  }
+
+  function renderNote(src, cls = '') {
+    return `<div class="note-crop ${cls}"><img src="${src}" alt="Indian currency note" loading="lazy" /></div>`;
+  }
+
+  function renderStoryPhase(s) {
+    const st = s.phases.story;
+    if (s.id === 1) {
+      return `
+        <h3 class="phase-heading">${st.heading}</h3>
+        <p class="phase-desc">Compare carrying cash with keeping savings inside a bank.</p>
+        <div class="story-split">
+          <div class="story-lane is-lost">
+            <h4>${st.beats[0].label}</h4>
+            <div class="story-note-anim">${renderNote(st.noteImg)}</div>
+            <p>${st.beats[0].text}</p>
+            <div class="story-outcome">${st.beats[0].outcome}</div>
+          </div>
+          <div class="story-lane is-safe">
+            <h4>${st.beats[1].label}</h4>
+            <div class="story-note-anim">${renderNote(st.noteImg)}</div>
+            <p>${st.beats[1].text}</p>
+            <div class="story-outcome">${st.beats[1].outcome}</div>
+          </div>
+        </div>
+        <div class="coin-row">
+          ${st.coins.map((c) => `<img src="${c}" class="coin-img" alt="Indian coin" loading="lazy" />`).join('')}
+        </div>
+        <div class="story-takeaway">${st.takeaway}</div>
+      `;
+    }
+    if (s.id === 2) {
+      return `
+        <h3 class="phase-heading">${st.heading}</h3>
+        <p class="phase-desc">Meet your mock student savings card and two key terms.</p>
+        <div class="mock-bank-card">
+          <div class="mock-card-bank">${st.card.bankName}</div>
+          <div class="mock-card-num">${st.card.accountNo}</div>
+          <div class="mock-card-foot">
+            <span>${st.card.holder}</span>
+            <span>${st.card.type}</span>
+          </div>
+        </div>
+        <div class="term-grid">
+          ${st.terms.map((t) => `<div class="term-box"><strong>${t.term}</strong><p>${t.detail}</p></div>`).join('')}
+        </div>
+      `;
+    }
+    if (s.id === 3) {
+      return `
+        <h3 class="phase-heading">${st.heading}</h3>
+        <p class="phase-desc">${st.analogy}</p>
+        <table class="passbook-table">
+          <thead><tr><th>Date</th><th>Details</th><th>Money In (+)</th><th>Money Out (−)</th><th>Balance</th></tr></thead>
+          <tbody>
+            ${st.rows.map((r) => `
+              <tr>
+                <td>${r.date}</td>
+                <td>${r.details}</td>
+                <td class="num-in">${r.moneyIn ? `+₹${r.moneyIn}` : '—'}</td>
+                <td class="num-out">${r.moneyOut ? `−₹${r.moneyOut}` : '—'}</td>
+                <td class="num-bal">₹${r.balance}</td>
+              </tr>
+            `).join('')}
+          </tbody>
+        </table>
+        <div class="hp-bar-wrap">
+          <div class="hp-bar-track"><div class="hp-bar-fill" style="width: 90%;"></div></div>
+        </div>
+      `;
+    }
+    if (s.id === 4) {
+      return `
+        <h3 class="phase-heading">${st.heading}</h3>
+        <p class="phase-desc">Three people pay ₹1,000 for a bicycle at the same time.</p>
+        <div class="race-list">
+          ${st.racers.map((r) => `
+            <div class="race-lane">
+              <div class="race-head"><span>${r.label}</span><span>${r.time}</span></div>
+              <div class="race-track"><div class="race-bar" data-race-pct="${Math.round(r.speed * 100)}"></div></div>
+              <p style="margin-top:6px;font-size:12.5px;color:#64748B;">${r.detail}</p>
+            </div>
+          `).join('')}
+        </div>
+        <div style="max-width:220px;margin:16px auto 0;">${renderNote(st.noteImg)}</div>
+      `;
+    }
+    if (s.id === 5) {
+      return `
+        <h3 class="phase-heading">${st.heading}</h3>
+        <p class="phase-desc">Key safety buttons inside a parent's banking app.</p>
+        <div class="app-mockup">
+          <strong style="font-family:'Fredoka',sans-serif;color:#E5A93B;font-size:1.1rem;">Parent Safety Controls</strong>
+          ${st.controls.map((c) => `
+            <div class="app-row">
+              <span>${c.label}</span>
+              <strong style="font-family:'DM Mono',monospace;font-size:12px;color:#E5A93B;">${c.state}</strong>
+            </div>
+          `).join('')}
+          <div class="app-sms-pop">SMS Alert: ₹50 spent at Book Store</div>
+        </div>
+      `;
+    }
+    return '';
+  }
+
+  function bindStoryEvents(s) {
+    if (s.id === 4) {
+      requestAnimationFrame(() => {
+        playerBody.querySelectorAll('.race-bar').forEach((bar) => {
+          bar.style.width = `${bar.dataset.racePct}%`;
+        });
+      });
+    }
+  }
+
+  function renderActivityPhase(s) {
+    const act = s.phases.activity;
+    if (act.type === 'safe-risky-poll') {
+      const idx = activityState.pollIdx || 0;
+      const item = act.scenarios[idx];
+      if (!item) {
+        return `
+          <h3 class="phase-heading">${act.heading}</h3>
+          <div class="story-takeaway">All 5 scenarios done! Tap Next for the Quick Check.</div>
+        `;
+      }
+      const visual = item.imgType === 'coin'
+        ? `<img src="${item.img}" class="coin-img" alt="Coin" />`
+        : renderNote(item.img);
+      return `
+        <h3 class="phase-heading">${act.heading} (${idx + 1}/${act.scenarios.length})</h3>
+        <p class="phase-desc">${act.instruction}</p>
+        <div class="poll-card">
+          <div class="poll-visual">${visual}</div>
+          <div class="poll-label">${item.label}</div>
+          <div class="poll-actions">
+            <button type="button" class="choice-btn" data-poll-choice="safe">👍 Safe</button>
+            <button type="button" class="choice-btn" data-poll-choice="risky">👎 Risky</button>
+          </div>
+          <div class="inline-feedback" id="act-feedback"></div>
+        </div>
+      `;
+    }
+    if (act.type === 'spot-penalty') {
+      return `
+        <h3 class="phase-heading">${act.heading}</h3>
+        <p class="phase-desc">${act.instruction}</p>
+        <div class="penalty-grid">
+          ${act.accounts.map((acc) => `
+            <div class="penalty-card" data-acc-id="${acc.id}">
+              <div class="penalty-name">${acc.name}</div>
+              <div class="penalty-bal">₹${acc.balance}</div>
+              <div class="penalty-opts">
+                ${acc.options.map((opt) => `<button type="button" class="choice-btn" data-penalty-acc="${acc.id}" data-penalty-val="${opt}">₹${opt}</button>`).join('')}
+              </div>
+              <div class="inline-feedback" data-penalty-fb="${acc.id}"></div>
+            </div>
+          `).join('')}
+        </div>
+        <div class="story-takeaway" id="penalty-summary" hidden>${act.takeaway}</div>
+      `;
+    }
+    if (act.type === 'passbook-detective') {
+      return `
+        <h3 class="phase-heading">${act.heading}</h3>
+        <p class="phase-desc">${act.instruction}</p>
+        <table class="passbook-table">
+          <thead><tr><th>Date</th><th>Details</th><th>Money In (+)</th><th>Money Out (−)</th><th>Balance</th></tr></thead>
+          <tbody>
+            ${act.rows.map((r) => `
+              <tr>
+                <td>${r.date}</td>
+                <td>${r.details}</td>
+                <td class="num-in">${r.moneyIn ? `+₹${r.moneyIn}` : '—'}</td>
+                <td class="num-out">${r.moneyOut ? `−₹${r.moneyOut}` : '—'}</td>
+                <td class="num-bal" id="${r.balance === null ? 'missing-bal-cell' : ''}">${r.balance === null ? '₹ ?' : `₹${r.balance}`}</td>
+              </tr>
+            `).join('')}
+          </tbody>
+        </table>
+        <div class="poll-actions" style="margin-top:16px;flex-wrap:wrap;">
+          ${act.options.map((opt) => `<button type="button" class="choice-btn" data-bal-opt="${opt}">₹${opt}</button>`).join('')}
+        </div>
+        <div class="inline-feedback" id="act-feedback" style="text-align:center;"></div>
+      `;
+    }
+    if (act.type === 'payment-picker') {
+      const idx = activityState.payIdx || 0;
+      const sc = act.scenarios[idx];
+      if (!sc) {
+        return `
+          <h3 class="phase-heading">${act.heading}</h3>
+          <div class="story-takeaway">All 4 scenarios done! Tap Next for the Quick Check.</div>
+        `;
+      }
+      return `
+        <h3 class="phase-heading">${act.heading} (${idx + 1}/${act.scenarios.length})</h3>
+        <p class="phase-desc">${act.instruction}</p>
+        <div class="poll-card">
+          ${sc.img ? `<div class="poll-visual"><img src="${sc.img}" class="coin-img" alt="₹20 coin" /></div>` : ''}
+          <div class="poll-label">${sc.text}</div>
+          <div class="poll-actions" style="flex-wrap:wrap;">
+            ${act.tools.map((t) => `<button type="button" class="choice-btn" data-pay-choice="${t.id}">${t.label}</button>`).join('')}
+          </div>
+          <div class="inline-feedback" id="act-feedback"></div>
+        </div>
+      `;
+    }
+    if (act.type === 'emergency-drill') {
+      const picked = activityState.drillPicked || [];
+      return `
+        <h3 class="phase-heading">${act.heading}</h3>
+        <p class="phase-desc">${act.scenario} ${act.instruction}</p>
+        <div class="drill-steps">
+          ${act.steps.map((st) => {
+            const pos = picked.indexOf(st.id);
+            return `
+              <button type="button" class="drill-btn ${pos >= 0 ? 'is-picked' : ''}" data-drill-id="${st.id}">
+                <span class="drill-num">${pos >= 0 ? pos + 1 : '?'}</span>
+                <span>${st.text}</span>
+              </button>
+            `;
+          }).join('')}
+        </div>
+        <div class="inline-feedback" id="act-feedback" style="text-align:center;"></div>
+      `;
+    }
+    return '';
+  }
+
+  function bindActivityEvents(s) {
+    const act = s.phases.activity;
+    if (act.type === 'safe-risky-poll') {
+      const idx = activityState.pollIdx || 0;
+      const item = act.scenarios[idx];
+      if (!item) return;
+      playerBody.querySelectorAll('[data-poll-choice]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const ok = btn.dataset.pollChoice === item.answer;
+          btn.classList.add(ok ? 'is-right' : 'is-wrong');
+          const fb = document.getElementById('act-feedback');
+          if (fb) {
+            fb.textContent = ok ? `Correct! ${item.explain}` : `Not quite — ${item.explain}`;
+            fb.classList.toggle('is-error', !ok);
+          }
+          setTimeout(() => {
+            activityState.pollIdx = idx + 1;
+            renderPlayerPhase();
+          }, 950);
+        });
+      });
+    }
+    if (act.type === 'spot-penalty') {
+      const solved = activityState.solvedAccs || {};
+      playerBody.querySelectorAll('[data-penalty-acc]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const accId = btn.dataset.penaltyAcc;
+          const val = Number(btn.dataset.penaltyVal);
+          const ok = val === 0;
+          btn.classList.add(ok ? 'is-right' : 'is-wrong');
+          const fb = playerBody.querySelector(`[data-penalty-fb="${accId}"]`);
+          if (fb) {
+            fb.textContent = ok ? 'Correct! ₹0 fine.' : 'Try again — it is zero-balance!';
+            fb.classList.toggle('is-error', !ok);
+          }
+          if (ok) {
+            solved[accId] = true;
+            activityState.solvedAccs = solved;
+            if (Object.keys(solved).length >= act.accounts.length) {
+              const sum = document.getElementById('penalty-summary');
+              if (sum) sum.hidden = false;
+            }
+          }
+        });
+      });
+    }
+    if (act.type === 'passbook-detective') {
+      playerBody.querySelectorAll('[data-bal-opt]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const val = Number(btn.dataset.balOpt);
+          const ok = val === act.correctBalance;
+          btn.classList.add(ok ? 'is-right' : 'is-wrong');
+          const fb = document.getElementById('act-feedback');
+          const cell = document.getElementById('missing-bal-cell');
+          if (ok && cell) cell.textContent = `₹${act.correctBalance}`;
+          if (fb) {
+            fb.textContent = ok ? 'Solved! ₹450 − ₹50 = ₹400.' : 'Check the row above: ₹450 − ₹50 = ?';
+            fb.classList.toggle('is-error', !ok);
+          }
+        });
+      });
+    }
+    if (act.type === 'payment-picker') {
+      const idx = activityState.payIdx || 0;
+      const sc = act.scenarios[idx];
+      if (!sc) return;
+      playerBody.querySelectorAll('[data-pay-choice]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const ok = btn.dataset.payChoice === sc.answer;
+          btn.classList.add(ok ? 'is-right' : 'is-wrong');
+          const fb = document.getElementById('act-feedback');
+          if (fb) {
+            fb.textContent = ok ? `Right! ${sc.explain}` : `Better choice: ${sc.answer}. ${sc.explain}`;
+            fb.classList.toggle('is-error', !ok);
+          }
+          setTimeout(() => {
+            activityState.payIdx = idx + 1;
+            renderPlayerPhase();
+          }, 1100);
+        });
+      });
+    }
+    if (act.type === 'emergency-drill') {
+      playerBody.querySelectorAll('[data-drill-id]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const id = Number(btn.dataset.drillId);
+          const picked = activityState.drillPicked || [];
+          const nextExpected = act.correctOrder[picked.length];
+          const fb = document.getElementById('act-feedback');
+          if (picked.includes(id)) return;
+          if (id === nextExpected) {
+            picked.push(id);
+            activityState.drillPicked = picked;
+            renderPlayerPhase();
+            if (picked.length === act.correctOrder.length) {
+              const fb2 = document.getElementById('act-feedback');
+              if (fb2) fb2.textContent = 'Great drill! Tell parent → Freeze Card → Check SMS alerts.';
+            }
+          } else if (fb) {
+            fb.textContent = 'Try another step first!';
+            fb.classList.add('is-error');
+          }
+        });
+      });
+    }
+  }
+
+  function renderQuizPhase(s) {
+    const qz = s.phases.quiz;
+    const answeredAll = Object.keys(quizAnswers).length === qz.questions.length;
+    let score = 0;
+    if (answeredAll) {
+      qz.questions.forEach((q, qi) => {
+        if (quizAnswers[qi] === q.correct) score += 1;
+      });
+    }
+    return `
+      <h3 class="phase-heading">${qz.heading}</h3>
+      <p class="phase-desc">Answer all ${qz.questions.length} questions to earn stars.</p>
+      <div class="quiz-list">
+        ${qz.questions.map((q, qi) => `
+          <div class="quiz-card">
+            <div class="quiz-q">${qi + 1}. ${q.q}</div>
+            ${q.visual ? `<img src="${q.visual}" class="coin-img" alt="Coin" style="width:56px;height:56px;margin-bottom:10px;" />` : ''}
+            <div class="quiz-opts">
+              ${q.options.map((opt, oi) => {
+                const picked = quizAnswers[qi];
+                let cls = '';
+                if (picked !== undefined) {
+                  if (oi === q.correct) cls = 'is-right';
+                  else if (oi === picked) cls = 'is-wrong';
+                }
+                return `<button type="button" class="quiz-opt ${cls}" data-qi="${qi}" data-oi="${oi}">${opt}</button>`;
+              }).join('')}
+            </div>
+            ${quizAnswers[qi] !== undefined ? `<div class="inline-feedback ${quizAnswers[qi] === q.correct ? '' : 'is-error'}">${q.explain}</div>` : ''}
+          </div>
+        `).join('')}
+      </div>
+      ${answeredAll ? `
+        <div class="quiz-result-box">
+          <div class="quiz-stars">${'★'.repeat(Math.max(1, score))}${'☆'.repeat(3 - Math.max(1, score))}</div>
+          <strong>${score} / ${qz.questions.length} Correct — Session Complete!</strong>
+        </div>
+      ` : ''}
+    `;
+  }
+
+  function bindQuizEvents(s) {
+    const qz = s.phases.quiz;
+    playerBody.querySelectorAll('[data-qi]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const qi = Number(btn.dataset.qi);
+        const oi = Number(btn.dataset.oi);
+        if (quizAnswers[qi] !== undefined) return;
+        quizAnswers[qi] = oi;
+        if (Object.keys(quizAnswers).length === qz.questions.length) {
+          let score = 0;
+          qz.questions.forEach((q, idx) => {
+            if (quizAnswers[idx] === q.correct) score += 1;
+          });
+          saveSessionCompletion(s.id, Math.max(1, score));
+        }
+        renderPlayerPhase();
+      });
+    });
+  }
+
+  phaseSteps.forEach((btn) => {
+    btn.addEventListener('click', () => setPhase(btn.dataset.phase));
+  });
+
+  playerPrevBtn?.addEventListener('click', () => {
+    const idx = PHASE_ORDER.indexOf(activePhase);
+    if (idx > 0) setPhase(PHASE_ORDER[idx - 1]);
+  });
+
+  playerNextBtn?.addEventListener('click', () => {
+    const idx = PHASE_ORDER.indexOf(activePhase);
+    if (idx < PHASE_ORDER.length - 1) setPhase(PHASE_ORDER[idx + 1]);
+    else closeSessionPlayer();
+  });
+
+  playerCloseBtn?.addEventListener('click', closeSessionPlayer);
+  playerModal?.addEventListener('click', (e) => {
+    if (e.target === playerModal) closeSessionPlayer();
+  });
+
+  renderCurriculum();
 
   // Collapse / Expand Toggle
   function setCollapsed(collapsed) {
