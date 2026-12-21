@@ -1,0 +1,55 @@
+{
+  "heading": "Quick Check · Multi-Factor Authentication (2FA)",
+  "questions": [
+    {
+      "q": "What is 'Two-Factor Authentication' (2FA)?",
+      "options": [
+        "Two separate identity proofs",
+        "Typing your password twice",
+        "Sharing one code with friends"
+      ],
+      "correct": "A",
+      "explain": "2FA requires two different proofs before granting access."
+    },
+    {
+      "q": "Hacker steals your password, but 2FA is on. Can they log in?",
+      "options": [
+        "No, missing the second proof",
+        "Yes, easily within seconds",
+        "Yes, if using public Wi-Fi"
+      ],
+      "correct": "A",
+      "explain": "Without the second factor on your device, login is blocked."
+    },
+    {
+      "q": "What are the three authentication factors?",
+      "options": [
+        "Know, have, and are",
+        "Day, month, and year",
+        "Name, age, and class"
+      ],
+      "correct": "A",
+      "explain": "Security factors are something you know, have, or are."
+    },
+    {
+      "q": "Thumbprint or face unlock on a banking app is:",
+      "options": [
+        "Biometric (something you are)",
+        "A written paper password",
+        "An SMS balance alert"
+      ],
+      "correct": "A",
+      "explain": "Biometrics verify a unique physical trait belonging to you."
+    },
+    {
+      "q": "Why enable 2FA on email and financial accounts?",
+      "options": [
+        "Strong defense vs hijacking",
+        "Makes bank apps open faster",
+        "Earns higher savings interest"
+      ],
+      "correct": "A",
+      "explain": "2FA blocks the vast majority of unauthorized account takeovers."
+    }
+  ]
+}

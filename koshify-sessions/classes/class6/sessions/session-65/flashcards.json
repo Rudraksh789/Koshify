@@ -1,0 +1,55 @@
+{
+  "heading": "Quick Check · Cyber Threat Triage Lab",
+  "questions": [
+    {
+      "q": "'Won 5,000 lottery! Pay 10 fee to claim.' Diagnosis?",
+      "options": [
+        "Obvious advance-fee scam",
+        "Genuine national contest",
+        "Free savings bank bonus"
+      ],
+      "correct": "A",
+      "explain": "Demanding an upfront fee to release a fake prize is a classic scam."
+    },
+    {
+      "q": "'Free 1,000 Diamonds! Enter parent Google password.' Action?",
+      "options": [
+        "Close it; password trap",
+        "Enter password just once",
+        "Share link with classmates"
+      ],
+      "correct": "A",
+      "explain": "Never enter any password for promised free game items."
+    },
+    {
+      "q": "Teacher gift-card email from teacher12@fastmail-free.ru:",
+      "options": [
+        "Spoofed address; report it",
+        "Genuine school mail alert",
+        "Safe weekend class notice"
+      ],
+      "correct": "A",
+      "explain": "Unofficial free email domains pretending to be teachers are spoofed."
+    },
+    {
+      "q": "Accidentally typed your password into a fake website?",
+      "options": [
+        "Change on real site + 2FA",
+        "Do nothing and wait a week",
+        "Clear your screen history"
+      ],
+      "correct": "A",
+      "explain": "Reset your password directly on the real site and turn on 2FA."
+    },
+    {
+      "q": "What does a calm, skeptical mindset toward messages protect?",
+      "options": [
+        "Identity and family money",
+        "Mobile phone screen glass",
+        "Faster Wi-Fi download speed"
+      ],
+      "correct": "A",
+      "explain": "Pausing to verify protects your personal data and finances."
+    }
+  ]
+}

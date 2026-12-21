@@ -1,0 +1,55 @@
+{
+  "heading": "Quick Check · Strong Passwords",
+  "questions": [
+    {
+      "q": "Which password gets cracked by automated tools in under 1 second?",
+      "options": [
+        "\"123456\"",
+        "\"Blue$ky!Giraffe92\"",
+        "\"Coffee!Turtle$44\""
+      ],
+      "correct": "A",
+      "explain": "Common sequences like 123456 are guessed almost instantly."
+    },
+    {
+      "q": "Why avoid birthdays, school names, or pet names in passwords?",
+      "options": [
+        "Easy to find on social media",
+        "Computers block birthday keys",
+        "Banks delete short letters"
+      ],
+      "correct": "A",
+      "explain": "Scammers can guess personal details using public profiles."
+    },
+    {
+      "q": "What makes a password significantly harder to crack?",
+      "options": [
+        "12+ chars with symbols/nums",
+        "Typing your full name twice",
+        "Using only capital letters"
+      ],
+      "correct": "A",
+      "explain": "Long passwords combining mixed character types are much stronger."
+    },
+    {
+      "q": "What is a 'Passphrase'?",
+      "options": [
+        "Random words strung together",
+        "Your favorite short poem",
+        "A four-digit birthday code"
+      ],
+      "correct": "A",
+      "explain": "Random words joined with symbols are both long and memorable."
+    },
+    {
+      "q": "Should school email and banking accounts share one password?",
+      "options": [
+        "No, keep each one unique",
+        "Yes, identical everywhere",
+        "Yes, saves screen space"
+      ],
+      "correct": "A",
+      "explain": "Unique passwords stop one leaked login from exposing every account."
+    }
+  ]
+}

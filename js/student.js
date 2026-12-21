@@ -337,7 +337,12 @@
     { id: 57, unit: 6, title: 'Unit Pricing Mastery (Price per Gram / Item)', subtitle: 'Finding the True Bargain', duration: '15 min', icon: 'passbook' },
     { id: 58, unit: 6, title: 'Store Brands vs. Name Brands: The Price Gap', subtitle: 'Paying Less for Equal Quality', duration: '15 min', icon: 'transfer' },
     { id: 59, unit: 6, title: 'Unit 6 Comprehensive Revision', subtitle: 'Smart Consumerism & Ad Psychology', duration: '15 min', icon: 'bank' },
-    { id: 60, unit: 6, title: 'Unit 6 Mastery Challenge: The Informed Consumer Inspector', subtitle: 'Audit the Grocery Aisle', duration: '15 min', icon: 'card' }
+    { id: 60, unit: 6, title: 'Unit 6 Mastery Challenge: The Informed Consumer Inspector', subtitle: 'Audit the Grocery Aisle', duration: '15 min', icon: 'card' },
+    { id: 61, unit: 7, title: 'The Three Digital Keys: Passwords, PINs & OTPs', subtitle: 'Keeping Secret Codes Private', duration: '15 min', icon: 'shield' },
+    { id: 62, unit: 7, title: 'Constructing Strong, Uncrackable Passwords', subtitle: 'Passphrases & Unique Logins', duration: '15 min', icon: 'bank' },
+    { id: 63, unit: 7, title: 'Multi-Factor Authentication (2FA) Mechanics', subtitle: 'Two Locks Are Better Than One', duration: '15 min', icon: 'transfer' },
+    { id: 64, unit: 7, title: 'Phishing 101: Spotting Trick Links, Texts & Emails', subtitle: 'Hover, Check & Tell a Parent', duration: '15 min', icon: 'shield' },
+    { id: 65, unit: 7, title: 'Mid-Unit Consolidation: Cyber Threat Triage Lab', subtitle: 'Spotting Scams & Responding Fast', duration: '15 min', icon: 'card' }
   ];
   const SESSION_IDS = SESSION_CATALOG.map((c) => c.id);
   const loadedScriptPromises = {};
@@ -844,6 +849,8 @@
     const unit5ProgressFill = document.getElementById('unit5-progress-fill');
     const unit6SessionGrid = document.getElementById('unit6-session-grid');
     const unit6ProgressFill = document.getElementById('unit6-progress-fill');
+    const unit7SessionGrid = document.getElementById('unit7-session-grid');
+    const unit7ProgressFill = document.getElementById('unit7-progress-fill');
     if (unit2SessionGrid) {
       unit2SessionGrid.innerHTML = SESSION_CATALOG.filter((s) => s.unit === 2).map((s) => renderSessionCard(s)).join('');
     }
@@ -859,18 +866,23 @@
     if (unit6SessionGrid) {
       unit6SessionGrid.innerHTML = SESSION_CATALOG.filter((s) => s.unit === 6).map((s) => renderSessionCard(s)).join('');
     }
+    if (unit7SessionGrid) {
+      unit7SessionGrid.innerHTML = SESSION_CATALOG.filter((s) => s.unit === 7).map((s) => renderSessionCard(s)).join('');
+    }
     const unit1List = SESSION_CATALOG.filter((s) => (s.unit || 1) === 1);
     const unit2List = SESSION_CATALOG.filter((s) => s.unit === 2);
     const unit3List = SESSION_CATALOG.filter((s) => s.unit === 3);
     const unit4List = SESSION_CATALOG.filter((s) => s.unit === 4);
     const unit5List = SESSION_CATALOG.filter((s) => s.unit === 5);
     const unit6List = SESSION_CATALOG.filter((s) => s.unit === 6);
+    const unit7List = SESSION_CATALOG.filter((s) => s.unit === 7);
     const unit1Done = unit1List.filter((s) => Boolean(sessionProgress[String(s.id)]?.completed)).length;
     const unit2Done = unit2List.filter((s) => Boolean(sessionProgress[String(s.id)]?.completed)).length;
     const unit3Done = unit3List.filter((s) => Boolean(sessionProgress[String(s.id)]?.completed)).length;
     const unit4Done = unit4List.filter((s) => Boolean(sessionProgress[String(s.id)]?.completed)).length;
     const unit5Done = unit5List.filter((s) => Boolean(sessionProgress[String(s.id)]?.completed)).length;
     const unit6Done = unit6List.filter((s) => Boolean(sessionProgress[String(s.id)]?.completed)).length;
+    const unit7Done = unit7List.filter((s) => Boolean(sessionProgress[String(s.id)]?.completed)).length;
     const unit1Cleared = unit1List.length > 0 && unit1List.every((s) => {
       const p = sessionProgress[String(s.id)];
       return Boolean(p?.completed) && Number(p?.stars || 0) >= MIN_STARS_TO_UNLOCK;
@@ -895,12 +907,17 @@
       const p = sessionProgress[String(s.id)];
       return Boolean(p?.completed) && Number(p?.stars || 0) >= MIN_STARS_TO_UNLOCK;
     });
+    const unit7Cleared = unit7List.length > 0 && unit7List.every((s) => {
+      const p = sessionProgress[String(s.id)];
+      return Boolean(p?.completed) && Number(p?.stars || 0) >= MIN_STARS_TO_UNLOCK;
+    });
     if (unit1ProgressFill) unit1ProgressFill.style.width = `${Math.round((unit1Done / Math.max(1, unit1List.length)) * 100)}%`;
     if (unit2ProgressFill) unit2ProgressFill.style.width = `${Math.round((unit2Done / Math.max(1, unit2List.length)) * 100)}%`;
     if (unit3ProgressFill) unit3ProgressFill.style.width = `${Math.round((unit3Done / Math.max(1, unit3List.length)) * 100)}%`;
     if (unit4ProgressFill) unit4ProgressFill.style.width = `${Math.round((unit4Done / Math.max(1, unit4List.length)) * 100)}%`;
     if (unit5ProgressFill) unit5ProgressFill.style.width = `${Math.round((unit5Done / Math.max(1, unit5List.length)) * 100)}%`;
     if (unit6ProgressFill) unit6ProgressFill.style.width = `${Math.round((unit6Done / Math.max(1, unit6List.length)) * 100)}%`;
+    if (unit7ProgressFill) unit7ProgressFill.style.width = `${Math.round((unit7Done / Math.max(1, unit7List.length)) * 100)}%`;
 
     // Sync unit card states: completed = green & minimized, current = open, locked = greyed out & non-expandable
     const unitStates = [
@@ -909,7 +926,8 @@
       { num: 3, done: unit3Cleared, locked: !unit2Cleared },
       { num: 4, done: unit4Cleared, locked: !unit3Cleared },
       { num: 5, done: unit5Cleared, locked: !unit4Cleared },
-      { num: 6, done: unit6Cleared, locked: !unit5Cleared }
+      { num: 6, done: unit6Cleared, locked: !unit5Cleared },
+      { num: 7, done: unit7Cleared, locked: !unit6Cleared }
     ];
     unitStates.forEach(({ num, done, locked }) => {
       const card = document.querySelector(`.unit-card[data-unit="${num}"]`);
@@ -963,7 +981,7 @@
       currHeroCta.dataset.openSession = String(nextId);
     }
 
-    [unit1SessionGrid, unit2SessionGrid, unit3SessionGrid, unit4SessionGrid, unit5SessionGrid, unit6SessionGrid].filter(Boolean).forEach((grid) => {
+    [unit1SessionGrid, unit2SessionGrid, unit3SessionGrid, unit4SessionGrid, unit5SessionGrid, unit6SessionGrid, unit7SessionGrid].filter(Boolean).forEach((grid) => {
       grid.querySelectorAll('[data-open-session]').forEach((btn) => {
         btn.addEventListener('click', (e) => {
           e.stopPropagation();

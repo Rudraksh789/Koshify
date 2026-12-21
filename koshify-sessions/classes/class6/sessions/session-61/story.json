@@ -1,0 +1,100 @@
+{
+  "sessionId": 61,
+  "classLevel": 6,
+  "unit": 7,
+  "title": "The Three Digital Keys: Passwords, PINs & OTPs",
+  "subtitle": "Keeping Secret Codes Private",
+  "durationMinutes": 15,
+  "scenes": [
+    {
+      "sceneId": 1,
+      "title": "Three Digital Keys",
+      "background": "classroom",
+      "cameraPreset": "kenBurnsSlow",
+      "characters": [
+        { "id": "diya", "position": "left", "emotion": "explaining" },
+        { "id": "aarav", "position": "right", "emotion": "curious" }
+      ],
+      "speaker": "Diya",
+      "visualProps": [
+        { "id": "shield", "label": "PASSWORD • PIN • OTP", "sub": "Login • Payment • One-Time Code", "animation": "popBubble", "variant": "safe" }
+      ],
+      "caption": "Protect three digital keys like house keys: Passwords, PINs, and One-Time Passwords (OTPs)."
+    },
+    {
+      "sceneId": 2,
+      "title": "Real Banks Never Ask",
+      "background": "home",
+      "cameraPreset": "kenBurnsSlow",
+      "characters": [
+        { "id": "aarav", "position": "left", "emotion": "shocked" },
+        { "id": "diya", "position": "right", "emotion": "warning" }
+      ],
+      "speaker": "Diya",
+      "visualProps": [
+        { "id": "scam-alert", "label": "REAL BANKS NEVER ASK", "sub": "Never share OTP or PIN on a call", "animation": "popBubble", "variant": "alert" }
+      ],
+      "caption": "A real bank employee or officer will NEVER call and ask for your secret OTP or PIN!"
+    },
+    {
+      "sceneId": 3,
+      "title": "Like Handing Over House Keys",
+      "background": "home",
+      "cameraPreset": "kenBurnsSlow",
+      "characters": [
+        { "id": "aarav", "position": "left", "emotion": "thinking" }
+      ],
+      "speaker": "Aarav",
+      "overlay": {
+        "type": "split-screen",
+        "left": { "title": "Share OTP / PIN", "subtitle": "Stranger or classmate" },
+        "right": { "title": "Front Door Key", "subtitle": "Gives full access inside" }
+      },
+      "caption": "Sharing an OTP or PIN with anyone—even a classmate—is like handing over your house key!"
+    },
+    {
+      "sceneId": 4,
+      "title": "Keep Keys Private",
+      "background": "home",
+      "cameraPreset": "irisZoomOut",
+      "fxPreset": ["sparkleBurst"],
+      "characters": [
+        { "id": "aarav", "position": "left", "emotion": "happy" },
+        { "id": "diya", "position": "right", "emotion": "happy" }
+      ],
+      "speaker": "Caption",
+      "visualProps": [
+        { "id": "shield", "label": "Always Private", "sub": "Say no politely even to friends", "animation": "shieldLockIn", "variant": "safe" }
+      ],
+      "caption": "Keep passwords, PINs, and OTPs private—say no politely even to friends."
+    }
+  ],
+  "playground": {
+    "mode": "threat-test",
+    "heading": "Secret-Code Defense Roleplay",
+    "instruction": "Protect your digital keys in each scenario.",
+    "items": [
+      {
+        "prompt": "What does OTP stand for?",
+        "options": ["One-Time Password", "Online Toy Prize", "Open Transfer Pin"],
+        "correctIndex": 0,
+        "explain": "An OTP is a temporary One-Time Password used to verify one action.",
+        "wrongHint": "It works only once to confirm your identity."
+      },
+      {
+        "prompt": "Caller says: 'Bank security—read your OTP now!'",
+        "options": ["Hang up and tell parent", "Read it loudly", "Text it back"],
+        "correctIndex": 0,
+        "explain": "Real banks never ask for your OTP over a phone call.",
+        "wrongHint": "Never read secret verification codes to callers."
+      },
+      {
+        "prompt": "Classmate asks for your email password 'just for a minute':",
+        "options": ["Say no politely", "Write on board", "Send via chat"],
+        "correctIndex": 0,
+        "explain": "Passwords must stay private, even among friends and classmates.",
+        "wrongHint": "Digital keys should never be lent out."
+      }
+    ]
+  }
+}

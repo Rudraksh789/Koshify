@@ -131,7 +131,12 @@
     { id: 57, title: 'Unit Pricing' },
     { id: 58, title: 'Store vs. Name Brand' },
     { id: 59, title: 'Unit 6 Revision' },
-    { id: 60, title: 'Unit 6 Mastery' }
+    { id: 60, title: 'Unit 6 Mastery' },
+    { id: 61, title: 'Digital Keys' },
+    { id: 62, title: 'Strong Passwords' },
+    { id: 63, title: '2FA Mechanics' },
+    { id: 64, title: 'Phishing 101' },
+    { id: 65, title: 'Cyber Triage Lab' }
   ];
 
   function showToast(msg, tone = 'emerald') {

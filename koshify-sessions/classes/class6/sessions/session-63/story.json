@@ -1,0 +1,95 @@
+{
+  "sessionId": 63,
+  "classLevel": 6,
+  "unit": 7,
+  "title": "Multi-Factor Authentication (2FA) Mechanics",
+  "subtitle": "Two Locks Are Better Than One",
+  "durationMinutes": 15,
+  "scenes": [
+    {
+      "sceneId": 1,
+      "title": "The Three Factors",
+      "background": "classroom",
+      "cameraPreset": "kenBurnsSlow",
+      "characters": [
+        { "id": "diya", "position": "left", "emotion": "explaining" },
+        { "id": "aarav", "position": "right", "emotion": "curious" }
+      ],
+      "speaker": "Diya",
+      "visualProps": [
+        { "id": "shield", "label": "KNOW • HAVE • ARE", "sub": "Password • Phone/Key • Biometric", "animation": "popBubble", "variant": "safe" }
+      ],
+      "caption": "Two-Factor Authentication (2FA) uses two proofs: something you know, have, or are!"
+    },
+    {
+      "sceneId": 2,
+      "title": "Blocked Without Lock 2",
+      "background": "phone-screen",
+      "cameraPreset": "kenBurnsSlow",
+      "characters": [],
+      "speaker": "Aarav",
+      "overlay": {
+        "type": "split-screen",
+        "left": { "title": "Lock 1: Password ✓", "subtitle": "Something you know" },
+        "right": { "title": "Lock 2: Device Code ✓", "subtitle": "Something you have" }
+      },
+      "caption": "Even if a hacker steals your password, they get blocked without the second code on your device!"
+    },
+    {
+      "sceneId": 3,
+      "title": "Biometric Proof",
+      "background": "phone-screen",
+      "cameraPreset": "kenBurnsSlow",
+      "characters": [],
+      "speaker": "Diya",
+      "visualProps": [
+        { "id": "shield", "label": "BIOMETRIC", "sub": "Thumbprint or Face = Something You Are", "animation": "popBubble", "variant": "safe" }
+      ],
+      "caption": "Unlocking a banking app with your thumbprint or face is biometric authentication—something you are."
+    },
+    {
+      "sceneId": 4,
+      "title": "Turn On 2FA",
+      "background": "home",
+      "cameraPreset": "irisZoomOut",
+      "fxPreset": ["sparkleBurst"],
+      "characters": [
+        { "id": "aarav", "position": "left", "emotion": "happy" },
+        { "id": "diya", "position": "right", "emotion": "happy" }
+      ],
+      "speaker": "Caption",
+      "visualProps": [
+        { "id": "shield", "label": "2FA Stops ~99% of Takeovers", "sub": "Essential for email & finance apps", "animation": "shieldLockIn", "variant": "safe" }
+      ],
+      "caption": "Turning on 2FA is one of the strongest defenses for email and financial accounts."
+    }
+  ],
+  "playground": {
+    "mode": "card-builder",
+    "heading": "Two-Lock Door Builder",
+    "instruction": "Match each example to its authentication factor.",
+    "items": [
+      {
+        "prompt": "Secret password:",
+        "options": ["Something you know", "Something you have", "Something you are"],
+        "correctIndex": 0,
+        "explain": "A password exists in your memory—something you know.",
+        "wrongHint": "Do you memorize a password, carry it, or scan your body?"
+      },
+      {
+        "prompt": "Phone / authenticator app code:",
+        "options": ["Something you have", "Something you know", "Something you are"],
+        "correctIndex": 0,
+        "explain": "Your physical phone generates the code—something you have.",
+        "wrongHint": "Which factor describes a device you carry?"
+      },
+      {
+        "prompt": "Thumbprint or face scan:",
+        "options": ["Something you are", "Something you know", "Something you have"],
+        "correctIndex": 0,
+        "explain": "Biometrics verify your unique body—something you are.",
+        "wrongHint": "Thumbprints and faces are unique physical traits."
+      }
+    ]
+  }
+}

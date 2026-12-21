@@ -1,0 +1,93 @@
+{
+  "sessionId": 64,
+  "classLevel": 6,
+  "unit": 7,
+  "title": "Phishing 101: Spotting Trick Links, Texts & Emails",
+  "subtitle": "Hover, Check & Tell a Parent",
+  "durationMinutes": 15,
+  "scenes": [
+    {
+      "sceneId": 1,
+      "title": "What Is Phishing?",
+      "background": "phone-screen",
+      "cameraPreset": "kenBurnsSlow",
+      "characters": [],
+      "speaker": "Diya",
+      "visualProps": [
+        { "id": "scam-alert", "label": "FAKE SMS ALERT", "sub": "\"Account blocked! www.bank-verify99.info\"", "animation": "popBubble", "variant": "alert" }
+      ],
+      "caption": "Phishing uses fake messages and lookalike links to steal passwords, OTPs, or payment details."
+    },
+    {
+      "sceneId": 2,
+      "title": "Lookalike Links & Panic Timers",
+      "background": "phone-screen",
+      "cameraPreset": "kenBurnsSlow",
+      "characters": [],
+      "speaker": "Aarav",
+      "visualProps": [
+        { "id": "scam-alert", "label": "arnazon.com (Typo!)", "sub": "\"CLOSES IN 10 MIN!\" — Panic trap", "animation": "popBubble", "variant": "alert" }
+      ],
+      "caption": "Scammers add scary countdowns so you panic and click lookalike links without checking!"
+    },
+    {
+      "sceneId": 3,
+      "title": "Three Golden Rules",
+      "background": "classroom",
+      "cameraPreset": "kenBurnsSlow",
+      "characters": [
+        { "id": "diya", "position": "left", "emotion": "explaining" },
+        { "id": "aarav", "position": "right", "emotion": "thinking" }
+      ],
+      "speaker": "Diya",
+      "visualProps": [
+        { "id": "shield", "label": "Don't Click • Hover • Tell", "sub": "Preview the URL & delete fake texts", "animation": "popBubble", "variant": "safe" }
+      ],
+      "caption": "Never click suspicious links—preview the real address on a computer and delete fake texts."
+    },
+    {
+      "sceneId": 4,
+      "title": "Verify Safely",
+      "background": "home",
+      "cameraPreset": "irisZoomOut",
+      "fxPreset": ["sparkleBurst"],
+      "characters": [
+        { "id": "aarav", "position": "left", "emotion": "happy" },
+        { "id": "diya", "position": "right", "emotion": "happy" }
+      ],
+      "speaker": "Caption",
+      "visualProps": [
+        { "id": "shield", "label": "Open Official App Directly", "sub": "Always verify with a parent", "animation": "shieldLockIn", "variant": "safe" }
+      ],
+      "caption": "Want to check if an alert is real? Open the official bank app directly with a parent."
+    }
+  ],
+  "playground": {
+    "mode": "threat-test",
+    "heading": "Fake-Message Spotter",
+    "instruction": "Spot each phishing trap and pick the safest move.",
+    "items": [
+      {
+        "prompt": "Text: 'Account blocked! Click www.bank-verify99.info right now!'",
+        "options": ["Delete & tell parent", "Click & type login", "Forward to friends"],
+        "correctIndex": 0,
+        "explain": "Fake urgency and strange URLs are classic phishing signs.",
+        "wrongHint": "Never click unknown links in urgent warning texts."
+      },
+      {
+        "prompt": "How to preview where a link goes on a computer before clicking?",
+        "options": ["Hover mouse over link", "Click ten times fast", "Print the webpage"],
+        "correctIndex": 0,
+        "explain": "Hovering reveals the true destination URL at the bottom of the browser.",
+        "wrongHint": "You can inspect a link without clicking it."
+      },
+      {
+        "prompt": "Safest way to check if a bank alert is genuine?",
+        "options": ["Open official app directly", "Reply to unknown SMS", "Click message button"],
+        "correctIndex": 0,
+        "explain": "Going straight to the official app avoids fake lookalike websites.",
+        "wrongHint": "Bypass the message link completely."
+      }
+    ]
+  }
+}

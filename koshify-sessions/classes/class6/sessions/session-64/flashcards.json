@@ -1,0 +1,55 @@
+{
+  "heading": "Quick Check · Phishing 101",
+  "questions": [
+    {
+      "q": "What is 'Phishing'?",
+      "options": [
+        "Trick links stealing secrets",
+        "Catching fish on weekends",
+        "Printing new bank receipts"
+      ],
+      "correct": "A",
+      "explain": "Phishing uses fake messages or sites to steal logins and money."
+    },
+    {
+      "q": "'Account blocked! Click www.bank-verify99.info now!' Action?",
+      "options": [
+        "Do not click; tell parent",
+        "Click and enter your PIN",
+        "Reply with your full name"
+      ],
+      "correct": "A",
+      "explain": "Never click suspicious links—tell a parent or guardian immediately."
+    },
+    {
+      "q": "How to preview a link's true destination on a computer?",
+      "options": [
+        "Hover mouse without clicking",
+        "Double-click very quickly",
+        "Turn off screen brightness"
+      ],
+      "correct": "A",
+      "explain": "Hovering shows the real web address safely before you click."
+    },
+    {
+      "q": "Why do scam texts use scary 10-minute countdowns?",
+      "options": [
+        "To make you panic and click",
+        "Because servers overheat fast",
+        "To save mobile battery life"
+      ],
+      "correct": "A",
+      "explain": "Artificial urgency pushes victims to act before thinking."
+    },
+    {
+      "q": "Safest way to verify if a bank alert is real?",
+      "options": [
+        "Open official app directly",
+        "Reply to the unknown text",
+        "Click the link in the SMS"
+      ],
+      "correct": "A",
+      "explain": "Always check directly inside the official bank app or website."
+    }
+  ]
+}

@@ -1,0 +1,95 @@
+{
+  "sessionId": 65,
+  "classLevel": 6,
+  "unit": 7,
+  "title": "Mid-Unit Consolidation: Cyber Threat Triage Lab",
+  "subtitle": "Spotting Scams & Responding Fast",
+  "durationMinutes": 15,
+  "scenes": [
+    {
+      "sceneId": 1,
+      "title": "Welcome to the Triage Lab",
+      "background": "classroom",
+      "cameraPreset": "kenBurnsSlow",
+      "characters": [
+        { "id": "aarav", "position": "left", "emotion": "confident" },
+        { "id": "diya", "position": "right", "emotion": "happy" }
+      ],
+      "speaker": "Caption",
+      "visualProps": [
+        { "id": "shield", "label": "CYBER THREAT TRIAGE LAB", "sub": "Spot scams • Stay calm • Act fast", "animation": "popBubble", "variant": "safe" }
+      ],
+      "caption": "Analyze incoming messages—spot the lottery scam, gaming trap, and spoofed email!"
+    },
+    {
+      "sceneId": 2,
+      "title": "Lottery & Gaming Traps",
+      "background": "phone-screen",
+      "cameraPreset": "kenBurnsSlow",
+      "characters": [],
+      "speaker": "Aarav",
+      "overlay": {
+        "type": "split-screen",
+        "left": { "title": "Won 5,000! Pay 10 fee", "subtitle": "Advance-fee SCAM" },
+        "right": { "title": "Free 1,000 Diamonds", "subtitle": "Parent password TRAP" }
+      },
+      "caption": "You cannot win a lottery you never entered—and free game gems never need a parent's password!"
+    },
+    {
+      "sceneId": 3,
+      "title": "Check the Sender Address",
+      "background": "phone-screen",
+      "cameraPreset": "kenBurnsSlow",
+      "characters": [],
+      "speaker": "Diya",
+      "visualProps": [
+        { "id": "scam-alert", "label": "SPOOFED SENDER", "sub": "teacher12@fastmail-free.ru", "animation": "popBubble", "variant": "alert" }
+      ],
+      "caption": "Always inspect the sender address! Spoofed emails pretending to be teachers get reported right away."
+    },
+    {
+      "sceneId": 4,
+      "title": "Fast Recovery Plan",
+      "background": "home",
+      "cameraPreset": "irisZoomOut",
+      "fxPreset": ["sparkleBurst"],
+      "characters": [
+        { "id": "aarav", "position": "left", "emotion": "happy" },
+        { "id": "diya", "position": "right", "emotion": "happy" }
+      ],
+      "speaker": "Caption",
+      "visualProps": [
+        { "id": "shield", "label": "Typed on Fake Site?", "sub": "Change password + Turn on 2FA!", "animation": "shieldLockIn", "variant": "safe" }
+      ],
+      "caption": "Typed a password on a fake site? Change it immediately on the real site and enable 2FA."
+    }
+  ],
+  "playground": {
+    "mode": "threat-test",
+    "heading": "Cyber Triage Simulator",
+    "instruction": "Classify each threat and choose the right action.",
+    "items": [
+      {
+        "prompt": "'Won 5,000! Send 10 processing fee to claim.'",
+        "options": ["Advance-fee scam", "Real lottery prize", "Bank bonus reward"],
+        "correctIndex": 0,
+        "explain": "Real prizes never ask you to pay a fee upfront to claim them.",
+        "wrongHint": "Can you win money by paying a stranger first?"
+      },
+      {
+        "prompt": "Game pop-up: 'Free 1,000 Diamonds! Enter parent password.'",
+        "options": ["Close immediately", "Type password once", "Ask friends to try"],
+        "correctIndex": 0,
+        "explain": "Legitimate games never ask for a parent's email or account password.",
+        "wrongHint": "Free reward promises are common password traps."
+      },
+      {
+        "prompt": "Accidentally typed password on a fake site. First step?",
+        "options": ["Change on real site + 2FA", "Ignore and keep using", "Delete your phone apps"],
+        "correctIndex": 0,
+        "explain": "Changing the password right away on the real site locks scammers out.",
+        "wrongHint": "Act immediately to make the stolen password useless."
+      }
+    ]
+  }
+}

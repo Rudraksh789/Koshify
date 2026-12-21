@@ -1,0 +1,55 @@
+{
+  "heading": "Quick Check · The Three Digital Keys",
+  "questions": [
+    {
+      "q": "What does 'OTP' stand for?",
+      "options": [
+        "One-Time Password",
+        "Online Toy Prize",
+        "Open Transfer Pin"
+      ],
+      "correct": "A",
+      "explain": "An OTP is a temporary one-time verification code."
+    },
+    {
+      "q": "Will a real bank employee ever call asking for your OTP or PIN?",
+      "options": [
+        "Never; codes stay private",
+        "Yes, every Monday morning",
+        "Yes, during holiday sales"
+      ],
+      "correct": "A",
+      "explain": "Genuine bank staff will never request secret OTPs or PINs."
+    },
+    {
+      "q": "What is a payment 'PIN' used for?",
+      "options": [
+        "Approving a payment safely",
+        "Checking your school roll",
+        "Unlocking public park Wi-Fi"
+      ],
+      "correct": "A",
+      "explain": "Your PIN authorizes and protects financial transactions."
+    },
+    {
+      "q": "Classmate asks to borrow your email password 'just a minute':",
+      "options": [
+        "Say no; keep it private",
+        "Write it inside a notebook",
+        "Share it for one hour only"
+      ],
+      "correct": "A",
+      "explain": "Keep account passwords strictly private from everyone."
+    },
+    {
+      "q": "Sharing a secret OTP or PIN with a stranger is like:",
+      "options": [
+        "Handing over your house key",
+        "Saying good morning politely",
+        "Sharing a spare blue pencil"
+      ],
+      "correct": "A",
+      "explain": "Secret codes guard your money and accounts just like a front-door key."
+    }
+  ]
+}

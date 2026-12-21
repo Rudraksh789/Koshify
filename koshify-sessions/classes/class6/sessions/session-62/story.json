@@ -1,0 +1,95 @@
+{
+  "sessionId": 62,
+  "classLevel": 6,
+  "unit": 7,
+  "title": "Constructing Strong, Uncrackable Passwords",
+  "subtitle": "Passphrases & Unique Logins",
+  "durationMinutes": 15,
+  "scenes": [
+    {
+      "sceneId": 1,
+      "title": "Weak vs. Strong Passwords",
+      "background": "phone-screen",
+      "cameraPreset": "kenBurnsSlow",
+      "characters": [],
+      "speaker": "Caption",
+      "overlay": {
+        "type": "split-screen",
+        "left": { "title": "\"123456\"", "subtitle": "Cracked in < 1 second!" },
+        "right": { "title": "\"Blue$ky!Giraffe92\"", "subtitle": "Strong & mixed" }
+      },
+      "caption": "Automated hacker tools crack simple passwords like '123456' in less than one second!"
+    },
+    {
+      "sceneId": 2,
+      "title": "What Never to Use",
+      "background": "classroom",
+      "cameraPreset": "kenBurnsSlow",
+      "characters": [
+        { "id": "diya", "position": "left", "emotion": "explaining" },
+        { "id": "aarav", "position": "right", "emotion": "thinking" }
+      ],
+      "speaker": "Diya",
+      "visualProps": [
+        { "id": "scam-alert", "label": "NO Personal Clues", "sub": "No birthdays • No school or pet names", "animation": "popBubble", "variant": "alert" }
+      ],
+      "caption": "Never use birthdays, school names, or pet names—scammers find those easily on social profiles."
+    },
+    {
+      "sceneId": 3,
+      "title": "Build a Passphrase",
+      "background": "phone-screen",
+      "cameraPreset": "kenBurnsSlow",
+      "characters": [],
+      "speaker": "Aarav",
+      "visualProps": [
+        { "id": "shield", "label": "PASSPHRASE BUILDER", "sub": "Coffee!Turtle$Winter44 (12+ chars)", "animation": "popBubble", "variant": "safe" }
+      ],
+      "caption": "Use a passphrase: string random memorable words together with numbers and symbols (12+ characters)!"
+    },
+    {
+      "sceneId": 4,
+      "title": "One Account, One Password",
+      "background": "home",
+      "cameraPreset": "irisZoomOut",
+      "fxPreset": ["sparkleBurst"],
+      "characters": [
+        { "id": "aarav", "position": "left", "emotion": "happy" },
+        { "id": "diya", "position": "right", "emotion": "happy" }
+      ],
+      "speaker": "Diya",
+      "visualProps": [
+        { "id": "shield", "label": "Unique Passwords", "sub": "Different lock for each key account", "animation": "shieldLockIn", "variant": "safe" }
+      ],
+      "caption": "Use unique passwords for school email and financial accounts so one leak doesn't unlock everything."
+    }
+  ],
+  "playground": {
+    "mode": "card-builder",
+    "heading": "Password Strength Tester",
+    "instruction": "Pick the strongest password habit each time.",
+    "items": [
+      {
+        "prompt": "Cracked in under 1 second?",
+        "options": ["\"123456\"", "\"Blue$ky!Giraffe92\"", "\"Coffee!Turtle$Winter44\""],
+        "correctIndex": 0,
+        "explain": "Simple number sequences like 123456 are the first guesses hacker tools try.",
+        "wrongHint": "Which password is short and completely predictable?"
+      },
+      {
+        "prompt": "What makes a password hardest to crack?",
+        "options": ["12+ chars, mixed types", "Only capital letters", "Your birthday digits"],
+        "correctIndex": 0,
+        "explain": "Length plus mixed words, numbers, and symbols multiplies cracking difficulty.",
+        "wrongHint": "Longer and more varied characters resist guessing best."
+      },
+      {
+        "prompt": "Reuse the same password everywhere?",
+        "options": ["No, use unique ones", "Yes, easy to remember", "Yes, safer overall"],
+        "correctIndex": 0,
+        "explain": "If one site leaks a reused password, attackers can unlock all your other accounts.",
+        "wrongHint": "Think about what happens if one website suffers a data breach."
+      }
+    ]
+  }
+}
