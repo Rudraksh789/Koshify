@@ -228,6 +228,7 @@
   const TAB_TITLES = {
     dashboard: 'Dashboard',
     curriculum: 'Curriculum',
+    koshai: 'Kosh AI',
     profile: 'Your Profile'
   };
 
