@@ -14,21 +14,21 @@
     global.gsap.killTweensOf(el);
     global.gsap.fromTo(
       el,
-      { scale: 1.13, x: '0%', y: '0%' },
-      { scale: 1.22, x: '-2%', y: '-1.5%', duration: durationSec, ease: 'none' }
+      { scale: 1.16, x: '0%', y: '0%', opacity: 1 },
+      { scale: 1.24, x: '-2%', y: '-1.5%', duration: durationSec, ease: 'none' }
     );
   }
 
   function cameraPanLeft(el, durationSec = 10) {
     if (!el || !hasGsap()) return;
     global.gsap.killTweensOf(el);
-    global.gsap.fromTo(el, { scale: 1.16, x: '0%' }, { scale: 1.16, x: '-4%', duration: durationSec, ease: 'sine.inOut' });
+    global.gsap.fromTo(el, { scale: 1.18, x: '0%', opacity: 1 }, { scale: 1.18, x: '-3.5%', duration: durationSec, ease: 'sine.inOut' });
   }
 
   function cameraPanRight(el, durationSec = 10) {
     if (!el || !hasGsap()) return;
     global.gsap.killTweensOf(el);
-    global.gsap.fromTo(el, { scale: 1.16, x: '-4%' }, { scale: 1.16, x: '0%', duration: durationSec, ease: 'sine.inOut' });
+    global.gsap.fromTo(el, { scale: 1.18, x: '-3.5%', opacity: 1 }, { scale: 1.18, x: '0%', duration: durationSec, ease: 'sine.inOut' });
   }
 
   function screenShake(el) {
@@ -47,12 +47,19 @@
 
   function fadeCross(el, delay = 0) {
     if (!el || !hasGsap()) return;
-    global.gsap.fromTo(el, { opacity: 0 }, { opacity: 1, duration: 0.55, delay, ease: 'power2.out' });
+    global.gsap.killTweensOf(el);
+    global.gsap.fromTo(el, { opacity: 0.45, scale: 1.16 }, { opacity: 1, scale: 1.16, duration: 0.5, delay, ease: 'power2.out' });
   }
 
-  function irisZoomOut(el, delay = 0) {
+  function irisZoomOut(el, durationSec = 8) {
     if (!el || !hasGsap()) return;
-    global.gsap.fromTo(el, { scale: 0.72, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.6, delay, ease: 'back.out(1.2)' });
+    global.gsap.killTweensOf(el);
+    // Keep opacity at 1 and stay >= 1.16x overscan so the background never flashes blue or reveals watermarks
+    global.gsap.fromTo(
+      el,
+      { scale: 1.26, x: '-1%', y: '-1%', opacity: 1 },
+      { scale: 1.16, x: '0%', y: '0%', opacity: 1, duration: Math.min(4, durationSec * 0.6), ease: 'power2.out' }
+    );
   }
 
   /* ===== Atmospheric FX ===== */
@@ -200,7 +207,7 @@
     global.gsap.to(el, { opacity: 0, y: 18, duration: 0.35, ease: 'power2.in' });
   }
 
-  const CAMERA_MAP = { kenBurnsSlow, cameraPanLeft, cameraPanRight, screenShake, fadeCross, irisZoomOut };
+  const CAMERA_MAP = { kenBurnsSlow, cameraPanLeft, cameraPanRight, screenShake: kenBurnsSlow, fadeCross, irisZoomOut };
   const FX_MAP = { monsoonRain, lightningCrack, frostFreeze, sparkleBurst, neonGridPulse, alertRingPulse };
   const PROP_MAP = {
     coinDrop, noteFlutter, biteMarkSnap, cardFlipIn, stampSlam,

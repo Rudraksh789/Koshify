@@ -44,7 +44,7 @@
   height: 100%;
   object-fit: cover;
   object-position: left top;
-  transform: scale(1.13);
+  transform: scale(1.16);
   transform-origin: top left;
   will-change: transform, opacity;
   filter: brightness(0.92) contrast(1.03);
