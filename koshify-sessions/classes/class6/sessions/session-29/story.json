@@ -1,0 +1,89 @@
+{
+  "sessionId": 29,
+  "classLevel": 6,
+  "unit": 3,
+  "title": "Unit 3 Comprehensive Revision",
+  "subtitle": "Percentages, Interest & Smart Math",
+  "durationMinutes": 15,
+  "scenes": [
+    {
+      "sceneId": 1,
+      "title": "Unit 3 Recap",
+      "background": "classroom",
+      "cameraPreset": "kenBurnsSlow",
+      "characters": [
+        { "id": "aarav", "position": "left", "emotion": "confident" },
+        { "id": "diya", "position": "right", "emotion": "happy" }
+      ],
+      "speaker": "Caption",
+      "visualProps": [
+        { "id": "passbook", "label": "I = P × r × t", "animation": "cardFlipIn", "variant": "safe" },
+        { "id": "rupee", "label": "MONTHS ÷ 12", "animation": "cardFlipIn", "variant": "warn" },
+        { "id": "bank-vault", "label": "A = P + I", "animation": "cardFlipIn", "variant": "safe" },
+        { "id": "shield", "label": "SAVE vs BORROW", "animation": "cardFlipIn", "variant": "warn" }
+      ],
+      "caption": "Unit 3 Recap: Percentages, simple interest, and smart savings math!"
+    },
+    {
+      "sceneId": 2,
+      "title": "Formulas Check",
+      "background": "classroom",
+      "cameraPreset": "kenBurnsSlow",
+      "characters": [
+        { "id": "diya", "position": "left", "emotion": "explaining" }
+      ],
+      "speaker": "Diya",
+      "overlay": {
+        "type": "split-screen",
+        "left": { "title": "₹600 × 0.05 × 3", "subtitle": "= ₹90 Interest" },
+        "right": { "title": "9 Months ÷ 12", "subtitle": "= 0.75 Years" }
+      },
+      "caption": "Remember: convert rates to decimals and divide months by 12 before multiplying."
+    },
+    {
+      "sceneId": 3,
+      "title": "Savers vs. Borrowers",
+      "background": "classroom",
+      "cameraPreset": "irisZoomOut",
+      "fxPreset": ["sparkleBurst"],
+      "characters": [
+        { "id": "aarav", "position": "right", "emotion": "explaining" }
+      ],
+      "speaker": "Aarav",
+      "overlay": {
+        "type": "split-screen",
+        "left": { "title": "Savers", "subtitle": "Earn Interest (+)" },
+        "right": { "title": "Borrowers", "subtitle": "Pay Interest (−)" }
+      },
+      "caption": "Savers earn interest as a reward, while borrowers pay interest as an extra cost."
+    }
+  ],
+  "playground": {
+    "mode": "passbook-audit",
+    "heading": "Interest Math Challenge Board",
+    "instruction": "Solve all 3 Unit 3 revision problems.",
+    "items": [
+      {
+        "prompt": "Simple interest on ₹600 at 5% for 3 years:",
+        "options": ["₹30", "₹90", "₹120"],
+        "correctIndex": 1,
+        "explain": "600 × 0.05 × 3 = ₹90.",
+        "wrongHint": "1 year is ₹30 — multiply by 3 years!"
+      },
+      {
+        "prompt": "9 months written as years (t):",
+        "options": ["0.75 yr", "0.90 yr", "9.00 yr"],
+        "correctIndex": 0,
+        "explain": "9 ÷ 12 = 0.75 years.",
+        "wrongHint": "Divide 9 by 12!"
+      },
+      {
+        "prompt": "Total (P + I) on ₹2,000 at 4% for 2 years:",
+        "options": ["₹2,080", "₹2,160", "₹2,240"],
+        "correctIndex": 1,
+        "explain": "Interest = 2,000 × 0.04 × 2 = ₹160; Total = ₹2,160.",
+        "wrongHint": "Find 2 years of interest first, then add ₹2,000!"
+      }
+    ]
+  }
+}

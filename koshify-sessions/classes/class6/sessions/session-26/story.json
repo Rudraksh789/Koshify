@@ -1,0 +1,104 @@
+{
+  "sessionId": 26,
+  "classLevel": 6,
+  "unit": 3,
+  "title": "Monthly Savings Builders",
+  "subtitle": "How Regular Additions Add Up",
+  "durationMinutes": 15,
+  "scenes": [
+    {
+      "sceneId": 1,
+      "title": "Small Bricks Build Big Goals",
+      "background": "home",
+      "cameraPreset": "kenBurnsSlow",
+      "characters": [
+        { "id": "aarav", "position": "left", "emotion": "thinking" },
+        { "id": "diya", "position": "right", "emotion": "calm" }
+      ],
+      "speaker": "Aarav",
+      "overlay": {
+        "type": "split-screen",
+        "left": { "title": "Big Lump Sum", "subtitle": "₹1,200 all on Day 1" },
+        "right": { "title": "Monthly Builder", "subtitle": "₹100 every month" }
+      },
+      "caption": "I don't have ₹1,200 today—can I still build a big savings goal?"
+    },
+    {
+      "sceneId": 2,
+      "title": "₹100 × 12 Months",
+      "background": "classroom",
+      "cameraPreset": "kenBurnsSlow",
+      "characters": [
+        { "id": "diya", "position": "right", "emotion": "explaining" }
+      ],
+      "speaker": "Diya",
+      "overlay": {
+        "type": "meter",
+        "label": "₹100 × 12 Months",
+        "valueText": "₹1,200 Saved",
+        "width": "80%"
+      },
+      "caption": "Yes! With a monthly savings builder, adding ₹100 every month builds ₹1,200 in one year."
+    },
+    {
+      "sceneId": 3,
+      "title": "5% Year-End Bonus",
+      "background": "phone-screen",
+      "cameraPreset": "kenBurnsSlow",
+      "characters": [],
+      "speaker": "Diya",
+      "overlay": {
+        "type": "ledger",
+        "rows": [
+          { "day": "Principal", "detail": "12 Monthly Deposits", "change": "₹100/mo", "balance": "₹1,200", "kind": "in" },
+          { "day": "Bonus", "detail": "5% Year-End Reward", "change": "+₹60", "balance": "₹1,260", "kind": "in" }
+        ]
+      },
+      "caption": "Add a 5% end-of-year bonus on ₹1,200, and you get an extra ₹60—making ₹1,260 total!"
+    },
+    {
+      "sceneId": 4,
+      "title": "Consistency Wins",
+      "background": "home",
+      "cameraPreset": "irisZoomOut",
+      "fxPreset": ["sparkleBurst"],
+      "characters": [
+        { "id": "aarav", "position": "left", "emotion": "happy" },
+        { "id": "diya", "position": "right", "emotion": "happy" }
+      ],
+      "speaker": "Aarav",
+      "visualProps": [
+        { "id": "shield", "label": "Consistency", "sub": "Builds Big Goals", "animation": "shieldLockIn", "variant": "safe" }
+      ],
+      "caption": "Small monthly additions turn pocket money into strong financial discipline!"
+    }
+  ],
+  "playground": {
+    "mode": "passbook-audit",
+    "heading": "Monthly Savings Builder",
+    "instruction": "Calculate the yearly total with a 5% bonus.",
+    "items": [
+      {
+        "prompt": "Save ₹100 every month for 12 months → Total own money?",
+        "options": ["₹1,000", "₹1,200", "₹1,500"],
+        "correctIndex": 1,
+        "explain": "₹100 × 12 months = ₹1,200.",
+        "wrongHint": "Multiply ₹100 by 12 months!"
+      },
+      {
+        "prompt": "5% year-end bonus on ₹1,200 equals:",
+        "options": ["₹60", "₹120", "₹240"],
+        "correctIndex": 0,
+        "explain": "1,200 × 0.05 = ₹60.",
+        "wrongHint": "10% is ₹120 — take half for 5%!"
+      },
+      {
+        "prompt": "Total balance (₹1,200 + ₹60 bonus):",
+        "options": ["₹1,200", "₹1,260", "₹1,320"],
+        "correctIndex": 1,
+        "explain": "₹1,200 + ₹60 = ₹1,260.",
+        "wrongHint": "Add the ₹60 bonus to ₹1,200."
+      }
+    ]
+  }
+}

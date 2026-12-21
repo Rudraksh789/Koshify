@@ -1,0 +1,55 @@
+{
+  "heading": "Quick Check · The Cost of Borrowing",
+  "questions": [
+    {
+      "q": "When someone borrows money from a bank, what is 'interest'?",
+      "options": [
+        "Extra cost paid to the lender",
+        "A free cash reward for borrowing",
+        "A discount off the loan amount"
+      ],
+      "correct": "A",
+      "explain": "Borrowers pay interest as the extra cost of using borrowed money."
+    },
+    {
+      "q": "Borrow ₹1,000 at 8% simple interest for 2 years. Interest owed?",
+      "options": [
+        "₹80",
+        "₹160",
+        "₹240"
+      ],
+      "correct": "B",
+      "explain": "1,000 × 0.08 × 2 = ₹160."
+    },
+    {
+      "q": "What is the total amount to repay (P + I) above?",
+      "options": [
+        "₹1,000",
+        "₹1,160",
+        "₹1,200"
+      ],
+      "correct": "B",
+      "explain": "₹1,000 + ₹160 = ₹1,160."
+    },
+    {
+      "q": "Divide a ₹1,200 repayment into 12 equal monthly payments:",
+      "options": [
+        "₹100 per month",
+        "₹120 per month",
+        "₹150 per month"
+      ],
+      "correct": "A",
+      "explain": "1,200 ÷ 12 = ₹100/month."
+    },
+    {
+      "q": "Why is saving up for a bicycle cheaper than borrowing?",
+      "options": [
+        "You avoid paying interest fees",
+        "Borrowing cuts the shop price",
+        "Bikes cost half with a loan"
+      ],
+      "correct": "A",
+      "explain": "Saving first avoids extra interest charges completely."
+    }
+  ]
+}

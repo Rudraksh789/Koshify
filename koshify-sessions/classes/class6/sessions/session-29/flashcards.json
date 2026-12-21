@@ -1,0 +1,55 @@
+{
+  "heading": "Quick Check · Unit 3 Revision",
+  "questions": [
+    {
+      "q": "Simple interest on ₹600 at 5% per year for 3 years:",
+      "options": [
+        "₹30",
+        "₹90",
+        "₹120"
+      ],
+      "correct": "B",
+      "explain": "600 × 0.05 × 3 = ₹90."
+    },
+    {
+      "q": "How is 9 months written as years (t) in I = P × r × t?",
+      "options": [
+        "0.75 years",
+        "0.90 years",
+        "9.00 years"
+      ],
+      "correct": "A",
+      "explain": "9 ÷ 12 = 0.75 years."
+    },
+    {
+      "q": "Total amount (P + I) on ₹2,000 at 4% for 2 years:",
+      "options": [
+        "₹2,080",
+        "₹2,160",
+        "₹2,240"
+      ],
+      "correct": "B",
+      "explain": "Interest is ₹160, so ₹2,000 + ₹160 = ₹2,160."
+    },
+    {
+      "q": "If ₹500 earns ₹25 in 1 year, what is the annual rate?",
+      "options": [
+        "5%",
+        "10%",
+        "25%"
+      ],
+      "correct": "A",
+      "explain": "25 ÷ 500 = 0.05 = 5%."
+    },
+    {
+      "q": "How do savers and borrowers experience interest differently?",
+      "options": [
+        "Savers earn it; borrowers pay it",
+        "Both pay the exact same fees",
+        "Neither deals with percentages"
+      ],
+      "correct": "A",
+      "explain": "Interest rewards savers and adds a cost for borrowers."
+    }
+  ]
+}

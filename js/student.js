@@ -300,7 +300,12 @@
     { id: 22, unit: 3, title: 'Half-Years & Quarter-Years', subtitle: 'Simple Interest for Months', duration: '15 min', icon: 'bank' },
     { id: 23, unit: 3, title: 'Calculating Total Savings (A = P + I)', subtitle: 'Principal + Interest', duration: '15 min', icon: 'transfer' },
     { id: 24, unit: 3, title: 'Patience in Saving', subtitle: 'How Withdrawing Early Reduces Rewards', duration: '15 min', icon: 'shield' },
-    { id: 25, unit: 3, title: 'The Smart Savings Plan Comparison Lab', subtitle: 'Mid-Unit Consolidation', duration: '15 min', icon: 'card' }
+    { id: 25, unit: 3, title: 'The Smart Savings Plan Comparison Lab', subtitle: 'Mid-Unit Consolidation', duration: '15 min', icon: 'card' },
+    { id: 26, unit: 3, title: 'Monthly Savings Builders', subtitle: 'How Regular Additions Add Up', duration: '15 min', icon: 'bank' },
+    { id: 27, unit: 3, title: 'Comparing Rates & Timelines', subtitle: 'Finding the Better Deal', duration: '15 min', icon: 'passbook' },
+    { id: 28, unit: 3, title: 'The Cost of Borrowing', subtitle: 'Understanding Simple Loan Interest', duration: '15 min', icon: 'transfer' },
+    { id: 29, unit: 3, title: 'Unit 3 Comprehensive Revision', subtitle: 'Percentages, Interest & Smart Math', duration: '15 min', icon: 'shield' },
+    { id: 30, unit: 3, title: 'The Junior Savings & Goal Planner', subtitle: 'Unit 3 Mastery Challenge', duration: '15 min', icon: 'card' }
   ];
   const SESSION_IDS = SESSION_CATALOG.map((c) => c.id);
   const loadedScriptPromises = {};

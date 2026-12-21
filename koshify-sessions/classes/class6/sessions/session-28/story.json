@@ -1,0 +1,104 @@
+{
+  "sessionId": 28,
+  "classLevel": 6,
+  "unit": 3,
+  "title": "The Cost of Borrowing",
+  "subtitle": "Understanding Simple Loan Interest",
+  "durationMinutes": 15,
+  "scenes": [
+    {
+      "sceneId": 1,
+      "title": "When Interest Flips Sides",
+      "background": "market",
+      "cameraPreset": "kenBurnsSlow",
+      "characters": [
+        { "id": "aarav", "position": "left", "emotion": "curious" },
+        { "id": "diya", "position": "right", "emotion": "calm" }
+      ],
+      "speaker": "Diya",
+      "overlay": {
+        "type": "split-screen",
+        "left": { "title": "Saver", "subtitle": "Earns Interest (+)" },
+        "right": { "title": "Borrower", "subtitle": "Pays Interest (−)" }
+      },
+      "caption": "When someone borrows money from a bank, interest flips sides—it becomes an extra fee paid back!"
+    },
+    {
+      "sceneId": 2,
+      "title": "Borrowing Example",
+      "background": "classroom",
+      "cameraPreset": "kenBurnsSlow",
+      "characters": [
+        { "id": "diya", "position": "left", "emotion": "explaining" }
+      ],
+      "speaker": "Diya",
+      "overlay": {
+        "type": "meter",
+        "label": "Borrow ₹1,000 @ 8% × 2 yrs",
+        "valueText": "₹160 Extra Owed",
+        "width": "64%"
+      },
+      "caption": "Borrow ₹1,000 at 8% simple interest for 2 years: the extra interest owed is ₹160."
+    },
+    {
+      "sceneId": 3,
+      "title": "Total Repayment & Monthly Split",
+      "background": "phone-screen",
+      "cameraPreset": "kenBurnsSlow",
+      "characters": [],
+      "speaker": "Aarav",
+      "overlay": {
+        "type": "ledger",
+        "rows": [
+          { "day": "Total", "detail": "₹1,000 + ₹160 Interest", "change": "Repay", "balance": "₹1,160", "kind": "out" },
+          { "day": "Split", "detail": "₹1,200 ÷ 12 months", "change": "Equal", "balance": "₹100/mo", "kind": "" }
+        ]
+      },
+      "caption": "So total repayment is ₹1,160! And splitting ₹1,200 across 12 months means ₹100 each month."
+    },
+    {
+      "sceneId": 4,
+      "title": "Saving Up Beats Borrowing",
+      "background": "home",
+      "cameraPreset": "irisZoomOut",
+      "fxPreset": ["sparkleBurst"],
+      "characters": [
+        { "id": "aarav", "position": "left", "emotion": "happy" },
+        { "id": "diya", "position": "right", "emotion": "happy" }
+      ],
+      "speaker": "Diya",
+      "visualProps": [
+        { "id": "piggy-bank", "label": "Save Up First", "sub": "Zero interest fee!", "animation": "shieldLockIn", "variant": "safe" }
+      ],
+      "caption": "Saving up for a bicycle is cheaper than borrowing—you keep that extra interest in your pocket!"
+    }
+  ],
+  "playground": {
+    "mode": "passbook-audit",
+    "heading": "Loan Repayment Calculator",
+    "instruction": "Calculate the interest owed, total repayment, and monthly split.",
+    "items": [
+      {
+        "prompt": "Borrow ₹1,000 at 8% for 2 years → Interest owed?",
+        "options": ["₹80", "₹160", "₹240"],
+        "correctIndex": 1,
+        "explain": "1,000 × 0.08 × 2 = ₹160.",
+        "wrongHint": "1 year is ₹80 — double it for 2 years!"
+      },
+      {
+        "prompt": "Total repayment (P + I) on ₹1,000 + ₹160:",
+        "options": ["₹1,000", "₹1,160", "₹1,200"],
+        "correctIndex": 1,
+        "explain": "₹1,000 + ₹160 = ₹1,160.",
+        "wrongHint": "Add the ₹160 interest to the ₹1,000 borrowed."
+      },
+      {
+        "prompt": "Split ₹1,200 into 12 equal monthly payments:",
+        "options": ["₹100/mo", "₹120/mo", "₹150/mo"],
+        "correctIndex": 0,
+        "explain": "₹1,200 ÷ 12 = ₹100 per month.",
+        "wrongHint": "Divide 1,200 by 12!"
+      }
+    ]
+  }
+}

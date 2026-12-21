@@ -1,0 +1,55 @@
+{
+  "heading": "Quick Check · Comparing Rates & Timelines",
+  "questions": [
+    {
+      "q": "Offer X pays 4% and Offer Y pays 6% on ₹1,000 for 2 years. How much more does Y earn?",
+      "options": [
+        "₹20",
+        "₹40",
+        "₹80"
+      ],
+      "correct": "B",
+      "explain": "₹120 − ₹80 = ₹40."
+    },
+    {
+      "q": "If ₹1,000 earns ₹50 in 1 year, what is the annual interest rate?",
+      "options": [
+        "5%",
+        "10%",
+        "50%"
+      ],
+      "correct": "A",
+      "explain": "50 ÷ 1,000 = 0.05 = 5%."
+    },
+    {
+      "q": "At ₹50 per year, how many years does ₹500 take to earn ₹100?",
+      "options": [
+        "1 year",
+        "2 years",
+        "4 years"
+      ],
+      "correct": "B",
+      "explain": "100 ÷ 50 = 2 years."
+    },
+    {
+      "q": "Offer A earns ₹80 in 4 years; Offer B earns ₹60 in 2 years. Higher yearly rate?",
+      "options": [
+        "Offer B (₹30/yr)",
+        "Offer A (₹20/yr)",
+        "Both pay equal"
+      ],
+      "correct": "A",
+      "explain": "₹30/year beats ₹20/year."
+    },
+    {
+      "q": "Why compare both interest rates and timelines before choosing?",
+      "options": [
+        "To pick the fairest savings offer",
+        "To avoid reading passbook lines",
+        "To skip checking the Principal"
+      ],
+      "correct": "A",
+      "explain": "Comparing both reveals the true best return for your goal."
+    }
+  ]
+}

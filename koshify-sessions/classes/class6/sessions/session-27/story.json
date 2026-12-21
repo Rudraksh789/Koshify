@@ -1,0 +1,102 @@
+{
+  "sessionId": 27,
+  "classLevel": 6,
+  "unit": 3,
+  "title": "Comparing Rates & Timelines",
+  "subtitle": "Finding the Better Deal",
+  "durationMinutes": 15,
+  "scenes": [
+    {
+      "sceneId": 1,
+      "title": "Offer X vs. Offer Y",
+      "background": "phone-screen",
+      "cameraPreset": "kenBurnsSlow",
+      "characters": [],
+      "speaker": "Caption",
+      "overlay": {
+        "type": "split-screen",
+        "left": { "title": "Offer X (4% × 2 yrs)", "subtitle": "₹1,000 → ₹80 interest" },
+        "right": { "title": "Offer Y (6% × 2 yrs)", "subtitle": "₹1,000 → ₹120 interest" }
+      },
+      "caption": "Two savings offers, same ₹1,000 and 2 years—Offer Y earns ₹40 more interest!"
+    },
+    {
+      "sceneId": 2,
+      "title": "Finding the Annual Rate",
+      "background": "classroom",
+      "cameraPreset": "kenBurnsSlow",
+      "characters": [
+        { "id": "diya", "position": "left", "emotion": "explaining" },
+        { "id": "aarav", "position": "right", "emotion": "thinking" }
+      ],
+      "speaker": "Diya",
+      "overlay": {
+        "type": "meter",
+        "label": "₹50 ÷ ₹1,000 = 0.05",
+        "valueText": "5% Annual Rate",
+        "width": "55%"
+      },
+      "caption": "To find the yearly rate, divide 1 year's interest by the Principal: ₹50 out of ₹1,000 is 5%."
+    },
+    {
+      "sceneId": 3,
+      "title": "Compare Per Year, Not Just Total",
+      "background": "classroom",
+      "cameraPreset": "kenBurnsSlow",
+      "characters": [
+        { "id": "aarav", "position": "right", "emotion": "curious" }
+      ],
+      "speaker": "Aarav",
+      "overlay": {
+        "type": "split-screen",
+        "left": { "title": "Offer A: ₹80 / 4 yrs", "subtitle": "₹20 per year" },
+        "right": { "title": "Offer B: ₹60 / 2 yrs", "subtitle": "₹30 per year (Faster!)" }
+      },
+      "caption": "Don't be fooled by total rupees! Offer B earns ₹30 per year—faster than Offer A's ₹20 per year."
+    },
+    {
+      "sceneId": 4,
+      "title": "Compare Rate + Time Together",
+      "background": "classroom",
+      "cameraPreset": "irisZoomOut",
+      "fxPreset": ["sparkleBurst"],
+      "characters": [
+        { "id": "aarav", "position": "left", "emotion": "happy" },
+        { "id": "diya", "position": "right", "emotion": "happy" }
+      ],
+      "speaker": "Diya",
+      "visualProps": [
+        { "id": "shield", "label": "Smart Comparison", "sub": "Rate + Time Together", "animation": "shieldLockIn", "variant": "safe" }
+      ],
+      "caption": "Step-by-step arithmetic helps you spot the offer that rewards your savings most fairly."
+    }
+  ],
+  "playground": {
+    "mode": "passbook-audit",
+    "heading": "Offer Detective Comparator",
+    "instruction": "Solve all 3 rate and timeline comparisons.",
+    "items": [
+      {
+        "prompt": "Offer X (4%) vs Offer Y (6%) on ₹1,000 for 2 yrs — difference?",
+        "options": ["₹20", "₹40", "₹80"],
+        "correctIndex": 1,
+        "explain": "₹120 − ₹80 = ₹40 more interest.",
+        "wrongHint": "Compare ₹80 and ₹120!"
+      },
+      {
+        "prompt": "₹1,000 earns ₹50 in 1 year → Annual rate?",
+        "options": ["5%", "10%", "50%"],
+        "correctIndex": 0,
+        "explain": "50 ÷ 1,000 = 0.05 = 5%.",
+        "wrongHint": "Divide ₹50 by ₹1,000 and convert to %."
+      },
+      {
+        "prompt": "₹500 earns ₹50/year. Years needed to earn ₹100?",
+        "options": ["1 year", "2 years", "4 years"],
+        "correctIndex": 1,
+        "explain": "₹100 ÷ ₹50/year = 2 years.",
+        "wrongHint": "Divide target interest (₹100) by yearly interest (₹50)."
+      }
+    ]
+  }
+}

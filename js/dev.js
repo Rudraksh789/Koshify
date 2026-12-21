@@ -93,7 +93,12 @@
     { id: 22, title: 'Months & Fractions' },
     { id: 23, title: 'Total Savings A=P+I' },
     { id: 24, title: 'Patience in Saving' },
-    { id: 25, title: 'Savings Plan Lab' }
+    { id: 25, title: 'Savings Plan Lab' },
+    { id: 26, title: 'Monthly Builders' },
+    { id: 27, title: 'Compare Rates' },
+    { id: 28, title: 'Cost of Borrowing' },
+    { id: 29, title: 'Unit 3 Revision' },
+    { id: 30, title: 'Unit 3 Mastery' }
   ];
 
   function showToast(msg, tone = 'emerald') {

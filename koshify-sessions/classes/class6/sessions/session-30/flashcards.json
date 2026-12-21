@@ -1,0 +1,55 @@
+{
+  "heading": "Quick Check · Unit 3 Mastery Challenge",
+  "questions": [
+    {
+      "q": "Student A saves ₹5,000 for 3 years at 7% simple interest. Interest earned?",
+      "options": [
+        "₹350",
+        "₹1,050",
+        "₹1,500"
+      ],
+      "correct": "B",
+      "explain": "5,000 × 0.07 × 3 = ₹1,050."
+    },
+    {
+      "q": "Borrow ₹2,400 for 1 year at 10% simple interest. Total to repay?",
+      "options": [
+        "₹2,400",
+        "₹2,640",
+        "₹2,880"
+      ],
+      "correct": "B",
+      "explain": "Interest is ₹240, so ₹2,400 + ₹240 = ₹2,640."
+    },
+    {
+      "q": "Split ₹2,640 into 12 equal monthly payments:",
+      "options": [
+        "₹200",
+        "₹220",
+        "₹240"
+      ],
+      "correct": "B",
+      "explain": "2,640 ÷ 12 = ₹220/month."
+    },
+    {
+      "q": "Save ₹150 every month for 10 months. Total principal saved?",
+      "options": [
+        "₹1,050",
+        "₹1,500",
+        "₹1,650"
+      ],
+      "correct": "B",
+      "explain": "150 × 10 = ₹1,500."
+    },
+    {
+      "q": "What does mastering simple interest math help students do?",
+      "options": [
+        "Track growth and borrowing costs",
+        "Print official currency at home",
+        "Skip all monthly saving habits"
+      ],
+      "correct": "A",
+      "explain": "Simple interest math lets you compare savings plans and loan costs clearly."
+    }
+  ]
+}
