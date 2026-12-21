@@ -105,7 +105,12 @@
     { id: 32, title: 'Pay Yourself First' },
     { id: 33, title: 'Goal Horizons' },
     { id: 34, title: 'Consistent Saving' },
-    { id: 35, title: '1-Year Roadmap' }
+    { id: 35, title: '1-Year Roadmap' },
+    { id: 36, title: 'Inflation & Power' },
+    { id: 37, title: 'Drawer vs. Bank' },
+    { id: 38, title: 'Borrowing for Wants' },
+    { id: 39, title: 'Unit 4 Revision' },
+    { id: 40, title: 'Unit 4 Mastery' }
   ];
 
   function showToast(msg, tone = 'emerald') {

@@ -1,0 +1,55 @@
+{
+  "heading": "Quick Check · Unit 4 Revision",
+  "questions": [
+    {
+      "q": "Setting aside savings the day you get pocket money is:",
+      "options": [
+        "Pay Yourself First",
+        "Impulse spending",
+        "Chronic borrowing"
+      ],
+      "correct": "A",
+      "explain": "Pay Yourself First protects savings before spending starts."
+    },
+    {
+      "q": "Save ₹40 every week for 25 weeks. Total saved?",
+      "options": [
+        "₹400",
+        "₹1,000",
+        "₹1,200"
+      ],
+      "correct": "B",
+      "explain": "40 × 25 = ₹1,000."
+    },
+    {
+      "q": "What gradual price rise reduces idle cash's buying power?",
+      "options": [
+        "Inflation",
+        "Discount sale",
+        "Sinking fund"
+      ],
+      "correct": "A",
+      "explain": "Inflation slowly erodes what flat cash can purchase."
+    },
+    {
+      "q": "₹1,000 at 5% for 2 years vs. ₹1,000 in a drawer. Difference?",
+      "options": [
+        "₹50 more",
+        "₹100 more",
+        "₹500 more"
+      ],
+      "correct": "B",
+      "explain": "1,000 × 0.05 × 2 = ₹100 more."
+    },
+    {
+      "q": "Why is saving up for a want better than borrowing early?",
+      "options": [
+        "Avoids fees and frees allowance",
+        "Borrowing is always free",
+        "Prices vanish after a loan"
+      ],
+      "correct": "A",
+      "explain": "Saving avoids debt fees and keeps future allowance free."
+    }
+  ]
+}

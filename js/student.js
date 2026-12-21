@@ -312,7 +312,12 @@
     { id: 32, unit: 4, title: 'Pay Yourself First', subtitle: 'The Golden Rule of Saving', duration: '15 min', icon: 'shield' },
     { id: 33, unit: 4, title: 'Short-, Medium- & Long-Term Goals', subtitle: 'Organizing Wishes by Timeline', duration: '15 min', icon: 'passbook' },
     { id: 34, unit: 4, title: 'Consistent Saving Multiplies Totals', subtitle: 'Small Weekly Steps = Big Results', duration: '15 min', icon: 'transfer' },
-    { id: 35, unit: 4, title: 'The 1-Year Goal Roadmap Challenge', subtitle: 'Mid-Unit Consolidation', duration: '15 min', icon: 'card' }
+    { id: 35, unit: 4, title: 'The 1-Year Goal Roadmap Challenge', subtitle: 'Mid-Unit Consolidation', duration: '15 min', icon: 'card' },
+    { id: 36, unit: 4, title: 'Rising Prices (Inflation) & Purchasing Power', subtitle: 'Why Prices Slowly Climb', duration: '15 min', icon: 'shield' },
+    { id: 37, unit: 4, title: 'Idle Cash vs. Interest-Earning Savings', subtitle: 'Simple 3-Year Comparison', duration: '15 min', icon: 'bank' },
+    { id: 38, unit: 4, title: 'Why Borrowing for Wants Hurts Goals', subtitle: 'Opportunity Cost & Debt', duration: '15 min', icon: 'transfer' },
+    { id: 39, unit: 4, title: 'Unit 4 Comprehensive Revision', subtitle: 'Goals, Consistency, Inflation & Debt-Free', duration: '15 min', icon: 'passbook' },
+    { id: 40, unit: 4, title: 'The Junior Goal & Savings Strategist', subtitle: 'Unit 4 Mastery Challenge', duration: '15 min', icon: 'card' }
   ];
   const SESSION_IDS = SESSION_CATALOG.map((c) => c.id);
   const loadedScriptPromises = {};

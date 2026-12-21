@@ -1,0 +1,87 @@
+{
+  "sessionId": 39,
+  "classLevel": 6,
+  "unit": 4,
+  "title": "Unit 4 Comprehensive Revision",
+  "subtitle": "Goals, Consistency, Inflation & Debt-Free",
+  "durationMinutes": 15,
+  "scenes": [
+    {
+      "sceneId": 1,
+      "title": "Unit 4 Recap",
+      "background": "classroom",
+      "cameraPreset": "kenBurnsSlow",
+      "characters": [
+        { "id": "aarav", "position": "left", "emotion": "confident" },
+        { "id": "diya", "position": "right", "emotion": "happy" }
+      ],
+      "speaker": "Caption",
+      "visualProps": [
+        { "id": "piggy-bank", "label": "PAY YOURSELF FIRST", "animation": "cardFlipIn", "variant": "safe" },
+        { "id": "passbook", "label": "CONSISTENCY", "animation": "cardFlipIn", "variant": "safe" },
+        { "id": "scam-alert", "label": "INFLATION", "animation": "cardFlipIn", "variant": "warn" },
+        { "id": "shield", "label": "NO DEBT FOR WANTS", "animation": "cardFlipIn", "variant": "safe" }
+      ],
+      "caption": "Unit 4 Recap: Smart goals, consistent saving, inflation, and staying debt-free!"
+    },
+    {
+      "sceneId": 2,
+      "title": "Key Numbers to Remember",
+      "background": "classroom",
+      "cameraPreset": "kenBurnsSlow",
+      "characters": [
+        { "id": "diya", "position": "left", "emotion": "explaining" }
+      ],
+      "speaker": "Diya",
+      "overlay": {
+        "type": "split-screen",
+        "left": { "title": "₹40/wk × 25 wks", "subtitle": "= ₹1,000 saved" },
+        "right": { "title": "₹1,000 @ 5% × 2 yrs", "subtitle": "= +₹100 interest" }
+      },
+      "caption": "Saving ₹40 weekly for 25 weeks builds ₹1,000—and 5% interest for 2 years adds ₹100 more."
+    },
+    {
+      "sceneId": 3,
+      "title": "Keep Future Goals Wide Open",
+      "background": "classroom",
+      "cameraPreset": "irisZoomOut",
+      "fxPreset": ["sparkleBurst"],
+      "characters": [
+        { "id": "aarav", "position": "right", "emotion": "happy" }
+      ],
+      "speaker": "Aarav",
+      "visualProps": [
+        { "id": "bank-vault", "label": "Save First • Stay Consistent", "sub": "Skip borrowing for wants", "animation": "shieldLockIn", "variant": "safe" }
+      ],
+      "caption": "Save first, stay consistent, and skip borrowing for wants to keep future goals wide open."
+    }
+  ],
+  "playground": {
+    "mode": "passbook-audit",
+    "heading": "Unit 4 Goal & Savings Board",
+    "instruction": "Solve all 3 Unit 4 revision checks.",
+    "items": [
+      {
+        "prompt": "Save ₹40/week for 25 weeks → Total saved?",
+        "options": ["₹400", "₹1,000", "₹1,200"],
+        "correctIndex": 1,
+        "explain": "₹40 × 25 = ₹1,000.",
+        "wrongHint": "Multiply 40 by 25!"
+      },
+      {
+        "prompt": "Gradual rise in prices reducing idle cash buying power:",
+        "options": ["Inflation", "Discount", "Deposit"],
+        "correctIndex": 0,
+        "explain": "Inflation slowly reduces what idle cash can buy.",
+        "wrongHint": "Which word means prices gradually climbing over time?"
+      },
+      {
+        "prompt": "₹1,000 @ 5% (2 yrs) vs ₹1,000 drawer (0%) → Difference?",
+        "options": ["₹50 more", "₹100 more", "₹500 more"],
+        "correctIndex": 1,
+        "explain": "1,000 × 0.05 × 2 = ₹100 more.",
+        "wrongHint": "1 year is ₹50 — multiply by 2 years!"
+      }
+    ]
+  }
+}

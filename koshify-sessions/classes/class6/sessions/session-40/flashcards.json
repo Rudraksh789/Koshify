@@ -1,0 +1,55 @@
+{
+  "heading": "Quick Check · Unit 4 Mastery Challenge",
+  "questions": [
+    {
+      "q": "Income is ₹150/month. Save 40% (₹60/mo) for 10 months. Total saved?",
+      "options": [
+        "₹400",
+        "₹600",
+        "₹900"
+      ],
+      "correct": "B",
+      "explain": "60 × 10 = ₹600."
+    },
+    {
+      "q": "₹1,000 in a 2-year plan at 6% simple interest. Total (P + I)?",
+      "options": [
+        "₹1,060",
+        "₹1,120",
+        "₹1,200"
+      ],
+      "correct": "B",
+      "explain": "Interest is ₹120, so ₹1,000 + ₹120 = ₹1,120."
+    },
+    {
+      "q": "A backpack rises from ₹400 to ₹440 due to inflation. Smart move?",
+      "options": [
+        "Keep savings earning interest",
+        "Hide cash inside a dark box",
+        "Spend all goal cash immediately"
+      ],
+      "correct": "A",
+      "explain": "Earning interest helps savings keep pace with inflation."
+    },
+    {
+      "q": "Borrow ₹200 today and repay ₹240 next month. Extra cost?",
+      "options": [
+        "₹20",
+        "₹40",
+        "₹200"
+      ],
+      "correct": "B",
+      "explain": "₹240 − ₹200 = ₹40 extra borrowing cost."
+    },
+    {
+      "q": "What is the core takeaway of Unit 4 for students?",
+      "options": [
+        "Effort, goals, and patience",
+        "Spend first and hope later",
+        "Borrow weekly for all wants"
+      ],
+      "correct": "A",
+      "explain": "Smart effort, clear goals, and patience build lasting financial freedom."
+    }
+  ]
+}

@@ -1,0 +1,101 @@
+{
+  "sessionId": 40,
+  "classLevel": 6,
+  "unit": 4,
+  "title": "The Junior Goal & Savings Strategist",
+  "subtitle": "Unit 4 Mastery Challenge",
+  "durationMinutes": 15,
+  "scenes": [
+    {
+      "sceneId": 1,
+      "title": "Unit 4 Mastery Quest",
+      "background": "classroom",
+      "cameraPreset": "kenBurnsSlow",
+      "characters": [
+        { "id": "aarav", "position": "left", "emotion": "confident" },
+        { "id": "diya", "position": "right", "emotion": "happy" }
+      ],
+      "speaker": "Caption",
+      "visualProps": [
+        { "id": "shield", "label": "UNIT 4 MASTERY", "sub": "Goal & Savings Strategist", "animation": "popBubble", "variant": "safe" }
+      ],
+      "caption": "Guide a Class 6 student through a 1-year savings quest to reach a ₹1,500 goal debt-free!"
+    },
+    {
+      "sceneId": 2,
+      "title": "Earn + Save 40%",
+      "background": "phone-screen",
+      "cameraPreset": "kenBurnsSlow",
+      "characters": [],
+      "speaker": "Diya",
+      "overlay": {
+        "type": "ledger",
+        "rows": [
+          { "day": "Income", "detail": "₹100 Allowance + ₹50 Chores", "change": "Monthly", "balance": "₹150/mo", "kind": "in" },
+          { "day": "Save", "detail": "40% First (₹60/mo) × 10 mo", "change": "Consistent", "balance": "₹600", "kind": "in" }
+        ]
+      },
+      "caption": "Earn ₹50 from chores on top of ₹100 allowance, and save 40%—₹60/month builds ₹600 in 10 months!"
+    },
+    {
+      "sceneId": 3,
+      "title": "Interest vs. Inflation",
+      "background": "classroom",
+      "cameraPreset": "kenBurnsSlow",
+      "characters": [
+        { "id": "aarav", "position": "left", "emotion": "thinking" }
+      ],
+      "speaker": "Aarav",
+      "overlay": {
+        "type": "split-screen",
+        "left": { "title": "₹1,000 @ 6% × 2 yrs", "subtitle": "Grows to ₹1,120" },
+        "right": { "title": "Backpack Price", "subtitle": "₹400 → ₹440 (Inflation)" }
+      },
+      "caption": "₹1,000 at 6% for 2 years grows to ₹1,120—helping keep pace with rising prices like a ₹440 backpack."
+    },
+    {
+      "sceneId": 4,
+      "title": "Lock In Unit 4!",
+      "background": "classroom",
+      "cameraPreset": "irisZoomOut",
+      "fxPreset": ["sparkleBurst"],
+      "characters": [
+        { "id": "aarav", "position": "left", "emotion": "happy" },
+        { "id": "diya", "position": "right", "emotion": "happy" }
+      ],
+      "speaker": "Caption",
+      "visualProps": [
+        { "id": "bank-vault", "label": "JUNIOR GOAL STRATEGIST", "sub": "Unit 4 Mastery Ready!", "animation": "shieldLockIn", "variant": "safe" }
+      ],
+      "caption": "Complete the quest below to lock in Unit 4!"
+    }
+  ],
+  "playground": {
+    "mode": "passbook-audit",
+    "heading": "1-Year Savings Quest",
+    "instruction": "Solve all 3 mastery quest calculations.",
+    "items": [
+      {
+        "prompt": "Income ₹150/mo, save 40% (₹60/mo) for 10 months → Saved?",
+        "options": ["₹400", "₹600", "₹900"],
+        "correctIndex": 1,
+        "explain": "₹60 × 10 months = ₹600.",
+        "wrongHint": "Multiply ₹60 by 10 months!"
+      },
+      {
+        "prompt": "₹1,000 at 6% simple interest for 2 years → Total (P + I)?",
+        "options": ["₹1,060", "₹1,120", "₹1,200"],
+        "correctIndex": 1,
+        "explain": "Interest = ₹120, so Total = ₹1,120.",
+        "wrongHint": "1 year earns ₹60 — find 2 years and add to ₹1,000!"
+      },
+      {
+        "prompt": "Friend lends ₹200, asks ₹240 next month → Extra borrowing cost?",
+        "options": ["₹20", "₹40", "₹200"],
+        "correctIndex": 1,
+        "explain": "₹240 − ₹200 = ₹40 extra cost.",
+        "wrongHint": "Subtract what was lent (₹200) from what is repaid (₹240)."
+      }
+    ]
+  }
+}

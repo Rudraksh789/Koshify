@@ -42,6 +42,11 @@ window.KOSHIFY_CLASS6_CONFIG = {
     { sessionId: 32, slug: 'session-32', unit: 4, title: 'Pay Yourself First', subtitle: 'The Golden Rule of Saving', duration: '15 min', thumbnail: 'piggy-bank.svg', path: './sessions/session-32/index.html', unlockOrder: 32 },
     { sessionId: 33, slug: 'session-33', unit: 4, title: 'Short-, Medium- & Long-Term Goals', subtitle: 'Organizing Wishes by Timeline', duration: '15 min', thumbnail: 'passbook.svg', path: './sessions/session-33/index.html', unlockOrder: 33 },
     { sessionId: 34, slug: 'session-34', unit: 4, title: 'Consistent Saving Multiplies Totals', subtitle: 'Small Weekly Steps = Big Results', duration: '15 min', thumbnail: 'bank-vault.svg', path: './sessions/session-34/index.html', unlockOrder: 34 },
-    { sessionId: 35, slug: 'session-35', unit: 4, title: 'The 1-Year Goal Roadmap Challenge', subtitle: 'Mid-Unit Consolidation', duration: '15 min', thumbnail: 'shield.svg', path: './sessions/session-35/index.html', unlockOrder: 35 }
+    { sessionId: 35, slug: 'session-35', unit: 4, title: 'The 1-Year Goal Roadmap Challenge', subtitle: 'Mid-Unit Consolidation', duration: '15 min', thumbnail: 'shield.svg', path: './sessions/session-35/index.html', unlockOrder: 35 },
+    { sessionId: 36, slug: 'session-36', unit: 4, title: 'Rising Prices (Inflation) & Purchasing Power', subtitle: 'Why Prices Slowly Climb', duration: '15 min', thumbnail: 'scam-alert.svg', path: './sessions/session-36/index.html', unlockOrder: 36 },
+    { sessionId: 37, slug: 'session-37', unit: 4, title: 'Idle Cash vs. Interest-Earning Savings', subtitle: 'Simple 3-Year Comparison', duration: '15 min', thumbnail: 'bank-vault.svg', path: './sessions/session-37/index.html', unlockOrder: 37 },
+    { sessionId: 38, slug: 'session-38', unit: 4, title: 'Why Borrowing for Wants Hurts Goals', subtitle: 'Opportunity Cost & Debt', duration: '15 min', thumbnail: 'rupee.svg', path: './sessions/session-38/index.html', unlockOrder: 38 },
+    { sessionId: 39, slug: 'session-39', unit: 4, title: 'Unit 4 Comprehensive Revision', subtitle: 'Goals, Consistency, Inflation & Debt-Free', duration: '15 min', thumbnail: 'passbook.svg', path: './sessions/session-39/index.html', unlockOrder: 39 },
+    { sessionId: 40, slug: 'session-40', unit: 4, title: 'The Junior Goal & Savings Strategist', subtitle: 'Unit 4 Mastery Challenge', duration: '15 min', thumbnail: 'shield.svg', path: './sessions/session-40/index.html', unlockOrder: 40 }
   ]
 };

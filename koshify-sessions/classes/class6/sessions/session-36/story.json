@@ -1,0 +1,102 @@
+{
+  "sessionId": 36,
+  "classLevel": 6,
+  "unit": 4,
+  "title": "Rising Prices (Inflation) & Purchasing Power",
+  "subtitle": "Why Prices Slowly Climb",
+  "durationMinutes": 15,
+  "scenes": [
+    {
+      "sceneId": 1,
+      "title": "Why Does It Cost More Today?",
+      "background": "market",
+      "cameraPreset": "kenBurnsSlow",
+      "characters": [
+        { "id": "aarav", "position": "left", "emotion": "confused" },
+        { "id": "diya", "position": "right", "emotion": "calm" }
+      ],
+      "speaker": "Aarav",
+      "overlay": {
+        "type": "split-screen",
+        "left": { "title": "10 Years Ago", "subtitle": "₹10 per notebook" },
+        "right": { "title": "Today", "subtitle": "₹20 per notebook" }
+      },
+      "caption": "Why does a notebook or ice cream cost more today than it did ten years ago?"
+    },
+    {
+      "sceneId": 2,
+      "title": "Inflation & Purchasing Power",
+      "background": "classroom",
+      "cameraPreset": "kenBurnsSlow",
+      "characters": [
+        { "id": "diya", "position": "left", "emotion": "explaining" }
+      ],
+      "speaker": "Diya",
+      "visualProps": [
+        { "id": "scam-alert", "label": "INFLATION", "sub": "Gradual rise in prices", "animation": "cardFlipIn", "variant": "warn" },
+        { "id": "rupee", "label": "PURCHASING POWER", "sub": "What ₹ can actually buy", "animation": "cardFlipIn", "variant": "safe" }
+      ],
+      "caption": "That's inflation—prices slowly rise over time, which reduces your money's purchasing power."
+    },
+    {
+      "sceneId": 3,
+      "title": "Same ₹100, Fewer Notebooks",
+      "background": "market",
+      "cameraPreset": "kenBurnsSlow",
+      "characters": [
+        { "id": "aarav", "position": "left", "emotion": "shocked" }
+      ],
+      "speaker": "Aarav",
+      "overlay": {
+        "type": "split-screen",
+        "left": { "title": "₹100 (10 Years Ago)", "subtitle": "Bought 10 notebooks" },
+        "right": { "title": "₹100 (Today)", "subtitle": "Buys only 5 notebooks" }
+      },
+      "caption": "Whoa—ten years ago ₹100 bought 10 notebooks! Today at ₹20 each, it only buys 5!"
+    },
+    {
+      "sceneId": 4,
+      "title": "How Savings Keep Up",
+      "background": "home",
+      "cameraPreset": "irisZoomOut",
+      "fxPreset": ["sparkleBurst"],
+      "characters": [
+        { "id": "aarav", "position": "left", "emotion": "happy" },
+        { "id": "diya", "position": "right", "emotion": "happy" }
+      ],
+      "speaker": "Diya",
+      "visualProps": [
+        { "id": "bank-vault", "label": "Interest-Earning Account", "sub": "Beats 0% shoebox cash", "animation": "shieldLockIn", "variant": "safe" }
+      ],
+      "caption": "Cash in a shoebox earns 0% while prices rise—bank interest helps savings keep up!"
+    }
+  ],
+  "playground": {
+    "mode": "passbook-audit",
+    "heading": "Purchasing Power Time-Machine",
+    "instruction": "Solve all 3 inflation and purchasing power checks.",
+    "items": [
+      {
+        "prompt": "Notebooks cost ₹20 today. How many can ₹100 buy?",
+        "options": ["2", "5", "10"],
+        "correctIndex": 1,
+        "explain": "₹100 ÷ ₹20 = 5 notebooks.",
+        "wrongHint": "Divide ₹100 by ₹20!"
+      },
+      {
+        "prompt": "Gradual rise in store prices over time is called:",
+        "options": ["Inflation", "Barter", "Discount"],
+        "correctIndex": 0,
+        "explain": "Inflation is the gradual increase in prices over time.",
+        "wrongHint": "Which word means prices slowly climbing year by year?"
+      },
+      {
+        "prompt": "Why keep long-term savings in an interest-earning account?",
+        "options": ["Helps keep up with rising prices", "Stops stores from changing prices", "Makes banknotes heavier"],
+        "correctIndex": 0,
+        "explain": "Interest helps your savings hold purchasing power against inflation.",
+        "wrongHint": "Banks can't freeze shop prices, but interest helps money grow!"
+      }
+    ]
+  }
+}

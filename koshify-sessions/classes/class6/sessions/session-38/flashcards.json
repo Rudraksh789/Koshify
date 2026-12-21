@@ -1,0 +1,55 @@
+{
+  "heading": "Quick Check · Borrowing for Wants",
+  "questions": [
+    {
+      "q": "What is 'Opportunity Cost' when choosing how to spend?",
+      "options": [
+        "Next best thing you give up",
+        "A free store discount coupon",
+        "A bank card replacement fee"
+      ],
+      "correct": "A",
+      "explain": "Every spending choice trades away the next best alternative."
+    },
+    {
+      "q": "Borrow ₹500 and agree to pay back ₹550. What is the extra ₹50?",
+      "options": [
+        "The extra cost of borrowing",
+        "A bonus cashback reward",
+        "Your monthly savings deposit"
+      ],
+      "correct": "A",
+      "explain": "That extra ₹50 is the cost paid to borrow early."
+    },
+    {
+      "q": "Why does borrowing for wants make future saving harder?",
+      "options": [
+        "Future money pays past debt",
+        "Allowances double next month",
+        "Interest rates drop to zero"
+      ],
+      "correct": "A",
+      "explain": "Repaying debt eats into future allowance and goal money."
+    },
+    {
+      "q": "Which strategy leaves more money for a ₹300 video game?",
+      "options": [
+        "Save ₹100 for 3 months",
+        "Borrow ₹300 and pay ₹360",
+        "Use credit with daily fees"
+      ],
+      "correct": "A",
+      "explain": "Saving up saves ₹60 compared to borrowing."
+    },
+    {
+      "q": "What does patience before buying wants give you?",
+      "options": [
+        "Freedom from debt and fees",
+        "Fewer choices for future goals",
+        "Higher monthly loan payments"
+      ],
+      "correct": "A",
+      "explain": "Patience protects both your allowance and your peace of mind."
+    }
+  ]
+}

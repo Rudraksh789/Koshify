@@ -1,0 +1,101 @@
+{
+  "sessionId": 37,
+  "classLevel": 6,
+  "unit": 4,
+  "title": "Idle Cash vs. Interest-Earning Savings",
+  "subtitle": "Simple 3-Year Comparison",
+  "durationMinutes": 15,
+  "scenes": [
+    {
+      "sceneId": 1,
+      "title": "Drawer vs. Savings Plan",
+      "background": "home",
+      "cameraPreset": "kenBurnsSlow",
+      "characters": [
+        { "id": "aarav", "position": "left", "emotion": "thinking" },
+        { "id": "diya", "position": "right", "emotion": "calm" }
+      ],
+      "speaker": "Diya",
+      "overlay": {
+        "type": "split-screen",
+        "left": { "title": "Locked Drawer", "subtitle": "₹2,000 @ 0% interest" },
+        "right": { "title": "Savings Plan", "subtitle": "₹2,000 @ 6% interest" }
+      },
+      "caption": "Let's compare keeping ₹2,000 idle in a drawer versus earning 6% simple interest for 3 years."
+    },
+    {
+      "sceneId": 2,
+      "title": "After 3 Full Years",
+      "background": "phone-screen",
+      "cameraPreset": "kenBurnsSlow",
+      "characters": [],
+      "speaker": "Caption",
+      "overlay": {
+        "type": "ledger",
+        "rows": [
+          { "day": "Drawer", "detail": "0% × 3 years", "change": "₹0", "balance": "₹2,000", "kind": "" },
+          { "day": "Bank", "detail": "6% × 3 years", "change": "+₹360", "balance": "₹2,360", "kind": "in" }
+        ]
+      },
+      "caption": "Drawer stays stuck at ₹2,000. At 6% simple interest for 3 years, you earn ₹360 extra—₹2,360 total!"
+    },
+    {
+      "sceneId": 3,
+      "title": "Small Daily Cash Still Helps",
+      "background": "home",
+      "cameraPreset": "kenBurnsSlow",
+      "characters": [
+        { "id": "aarav", "position": "left", "emotion": "curious" }
+      ],
+      "speaker": "Aarav",
+      "visualProps": [
+        { "id": "rupee", "label": "Small Daily Cash", "sub": "Bus fare & canteen snacks", "animation": "popBubble", "variant": "warn" }
+      ],
+      "caption": "So keeping a little cash at home is still handy for bus fare or canteen snacks."
+    },
+    {
+      "sceneId": 4,
+      "title": "The Smart Family Balance",
+      "background": "home",
+      "cameraPreset": "irisZoomOut",
+      "fxPreset": ["sparkleBurst"],
+      "characters": [
+        { "id": "aarav", "position": "left", "emotion": "happy" },
+        { "id": "diya", "position": "right", "emotion": "happy" }
+      ],
+      "speaker": "Diya",
+      "visualProps": [
+        { "id": "shield", "label": "Smart Balance", "sub": "Daily cash + Bank goals", "animation": "shieldLockIn", "variant": "safe" }
+      ],
+      "caption": "Smart balance: keep small daily cash handy, and let larger goal savings earn interest safely."
+    }
+  ],
+  "playground": {
+    "mode": "passbook-audit",
+    "heading": "Drawer vs. Savings Plan Table",
+    "instruction": "Compare both 3-year outcomes.",
+    "items": [
+      {
+        "prompt": "₹2,000 in a locked drawer for 3 years → Total?",
+        "options": ["₹2,000", "₹2,120", "₹2,360"],
+        "correctIndex": 0,
+        "explain": "Idle cash earns 0% and stays ₹2,000.",
+        "wrongHint": "A drawer pays zero interest!"
+      },
+      {
+        "prompt": "₹2,000 at 6% simple interest for 3 years → Interest?",
+        "options": ["₹120", "₹240", "₹360"],
+        "correctIndex": 2,
+        "explain": "2,000 × 0.06 × 3 = ₹360.",
+        "wrongHint": "1 year is ₹120 — multiply by 3 years!"
+      },
+      {
+        "prompt": "How much MORE does the 6% saver have after 3 years?",
+        "options": ["₹120 more", "₹360 more", "₹2,000 more"],
+        "correctIndex": 1,
+        "explain": "₹2,360 − ₹2,000 = ₹360 more.",
+        "wrongHint": "Subtract the drawer total (₹2,000) from ₹2,360."
+      }
+    ]
+  }
+}

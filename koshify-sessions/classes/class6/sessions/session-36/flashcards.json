@@ -1,0 +1,55 @@
+{
+  "heading": "Quick Check · Inflation & Purchasing Power",
+  "questions": [
+    {
+      "q": "What is 'Inflation' in everyday terms?",
+      "options": [
+        "Gradual rise in prices over time",
+        "A sudden fifty-percent store sale",
+        "Pumping air into a bicycle tire"
+      ],
+      "correct": "A",
+      "explain": "Inflation is the gradual upward climb in everyday prices."
+    },
+    {
+      "q": "What does 'Purchasing Power' mean?",
+      "options": [
+        "How much your money can buy",
+        "Carrying heavy shopping bags",
+        "Printing extra currency notes"
+      ],
+      "correct": "A",
+      "explain": "Purchasing power measures the goods your rupees can buy."
+    },
+    {
+      "q": "Ten years ago ₹100 bought 10 notebooks. At ₹20 each today, how many?",
+      "options": [
+        "5 notebooks",
+        "10 notebooks",
+        "20 notebooks"
+      ],
+      "correct": "A",
+      "explain": "₹100 ÷ ₹20 = 5 notebooks."
+    },
+    {
+      "q": "Why does cash hidden in a shoebox for 10 years lose purchasing power?",
+      "options": [
+        "It earns 0% while prices rise",
+        "Shoeboxes shrink paper notes",
+        "Banks delete old serial numbers"
+      ],
+      "correct": "A",
+      "explain": "Idle cash stays flat while prices slowly increase."
+    },
+    {
+      "q": "How does an interest-earning account help long-term savings?",
+      "options": [
+        "Interest helps match rising prices",
+        "It freezes every shop's price tag",
+        "It removes all tax rules globally"
+      ],
+      "correct": "A",
+      "explain": "Earning interest helps protect your money's buying power."
+    }
+  ]
+}

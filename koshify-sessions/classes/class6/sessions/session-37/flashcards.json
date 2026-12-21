@@ -1,0 +1,55 @@
+{
+  "heading": "Quick Check · Idle Cash vs. Savings Plan",
+  "questions": [
+    {
+      "q": "Keep ₹2,000 in a locked drawer for 3 years. Total inside?",
+      "options": [
+        "₹2,000",
+        "₹2,120",
+        "₹2,360"
+      ],
+      "correct": "A",
+      "explain": "Cash in a drawer earns 0% interest."
+    },
+    {
+      "q": "Put ₹2,000 at 6% simple interest for 3 years. Interest earned?",
+      "options": [
+        "₹120",
+        "₹240",
+        "₹360"
+      ],
+      "correct": "C",
+      "explain": "2,000 × 0.06 × 3 = ₹360."
+    },
+    {
+      "q": "How much more does the 6% saver have vs. the drawer saver?",
+      "options": [
+        "₹120 more",
+        "₹360 more",
+        "Equal total"
+      ],
+      "correct": "B",
+      "explain": "₹2,360 − ₹2,000 = ₹360 more."
+    },
+    {
+      "q": "Why is keeping a small amount of cash at home still useful?",
+      "options": [
+        "For bus fare and daily snacks",
+        "Because banks close for 5 years",
+        "To earn extra drawer interest"
+      ],
+      "correct": "A",
+      "explain": "Small cash handles quick offline daily needs."
+    },
+    {
+      "q": "What is the smartest balance for a family's money?",
+      "options": [
+        "Daily cash handy; goals in bank",
+        "All savings kept under a pillow",
+        "Zero cash kept anywhere at all"
+      ],
+      "correct": "A",
+      "explain": "Keep small cash ready and put long-term goals in the bank."
+    }
+  ]
+}

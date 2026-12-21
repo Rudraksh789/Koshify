@@ -1,0 +1,99 @@
+{
+  "sessionId": 38,
+  "classLevel": 6,
+  "unit": 4,
+  "title": "Why Borrowing for Wants Hurts Goals",
+  "subtitle": "Opportunity Cost & Debt",
+  "durationMinutes": 15,
+  "scenes": [
+    {
+      "sceneId": 1,
+      "title": "What Is Opportunity Cost?",
+      "background": "classroom",
+      "cameraPreset": "kenBurnsSlow",
+      "characters": [
+        { "id": "diya", "position": "left", "emotion": "explaining" },
+        { "id": "aarav", "position": "right", "emotion": "curious" }
+      ],
+      "speaker": "Diya",
+      "visualProps": [
+        { "id": "passbook", "label": "OPPORTUNITY COST", "sub": "Next best thing you give up", "animation": "popBubble", "variant": "warn" }
+      ],
+      "caption": "Every choice has an opportunity cost—the next best thing you give up when you spend."
+    },
+    {
+      "sceneId": 2,
+      "title": "The Hidden Cost of Borrowing",
+      "background": "home",
+      "cameraPreset": "kenBurnsSlow",
+      "characters": [
+        { "id": "aarav", "position": "left", "emotion": "confused" }
+      ],
+      "speaker": "Aarav",
+      "visualProps": [
+        { "id": "scam-alert", "label": "Borrow ₹500 → Repay ₹550", "sub": "Extra cost: ₹50!", "animation": "bounceAlert", "variant": "danger" }
+      ],
+      "caption": "Borrowing ₹500 for a want and paying back ₹550 costs an extra ₹50—and eats next month's allowance!"
+    },
+    {
+      "sceneId": 3,
+      "title": "Save First vs. Borrow Now",
+      "background": "market",
+      "cameraPreset": "kenBurnsSlow",
+      "characters": [
+        { "id": "diya", "position": "right", "emotion": "explaining" }
+      ],
+      "speaker": "Diya",
+      "overlay": {
+        "type": "split-screen",
+        "left": { "title": "Save ₹100 × 3 mo", "subtitle": "₹300 total (₹0 debt)" },
+        "right": { "title": "Borrow ₹300 Now", "subtitle": "Repay ₹360 (+₹60 fee)" }
+      },
+      "caption": "Saving ₹100/month for 3 months buys that ₹300 game debt-free, saving you ₹60 in fees."
+    },
+    {
+      "sceneId": 4,
+      "title": "Keep Future Allowance Free",
+      "background": "home",
+      "cameraPreset": "irisZoomOut",
+      "fxPreset": ["sparkleBurst"],
+      "characters": [
+        { "id": "aarav", "position": "left", "emotion": "happy" },
+        { "id": "diya", "position": "right", "emotion": "happy" }
+      ],
+      "speaker": "Caption",
+      "visualProps": [
+        { "id": "shield", "label": "Debt-Free Patience", "sub": "Bigger future goals!", "animation": "shieldLockIn", "variant": "safe" }
+      ],
+      "caption": "Waiting before buying wants keeps your future allowance free for bigger goals!"
+    }
+  ],
+  "playground": {
+    "mode": "threat-test",
+    "heading": "Save-First vs. Borrow-Now Check",
+    "instruction": "Pick the smartest choice for each spending decision.",
+    "items": [
+      {
+        "prompt": "Borrow ₹500 today, repay ₹550 next month → Extra cost?",
+        "options": ["₹50", "₹500", "₹550"],
+        "correctIndex": 0,
+        "explain": "₹550 − ₹500 = ₹50 extra borrowing cost.",
+        "wrongHint": "Subtract what you borrowed from what you repay."
+      },
+      {
+        "prompt": "Best way to buy a ₹300 video game?",
+        "options": ["Save ₹100 × 3 mo", "Borrow and pay ₹360", "Spend lunch money"],
+        "correctIndex": 0,
+        "explain": "Saving first avoids ₹60 in extra fees and keeps you debt-free.",
+        "wrongHint": "Pick the option with ₹0 borrowing fee!"
+      },
+      {
+        "prompt": "Next best choice given up when you buy something is:",
+        "options": ["Opportunity Cost", "Simple Interest", "Inflation"],
+        "correctIndex": 0,
+        "explain": "Opportunity cost is the next best option you give up.",
+        "wrongHint": "Think about the term we learned in Scene 1!"
+      }
+    ]
+  }
+}
