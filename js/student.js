@@ -322,7 +322,12 @@
     { id: 42, unit: 5, title: 'Setting Up a Money-In / Money-Out Tracker', subtitle: 'The 5-Column Habit', duration: '15 min', icon: 'passbook' },
     { id: 43, unit: 5, title: 'Detecting Micro-Spending Leaks', subtitle: 'Small Daily Buys Add Up', duration: '15 min', icon: 'shield' },
     { id: 44, unit: 5, title: 'The Three-Jar System for Allowances', subtitle: 'Spend (50%), Save (40%), Give (10%)', duration: '15 min', icon: 'bank' },
-    { id: 45, unit: 5, title: 'Pocket Money Tracker Audit', subtitle: 'Mid-Unit Consolidation', duration: '15 min', icon: 'card' }
+    { id: 45, unit: 5, title: 'Pocket Money Tracker Audit', subtitle: 'Mid-Unit Consolidation', duration: '15 min', icon: 'card' },
+    { id: 46, unit: 5, title: 'Budgeting for Goal Milestones', subtitle: 'Short vs. Medium-Term', duration: '15 min', icon: 'passbook' },
+    { id: 47, unit: 5, title: 'Sinking Funds for School & Hobbies', subtitle: 'Plan Ahead, Zero Stress', duration: '15 min', icon: 'bank' },
+    { id: 48, unit: 5, title: 'Digital Spreadsheet Budgeting', subtitle: 'Google Sheets & Excel Basics', duration: '15 min', icon: 'transfer' },
+    { id: 49, unit: 5, title: 'Unit 5 Comprehensive Revision', subtitle: 'Tracking, Jars & Spreadsheets', duration: '15 min', icon: 'shield' },
+    { id: 50, unit: 5, title: 'The Student Budget Architect', subtitle: 'Unit 5 Mastery Challenge', duration: '15 min', icon: 'card' }
   ];
   const SESSION_IDS = SESSION_CATALOG.map((c) => c.id);
   const loadedScriptPromises = {};

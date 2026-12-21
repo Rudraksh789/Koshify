@@ -1,0 +1,102 @@
+{
+  "sessionId": 48,
+  "classLevel": 6,
+  "unit": 5,
+  "title": "Digital Spreadsheet Budgeting",
+  "subtitle": "Google Sheets & Excel Basics",
+  "durationMinutes": 15,
+  "scenes": [
+    {
+      "sceneId": 1,
+      "title": "Auto-Calculating Budgets",
+      "background": "phone-screen",
+      "cameraPreset": "kenBurnsSlow",
+      "characters": [],
+      "speaker": "Caption",
+      "overlay": {
+        "type": "ledger",
+        "rows": [
+          { "day": "A", "detail": "B (Item)", "change": "C (In) / D (Out)", "balance": "E (Net)", "kind": "" },
+          { "day": "Row 2", "detail": "Allowance", "change": "100 / 40", "balance": "60", "kind": "in" }
+        ]
+      },
+      "caption": "Digital spreadsheets auto-calculate your budget the moment you update a single number!"
+    },
+    {
+      "sceneId": 2,
+      "title": "Three Essential Formulas",
+      "background": "classroom",
+      "cameraPreset": "kenBurnsSlow",
+      "characters": [
+        { "id": "diya", "position": "left", "emotion": "explaining" },
+        { "id": "aarav", "position": "right", "emotion": "curious" }
+      ],
+      "speaker": "Diya",
+      "visualProps": [
+        { "id": "passbook", "label": "=SUM(B2:B10)", "sub": "Adds rows", "animation": "cardFlipIn", "variant": "safe" },
+        { "id": "rupee-transfer", "label": "=C2 - D2", "sub": "Net balance", "animation": "cardFlipIn", "variant": "warn" },
+        { "id": "bank-vault", "label": "=AVERAGE(B2:B6)", "sub": "Typical weekly spend", "animation": "cardFlipIn", "variant": "safe" }
+      ],
+      "caption": "Use =SUM to add rows, =C2 - D2 for Net Balance, and =AVERAGE to find typical weekly spending."
+    },
+    {
+      "sceneId": 3,
+      "title": "Live Updates & Charts",
+      "background": "phone-screen",
+      "cameraPreset": "kenBurnsSlow",
+      "characters": [],
+      "speaker": "Aarav",
+      "overlay": {
+        "type": "meter",
+        "label": "C2 (100) − D2 (40)",
+        "valueText": "E2 = 60 (Auto-Updated!)",
+        "width": "60%"
+      },
+      "caption": "A quick pie chart shows the exact percentage of my money going to each category!"
+    },
+    {
+      "sceneId": 4,
+      "title": "Fewer Errors, More Time",
+      "background": "home",
+      "cameraPreset": "irisZoomOut",
+      "fxPreset": ["sparkleBurst"],
+      "characters": [
+        { "id": "aarav", "position": "left", "emotion": "happy" },
+        { "id": "diya", "position": "right", "emotion": "happy" }
+      ],
+      "speaker": "Caption",
+      "visualProps": [
+        { "id": "shield", "label": "Update 1 Cell", "sub": "Entire budget updates!", "animation": "shieldLockIn", "variant": "safe" }
+      ],
+      "caption": "Spreadsheets save time and eliminate manual arithmetic mistakes."
+    }
+  ],
+  "playground": {
+    "mode": "threat-test",
+    "heading": "Spreadsheet Formula Sandbox",
+    "instruction": "Pick the correct spreadsheet formula for each task.",
+    "items": [
+      {
+        "prompt": "Formula to add cells B2 through B10?",
+        "options": ["=SUM(B2:B10)", "=ADD(B2:B10)", "=PLUS(B2:B10)"],
+        "correctIndex": 0,
+        "explain": "=SUM(range) adds all numbers in the selected cells.",
+        "wrongHint": "Spreadsheets use =SUM() to add cell ranges!"
+      },
+      {
+        "prompt": "C2 is Income (100), D2 is Expenses (40). Net Balance in E2?",
+        "options": ["=C2 - D2", "=C2 * D2", "=C2 + D2"],
+        "correctIndex": 0,
+        "explain": "Net Balance equals Income minus Expenses: =C2 - D2.",
+        "wrongHint": "Subtract expenses (D2) from income (C2)."
+      },
+      {
+        "prompt": "What does =AVERAGE(B2:B6) compute?",
+        "options": ["Average of B2–B6", "Highest number", "Lowest number"],
+        "correctIndex": 0,
+        "explain": "=AVERAGE() finds the mean across cells B2 through B6.",
+        "wrongHint": "Look closely at the formula name: AVERAGE!"
+      }
+    ]
+  }
+}

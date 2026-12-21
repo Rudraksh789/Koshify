@@ -1,0 +1,55 @@
+{
+  "heading": "Quick Check · Goal Milestones",
+  "questions": [
+    {
+      "q": "A sports kit costs 120 in 6 weeks. Weekly savings needed?",
+      "options": [
+        "10",
+        "20",
+        "30"
+      ],
+      "correct": "B",
+      "explain": "120 ÷ 6 = 20 per week."
+    },
+    {
+      "q": "Which is a short-term savings goal for a student?",
+      "options": [
+        "A 15 sketchbook in 1 week",
+        "A university degree in 8 yrs",
+        "A family house in 15 years"
+      ],
+      "correct": "A",
+      "explain": "A 1-week sketchbook goal is short-term."
+    },
+    {
+      "q": "Saving for a 180 calculator over 12 weeks requires:",
+      "options": [
+        "15 per week",
+        "30 per week",
+        "50 per week"
+      ],
+      "correct": "A",
+      "explain": "180 ÷ 12 = 15 per week."
+    },
+    {
+      "q": "What happens if you skip saving for 2 weeks?",
+      "options": [
+        "Target date shifts 2 weeks late",
+        "The store lowers the price tag",
+        "Interest doubles automatically"
+      ],
+      "correct": "A",
+      "explain": "Skipping pushes the finish date back by the same 2 weeks."
+    },
+    {
+      "q": "Why does coloring a visual goal progress bar help?",
+      "options": [
+        "Keeps motivation steady daily",
+        "Adds extra bank interest fees",
+        "Shrinks the goal price in half"
+      ],
+      "correct": "A",
+      "explain": "Seeing progress visually makes sticking to the plan rewarding."
+    }
+  ]
+}

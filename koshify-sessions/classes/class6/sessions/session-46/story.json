@@ -1,0 +1,100 @@
+{
+  "sessionId": 46,
+  "classLevel": 6,
+  "unit": 5,
+  "title": "Budgeting for Goal Milestones",
+  "subtitle": "Short vs. Medium-Term",
+  "durationMinutes": 15,
+  "scenes": [
+    {
+      "sceneId": 1,
+      "title": "Goal Cost ÷ Weeks Remaining",
+      "background": "classroom",
+      "cameraPreset": "kenBurnsSlow",
+      "characters": [
+        { "id": "diya", "position": "left", "emotion": "explaining" },
+        { "id": "aarav", "position": "right", "emotion": "curious" }
+      ],
+      "speaker": "Diya",
+      "visualProps": [
+        { "id": "passbook", "label": "Weekly Savings", "sub": "Goal Cost ÷ Weeks Remaining", "animation": "popBubble", "variant": "safe" }
+      ],
+      "caption": "Big goals feel easy when you split them into weekly steps: Goal Cost divided by Weeks Remaining."
+    },
+    {
+      "sceneId": 2,
+      "title": "Two Worked Examples",
+      "background": "market",
+      "cameraPreset": "kenBurnsSlow",
+      "characters": [
+        { "id": "aarav", "position": "left", "emotion": "thinking" }
+      ],
+      "speaker": "Aarav",
+      "overlay": {
+        "type": "split-screen",
+        "left": { "title": "Sports Kit (120 ÷ 6 wks)", "subtitle": "20 per week" },
+        "right": { "title": "Calculator (180 ÷ 12 wks)", "subtitle": "15 per week" }
+      },
+      "caption": "A 120 sports kit in 6 weeks is 20 a week—and a 180 calculator in 12 weeks is 15 a week!"
+    },
+    {
+      "sceneId": 3,
+      "title": "When You Skip Weeks",
+      "background": "home",
+      "cameraPreset": "kenBurnsSlow",
+      "characters": [
+        { "id": "aarav", "position": "left", "emotion": "confused" },
+        { "id": "diya", "position": "right", "emotion": "warning" }
+      ],
+      "speaker": "Diya",
+      "visualProps": [
+        { "id": "scam-alert", "label": "Skip 2 Weeks", "sub": "Goal delayed by 2 weeks", "animation": "bounceAlert", "variant": "danger" }
+      ],
+      "caption": "Skip saving for two weeks, and your target purchase date automatically slides back two weeks."
+    },
+    {
+      "sceneId": 4,
+      "title": "Track Your Progress Bar",
+      "background": "phone-screen",
+      "cameraPreset": "irisZoomOut",
+      "fxPreset": ["sparkleBurst"],
+      "characters": [],
+      "speaker": "Caption",
+      "overlay": {
+        "type": "meter",
+        "label": "Goal Progress Bar",
+        "valueText": "100% Complete!",
+        "width": "100%"
+      },
+      "caption": "Coloring a visual progress bar keeps motivation high until you cross the finish line!"
+    }
+  ],
+  "playground": {
+    "mode": "passbook-audit",
+    "heading": "Goal Timeline Calculator",
+    "instruction": "Divide goal costs by weeks to find weekly targets.",
+    "items": [
+      {
+        "prompt": "Sports kit costs 120 in 6 weeks → Weekly savings needed?",
+        "options": ["10", "20", "30"],
+        "correctIndex": 1,
+        "explain": "120 ÷ 6 = 20 per week.",
+        "wrongHint": "Divide 120 by 6 weeks!"
+      },
+      {
+        "prompt": "Calculator costs 180 in 12 weeks → Weekly savings needed?",
+        "options": ["15", "30", "50"],
+        "correctIndex": 0,
+        "explain": "180 ÷ 12 = 15 per week.",
+        "wrongHint": "Divide 180 by 12 weeks!"
+      },
+      {
+        "prompt": "Skip saving for 2 weeks → What happens to your goal date?",
+        "options": ["Delayed 2 weeks", "Moves 2 weeks earlier", "Item becomes free"],
+        "correctIndex": 0,
+        "explain": "Skipped weeks push your target purchase date back equally.",
+        "wrongHint": "Missing 2 weeks of saving delays finishing by 2 weeks."
+      }
+    ]
+  }
+}

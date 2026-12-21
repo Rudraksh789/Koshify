@@ -1,0 +1,55 @@
+{
+  "heading": "Quick Check · Sinking Funds",
+  "questions": [
+    {
+      "q": "What is a student 'Sinking Fund'?",
+      "options": [
+        "Savings for known future costs",
+        "Coins saved for toy boats only",
+        "Money borrowed from neighbors"
+      ],
+      "correct": "A",
+      "explain": "Sinking funds prepare ahead for predictable upcoming costs."
+    },
+    {
+      "q": "School camp costs 90 in 3 months. Monthly allocation?",
+      "options": [
+        "30 per month",
+        "45 per month",
+        "90 per month"
+      ],
+      "correct": "A",
+      "explain": "90 ÷ 3 = 30 per month."
+    },
+    {
+      "q": "How does a sinking fund differ from an emergency fund?",
+      "options": [
+        "Planned costs vs. surprises",
+        "Both are for daily candies",
+        "Emergency funds never save"
+      ],
+      "correct": "A",
+      "explain": "Sinking funds are planned; emergency funds handle unexpected events."
+    },
+    {
+      "q": "A 40 science fee arrives and your sinking fund is ready:",
+      "options": [
+        "Pay cash smoothly, zero stress",
+        "Borrow quickly with high fees",
+        "Cancel your school attendance"
+      ],
+      "correct": "A",
+      "explain": "Preparing ahead lets you pay calmly with zero debt."
+    },
+    {
+      "q": "What do sinking funds turn large irregular costs into?",
+      "options": [
+        "Manageable micro-savings steps",
+        "Unexpected sudden bank debts",
+        "Higher yearly penalty charges"
+      ],
+      "correct": "A",
+      "explain": "Small steady deposits make irregular costs stress-free."
+    }
+  ]
+}

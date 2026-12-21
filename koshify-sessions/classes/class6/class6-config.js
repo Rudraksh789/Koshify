@@ -52,6 +52,11 @@ window.KOSHIFY_CLASS6_CONFIG = {
     { sessionId: 42, slug: 'session-42', unit: 5, title: 'Setting Up a Money-In / Money-Out Tracker', subtitle: 'The 5-Column Habit', duration: '15 min', thumbnail: 'passbook.svg', path: './sessions/session-42/index.html', unlockOrder: 42 },
     { sessionId: 43, slug: 'session-43', unit: 5, title: 'Detecting Micro-Spending Leaks', subtitle: 'Small Daily Buys Add Up', duration: '15 min', thumbnail: 'scam-alert.svg', path: './sessions/session-43/index.html', unlockOrder: 43 },
     { sessionId: 44, slug: 'session-44', unit: 5, title: 'The Three-Jar System for Allowances', subtitle: 'Spend (50%), Save (40%), Give (10%)', duration: '15 min', thumbnail: 'piggy-bank.svg', path: './sessions/session-44/index.html', unlockOrder: 44 },
-    { sessionId: 45, slug: 'session-45', unit: 5, title: 'Pocket Money Tracker Audit', subtitle: 'Mid-Unit Consolidation', duration: '15 min', thumbnail: 'shield.svg', path: './sessions/session-45/index.html', unlockOrder: 45 }
+    { sessionId: 45, slug: 'session-45', unit: 5, title: 'Pocket Money Tracker Audit', subtitle: 'Mid-Unit Consolidation', duration: '15 min', thumbnail: 'shield.svg', path: './sessions/session-45/index.html', unlockOrder: 45 },
+    { sessionId: 46, slug: 'session-46', unit: 5, title: 'Budgeting for Goal Milestones', subtitle: 'Short vs. Medium-Term', duration: '15 min', thumbnail: 'passbook.svg', path: './sessions/session-46/index.html', unlockOrder: 46 },
+    { sessionId: 47, slug: 'session-47', unit: 5, title: 'Sinking Funds for School & Hobbies', subtitle: 'Plan Ahead, Zero Stress', duration: '15 min', thumbnail: 'piggy-bank.svg', path: './sessions/session-47/index.html', unlockOrder: 47 },
+    { sessionId: 48, slug: 'session-48', unit: 5, title: 'Digital Spreadsheet Budgeting', subtitle: 'Google Sheets & Excel Basics', duration: '15 min', thumbnail: 'upi.svg', path: './sessions/session-48/index.html', unlockOrder: 48 },
+    { sessionId: 49, slug: 'session-49', unit: 5, title: 'Unit 5 Comprehensive Revision', subtitle: 'Tracking, Jars & Spreadsheets', duration: '15 min', thumbnail: 'bank-vault.svg', path: './sessions/session-49/index.html', unlockOrder: 49 },
+    { sessionId: 50, slug: 'session-50', unit: 5, title: 'The Student Budget Architect', subtitle: 'Unit 5 Mastery Challenge', duration: '15 min', thumbnail: 'shield.svg', path: './sessions/session-50/index.html', unlockOrder: 50 }
   ]
 };

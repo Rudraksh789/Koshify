@@ -1,0 +1,89 @@
+{
+  "sessionId": 49,
+  "classLevel": 6,
+  "unit": 5,
+  "title": "Unit 5 Comprehensive Revision",
+  "subtitle": "Tracking, Jars & Spreadsheets",
+  "durationMinutes": 15,
+  "scenes": [
+    {
+      "sceneId": 1,
+      "title": "Unit 5 Recap",
+      "background": "classroom",
+      "cameraPreset": "kenBurnsSlow",
+      "characters": [
+        { "id": "aarav", "position": "left", "emotion": "confident" },
+        { "id": "diya", "position": "right", "emotion": "happy" }
+      ],
+      "speaker": "Caption",
+      "visualProps": [
+        { "id": "rupee-transfer", "label": "MONEY IN / OUT", "animation": "cardFlipIn", "variant": "safe" },
+        { "id": "scam-alert", "label": "LEAKS", "animation": "cardFlipIn", "variant": "warn" },
+        { "id": "piggy-bank", "label": "50/40/10 JARS", "animation": "cardFlipIn", "variant": "safe" },
+        { "id": "passbook", "label": "=SUM()", "animation": "cardFlipIn", "variant": "safe" }
+      ],
+      "caption": "Unit 5 Recap: Tracking flows, plugging leaks, splitting jars, and spreadsheet math!"
+    },
+    {
+      "sceneId": 2,
+      "title": "Net Flow & 50/40/10",
+      "background": "classroom",
+      "cameraPreset": "kenBurnsSlow",
+      "characters": [
+        { "id": "diya", "position": "left", "emotion": "explaining" }
+      ],
+      "speaker": "Diya",
+      "overlay": {
+        "type": "split-screen",
+        "left": { "title": "Net Cash Flow", "subtitle": "Money In − Money Out" },
+        "right": { "title": "Save Jar (50/40/10)", "subtitle": "40% straight to Save" }
+      },
+      "caption": "Net Cash Flow is Money In minus Money Out—and the 50/40/10 rule sends 40% straight to Save."
+    },
+    {
+      "sceneId": 3,
+      "title": "Milestones & Formulas",
+      "background": "classroom",
+      "cameraPreset": "irisZoomOut",
+      "fxPreset": ["sparkleBurst"],
+      "characters": [
+        { "id": "aarav", "position": "right", "emotion": "explaining" }
+      ],
+      "speaker": "Aarav",
+      "overlay": {
+        "type": "split-screen",
+        "left": { "title": "100 ÷ 5 Weeks", "subtitle": "= 20 per week" },
+        "right": { "title": "Auto Total", "subtitle": "=SUM(A1:A5)" }
+      },
+      "caption": "Break 100 into 5 weeks of 20—and let =SUM add your tracker column automatically!"
+    }
+  ],
+  "playground": {
+    "mode": "passbook-audit",
+    "heading": "Personal Budgeting Master Board",
+    "instruction": "Clear all 3 Unit 5 revision checks.",
+    "items": [
+      {
+        "prompt": "Money In minus Money Out equals:",
+        "options": ["Net Cash Flow", "Total Taxes", "Sinking Fund"],
+        "correctIndex": 0,
+        "explain": "Net Cash Flow shows whether you have a surplus or deficit.",
+        "wrongHint": "Which term means what is left after subtracting spending from income?"
+      },
+      {
+        "prompt": "Save for a 100 sports item in 5 weeks → Weekly target?",
+        "options": ["20/wk", "25/wk", "50/wk"],
+        "correctIndex": 0,
+        "explain": "100 ÷ 5 = 20 per week.",
+        "wrongHint": "Divide 100 by 5 weeks!"
+      },
+      {
+        "prompt": "Spreadsheet formula to sum A1 through A5:",
+        "options": ["=SUM(A1:A5)", "=TOTAL(A1:A5)", "=ADD(A1:A5)"],
+        "correctIndex": 0,
+        "explain": "=SUM(A1:A5) adds every value from A1 to A5.",
+        "wrongHint": "Use the standard spreadsheet sum function: =SUM()."
+      }
+    ]
+  }
+}

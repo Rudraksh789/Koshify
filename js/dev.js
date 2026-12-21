@@ -115,7 +115,12 @@
     { id: 42, title: '5-Column Tracker' },
     { id: 43, title: 'Spending Leaks' },
     { id: 44, title: 'Three-Jar System' },
-    { id: 45, title: 'Tracker Audit' }
+    { id: 45, title: 'Tracker Audit' },
+    { id: 46, title: 'Goal Milestones' },
+    { id: 47, title: 'Sinking Funds' },
+    { id: 48, title: 'Spreadsheets' },
+    { id: 49, title: 'Unit 5 Revision' },
+    { id: 50, title: 'Unit 5 Mastery' }
   ];
 
   function showToast(msg, tone = 'emerald') {

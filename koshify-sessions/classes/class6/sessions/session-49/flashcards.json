@@ -1,0 +1,55 @@
+{
+  "heading": "Quick Check · Unit 5 Revision",
+  "questions": [
+    {
+      "q": "Total Money In minus Total Money Out equals:",
+      "options": [
+        "Net Money Left Over",
+        "Total Yearly Taxes",
+        "Bank Penalty Charges"
+      ],
+      "correct": "A",
+      "explain": "Net cash flow shows what remains after expenses."
+    },
+    {
+      "q": "Small daily buys that quietly drain pocket money are:",
+      "options": [
+        "Micro-spending leaks",
+        "Planned sinking funds",
+        "Fixed savings deposits"
+      ],
+      "correct": "A",
+      "explain": "Tiny repeated impulse spends silently erode savings."
+    },
+    {
+      "q": "In the 50/40/10 Three-Jar System, 40% goes into:",
+      "options": [
+        "Save jar for bigger goals",
+        "Immediate candy jar",
+        "Daily arcade token jar"
+      ],
+      "correct": "A",
+      "explain": "40% feeds the Save jar for larger goals."
+    },
+    {
+      "q": "Save for a 100 sports item in 5 weeks. Weekly target?",
+      "options": [
+        "20 per week",
+        "25 per week",
+        "50 per week"
+      ],
+      "correct": "A",
+      "explain": "100 ÷ 5 = 20 per week."
+    },
+    {
+      "q": "Which formula adds numbers from cell A1 to A5?",
+      "options": [
+        "=SUM(A1:A5)",
+        "=TOTAL(A1:A5)",
+        "=ADD(A1:A5)"
+      ],
+      "correct": "A",
+      "explain": "=SUM() is the standard formula to add cell ranges."
+    }
+  ]
+}

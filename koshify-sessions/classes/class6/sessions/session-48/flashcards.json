@@ -1,0 +1,55 @@
+{
+  "heading": "Quick Check · Spreadsheet Budgeting",
+  "questions": [
+    {
+      "q": "Which formula sums cells B2 through B10?",
+      "options": [
+        "=SUM(B2:B10)",
+        "=ADD(B2:B10)",
+        "=PLUS(B2:B10)"
+      ],
+      "correct": "A",
+      "explain": "=SUM adds up every number in the selected range."
+    },
+    {
+      "q": "C2 is Income (100) and D2 is Expenses (40). Net Balance formula?",
+      "options": [
+        "=C2 - D2",
+        "=C2 * D2",
+        "=C2 + D2"
+      ],
+      "correct": "A",
+      "explain": "Income minus Expenses gives Net Balance."
+    },
+    {
+      "q": "Big advantage of digital spreadsheets over paper notebooks?",
+      "options": [
+        "Totals auto-update on edits",
+        "Spreadsheets need zero power",
+        "Spreadsheets hide bank fees"
+      ],
+      "correct": "A",
+      "explain": "Formulas recalculate instantly whenever a value changes."
+    },
+    {
+      "q": "What does =AVERAGE(B2:B6) calculate?",
+      "options": [
+        "Average value of B2 to B6",
+        "Highest cell value in row",
+        "Total count of empty cells"
+      ],
+      "correct": "A",
+      "explain": "=AVERAGE computes the mean of a range."
+    },
+    {
+      "q": "What does a monthly spending pie chart help you see?",
+      "options": [
+        "Percent spent per category",
+        "Next month's weather report",
+        "Bank vault opening schedules"
+      ],
+      "correct": "A",
+      "explain": "Pie charts visually show how your budget splits across categories."
+    }
+  ]
+}

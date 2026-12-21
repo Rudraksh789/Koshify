@@ -1,0 +1,102 @@
+{
+  "sessionId": 47,
+  "classLevel": 6,
+  "unit": 5,
+  "title": "Sinking Funds for School & Hobbies",
+  "subtitle": "Plan Ahead, Zero Stress",
+  "durationMinutes": 15,
+  "scenes": [
+    {
+      "sceneId": 1,
+      "title": "What Is a Sinking Fund?",
+      "background": "home",
+      "cameraPreset": "kenBurnsSlow",
+      "characters": [
+        { "id": "diya", "position": "left", "emotion": "explaining" },
+        { "id": "aarav", "position": "right", "emotion": "curious" }
+      ],
+      "speaker": "Diya",
+      "visualProps": [
+        { "id": "piggy-bank", "label": "SINKING FUND", "sub": "For known upcoming costs", "animation": "popBubble", "variant": "safe" }
+      ],
+      "caption": "A sinking fund sets aside small amounts for known upcoming costs—like school camp or art supplies."
+    },
+    {
+      "sceneId": 2,
+      "title": "Summer Camp Example",
+      "background": "classroom",
+      "cameraPreset": "kenBurnsSlow",
+      "characters": [
+        { "id": "aarav", "position": "left", "emotion": "thinking" }
+      ],
+      "speaker": "Aarav",
+      "overlay": {
+        "type": "meter",
+        "label": "Summer Camp: 90 ÷ 3 Months",
+        "valueText": "30 / month",
+        "width": "66%"
+      },
+      "caption": "School summer camp is 90 in 3 months? Setting aside 30 each month covers it smoothly!"
+    },
+    {
+      "sceneId": 3,
+      "title": "Sinking vs. Emergency Fund",
+      "background": "home",
+      "cameraPreset": "kenBurnsSlow",
+      "characters": [
+        { "id": "diya", "position": "right", "emotion": "explaining" }
+      ],
+      "speaker": "Diya",
+      "overlay": {
+        "type": "split-screen",
+        "left": { "title": "Sinking Fund", "subtitle": "Planned & predictable events" },
+        "right": { "title": "Emergency Fund", "subtitle": "Sudden unexpected surprises" }
+      },
+      "caption": "Sinking funds handle predictable events; emergency funds cover sudden unexpected surprises."
+    },
+    {
+      "sceneId": 4,
+      "title": "Calm, Paid-Cash Readiness",
+      "background": "home",
+      "cameraPreset": "irisZoomOut",
+      "fxPreset": ["sparkleBurst"],
+      "characters": [
+        { "id": "aarav", "position": "left", "emotion": "happy" },
+        { "id": "diya", "position": "right", "emotion": "happy" }
+      ],
+      "speaker": "Caption",
+      "visualProps": [
+        { "id": "shield", "label": "40 Science Fee Ready", "sub": "Paid cash, zero stress!", "animation": "shieldLockIn", "variant": "safe" }
+      ],
+      "caption": "Sinking funds turn big irregular expenses into calm, manageable micro-savings steps."
+    }
+  ],
+  "playground": {
+    "mode": "passbook-audit",
+    "heading": "School Sinking Fund Allocator",
+    "instruction": "Solve all 3 sinking fund checks.",
+    "items": [
+      {
+        "prompt": "Summer camp costs 90 in 3 months → Monthly set-aside?",
+        "options": ["30", "45", "90"],
+        "correctIndex": 0,
+        "explain": "90 ÷ 3 = 30 per month.",
+        "wrongHint": "Divide 90 by 3 months!"
+      },
+      {
+        "prompt": "Difference between a sinking fund and emergency fund?",
+        "options": ["Planned vs. unexpected", "Both are for snacks", "Both pay zero cash"],
+        "correctIndex": 0,
+        "explain": "Sinking funds cover planned expenses; emergency funds cover surprises.",
+        "wrongHint": "One is predictable, the other is unexpected!"
+      },
+      {
+        "prompt": "40 science project fee arrives with a funded sinking fund:",
+        "options": ["Pay cash with zero stress", "Borrow from classmates", "Skip the science project"],
+        "correctIndex": 0,
+        "explain": "Because you saved ahead, you pay calmly with cash.",
+        "wrongHint": "Your sinking fund is already ready for this planned fee!"
+      }
+    ]
+  }
+}

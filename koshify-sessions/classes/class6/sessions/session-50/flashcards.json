@@ -1,0 +1,55 @@
+{
+  "heading": "Quick Check · Unit 5 Mastery Challenge",
+  "questions": [
+    {
+      "q": "Save 24/month under 50/40/10 for 3 months. Save jar total?",
+      "options": [
+        "48",
+        "72",
+        "90"
+      ],
+      "correct": "B",
+      "explain": "24 × 3 = 72."
+    },
+    {
+      "q": "With 72 in the Save jar, can you buy a 70 science kit?",
+      "options": [
+        "Yes, with 2 left over",
+        "No, short by 2 total",
+        "No, short by 10 total"
+      ],
+      "correct": "A",
+      "explain": "72 − 70 = 2 remaining."
+    },
+    {
+      "q": "Stop a 30/month soda leak for 3 months. Money saved?",
+      "options": [
+        "30",
+        "90",
+        "150"
+      ],
+      "correct": "B",
+      "explain": "30 × 3 = 90."
+    },
+    {
+      "q": "Formula in B7 summing weekly savings in cells B2 to B6:",
+      "options": [
+        "=SUM(B2:B6)",
+        "=COUNT(B2:B6)",
+        "=MAX(B2:B6)"
+      ],
+      "correct": "A",
+      "explain": "=SUM(B2:B6) adds all values in B2 through B6."
+    },
+    {
+      "q": "What does good budgeting help a Class 6 student do?",
+      "options": [
+        "Afford goals that matter most",
+        "Never buy anything fun again",
+        "Hide pocket money from home"
+      ],
+      "correct": "A",
+      "explain": "Budgeting funds real priorities without stress or debt."
+    }
+  ]
+}

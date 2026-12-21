@@ -1,0 +1,99 @@
+{
+  "sessionId": 50,
+  "classLevel": 6,
+  "unit": 5,
+  "title": "The Student Budget Architect",
+  "subtitle": "Unit 5 Mastery Challenge",
+  "durationMinutes": 15,
+  "scenes": [
+    {
+      "sceneId": 1,
+      "title": "90-Day Budget Mission",
+      "background": "classroom",
+      "cameraPreset": "kenBurnsSlow",
+      "characters": [
+        { "id": "aarav", "position": "left", "emotion": "confident" },
+        { "id": "diya", "position": "right", "emotion": "happy" }
+      ],
+      "speaker": "Caption",
+      "visualProps": [
+        { "id": "shield", "label": "UNIT 5 MASTERY", "sub": "Student Budget Architect", "animation": "popBubble", "variant": "safe" }
+      ],
+      "caption": "Plan a 90-day student budget: split 60/month, plug a soda leak, and hit your 70 goal!"
+    },
+    {
+      "sceneId": 2,
+      "title": "3 Months of 50/40/10",
+      "background": "phone-screen",
+      "cameraPreset": "kenBurnsSlow",
+      "characters": [],
+      "speaker": "Diya",
+      "overlay": {
+        "type": "ledger",
+        "rows": [
+          { "day": "Monthly", "detail": "Spend 30 | Save 24 | Give 6", "change": "60/mo", "balance": "24 Save", "kind": "in" },
+          { "day": "3 Months", "detail": "24 × 3 vs 70 Science Kit", "change": "+2 left", "balance": "72", "kind": "in" }
+        ]
+      },
+      "caption": "24 saved per month for 3 months gives 72—enough for the 70 science kit with 2 left over!"
+    },
+    {
+      "sceneId": 3,
+      "title": "Plug the Soda Leak",
+      "background": "market",
+      "cameraPreset": "kenBurnsSlow",
+      "characters": [
+        { "id": "aarav", "position": "left", "emotion": "happy" }
+      ],
+      "speaker": "Aarav",
+      "visualProps": [
+        { "id": "shield", "label": "Soda Leak Plugged", "sub": "30/mo × 3 mo = 90 saved!", "animation": "coinDrop", "variant": "safe" }
+      ],
+      "caption": "Switching to a home water bottle plugs a 30/month soda leak—saving 90 in 3 months!"
+    },
+    {
+      "sceneId": 4,
+      "title": "Lock In Unit 5!",
+      "background": "classroom",
+      "cameraPreset": "irisZoomOut",
+      "fxPreset": ["sparkleBurst"],
+      "characters": [
+        { "id": "aarav", "position": "left", "emotion": "happy" },
+        { "id": "diya", "position": "right", "emotion": "happy" }
+      ],
+      "speaker": "Caption",
+      "visualProps": [
+        { "id": "bank-vault", "label": "STUDENT BUDGET ARCHITECT", "sub": "Unit 5 Mastery Ready!", "animation": "shieldLockIn", "variant": "safe" }
+      ],
+      "caption": "Complete the 90-day budget check below to lock in Unit 5!"
+    }
+  ],
+  "playground": {
+    "mode": "passbook-audit",
+    "heading": "90-Day Budget Architect",
+    "instruction": "Solve all 3 mastery budget challenges.",
+    "items": [
+      {
+        "prompt": "60/mo under 50/40/10 (24 Save/mo) for 3 months → Save jar total?",
+        "options": ["48", "72", "90"],
+        "correctIndex": 1,
+        "explain": "24 × 3 = 72 saved in 3 months.",
+        "wrongHint": "Multiply 24 by 3 months!"
+      },
+      {
+        "prompt": "Skip a 30/month soda leak for 3 months → Saved?",
+        "options": ["30", "90", "150"],
+        "correctIndex": 1,
+        "explain": "30 × 3 = 90 saved by plugging the leak.",
+        "wrongHint": "Multiply 30 by 3 months!"
+      },
+      {
+        "prompt": "Formula in B7 to sum weekly savings in B2:B6:",
+        "options": ["=SUM(B2:B6)", "=COUNT(B2:B6)", "=AVG(B2:B6)"],
+        "correctIndex": 0,
+        "explain": "=SUM(B2:B6) adds up all five weekly savings cells.",
+        "wrongHint": "Use the formula that adds a range of numbers!"
+      }
+    ]
+  }
+}
