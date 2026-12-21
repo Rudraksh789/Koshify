@@ -88,7 +88,12 @@
     { id: 17, title: 'Cash vs. Digital' },
     { id: 18, title: 'World Currencies' },
     { id: 19, title: 'Unit 2 Revision' },
-    { id: 20, title: 'Unit 2 Mastery' }
+    { id: 20, title: 'Unit 2 Mastery' },
+    { id: 21, title: 'Simple Interest I=Prt' },
+    { id: 22, title: 'Months & Fractions' },
+    { id: 23, title: 'Total Savings A=P+I' },
+    { id: 24, title: 'Patience in Saving' },
+    { id: 25, title: 'Savings Plan Lab' }
   ];
 
   function showToast(msg, tone = 'emerald') {

@@ -1,0 +1,55 @@
+{
+  "heading": "Quick Check · Simple Interest Formula",
+  "questions": [
+    {
+      "q": "In I = P × r × t, what does 'P' stand for?",
+      "options": [
+        "Principal (starting amount)",
+        "Percentage rate per year",
+        "Pocket change left over"
+      ],
+      "correct": "A",
+      "explain": "P is the Principal — your starting deposit."
+    },
+    {
+      "q": "How is an annual interest rate of 6% written as a decimal?",
+      "options": [
+        "0.06",
+        "0.60",
+        "6.00"
+      ],
+      "correct": "A",
+      "explain": "6% = 6 ÷ 100 = 0.06."
+    },
+    {
+      "q": "What does 't' represent in the simple interest formula?",
+      "options": [
+        "Time measured in years",
+        "Total interest earned",
+        "Temperature of the room"
+      ],
+      "correct": "A",
+      "explain": "Always measure t in years when r is an annual rate."
+    },
+    {
+      "q": "Find simple interest on ₹500 at 4% per year for 2 years:",
+      "options": [
+        "₹20",
+        "₹40",
+        "₹80"
+      ],
+      "correct": "B",
+      "explain": "500 × 0.04 × 2 = ₹40."
+    },
+    {
+      "q": "Starting principal ₹500 plus ₹40 simple interest equals:",
+      "options": [
+        "₹540",
+        "₹580",
+        "₹460"
+      ],
+      "correct": "A",
+      "explain": "₹500 + ₹40 = ₹540."
+    }
+  ]
+}

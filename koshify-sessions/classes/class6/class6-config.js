@@ -27,6 +27,11 @@ window.KOSHIFY_CLASS6_CONFIG = {
     { sessionId: 17, slug: 'session-17', unit: 2, title: 'Physical Cash vs. Digital Money', subtitle: 'Same Value, Different Form', duration: '15 min', thumbnail: 'upi.svg', path: './sessions/session-17/index.html', unlockOrder: 17 },
     { sessionId: 18, slug: 'session-18', unit: 2, title: 'World Currencies & Travel Exchange', subtitle: 'Converting Global Prices', duration: '15 min', thumbnail: 'rupee.svg', path: './sessions/session-18/index.html', unlockOrder: 18 },
     { sessionId: 19, slug: 'session-19', unit: 2, title: 'Unit 2 Comprehensive Revision', subtitle: 'From Barter to Global Currencies', duration: '15 min', thumbnail: 'passbook.svg', path: './sessions/session-19/index.html', unlockOrder: 19 },
-    { sessionId: 20, slug: 'session-20', unit: 2, title: 'Junior Currency & Trade Historian', subtitle: 'Unit 2 Mastery Challenge', duration: '15 min', thumbnail: 'shield.svg', path: './sessions/session-20/index.html', unlockOrder: 20 }
+    { sessionId: 20, slug: 'session-20', unit: 2, title: 'Junior Currency & Trade Historian', subtitle: 'Unit 2 Mastery Challenge', duration: '15 min', thumbnail: 'shield.svg', path: './sessions/session-20/index.html', unlockOrder: 20 },
+    { sessionId: 21, slug: 'session-21', unit: 3, title: 'Percentages & Simple Interest', subtitle: 'Deconstructing I = P × r × t', duration: '15 min', thumbnail: 'passbook.svg', path: './sessions/session-21/index.html', unlockOrder: 21 },
+    { sessionId: 22, slug: 'session-22', unit: 3, title: 'Half-Years & Quarter-Years', subtitle: 'Simple Interest for Months', duration: '15 min', thumbnail: 'rupee.svg', path: './sessions/session-22/index.html', unlockOrder: 22 },
+    { sessionId: 23, slug: 'session-23', unit: 3, title: 'Calculating Total Savings (A = P + I)', subtitle: 'Principal + Interest', duration: '15 min', thumbnail: 'bank-vault.svg', path: './sessions/session-23/index.html', unlockOrder: 23 },
+    { sessionId: 24, slug: 'session-24', unit: 3, title: 'Patience in Saving', subtitle: 'How Withdrawing Early Reduces Rewards', duration: '15 min', thumbnail: 'piggy-bank.svg', path: './sessions/session-24/index.html', unlockOrder: 24 },
+    { sessionId: 25, slug: 'session-25', unit: 3, title: 'The Smart Savings Plan Comparison Lab', subtitle: 'Mid-Unit Consolidation', duration: '15 min', thumbnail: 'shield.svg', path: './sessions/session-25/index.html', unlockOrder: 25 }
   ]
 };

@@ -1,0 +1,102 @@
+{
+  "sessionId": 21,
+  "classLevel": 6,
+  "unit": 3,
+  "title": "Percentages & Simple Interest",
+  "subtitle": "Deconstructing I = P × r × t",
+  "durationMinutes": 15,
+  "scenes": [
+    {
+      "sceneId": 1,
+      "title": "The Simple Interest Formula",
+      "background": "classroom",
+      "cameraPreset": "kenBurnsSlow",
+      "characters": [
+        { "id": "diya", "position": "left", "emotion": "explaining" },
+        { "id": "aarav", "position": "right", "emotion": "curious" }
+      ],
+      "speaker": "Diya",
+      "visualProps": [
+        { "id": "passbook", "label": "I = P × r × t", "sub": "Interest = Principal × Rate × Time", "animation": "popBubble", "variant": "safe" }
+      ],
+      "caption": "Simple interest uses one clean formula: Interest equals Principal times Rate times Time!"
+    },
+    {
+      "sceneId": 2,
+      "title": "Know P, r, and t",
+      "background": "classroom",
+      "cameraPreset": "kenBurnsSlow",
+      "characters": [
+        { "id": "diya", "position": "left", "emotion": "explaining" }
+      ],
+      "speaker": "Diya",
+      "visualProps": [
+        { "id": "bank-vault", "label": "P = Principal", "sub": "Starting ₹ amount", "animation": "cardFlipIn", "variant": "safe" },
+        { "id": "rupee", "label": "r = Rate", "sub": "6% = 0.06 decimal", "animation": "cardFlipIn", "variant": "warn" },
+        { "id": "shield", "label": "t = Time", "sub": "Measured in years", "animation": "cardFlipIn", "variant": "safe" }
+      ],
+      "caption": "Principal is your starting money. Convert percentages to decimals—so 6% becomes 0.06—and measure Time in years."
+    },
+    {
+      "sceneId": 3,
+      "title": "Worked Example",
+      "background": "classroom",
+      "cameraPreset": "kenBurnsSlow",
+      "characters": [
+        { "id": "aarav", "position": "right", "emotion": "thinking" }
+      ],
+      "speaker": "Aarav",
+      "overlay": {
+        "type": "meter",
+        "label": "500 × 0.04 × 2",
+        "valueText": "₹40 Interest",
+        "width": "65%"
+      },
+      "caption": "So ₹500 at 4% per year for 2 years earns 500 × 0.04 × 2 = ₹40 interest!"
+    },
+    {
+      "sceneId": 4,
+      "title": "Add Back to Principal",
+      "background": "home",
+      "cameraPreset": "irisZoomOut",
+      "fxPreset": ["sparkleBurst"],
+      "characters": [
+        { "id": "aarav", "position": "left", "emotion": "happy" },
+        { "id": "diya", "position": "right", "emotion": "happy" }
+      ],
+      "speaker": "Diya",
+      "visualProps": [
+        { "id": "rupee", "label": "₹500 + ₹40 = ₹540", "sub": "New Total Savings", "animation": "shieldLockIn", "variant": "safe" }
+      ],
+      "caption": "Add that ₹40 back to your ₹500 Principal, and your new total is ₹540!"
+    }
+  ],
+  "playground": {
+    "mode": "passbook-audit",
+    "heading": "Simple Interest Formula Builder",
+    "instruction": "Solve all 3 formula checks.",
+    "items": [
+      {
+        "prompt": "How is 6% written as a decimal?",
+        "options": ["0.06", "0.60", "6.00"],
+        "correctIndex": 0,
+        "explain": "Divide 6 by 100 to get 0.06.",
+        "wrongHint": "A percentage means 'per 100' — divide 6 by 100!"
+      },
+      {
+        "prompt": "Simple interest on ₹500 at 4% for 2 years:",
+        "options": ["₹20", "₹40", "₹80"],
+        "correctIndex": 1,
+        "explain": "500 × 0.04 × 2 = ₹40.",
+        "wrongHint": "Multiply 500 × 0.04 = 20, then multiply by 2 years!"
+      },
+      {
+        "prompt": "Starting ₹500 + ₹40 interest equals:",
+        "options": ["₹460", "₹540", "₹580"],
+        "correctIndex": 1,
+        "explain": "₹500 + ₹40 = ₹540 total.",
+        "wrongHint": "Add the ₹40 reward to the ₹500 principal."
+      }
+    ]
+  }
+}

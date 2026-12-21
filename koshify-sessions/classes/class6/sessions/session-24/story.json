@@ -1,0 +1,100 @@
+{
+  "sessionId": 24,
+  "classLevel": 6,
+  "unit": 3,
+  "title": "Patience in Saving",
+  "subtitle": "How Withdrawing Early Reduces Rewards",
+  "durationMinutes": 15,
+  "scenes": [
+    {
+      "sceneId": 1,
+      "title": "Full Year vs. Pulled Early",
+      "background": "home",
+      "cameraPreset": "kenBurnsSlow",
+      "characters": [
+        { "id": "aarav", "position": "left", "emotion": "confused" },
+        { "id": "diya", "position": "right", "emotion": "calm" }
+      ],
+      "speaker": "Diya",
+      "overlay": {
+        "type": "split-screen",
+        "left": { "title": "Full Year (₹1,000 @ 6%)", "subtitle": "₹60 Interest Reward" },
+        "right": { "title": "Pulled at 6 mo (3%)", "subtitle": "Only ₹15 Interest" }
+      },
+      "caption": "Withdrawing savings early shrinks your remaining Principal—and cuts your interest reward."
+    },
+    {
+      "sceneId": 2,
+      "title": "Why Early Withdrawals Hurt",
+      "background": "home",
+      "cameraPreset": "kenBurnsSlow",
+      "characters": [
+        { "id": "aarav", "position": "left", "emotion": "thinking" }
+      ],
+      "speaker": "Aarav",
+      "visualProps": [
+        { "id": "scam-alert", "label": "Early Withdrawal", "sub": "Less Time + Smaller Principal", "animation": "popBubble", "variant": "danger" }
+      ],
+      "caption": "Leaving ₹1,000 untouched for 1 year earns ₹60—pulling it early at 3% for half a year earns just ₹15!"
+    },
+    {
+      "sceneId": 3,
+      "title": "The Two-Wallet Habit",
+      "background": "home",
+      "cameraPreset": "kenBurnsSlow",
+      "characters": [
+        { "id": "diya", "position": "right", "emotion": "happy" }
+      ],
+      "speaker": "Diya",
+      "visualProps": [
+        { "id": "bank-vault", "label": "Goal Vault", "sub": "Long-term savings", "animation": "cardFlipIn", "variant": "safe" },
+        { "id": "piggy-bank", "label": "Daily Wallet", "sub": "Small everyday snacks", "animation": "cardFlipIn", "variant": "warn" }
+      ],
+      "caption": "Keep a separate small spending wallet for daily snacks so you never raid your goal savings."
+    },
+    {
+      "sceneId": 4,
+      "title": "Patience Pays Off",
+      "background": "classroom",
+      "cameraPreset": "irisZoomOut",
+      "fxPreset": ["sparkleBurst"],
+      "characters": [
+        { "id": "aarav", "position": "left", "emotion": "happy" },
+        { "id": "diya", "position": "right", "emotion": "happy" }
+      ],
+      "speaker": "Caption",
+      "visualProps": [
+        { "id": "rupee", "label": "₹1,000 × 5% × 2 yrs", "sub": "₹100 Full Reward!", "animation": "shieldLockIn", "variant": "safe" }
+      ],
+      "caption": "Patience pays: keeping savings untouched for the full timeline maximizes your reward."
+    }
+  ],
+  "playground": {
+    "mode": "threat-test",
+    "heading": "Early Withdrawal Impact Tester",
+    "instruction": "Compare patient saving against early withdrawals.",
+    "items": [
+      {
+        "prompt": "Leave ₹1,000 at 5% untouched for 2 years → Interest?",
+        "options": ["₹25", "₹50", "₹100"],
+        "correctIndex": 2,
+        "explain": "1,000 × 0.05 × 2 = ₹100.",
+        "wrongHint": "Multiply 1,000 × 0.05 × 2!"
+      },
+      {
+        "prompt": "Pull ₹1,000 out at 6 mo (3% rate) → Interest?",
+        "options": ["₹15", "₹30", "₹60"],
+        "correctIndex": 0,
+        "explain": "1,000 × 0.03 × 0.5 = ₹15.",
+        "wrongHint": "6 months is 0.5 year — half of ₹30 is ₹15!"
+      },
+      {
+        "prompt": "Best way to avoid dipping into long-term savings?",
+        "options": ["Separate daily wallet", "Spend all cash Friday", "Lock up lunch money"],
+        "correctIndex": 0,
+        "explain": "A separate daily wallet covers snacks while keeping your goal vault untouched.",
+        "wrongHint": "Separate everyday spending from long-term savings!"
+      }
+    ]
+  }
+}

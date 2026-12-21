@@ -1,0 +1,55 @@
+{
+  "heading": "Quick Check · Patience in Saving",
+  "questions": [
+    {
+      "q": "What happens if you withdraw half your savings mid-year?",
+      "options": [
+        "Total earned interest drops",
+        "Total earned interest doubles",
+        "Original Principal increases"
+      ],
+      "correct": "A",
+      "explain": "A smaller Principal and shorter time mean lower interest earned."
+    },
+    {
+      "q": "₹1,000 pulled out at 6 months at a 3% rate earns how much?",
+      "options": [
+        "₹15",
+        "₹30",
+        "₹60"
+      ],
+      "correct": "A",
+      "explain": "1,000 × 0.03 × 0.5 = ₹15."
+    },
+    {
+      "q": "How can you avoid dipping into long-term savings for snacks?",
+      "options": [
+        "Keep a separate daily wallet",
+        "Put every rupee into lockup",
+        "Borrow from friends weekly"
+      ],
+      "correct": "A",
+      "explain": "Keeping spending money separate protects long-term savings."
+    },
+    {
+      "q": "₹1,000 untouched at 5% simple interest for 2 years earns:",
+      "options": [
+        "₹25",
+        "₹50",
+        "₹100"
+      ],
+      "correct": "C",
+      "explain": "1,000 × 0.05 × 2 = ₹100."
+    },
+    {
+      "q": "What is the main lesson of patience in saving?",
+      "options": [
+        "Full timelines maximize rewards",
+        "Spending weekly grows savings",
+        "Short breaks double interest"
+      ],
+      "correct": "A",
+      "explain": "Leaving savings untouched for the full term earns the full reward."
+    }
+  ]
+}

@@ -1,0 +1,55 @@
+{
+  "heading": "Quick Check · Total Savings (A = P + I)",
+  "questions": [
+    {
+      "q": "Which formula gives the total accumulated amount (A)?",
+      "options": [
+        "A = P + I",
+        "A = P − I",
+        "A = P ÷ I"
+      ],
+      "correct": "A",
+      "explain": "Add Interest (I) to Principal (P) to get the total amount (A)."
+    },
+    {
+      "q": "₹2,000 earns 6% simple interest for 3 years. Interest earned?",
+      "options": [
+        "₹120",
+        "₹360",
+        "₹480"
+      ],
+      "correct": "B",
+      "explain": "2,000 × 0.06 × 3 = ₹360."
+    },
+    {
+      "q": "In that example, what is the final balance (A) after 3 years?",
+      "options": [
+        "₹2,120",
+        "₹2,360",
+        "₹2,480"
+      ],
+      "correct": "B",
+      "explain": "₹2,000 + ₹360 = ₹2,360."
+    },
+    {
+      "q": "Does simple interest reduce your original Principal (P)?",
+      "options": [
+        "No, Principal stays intact",
+        "Yes, Principal drops yearly",
+        "Yes, Principal turns to zero"
+      ],
+      "correct": "A",
+      "explain": "Simple interest adds on top of your original deposit."
+    },
+    {
+      "q": "Why do longer saving times earn more simple interest?",
+      "options": [
+        "Interest runs for more years",
+        "Percentages shrink over time",
+        "Banks double cash every week"
+      ],
+      "correct": "A",
+      "explain": "More years (t) multiplies the simple interest earned."
+    }
+  ]
+}

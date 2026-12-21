@@ -1,0 +1,55 @@
+{
+  "heading": "Quick Check · Savings Plan Comparison",
+  "questions": [
+    {
+      "q": "Simple interest on ₹1,500 at 5% for 1 year is:",
+      "options": [
+        "₹75",
+        "₹150",
+        "₹225"
+      ],
+      "correct": "A",
+      "explain": "1,500 × 0.05 × 1 = ₹75."
+    },
+    {
+      "q": "Simple interest on ₹1,500 at 6% for 2 years is:",
+      "options": [
+        "₹90",
+        "₹180",
+        "₹270"
+      ],
+      "correct": "B",
+      "explain": "1,500 × 0.06 × 2 = ₹180."
+    },
+    {
+      "q": "Simple interest on ₹1,500 at 7% for 3 years is:",
+      "options": [
+        "₹105",
+        "₹315",
+        "₹420"
+      ],
+      "correct": "B",
+      "explain": "1,500 × 0.07 × 3 = ₹315."
+    },
+    {
+      "q": "You need ₹1,500 in 14 months for a bicycle. Which plan fits?",
+      "options": [
+        "Plan A (1 year)",
+        "Plan B (2 years)",
+        "Plan C (3 years)"
+      ],
+      "correct": "A",
+      "explain": "Plan A (12 months) completes before you need the money at 14 months."
+    },
+    {
+      "q": "Choosing a smart savings plan means matching:",
+      "options": [
+        "Good rate and exact timeline",
+        "Brightest bank poster color",
+        "Longest lock-in by default"
+      ],
+      "correct": "A",
+      "explain": "Match both the interest rate and when you actually need your money."
+    }
+  ]
+}

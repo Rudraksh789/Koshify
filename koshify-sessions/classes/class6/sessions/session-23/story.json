@@ -1,0 +1,107 @@
+{
+  "sessionId": 23,
+  "classLevel": 6,
+  "unit": 3,
+  "title": "Calculating Total Savings (A = P + I)",
+  "subtitle": "Principal + Interest",
+  "durationMinutes": 15,
+  "scenes": [
+    {
+      "sceneId": 1,
+      "title": "Total Accumulated Amount",
+      "background": "classroom",
+      "cameraPreset": "kenBurnsSlow",
+      "characters": [
+        { "id": "diya", "position": "left", "emotion": "explaining" },
+        { "id": "aarav", "position": "right", "emotion": "curious" }
+      ],
+      "speaker": "Diya",
+      "visualProps": [
+        { "id": "bank-vault", "label": "A = P + I", "sub": "Total = Principal + Interest", "animation": "popBubble", "variant": "safe" }
+      ],
+      "caption": "Once you find interest (I), add it back to your Principal (P) to get your total balance (A)!"
+    },
+    {
+      "sceneId": 2,
+      "title": "Step 1: Find Interest",
+      "background": "home",
+      "cameraPreset": "kenBurnsSlow",
+      "characters": [
+        { "id": "aarav", "position": "left", "emotion": "thinking" }
+      ],
+      "speaker": "Aarav",
+      "overlay": {
+        "type": "meter",
+        "label": "Step 1: ₹2,000 × 0.06 × 3",
+        "valueText": "₹360 Interest",
+        "width": "68%"
+      },
+      "caption": "₹2,000 saved at 6% for 3 years earns 2,000 × 0.06 × 3 = ₹360 in interest."
+    },
+    {
+      "sceneId": 3,
+      "title": "Step 2: Add Together",
+      "background": "phone-screen",
+      "cameraPreset": "kenBurnsSlow",
+      "characters": [],
+      "speaker": "Diya",
+      "overlay": {
+        "type": "ledger",
+        "rows": [
+          { "day": "P", "detail": "Original Principal", "change": "Intact", "balance": "₹2,000", "kind": "" },
+          { "day": "I", "detail": "3 Years Interest (6%)", "change": "+₹360", "balance": "₹2,360", "kind": "in" }
+        ]
+      },
+      "caption": "Step 2: add them up—your total balance becomes ₹2,360, and your original ₹2,000 stays intact!"
+    },
+    {
+      "sceneId": 4,
+      "title": "Time Multiplies Rewards",
+      "background": "classroom",
+      "cameraPreset": "irisZoomOut",
+      "fxPreset": ["sparkleBurst"],
+      "characters": [
+        { "id": "aarav", "position": "left", "emotion": "happy" },
+        { "id": "diya", "position": "right", "emotion": "happy" }
+      ],
+      "speaker": "Caption",
+      "overlay": {
+        "type": "racetrack",
+        "lanes": [
+          { "label": "Year 1 (6%)", "tag": "+₹120 → ₹2,120", "color": "#E5A93B", "width": "35%" },
+          { "label": "Year 2 (6%)", "tag": "+₹240 → ₹2,240", "color": "#24826B", "width": "68%" },
+          { "label": "Year 3 (6%)", "tag": "+₹360 → ₹2,360", "color": "#166552", "width": "100%" }
+        ]
+      },
+      "caption": "Longer saving periods earn more total simple interest at the exact same rate."
+    }
+  ],
+  "playground": {
+    "mode": "passbook-audit",
+    "heading": "Two-Step Total Savings Calculator",
+    "instruction": "Find the formula, interest earned, and final total balance.",
+    "items": [
+      {
+        "prompt": "Formula for total accumulated balance (A):",
+        "options": ["A = P + I", "A = P − I", "A = P ÷ I"],
+        "correctIndex": 0,
+        "explain": "Total balance (A) equals Principal (P) plus Interest (I).",
+        "wrongHint": "Interest is added to your principal!"
+      },
+      {
+        "prompt": "Interest on ₹2,000 at 6% for 3 years:",
+        "options": ["₹120", "₹360", "₹480"],
+        "correctIndex": 1,
+        "explain": "2,000 × 0.06 × 3 = ₹360.",
+        "wrongHint": "One year earns ₹120 — multiply by 3 years!"
+      },
+      {
+        "prompt": "Total balance (A) after 3 years:",
+        "options": ["₹2,120", "₹2,360", "₹2,480"],
+        "correctIndex": 1,
+        "explain": "₹2,000 + ₹360 = ₹2,360.",
+        "wrongHint": "Add ₹360 interest to ₹2,000 principal."
+      }
+    ]
+  }
+}

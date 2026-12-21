@@ -295,7 +295,12 @@
     { id: 17, unit: 2, title: 'Physical Cash vs. Digital Money', subtitle: 'Same Value, Different Form', duration: '15 min', icon: 'bank' },
     { id: 18, unit: 2, title: 'World Currencies & Travel Exchange', subtitle: 'Converting Global Prices', duration: '15 min', icon: 'passbook' },
     { id: 19, unit: 2, title: 'Unit 2 Comprehensive Revision', subtitle: 'From Barter to Global Currencies', duration: '15 min', icon: 'shield' },
-    { id: 20, unit: 2, title: 'Junior Currency & Trade Historian', subtitle: 'Unit 2 Mastery Challenge', duration: '15 min', icon: 'card' }
+    { id: 20, unit: 2, title: 'Junior Currency & Trade Historian', subtitle: 'Unit 2 Mastery Challenge', duration: '15 min', icon: 'card' },
+    { id: 21, unit: 3, title: 'Percentages & Simple Interest', subtitle: 'Deconstructing I = P × r × t', duration: '15 min', icon: 'passbook' },
+    { id: 22, unit: 3, title: 'Half-Years & Quarter-Years', subtitle: 'Simple Interest for Months', duration: '15 min', icon: 'bank' },
+    { id: 23, unit: 3, title: 'Calculating Total Savings (A = P + I)', subtitle: 'Principal + Interest', duration: '15 min', icon: 'transfer' },
+    { id: 24, unit: 3, title: 'Patience in Saving', subtitle: 'How Withdrawing Early Reduces Rewards', duration: '15 min', icon: 'shield' },
+    { id: 25, unit: 3, title: 'The Smart Savings Plan Comparison Lab', subtitle: 'Mid-Unit Consolidation', duration: '15 min', icon: 'card' }
   ];
   const SESSION_IDS = SESSION_CATALOG.map((c) => c.id);
   const loadedScriptPromises = {};
@@ -766,13 +771,20 @@
     unit1SessionGrid.innerHTML = SESSION_CATALOG.filter((s) => (s.unit || 1) === 1).map((s) => renderSessionCard(s)).join('');
     const unit2SessionGrid = document.getElementById('unit2-session-grid');
     const unit2ProgressFill = document.getElementById('unit2-progress-fill');
+    const unit3SessionGrid = document.getElementById('unit3-session-grid');
+    const unit3ProgressFill = document.getElementById('unit3-progress-fill');
     if (unit2SessionGrid) {
       unit2SessionGrid.innerHTML = SESSION_CATALOG.filter((s) => s.unit === 2).map((s) => renderSessionCard(s)).join('');
     }
+    if (unit3SessionGrid) {
+      unit3SessionGrid.innerHTML = SESSION_CATALOG.filter((s) => s.unit === 3).map((s) => renderSessionCard(s)).join('');
+    }
     const unit1List = SESSION_CATALOG.filter((s) => (s.unit || 1) === 1);
     const unit2List = SESSION_CATALOG.filter((s) => s.unit === 2);
+    const unit3List = SESSION_CATALOG.filter((s) => s.unit === 3);
     const unit1Done = unit1List.filter((s) => Boolean(sessionProgress[String(s.id)]?.completed)).length;
     const unit2Done = unit2List.filter((s) => Boolean(sessionProgress[String(s.id)]?.completed)).length;
+    const unit3Done = unit3List.filter((s) => Boolean(sessionProgress[String(s.id)]?.completed)).length;
     const unit1Cleared = unit1List.length > 0 && unit1List.every((s) => {
       const p = sessionProgress[String(s.id)];
       return Boolean(p?.completed) && Number(p?.stars || 0) >= MIN_STARS_TO_UNLOCK;
@@ -781,13 +793,19 @@
       const p = sessionProgress[String(s.id)];
       return Boolean(p?.completed) && Number(p?.stars || 0) >= MIN_STARS_TO_UNLOCK;
     });
+    const unit3Cleared = unit3List.length > 0 && unit3List.every((s) => {
+      const p = sessionProgress[String(s.id)];
+      return Boolean(p?.completed) && Number(p?.stars || 0) >= MIN_STARS_TO_UNLOCK;
+    });
     if (unit1ProgressFill) unit1ProgressFill.style.width = `${Math.round((unit1Done / Math.max(1, unit1List.length)) * 100)}%`;
     if (unit2ProgressFill) unit2ProgressFill.style.width = `${Math.round((unit2Done / Math.max(1, unit2List.length)) * 100)}%`;
+    if (unit3ProgressFill) unit3ProgressFill.style.width = `${Math.round((unit3Done / Math.max(1, unit3List.length)) * 100)}%`;
 
     // Sync unit card states: completed = green & minimized, current = open, locked = greyed out & non-expandable
     const unitStates = [
       { num: 1, done: unit1Cleared, locked: false },
-      { num: 2, done: unit2Cleared, locked: !unit1Cleared }
+      { num: 2, done: unit2Cleared, locked: !unit1Cleared },
+      { num: 3, done: unit3Cleared, locked: !unit2Cleared }
     ];
     unitStates.forEach(({ num, done, locked }) => {
       const card = document.querySelector(`.unit-card[data-unit="${num}"]`);
@@ -838,7 +856,7 @@
       currHeroCta.dataset.openSession = String(nextId);
     }
 
-    [unit1SessionGrid, unit2SessionGrid].filter(Boolean).forEach((grid) => {
+    [unit1SessionGrid, unit2SessionGrid, unit3SessionGrid].filter(Boolean).forEach((grid) => {
       grid.querySelectorAll('[data-open-session]').forEach((btn) => {
         btn.addEventListener('click', (e) => {
           e.stopPropagation();

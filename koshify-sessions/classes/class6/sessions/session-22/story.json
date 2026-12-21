@@ -1,0 +1,105 @@
+{
+  "sessionId": 22,
+  "classLevel": 6,
+  "unit": 3,
+  "title": "Half-Years & Quarter-Years",
+  "subtitle": "Simple Interest for Months",
+  "durationMinutes": 15,
+  "scenes": [
+    {
+      "sceneId": 1,
+      "title": "Less Than One Year?",
+      "background": "classroom",
+      "cameraPreset": "kenBurnsSlow",
+      "characters": [
+        { "id": "aarav", "position": "left", "emotion": "confused" },
+        { "id": "diya", "position": "right", "emotion": "calm" }
+      ],
+      "speaker": "Aarav",
+      "visualProps": [
+        { "id": "passbook", "label": "Months → Years", "sub": "Divide by 12", "animation": "popBubble", "variant": "warn" }
+      ],
+      "caption": "What if a savings plan lasts 6 months or 3 months instead of a whole year?"
+    },
+    {
+      "sceneId": 2,
+      "title": "Common Month Fractions",
+      "background": "classroom",
+      "cameraPreset": "kenBurnsSlow",
+      "characters": [
+        { "id": "diya", "position": "right", "emotion": "explaining" }
+      ],
+      "speaker": "Diya",
+      "visualProps": [
+        { "id": "rupee", "label": "3 mo = ¼ yr", "sub": "0.25 years", "animation": "cardFlipIn", "variant": "safe" },
+        { "id": "rupee", "label": "6 mo = ½ yr", "sub": "0.50 years", "animation": "cardFlipIn", "variant": "warn" },
+        { "id": "rupee", "label": "9 mo = ¾ yr", "sub": "0.75 years", "animation": "cardFlipIn", "variant": "safe" }
+      ],
+      "caption": "Easy! Divide months by 12: 3 months is 0.25 year, 6 months is 0.5 year, and 9 months is 0.75 year."
+    },
+    {
+      "sceneId": 3,
+      "title": "6-Month Example",
+      "background": "classroom",
+      "cameraPreset": "kenBurnsSlow",
+      "characters": [
+        { "id": "aarav", "position": "left", "emotion": "thinking" }
+      ],
+      "speaker": "Aarav",
+      "overlay": {
+        "type": "meter",
+        "label": "₹1,200 × 0.05 × 0.5",
+        "valueText": "₹30 Interest",
+        "width": "50%"
+      },
+      "caption": "For ₹1,200 at 5% for 6 months: 1,200 × 0.05 × 0.5 equals ₹30 interest!"
+    },
+    {
+      "sceneId": 4,
+      "title": "9-Month Example",
+      "background": "classroom",
+      "cameraPreset": "irisZoomOut",
+      "fxPreset": ["sparkleBurst"],
+      "characters": [
+        { "id": "aarav", "position": "left", "emotion": "happy" },
+        { "id": "diya", "position": "right", "emotion": "happy" }
+      ],
+      "speaker": "Diya",
+      "overlay": {
+        "type": "meter",
+        "label": "₹800 × 0.10 × 0.75",
+        "valueText": "₹60 Interest",
+        "width": "75%"
+      },
+      "caption": "And ₹800 at 10% for 9 months gives 800 × 0.10 × 0.75 = ₹60 interest."
+    }
+  ],
+  "playground": {
+    "mode": "passbook-audit",
+    "heading": "Calendar Fraction Converter",
+    "instruction": "Convert months into years and calculate simple interest.",
+    "items": [
+      {
+        "prompt": "Convert 6 months into years (t):",
+        "options": ["0.50", "0.60", "6.00"],
+        "correctIndex": 0,
+        "explain": "6 ÷ 12 = 0.50 years.",
+        "wrongHint": "Divide 6 months by 12 months in a year!"
+      },
+      {
+        "prompt": "Simple interest on ₹1,200 at 5% for 6 months:",
+        "options": ["₹30", "₹60", "₹120"],
+        "correctIndex": 0,
+        "explain": "1,200 × 0.05 × 0.5 = ₹30.",
+        "wrongHint": "6 months is half a year — take half of ₹60!"
+      },
+      {
+        "prompt": "Simple interest on ₹800 at 10% for 9 months:",
+        "options": ["₹40", "₹60", "₹80"],
+        "correctIndex": 1,
+        "explain": "800 × 0.10 × 0.75 = ₹60.",
+        "wrongHint": "9 months = 0.75 year — multiply ₹80 × 0.75!"
+      }
+    ]
+  }
+}

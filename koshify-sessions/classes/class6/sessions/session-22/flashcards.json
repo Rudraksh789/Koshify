@@ -1,0 +1,55 @@
+{
+  "heading": "Quick Check · Half-Years & Quarter-Years",
+  "questions": [
+    {
+      "q": "How is 6 months written as a decimal of a year (t)?",
+      "options": [
+        "0.50 years",
+        "0.60 years",
+        "6.00 years"
+      ],
+      "correct": "A",
+      "explain": "6 ÷ 12 = 0.50 years."
+    },
+    {
+      "q": "How is 3 months expressed in years?",
+      "options": [
+        "0.25 years",
+        "0.30 years",
+        "3.00 years"
+      ],
+      "correct": "A",
+      "explain": "3 ÷ 12 = 0.25 years (one quarter)."
+    },
+    {
+      "q": "Simple interest on ₹1,200 at 5% for 6 months (0.5 yr):",
+      "options": [
+        "₹30",
+        "₹60",
+        "₹120"
+      ],
+      "correct": "A",
+      "explain": "1,200 × 0.05 × 0.5 = ₹30."
+    },
+    {
+      "q": "Simple interest on ₹800 at 10% for 9 months (0.75 yr):",
+      "options": [
+        "₹60",
+        "₹80",
+        "₹100"
+      ],
+      "correct": "A",
+      "explain": "800 × 0.10 × 0.75 = ₹60."
+    },
+    {
+      "q": "How do you convert months into years for I = P × r × t?",
+      "options": [
+        "Divide months by 12",
+        "Multiply months by 12",
+        "Subtract 12 from months"
+      ],
+      "correct": "A",
+      "explain": "There are 12 months in a year, so divide by 12."
+    }
+  ]
+}

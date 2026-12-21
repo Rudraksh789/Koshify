@@ -1,0 +1,105 @@
+{
+  "sessionId": 25,
+  "classLevel": 6,
+  "unit": 3,
+  "title": "The Smart Savings Plan Comparison Lab",
+  "subtitle": "Mid-Unit Consolidation",
+  "durationMinutes": 15,
+  "scenes": [
+    {
+      "sceneId": 1,
+      "title": "Three Savings Plans on ₹1,500",
+      "background": "phone-screen",
+      "cameraPreset": "kenBurnsSlow",
+      "characters": [],
+      "speaker": "Caption",
+      "overlay": {
+        "type": "racetrack",
+        "lanes": [
+          { "label": "Plan A · 1 yr @ 5%", "tag": "₹1,500 Principal", "color": "#E5A93B", "width": "38%" },
+          { "label": "Plan B · 2 yrs @ 6%", "tag": "₹1,500 Principal", "color": "#24826B", "width": "65%" },
+          { "label": "Plan C · 3 yrs @ 7%", "tag": "₹1,500 Principal", "color": "#166552", "width": "100%" }
+        ]
+      },
+      "caption": "Three youth savings plans on ₹1,500—let's compare the interest earned by each!"
+    },
+    {
+      "sceneId": 2,
+      "title": "Compare the Interest Earned",
+      "background": "classroom",
+      "cameraPreset": "kenBurnsSlow",
+      "characters": [
+        { "id": "diya", "position": "left", "emotion": "explaining" },
+        { "id": "aarav", "position": "right", "emotion": "thinking" }
+      ],
+      "speaker": "Diya",
+      "overlay": {
+        "type": "ledger",
+        "rows": [
+          { "day": "Plan A", "detail": "1 yr @ 5%", "change": "+₹75", "balance": "₹1,575", "kind": "in" },
+          { "day": "Plan B", "detail": "2 yrs @ 6%", "change": "+₹180", "balance": "₹1,680", "kind": "in" },
+          { "day": "Plan C", "detail": "3 yrs @ 7%", "change": "+₹315", "balance": "₹1,815", "kind": "in" }
+        ]
+      },
+      "caption": "Plan A earns ₹75 in 1 year, Plan B earns ₹180 in 2 years, and Plan C earns ₹315 in 3 years."
+    },
+    {
+      "sceneId": 3,
+      "title": "Goal: Bicycle in 14 Months",
+      "background": "market",
+      "cameraPreset": "kenBurnsSlow",
+      "characters": [
+        { "id": "aarav", "position": "left", "emotion": "curious" }
+      ],
+      "speaker": "Aarav",
+      "visualProps": [
+        { "id": "rupee", "label": "Goal: 14 Months", "sub": "Best Fit: Plan A (1 Year)", "animation": "popBubble", "variant": "safe" }
+      ],
+      "caption": "If I need my ₹1,500 in 14 months for a bicycle, Plan A fits best—it unlocks before 14 months!"
+    },
+    {
+      "sceneId": 4,
+      "title": "Match Rate + Exact Timeline",
+      "background": "classroom",
+      "cameraPreset": "irisZoomOut",
+      "fxPreset": ["sparkleBurst"],
+      "characters": [
+        { "id": "aarav", "position": "left", "emotion": "happy" },
+        { "id": "diya", "position": "right", "emotion": "happy" }
+      ],
+      "speaker": "Diya",
+      "visualProps": [
+        { "id": "shield", "label": "Smart Plan Rule", "sub": "Good Rate + Exact Timeline", "animation": "shieldLockIn", "variant": "safe" }
+      ],
+      "caption": "Picking the right plan means matching BOTH a strong rate and the exact time you need your money."
+    }
+  ],
+  "playground": {
+    "mode": "passbook-audit",
+    "heading": "Savings Plan Matcher",
+    "instruction": "Compare the plans and pick the right match for the bicycle goal.",
+    "items": [
+      {
+        "prompt": "Plan A: ₹1,500 at 5% for 1 year → Interest?",
+        "options": ["₹75", "₹150", "₹315"],
+        "correctIndex": 0,
+        "explain": "1,500 × 0.05 × 1 = ₹75.",
+        "wrongHint": "Multiply 1,500 × 0.05!"
+      },
+      {
+        "prompt": "Plan B: ₹1,500 at 6% for 2 years → Interest?",
+        "options": ["₹90", "₹180", "₹270"],
+        "correctIndex": 1,
+        "explain": "1,500 × 0.06 × 2 = ₹180.",
+        "wrongHint": "1 year earns ₹90 — double it for 2 years!"
+      },
+      {
+        "prompt": "Need your ₹1,500 in 14 months → Best plan?",
+        "options": ["Plan A (1 yr)", "Plan B (2 yrs)", "Plan C (3 yrs)"],
+        "correctIndex": 0,
+        "explain": "Plan A finishes in 12 months, before your 14-month bicycle goal.",
+        "wrongHint": "Pick the plan that unlocks before 14 months!"
+      }
+    ]
+  }
+}
