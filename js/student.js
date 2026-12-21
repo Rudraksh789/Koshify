@@ -290,7 +290,12 @@
     { id: 12, unit: 2, title: 'Early Commodity Money & Metal Coins', subtitle: 'From Shells to Stamped Metal', duration: '15 min', icon: 'bank' },
     { id: 13, unit: 2, title: 'The Birth of Paper Banknotes & Central Banks', subtitle: 'Light Notes, Legal Tender', duration: '15 min', icon: 'passbook' },
     { id: 14, unit: 2, title: 'Security Features on Currency Notes', subtitle: 'Spotting Real vs. Fake', duration: '15 min', icon: 'shield' },
-    { id: 15, unit: 2, title: 'The Currency & Trade Museum Lab', subtitle: 'Mid-Unit Consolidation', duration: '15 min', icon: 'card' }
+    { id: 15, unit: 2, title: 'The Currency & Trade Museum Lab', subtitle: 'Mid-Unit Consolidation', duration: '15 min', icon: 'card' },
+    { id: 16, unit: 2, title: 'The Three Jobs of Money', subtitle: 'Exchange, Measure & Store of Value', duration: '15 min', icon: 'transfer' },
+    { id: 17, unit: 2, title: 'Physical Cash vs. Digital Money', subtitle: 'Same Value, Different Form', duration: '15 min', icon: 'bank' },
+    { id: 18, unit: 2, title: 'World Currencies & Travel Exchange', subtitle: 'Converting Global Prices', duration: '15 min', icon: 'passbook' },
+    { id: 19, unit: 2, title: 'Unit 2 Comprehensive Revision', subtitle: 'From Barter to Global Currencies', duration: '15 min', icon: 'shield' },
+    { id: 20, unit: 2, title: 'Junior Currency & Trade Historian', subtitle: 'Unit 2 Mastery Challenge', duration: '15 min', icon: 'card' }
   ];
   const SESSION_IDS = SESSION_CATALOG.map((c) => c.id);
   const loadedScriptPromises = {};

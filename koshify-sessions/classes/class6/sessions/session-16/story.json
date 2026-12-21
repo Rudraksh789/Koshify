@@ -1,0 +1,101 @@
+{
+  "sessionId": 16,
+  "classLevel": 6,
+  "unit": 2,
+  "title": "The Three Jobs of Money",
+  "subtitle": "Exchange, Measure & Store of Value",
+  "durationMinutes": 15,
+  "scenes": [
+    {
+      "sceneId": 1,
+      "title": "Money's Three Big Jobs",
+      "background": "classroom",
+      "cameraPreset": "kenBurnsSlow",
+      "characters": [
+        { "id": "diya", "position": "left", "emotion": "explaining" },
+        { "id": "aarav", "position": "right", "emotion": "curious" }
+      ],
+      "speaker": "Diya",
+      "visualProps": [
+        { "id": "rupee-transfer", "label": "MEDIUM OF EXCHANGE", "animation": "cardFlipIn", "variant": "safe" },
+        { "id": "passbook", "label": "UNIT OF ACCOUNT", "animation": "cardFlipIn", "variant": "warn" },
+        { "id": "bank-vault", "label": "STORE OF VALUE", "animation": "cardFlipIn", "variant": "safe" }
+      ],
+      "caption": "Money doesn't just sit in wallets—it performs three big jobs every single day!"
+    },
+    {
+      "sceneId": 2,
+      "title": "Job 1: Medium of Exchange",
+      "background": "market",
+      "cameraPreset": "kenBurnsSlow",
+      "characters": [
+        { "id": "aarav", "position": "left", "emotion": "happy" }
+      ],
+      "speaker": "Aarav",
+      "visualProps": [
+        { "id": "rupee-transfer", "label": "Medium of Exchange", "sub": "₹20 → Notebook", "animation": "popBubble", "variant": "safe" }
+      ],
+      "caption": "Handing over ₹20 to buy a notebook? That is money acting as a Medium of Exchange."
+    },
+    {
+      "sceneId": 3,
+      "title": "Job 2: Unit of Account",
+      "background": "market",
+      "cameraPreset": "kenBurnsSlow",
+      "characters": [
+        { "id": "diya", "position": "right", "emotion": "explaining" }
+      ],
+      "speaker": "Diya",
+      "visualProps": [
+        { "id": "passbook", "label": "Unit of Account", "sub": "Pencil: ₹10 | Bag: ₹500", "animation": "popBubble", "variant": "warn" }
+      ],
+      "caption": "Price tags let us compare values easily. That is money acting as a Unit of Account."
+    },
+    {
+      "sceneId": 4,
+      "title": "Job 3: Store of Value",
+      "background": "home",
+      "cameraPreset": "irisZoomOut",
+      "fxPreset": ["sparkleBurst"],
+      "characters": [
+        { "id": "aarav", "position": "left", "emotion": "happy" },
+        { "id": "diya", "position": "right", "emotion": "happy" }
+      ],
+      "speaker": "Diya",
+      "overlay": {
+        "type": "split-screen",
+        "left": { "title": "Saved Cash", "subtitle": "Holds value over time" },
+        "right": { "title": "Fresh Tomatoes", "subtitle": "Spoil in a few days" }
+      },
+      "caption": "Saving birthday money for a bicycle? Money holds its value over time—unlike fresh tomatoes!"
+    }
+  ],
+  "playground": {
+    "mode": "card-builder",
+    "heading": "Three Jobs Matcher",
+    "instruction": "Match each real-life moment to the right job of money.",
+    "items": [
+      {
+        "prompt": "Paying ₹20 at a shop for a notebook:",
+        "options": ["Medium of Exchange", "Unit of Account", "Store of Value"],
+        "correctIndex": 0,
+        "explain": "Using money to buy goods is Medium of Exchange.",
+        "wrongHint": "Which job is about trading money for an item?"
+      },
+      {
+        "prompt": "Comparing a ₹10 pencil and ₹500 bag:",
+        "options": ["Medium of Exchange", "Unit of Account", "Store of Value"],
+        "correctIndex": 1,
+        "explain": "Price tags measure and compare value — Unit of Account.",
+        "wrongHint": "Which job lets you compare prices easily?"
+      },
+      {
+        "prompt": "Saving gift cash for 6 months for a cycle:",
+        "options": ["Medium of Exchange", "Unit of Account", "Store of Value"],
+        "correctIndex": 2,
+        "explain": "Keeping money for future goals is Store of Value.",
+        "wrongHint": "Which job holds value safely over time?"
+      }
+    ]
+  }
+}

@@ -1,0 +1,55 @@
+{
+  "heading": "Quick Check · Cash vs. Digital Money",
+  "questions": [
+    {
+      "q": "Does ₹500 in a digital bank account equal a physical ₹500 note?",
+      "options": [
+        "Yes, both hold identical value",
+        "No, digital money is worth less",
+        "No, only cash is real money"
+      ],
+      "correct": "A",
+      "explain": "Every rupee holds the exact same value in cash or digital form."
+    },
+    {
+      "q": "Why do people sometimes overspend with digital payments?",
+      "options": [
+        "You do not see notes leaving",
+        "Digital goods cost half price",
+        "Bank apps hide final prices"
+      ],
+      "correct": "A",
+      "explain": "Digital taps feel less noticeable than handing over physical cash."
+    },
+    {
+      "q": "What is one advantage of carrying small physical cash?",
+      "options": [
+        "It works without power or Wi-Fi",
+        "It earns interest in pockets",
+        "It replaces all bank accounts"
+      ],
+      "correct": "A",
+      "explain": "Cash is reliable even without internet or phone battery."
+    },
+    {
+      "q": "What is a key advantage of digital money for families?",
+      "options": [
+        "Exact change and clear records",
+        "Zero need for account PINs",
+        "Free unlimited cash rewards"
+      ],
+      "correct": "A",
+      "explain": "Digital payments record automatically and transfer exact amounts."
+    },
+    {
+      "q": "How should smart savers treat digital rupees compared to paper notes?",
+      "options": [
+        "With the exact same discipline",
+        "Spend digital ones much faster",
+        "Skip tracking digital balances"
+      ],
+      "correct": "A",
+      "explain": "Digital rupees are real money and deserve equal tracking and care."
+    }
+  ]
+}

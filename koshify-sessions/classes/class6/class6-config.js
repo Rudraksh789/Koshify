@@ -22,6 +22,11 @@ window.KOSHIFY_CLASS6_CONFIG = {
     { sessionId: 12, slug: 'session-12', unit: 2, title: 'Early Commodity Money & Metal Coins', subtitle: 'From Shells to Stamped Metal', duration: '15 min', thumbnail: 'rupee.svg', path: './sessions/session-12/index.html', unlockOrder: 12 },
     { sessionId: 13, slug: 'session-13', unit: 2, title: 'The Birth of Paper Banknotes & Central Banks', subtitle: 'Light Notes, Legal Tender', duration: '15 min', thumbnail: 'passbook.svg', path: './sessions/session-13/index.html', unlockOrder: 13 },
     { sessionId: 14, slug: 'session-14', unit: 2, title: 'Security Features on Currency Notes', subtitle: 'Spotting Real vs. Fake', duration: '15 min', thumbnail: 'scam-alert.svg', path: './sessions/session-14/index.html', unlockOrder: 14 },
-    { sessionId: 15, slug: 'session-15', unit: 2, title: 'The Currency & Trade Museum Lab', subtitle: 'Mid-Unit Consolidation', duration: '15 min', thumbnail: 'bank-vault.svg', path: './sessions/session-15/index.html', unlockOrder: 15 }
+    { sessionId: 15, slug: 'session-15', unit: 2, title: 'The Currency & Trade Museum Lab', subtitle: 'Mid-Unit Consolidation', duration: '15 min', thumbnail: 'bank-vault.svg', path: './sessions/session-15/index.html', unlockOrder: 15 },
+    { sessionId: 16, slug: 'session-16', unit: 2, title: 'The Three Jobs of Money', subtitle: 'Exchange, Measure & Store of Value', duration: '15 min', thumbnail: 'rupee-transfer.svg', path: './sessions/session-16/index.html', unlockOrder: 16 },
+    { sessionId: 17, slug: 'session-17', unit: 2, title: 'Physical Cash vs. Digital Money', subtitle: 'Same Value, Different Form', duration: '15 min', thumbnail: 'upi.svg', path: './sessions/session-17/index.html', unlockOrder: 17 },
+    { sessionId: 18, slug: 'session-18', unit: 2, title: 'World Currencies & Travel Exchange', subtitle: 'Converting Global Prices', duration: '15 min', thumbnail: 'rupee.svg', path: './sessions/session-18/index.html', unlockOrder: 18 },
+    { sessionId: 19, slug: 'session-19', unit: 2, title: 'Unit 2 Comprehensive Revision', subtitle: 'From Barter to Global Currencies', duration: '15 min', thumbnail: 'passbook.svg', path: './sessions/session-19/index.html', unlockOrder: 19 },
+    { sessionId: 20, slug: 'session-20', unit: 2, title: 'Junior Currency & Trade Historian', subtitle: 'Unit 2 Mastery Challenge', duration: '15 min', thumbnail: 'shield.svg', path: './sessions/session-20/index.html', unlockOrder: 20 }
   ]
 };

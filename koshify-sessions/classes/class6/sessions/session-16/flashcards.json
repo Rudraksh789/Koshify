@@ -1,0 +1,55 @@
+{
+  "heading": "Quick Check · Three Jobs of Money",
+  "questions": [
+    {
+      "q": "Handing over ₹20 to buy a notebook shows money acting as a:",
+      "options": [
+        "Medium of Exchange",
+        "Store of Value",
+        "Unit of Account"
+      ],
+      "correct": "A",
+      "explain": "Using money to purchase goods is its Medium of Exchange role."
+    },
+    {
+      "q": "Price tags like 'Pencil: ₹10' and 'Bag: ₹500' show money acting as a:",
+      "options": [
+        "Unit of Account",
+        "Barter Trade Swap",
+        "Store of Value"
+      ],
+      "correct": "A",
+      "explain": "Prices measure and compare values using money as a Unit of Account."
+    },
+    {
+      "q": "Saving birthday cash in a bank for six months uses money as a:",
+      "options": [
+        "Store of Value",
+        "Medium of Exchange",
+        "Paper Receipt Slip"
+      ],
+      "correct": "A",
+      "explain": "Holding purchasing power over time is money's Store of Value job."
+    },
+    {
+      "q": "Why are fresh tomatoes a poor 'Store of Value' compared to money?",
+      "options": [
+        "Tomatoes spoil in a few days",
+        "Tomatoes are worth too much",
+        "Tomatoes are hard to carry"
+      ],
+      "correct": "A",
+      "explain": "Perishable foods lose value fast, unlike saved money."
+    },
+    {
+      "q": "Why do societies rely on money's three core jobs?",
+      "options": [
+        "To trade, compare, and save",
+        "To stop all shops from pricing",
+        "To replace bank passbooks"
+      ],
+      "correct": "A",
+      "explain": "Those three jobs make everyday trade, pricing, and saving smooth."
+    }
+  ]
+}

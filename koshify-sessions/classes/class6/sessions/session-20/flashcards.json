@@ -1,0 +1,55 @@
+{
+  "heading": "Quick Check · Unit 2 Mastery Challenge",
+  "questions": [
+    {
+      "q": "What solves a barter market where nobody wants what their neighbor has?",
+      "options": [
+        "Introducing a shared currency",
+        "Making traders shout faster",
+        "Doubling every item's weight"
+      ],
+      "correct": "A",
+      "explain": "Shared currency eliminates the need for double coincidence of wants."
+    },
+    {
+      "q": "What do raised ink on a portrait and a light watermark show?",
+      "options": [
+        "Genuine anti-fake features",
+        "Damaged or torn note paper",
+        "Expired old board-game cash"
+      ],
+      "correct": "A",
+      "explain": "Those features help confirm a banknote is authentic."
+    },
+    {
+      "q": "A student has ₹300 in cash and ₹200 in a digital balance. Total money?",
+      "options": [
+        "₹300",
+        "₹500",
+        "₹600"
+      ],
+      "correct": "B",
+      "explain": "₹300 cash + ₹200 digital = ₹500 total."
+    },
+    {
+      "q": "If 1 Euro (€) = ₹90, how many Rupees are needed for €5?",
+      "options": [
+        "₹95",
+        "₹450",
+        "₹905"
+      ],
+      "correct": "B",
+      "explain": "5 × 90 = ₹450."
+    },
+    {
+      "q": "What gives money its real value from barter to digital currency?",
+      "options": [
+        "Trust, security, and tracking",
+        "Printing extra notes at home",
+        "Keeping cash hidden in boxes"
+      ],
+      "correct": "A",
+      "explain": "Shared trust, official security, and clear tracking make money work."
+    }
+  ]
+}

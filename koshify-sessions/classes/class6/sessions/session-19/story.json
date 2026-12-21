@@ -1,0 +1,89 @@
+{
+  "sessionId": 19,
+  "classLevel": 6,
+  "unit": 2,
+  "title": "Unit 2 Comprehensive Revision",
+  "subtitle": "From Barter to Global Currencies",
+  "durationMinutes": 15,
+  "scenes": [
+    {
+      "sceneId": 1,
+      "title": "Unit 2 Recap",
+      "background": "classroom",
+      "cameraPreset": "kenBurnsSlow",
+      "characters": [
+        { "id": "aarav", "position": "left", "emotion": "confident" },
+        { "id": "diya", "position": "right", "emotion": "happy" }
+      ],
+      "speaker": "Caption",
+      "visualProps": [
+        { "id": "rupee-transfer", "label": "BARTER", "animation": "cardFlipIn", "variant": "warn" },
+        { "id": "rupee", "label": "COINS & NOTES", "animation": "cardFlipIn", "variant": "safe" },
+        { "id": "passbook", "label": "3 JOBS", "animation": "cardFlipIn", "variant": "safe" },
+        { "id": "upi", "label": "EXCHANGE RATES", "animation": "cardFlipIn", "variant": "warn" }
+      ],
+      "caption": "Unit 2 Recap: From ancient barter swaps to modern global currencies!"
+    },
+    {
+      "sceneId": 2,
+      "title": "Barter & Note Security",
+      "background": "classroom",
+      "cameraPreset": "kenBurnsSlow",
+      "characters": [
+        { "id": "diya", "position": "left", "emotion": "explaining" }
+      ],
+      "speaker": "Diya",
+      "overlay": {
+        "type": "split-screen",
+        "left": { "title": "Barter", "subtitle": "Direct swap without money" },
+        "right": { "title": "Real Note Security", "subtitle": "Watermark + Thread + Raised Ink" }
+      },
+      "caption": "Hold real notes to light for the watermark and thread—and feel for raised printing."
+    },
+    {
+      "sceneId": 3,
+      "title": "Cash, Digital & Rates",
+      "background": "classroom",
+      "cameraPreset": "irisZoomOut",
+      "fxPreset": ["sparkleBurst"],
+      "characters": [
+        { "id": "aarav", "position": "right", "emotion": "explaining" }
+      ],
+      "speaker": "Aarav",
+      "overlay": {
+        "type": "split-screen",
+        "left": { "title": "Cash = Digital", "subtitle": "Exact same rupee value" },
+        "right": { "title": "$1 = ₹85", "subtitle": "$4 = ₹340" }
+      },
+      "caption": "Digital money equals cash value, and exchange rates help convert global prices quickly."
+    }
+  ],
+  "playground": {
+    "mode": "threat-test",
+    "heading": "Unit 2 Currency Quiz Bowl",
+    "instruction": "Clear all 3 rapid-fire revision checks.",
+    "items": [
+      {
+        "prompt": "Direct trade without money:",
+        "options": ["Barter System", "UPI Circle", "Exchange Rate"],
+        "correctIndex": 0,
+        "explain": "Barter swaps goods directly without using currency.",
+        "wrongHint": "Remember how people traded before coins existed!"
+      },
+      {
+        "prompt": "Price tags comparing a book and cycle:",
+        "options": ["Unit of Account", "Store of Value", "Legal Tender"],
+        "correctIndex": 0,
+        "explain": "Measuring and comparing prices is the Unit of Account job.",
+        "wrongHint": "Which job of money lets us compare prices?"
+      },
+      {
+        "prompt": "If $1 = ₹85, what is $4?",
+        "options": ["₹89", "₹340", "₹485"],
+        "correctIndex": 1,
+        "explain": "4 × 85 = ₹340.",
+        "wrongHint": "Multiply 85 by 4!"
+      }
+    ]
+  }
+}

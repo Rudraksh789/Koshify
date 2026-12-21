@@ -1,0 +1,102 @@
+{
+  "sessionId": 17,
+  "classLevel": 6,
+  "unit": 2,
+  "title": "Physical Cash vs. Digital Money",
+  "subtitle": "Same Value, Different Form",
+  "durationMinutes": 15,
+  "scenes": [
+    {
+      "sceneId": 1,
+      "title": "Exact Same Value",
+      "background": "phone-screen",
+      "cameraPreset": "kenBurnsSlow",
+      "characters": [],
+      "speaker": "Caption",
+      "overlay": {
+        "type": "split-screen",
+        "left": { "title": "Paper Note", "subtitle": "₹500 Physical Cash" },
+        "right": { "title": "Digital Balance", "subtitle": "₹500 Bank Account" }
+      },
+      "caption": "₹500 in a digital bank account has the exact same value as a physical ₹500 note."
+    },
+    {
+      "sceneId": 2,
+      "title": "The Overspending Trap",
+      "background": "home",
+      "cameraPreset": "kenBurnsSlow",
+      "characters": [
+        { "id": "aarav", "position": "left", "emotion": "thinking" },
+        { "id": "diya", "position": "right", "emotion": "calm" }
+      ],
+      "speaker": "Diya",
+      "visualProps": [
+        { "id": "scam-alert", "label": "Overspending Trap", "sub": "You don't see notes leaving", "animation": "popBubble", "variant": "danger" }
+      ],
+      "caption": "Digital spending feels painless because no paper leaves your hand—so it's easy to overspend!"
+    },
+    {
+      "sceneId": 3,
+      "title": "Cash Works Offline",
+      "background": "market",
+      "cameraPreset": "kenBurnsSlow",
+      "characters": [
+        { "id": "aarav", "position": "left", "emotion": "happy" }
+      ],
+      "speaker": "Aarav",
+      "visualProps": [
+        { "id": "rupee", "label": "Cash Advantage", "sub": "No Wi-Fi • No Battery Needed", "animation": "coinDrop", "variant": "safe" }
+      ],
+      "caption": "Small cash is still great because it works even without electricity, internet, or battery."
+    },
+    {
+      "sceneId": 4,
+      "title": "Digital Advantages",
+      "background": "phone-screen",
+      "cameraPreset": "irisZoomOut",
+      "fxPreset": ["sparkleBurst"],
+      "characters": [],
+      "speaker": "Diya",
+      "overlay": {
+        "type": "sms",
+        "text": "Digital Advantage: Exact Change  •  Clear Record  •  Less Bulk"
+      },
+      "caption": "Digital money gives exact change and clear records. Treat every rupee with equal care!"
+    }
+  ],
+  "playground": {
+    "mode": "card-builder",
+    "heading": "Cash vs. Digital Drill",
+    "instruction": "Sort each fact into Cash Advantage or Digital Advantage.",
+    "items": [
+      {
+        "prompt": "Works with zero internet or battery:",
+        "options": ["Cash Advantage", "Digital Advantage"],
+        "correctIndex": 0,
+        "explain": "Physical notes and coins work anywhere without power or Wi-Fi.",
+        "wrongHint": "Digital apps need a phone battery and internet!"
+      },
+      {
+        "prompt": "Gives exact change automatically:",
+        "options": ["Cash Advantage", "Digital Advantage"],
+        "correctIndex": 1,
+        "explain": "Digital payments transfer the exact rupee amount every time.",
+        "wrongHint": "Cash sometimes runs out of small change."
+      },
+      {
+        "prompt": "Keeps an automatic payment record:",
+        "options": ["Cash Advantage", "Digital Advantage"],
+        "correctIndex": 1,
+        "explain": "Every digital payment appears inside your bank statement automatically.",
+        "wrongHint": "Cash leaves no digital trail unless you write it down."
+      },
+      {
+        "prompt": "Handy for quick canteen snacks:",
+        "options": ["Cash Advantage", "Digital Advantage"],
+        "correctIndex": 0,
+        "explain": "Small cash is quick and practical for small offline purchases.",
+        "wrongHint": "At a school stall with no phone, cash is easiest!"
+      }
+    ]
+  }
+}

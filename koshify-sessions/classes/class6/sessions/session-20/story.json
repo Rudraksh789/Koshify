@@ -1,0 +1,107 @@
+{
+  "sessionId": 20,
+  "classLevel": 6,
+  "unit": 2,
+  "title": "Junior Currency & Trade Historian",
+  "subtitle": "Unit 2 Mastery Challenge",
+  "durationMinutes": 15,
+  "scenes": [
+    {
+      "sceneId": 1,
+      "title": "Unit 2 Mastery Mission",
+      "background": "classroom",
+      "cameraPreset": "kenBurnsSlow",
+      "characters": [
+        { "id": "aarav", "position": "left", "emotion": "confident" },
+        { "id": "diya", "position": "right", "emotion": "happy" }
+      ],
+      "speaker": "Caption",
+      "visualProps": [
+        { "id": "shield", "label": "UNIT 2 MASTERY", "sub": "Currency & Trade Historian", "animation": "popBubble", "variant": "safe" }
+      ],
+      "caption": "Four currency missions stand between you and your Unit 2 Mastery badge!"
+    },
+    {
+      "sceneId": 2,
+      "title": "Missions 1 & 2: Barter & Notes",
+      "background": "market",
+      "cameraPreset": "kenBurnsSlow",
+      "characters": [
+        { "id": "aarav", "position": "left", "emotion": "thinking" }
+      ],
+      "speaker": "Aarav",
+      "visualProps": [
+        { "id": "rupee-transfer", "label": "Mission 1", "sub": "Fix Barter Deadlock", "animation": "cardFlipIn", "variant": "warn" },
+        { "id": "shield", "label": "Mission 2", "sub": "Verify Note Security", "animation": "cardFlipIn", "variant": "safe" }
+      ],
+      "caption": "Solve the barter deadlock with shared currency, then verify raised ink and watermarks."
+    },
+    {
+      "sceneId": 3,
+      "title": "Missions 3 & 4: Balances & Rates",
+      "background": "phone-screen",
+      "cameraPreset": "kenBurnsSlow",
+      "characters": [],
+      "speaker": "Diya",
+      "overlay": {
+        "type": "ledger",
+        "rows": [
+          { "day": "Total", "detail": "₹300 Cash + ₹200 Digital", "change": "Combined", "balance": "₹500", "kind": "in" },
+          { "day": "Trip", "detail": "€5 × ₹90", "change": "€1 = ₹90", "balance": "₹450", "kind": "in" }
+        ]
+      },
+      "caption": "Combine cash and digital balances accurately, and convert travel snacks using €1 = ₹90."
+    },
+    {
+      "sceneId": 4,
+      "title": "Lock In Unit 2!",
+      "background": "classroom",
+      "cameraPreset": "irisZoomOut",
+      "fxPreset": ["sparkleBurst"],
+      "characters": [
+        { "id": "aarav", "position": "left", "emotion": "happy" },
+        { "id": "diya", "position": "right", "emotion": "happy" }
+      ],
+      "speaker": "Caption",
+      "visualProps": [
+        { "id": "bank-vault", "label": "JUNIOR CURRENCY HISTORIAN", "sub": "Unit 2 Mastery Ready!", "animation": "shieldLockIn", "variant": "safe" }
+      ],
+      "caption": "Complete the challenge below to lock in Unit 2!"
+    }
+  ],
+  "playground": {
+    "mode": "threat-test",
+    "heading": "4-Mission Currency Historian Quest",
+    "instruction": "Clear all 4 currency missions to unlock the Quick Check.",
+    "items": [
+      {
+        "prompt": "Fix a 3-trader barter deadlock:",
+        "options": ["Shared currency", "Faster shouting", "Bigger baskets"],
+        "correctIndex": 0,
+        "explain": "Shared currency lets everyone buy and sell without matching exact items.",
+        "wrongHint": "Think about the universal tool that replaces barter swaps!"
+      },
+      {
+        "prompt": "Raised ink + clear watermark means:",
+        "options": ["Genuine security features", "Damaged old paper", "Printer ink leak"],
+        "correctIndex": 0,
+        "explain": "Those built-in security features verify genuine banknotes.",
+        "wrongHint": "Real notes include raised printing and light-reveal watermarks."
+      },
+      {
+        "prompt": "₹300 cash + ₹200 digital balance =",
+        "options": ["₹300", "₹500", "₹600"],
+        "correctIndex": 1,
+        "explain": "Cash and digital money have identical value: ₹300 + ₹200 = ₹500.",
+        "wrongHint": "Add both amounts together!"
+      },
+      {
+        "prompt": "If €1 = ₹90, €5 of snacks costs:",
+        "options": ["₹95", "₹450", "₹905"],
+        "correctIndex": 1,
+        "explain": "5 × ₹90 = ₹450.",
+        "wrongHint": "Multiply 5 by 90!"
+      }
+    ]
+  }
+}

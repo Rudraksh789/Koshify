@@ -1,0 +1,55 @@
+{
+  "heading": "Quick Check · Unit 2 Revision",
+  "questions": [
+    {
+      "q": "Trading goods directly without money is called the:",
+      "options": [
+        "Barter System",
+        "Digital Wallet",
+        "Legal Tender"
+      ],
+      "correct": "A",
+      "explain": "The Barter System trades goods directly for goods."
+    },
+    {
+      "q": "Which security feature appears when holding a real note to light?",
+      "options": [
+        "Watermark and security thread",
+        "A glossy barcode sticker",
+        "A color-changing border clip"
+      ],
+      "correct": "A",
+      "explain": "Holding genuine notes to light reveals watermarks and security threads."
+    },
+    {
+      "q": "When price tags compare a book and a bicycle, money acts as a:",
+      "options": [
+        "Unit of Account",
+        "Store of Value",
+        "Barter Exchange"
+      ],
+      "correct": "A",
+      "explain": "Comparing values via price tags is money's Unit of Account role."
+    },
+    {
+      "q": "Is ₹200 in a digital bank balance worth the same as a ₹200 note?",
+      "options": [
+        "Yes, identical value",
+        "No, digital is worth less",
+        "No, cash is worth double"
+      ],
+      "correct": "A",
+      "explain": "Digital and physical rupees have the exact same value."
+    },
+    {
+      "q": "If $1 = ₹85, how much is $4 in Indian Rupees?",
+      "options": [
+        "₹89",
+        "₹340",
+        "₹485"
+      ],
+      "correct": "B",
+      "explain": "4 × 85 = ₹340."
+    }
+  ]
+}

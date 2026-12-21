@@ -83,7 +83,12 @@
     { id: 12, title: 'Coins & Commodities' },
     { id: 13, title: 'Paper Notes & RBI' },
     { id: 14, title: 'Note Security' },
-    { id: 15, title: 'Currency Museum Lab' }
+    { id: 15, title: 'Currency Museum Lab' },
+    { id: 16, title: 'Three Jobs of Money' },
+    { id: 17, title: 'Cash vs. Digital' },
+    { id: 18, title: 'World Currencies' },
+    { id: 19, title: 'Unit 2 Revision' },
+    { id: 20, title: 'Unit 2 Mastery' }
   ];
 
   function showToast(msg, tone = 'emerald') {

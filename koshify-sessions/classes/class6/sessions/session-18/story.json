@@ -1,0 +1,105 @@
+{
+  "sessionId": 18,
+  "classLevel": 6,
+  "unit": 2,
+  "title": "World Currencies & Travel Exchange",
+  "subtitle": "Converting Global Prices",
+  "durationMinutes": 15,
+  "scenes": [
+    {
+      "sceneId": 1,
+      "title": "Currencies Around the World",
+      "background": "classroom",
+      "cameraPreset": "kenBurnsSlow",
+      "characters": [
+        { "id": "diya", "position": "left", "emotion": "happy" },
+        { "id": "aarav", "position": "right", "emotion": "curious" }
+      ],
+      "speaker": "Diya",
+      "visualProps": [
+        { "id": "rupee", "label": "INR ₹", "sub": "India", "animation": "cardFlipIn", "variant": "safe" },
+        { "id": "rupee", "label": "USD $", "sub": "USA", "animation": "cardFlipIn", "variant": "warn" },
+        { "id": "rupee", "label": "EUR €", "sub": "Europe", "animation": "cardFlipIn", "variant": "safe" },
+        { "id": "rupee", "label": "JPY ¥", "sub": "Japan", "animation": "cardFlipIn", "variant": "warn" }
+      ],
+      "caption": "Different countries use different currencies: Rupee ₹, US Dollar $, Euro €, and Yen ¥!"
+    },
+    {
+      "sceneId": 2,
+      "title": "What Is an Exchange Rate?",
+      "background": "classroom",
+      "cameraPreset": "kenBurnsSlow",
+      "characters": [
+        { "id": "diya", "position": "left", "emotion": "explaining" }
+      ],
+      "speaker": "Diya",
+      "overlay": {
+        "type": "meter",
+        "label": "Exchange Rate Example",
+        "valueText": "$1 = ₹85",
+        "width": "72%"
+      },
+      "caption": "An exchange rate tells you how much one country's currency is worth in another."
+    },
+    {
+      "sceneId": 3,
+      "title": "Quick Travel Conversions",
+      "background": "phone-screen",
+      "cameraPreset": "kenBurnsSlow",
+      "characters": [],
+      "speaker": "Aarav",
+      "overlay": {
+        "type": "ledger",
+        "rows": [
+          { "day": "USD", "detail": "$10 × ₹85", "change": "Rate 85", "balance": "₹850", "kind": "in" },
+          { "day": "JPY", "detail": "¥1,000 ÷ 2", "change": "₹1 = ¥2", "balance": "₹500", "kind": "in" }
+        ]
+      },
+      "caption": "So if $1 equals ₹85, then $10 equals ₹850! And ¥1,000 at ₹1 = ¥2 is ₹500."
+    },
+    {
+      "sceneId": 4,
+      "title": "Exchange Safely",
+      "background": "market",
+      "cameraPreset": "irisZoomOut",
+      "fxPreset": ["sparkleBurst"],
+      "characters": [
+        { "id": "aarav", "position": "left", "emotion": "happy" },
+        { "id": "diya", "position": "right", "emotion": "confident" }
+      ],
+      "speaker": "Diya",
+      "visualProps": [
+        { "id": "bank-vault", "label": "Authorized Banks", "sub": "Genuine notes & fair rates", "animation": "shieldLockIn", "variant": "safe" }
+      ],
+      "caption": "Travelers exchange money at authorized banks or airport counters for genuine notes and fair rates."
+    }
+  ],
+  "playground": {
+    "mode": "passbook-audit",
+    "heading": "Travel Currency Converter",
+    "instruction": "Convert each travel price into Indian Rupees (₹).",
+    "items": [
+      {
+        "prompt": "If $1 = ₹85, how many Rupees equal $10?",
+        "options": ["₹95", "₹850", "₹8,500"],
+        "correctIndex": 1,
+        "explain": "$10 × ₹85 = ₹850.",
+        "wrongHint": "Multiply 10 by 85!"
+      },
+      {
+        "prompt": "If ₹1 = ¥2, how many Rupees is a ¥1,000 souvenir?",
+        "options": ["₹500", "₹1,002", "₹2,000"],
+        "correctIndex": 0,
+        "explain": "¥1,000 ÷ 2 = ₹500.",
+        "wrongHint": "Since every ₹1 buys ¥2, divide 1,000 by 2."
+      },
+      {
+        "prompt": "If €1 = ₹90, how many Rupees is €5?",
+        "options": ["₹95", "₹450", "₹900"],
+        "correctIndex": 1,
+        "explain": "€5 × ₹90 = ₹450.",
+        "wrongHint": "Multiply 5 by 90!"
+      }
+    ]
+  }
+}

@@ -1,0 +1,55 @@
+{
+  "heading": "Quick Check · World Currencies & Exchange",
+  "questions": [
+    {
+      "q": "Which currency is the official money of India?",
+      "options": [
+        "Indian Rupee (₹)",
+        "Japanese Yen (¥)",
+        "European Euro (€)"
+      ],
+      "correct": "A",
+      "explain": "The Indian Rupee (₹) is India's official currency."
+    },
+    {
+      "q": "What is an 'Exchange Rate'?",
+      "options": [
+        "One currency's value in another",
+        "The fee for airport luggage",
+        "The speed of a bank transfer"
+      ],
+      "correct": "A",
+      "explain": "Exchange rates compare how much one currency is worth in another."
+    },
+    {
+      "q": "If $1 = ₹85, how many Indian Rupees equal $10?",
+      "options": [
+        "₹95",
+        "₹850",
+        "₹8,500"
+      ],
+      "correct": "B",
+      "explain": "10 × 85 = ₹850."
+    },
+    {
+      "q": "If ₹1 = ¥2, how many Rupees does a ¥1,000 souvenir cost?",
+      "options": [
+        "₹500",
+        "₹1,002",
+        "₹2,000"
+      ],
+      "correct": "A",
+      "explain": "1,000 ÷ 2 = ₹500."
+    },
+    {
+      "q": "Why do travelers exchange money at authorized banks or counters?",
+      "options": [
+        "For genuine notes and fair rates",
+        "To get free flight upgrades",
+        "To skip passport security checks"
+      ],
+      "correct": "A",
+      "explain": "Authorized counters provide authentic currency at transparent rates."
+    }
+  ]
+}
