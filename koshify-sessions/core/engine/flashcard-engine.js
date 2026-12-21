@@ -177,11 +177,18 @@
 
     function renderResult() {
       const score = computeScore();
+      const total = Math.max(1, questions.length);
+      const stars = score === total ? 3 : score >= Math.ceil(total * 0.66) ? 2 : 1;
+      const starsLabel = '★'.repeat(stars) + '☆'.repeat(Math.max(0, 3 - stars));
+      const needsRetry = stars < 2;
       shell.innerHTML = `
         <div class="k-qc-result">
+          <div style="font-size:1.8rem;letter-spacing:4px;color:var(--k-gold);" aria-label="${stars} out of 3 stars">${starsLabel}</div>
           <div class="k-qc-score-big">${score} / ${questions.length}</div>
-          <h2 class="k-card-title">${score === questions.length ? 'Perfect Score!' : 'Quick Check Complete'}</h2>
-          <p class="k-card-sub">You answered ${score} out of ${questions.length} questions correctly.</p>
+          <h2 class="k-card-title">${needsRetry ? 'Need 2 Stars to Unlock Next' : (score === questions.length ? 'Perfect Score!' : 'Quick Check Complete')}</h2>
+          <p class="k-card-sub">${needsRetry
+            ? `You earned ${stars} star. Score at least ${Math.ceil(total * 0.66)} / ${questions.length} (2 stars) to unlock the next session — retry below!`
+            : `You answered ${score} out of ${questions.length} questions correctly.`}</p>
           <div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center;">
             <button type="button" class="k-btn" data-role="back-pg">← Back to Playground</button>
             <button type="button" class="k-btn k-btn-primary" data-role="retry">↻ Retry Quick Check</button>

@@ -687,9 +687,12 @@
     return html;
   }
 
+  const MIN_STARS_TO_UNLOCK = 2;
+
   function getNextUnlockedId() {
     for (const id of SESSION_IDS) {
-      if (!sessionProgress[String(id)]?.completed) return id;
+      const p = sessionProgress[String(id)];
+      if (!p?.completed || Number(p?.stars || 0) < MIN_STARS_TO_UNLOCK) return id;
     }
     return SESSION_IDS[SESSION_IDS.length - 1];
   }
@@ -705,14 +708,21 @@
       const id = s.id;
       const prog = sessionProgress[String(id)] || {};
       const isDone = Boolean(prog.completed);
-      const isUnlocked = id === 1 || Boolean(sessionProgress[String(id - 1)]?.completed) || isDone;
-      const isActive = isUnlocked && !isDone && id === nextId;
+      const prevProg = id > 1 ? sessionProgress[String(id - 1)] : null;
+      const prevCleared = id === 1 || (Boolean(prevProg?.completed) && Number(prevProg?.stars || 0) >= MIN_STARS_TO_UNLOCK);
+      const isUnlocked = prevCleared || isDone;
+      const needsRetryStars = isDone && Number(prog.stars || 0) < MIN_STARS_TO_UNLOCK;
+      const isActive = isUnlocked && (!isDone || needsRetryStars) && id === nextId;
       const stars = Number(prog.stars || 0);
 
       if (isDone) completedCount += 1;
       totalStars += stars;
 
-      const stateClass = isDone ? 'is-done' : isActive ? 'is-active' : 'is-locked';
+      const lockHint = prevProg?.completed && Number(prevProg?.stars || 0) < MIN_STARS_TO_UNLOCK
+        ? `Get 2★ in S${id - 1}`
+        : `Complete S${id - 1}`;
+
+      const stateClass = (isDone && !needsRetryStars) ? 'is-done' : isActive ? 'is-active' : 'is-locked';
       return `
         <div class="session-card ${stateClass}" data-session-id="${id}" ${isUnlocked ? 'role="button" tabindex="0"' : ''}>
           <div>
@@ -727,8 +737,8 @@
           <div class="sc-foot">
             ${
               isUnlocked
-                ? `<button type="button" class="sc-action-btn" data-open-session="${id}">${isDone ? 'Replay' : prog.inProgress ? 'Resume' : 'Start'}</button>`
-                : `<span class="sc-lock-hint">Complete S${id - 1}</span>`
+                ? `<button type="button" class="sc-action-btn" data-open-session="${id}">${needsRetryStars ? 'Retry (Need 2★)' : isDone ? 'Replay' : prog.inProgress ? 'Resume' : 'Start'}</button>`
+                : `<span class="sc-lock-hint">${lockHint}</span>`
             }
           </div>
         </div>
