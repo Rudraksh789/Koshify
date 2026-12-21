@@ -1,9 +1,11 @@
 /**
  * Koshify Story Player (Master Controller)
- * Auto-playing visual story engine — NO voiceover, captions ALWAYS ON.
- * Scene duration automatically scales with the length of the caption text.
- * Supports Previous/Next buttons between story scenes AND between all 3 sections.
- * ZERO hardcoded story text or quiz content allowed inside /core.
+ * - Auto-playing visual story engine (NO voiceover, captions ALWAYS ON).
+ * - Scene duration scales automatically with caption word count.
+ * - GATED PROGRESSION: Next stays locked until the current scene/section finishes once;
+ *   going back with Prev keeps Next unlocked for already-completed scenes/sections.
+ * - MID-SESSION PROGRESS SYNC: Saves exact phase, scene, completed scenes, playground
+ *   progress, and quiz answers to localStorage + posts to parent (student.js -> server).
  */
 (function (global) {
   function resolveBg(basePath, name) {
@@ -22,12 +24,10 @@
     return `${basePath}/assets/icons/${name}.svg`;
   }
 
-  /** Compute comfortable reading duration (ms) from caption word count */
   function computeSceneDurationMs(scene) {
     const text = String(scene?.narration || '').trim();
     if (!text) return Math.max(4500, scene?.durationMs || 6000);
     const words = text.split(/\s+/).filter(Boolean).length;
-    // ~2.4 words/sec (~420ms per word) + 2200ms buffer for animations & reading
     return Math.max(4500, Math.round(words * 420 + 2200));
   }
 
@@ -37,7 +37,43 @@
     return res.json();
   }
 
-  function renderPlayground(containerEl, pg, { onPrevSection, onNextSection }) {
+  function createDefaultState() {
+    return {
+      phase: 'story',
+      sceneIdx: 0,
+      completedScenes: [],
+      unlockedSceneMax: 0,
+      storyDone: false,
+      playground: { solvedIndices: [], drillSelectedIds: [] },
+      playgroundDone: false,
+      quiz: { index: 0, answers: {} },
+      savedAt: Date.now()
+    };
+  }
+
+  function mergeState(raw) {
+    const base = createDefaultState();
+    if (!raw || typeof raw !== 'object') return base;
+    return {
+      phase: ['story', 'playground', 'quiz'].includes(raw.phase) ? raw.phase : 'story',
+      sceneIdx: Math.max(0, Number(raw.sceneIdx || 0)),
+      completedScenes: Array.isArray(raw.completedScenes) ? Array.from(new Set(raw.completedScenes.map(Number))) : [],
+      unlockedSceneMax: Math.max(0, Number(raw.unlockedSceneMax || 0)),
+      storyDone: Boolean(raw.storyDone),
+      playground: {
+        solvedIndices: Array.isArray(raw.playground?.solvedIndices) ? Array.from(new Set(raw.playground.solvedIndices.map(Number))) : [],
+        drillSelectedIds: Array.isArray(raw.playground?.drillSelectedIds) ? Array.from(new Set(raw.playground.drillSelectedIds.map(Number))) : []
+      },
+      playgroundDone: Boolean(raw.playgroundDone),
+      quiz: {
+        index: Math.max(0, Number(raw.quiz?.index || 0)),
+        answers: raw.quiz?.answers && typeof raw.quiz.answers === 'object' ? Object.assign({}, raw.quiz.answers) : {}
+      },
+      savedAt: Number(raw.savedAt || Date.now())
+    };
+  }
+
+  function renderPlayground(containerEl, pg, { state, onStateChange, onPrevSection, onNextSection }) {
     const items = Array.isArray(pg?.items) ? pg.items : [];
     const mode = pg?.mode || 'threat-test';
     containerEl.innerHTML = '';
@@ -46,14 +82,20 @@
     shell.className = 'k-card-shell';
     containerEl.appendChild(shell);
 
+    const solvedSet = new Set(state.playground.solvedIndices || []);
+    const drillSelected = [...(state.playground.drillSelectedIds || [])];
+    const doneCount = mode === 'ordered-drill' ? drillSelected.length : solvedSet.size;
+    const isComplete = state.playgroundDone || (items.length > 0 && doneCount >= items.length);
+    if (isComplete) state.playgroundDone = true;
+
     const head = document.createElement('div');
     head.className = 'k-card-head';
     head.innerHTML = `
       <div>
         <h2 class="k-card-title">${pg.heading || 'Interactive Playground'}</h2>
-        <p class="k-card-sub">${pg.instruction || 'Complete the activity below to continue to the Quick Check.'}</p>
+        <p class="k-card-sub">${pg.instruction || 'Complete all items below to unlock the Quick Check.'}</p>
       </div>
-      <span class="k-score-pill" data-role="pg-progress">0 / ${items.length} Done</span>
+      <span class="k-score-pill" data-role="pg-progress">${doneCount} / ${items.length} Done</span>
     `;
     shell.appendChild(head);
 
@@ -67,38 +109,53 @@
     footer.className = 'k-qc-footer';
     footer.innerHTML = `
       <button type="button" class="k-btn" data-role="back-story">← Back to Story</button>
-      <button type="button" class="k-btn k-btn-primary" data-role="to-quiz">Next: Quick Check →</button>
+      <button type="button" class="k-btn k-btn-primary" data-role="to-quiz" ${isComplete ? '' : 'disabled'}>Next: Quick Check →</button>
     `;
     shell.appendChild(footer);
 
     const progressEl = head.querySelector('[data-role="pg-progress"]');
+    const toQuizBtn = footer.querySelector('[data-role="to-quiz"]');
     footer.querySelector('[data-role="back-story"]').addEventListener('click', () => onPrevSection && onPrevSection());
-    footer.querySelector('[data-role="to-quiz"]').addEventListener('click', () => onNextSection && onNextSection());
+    toQuizBtn.addEventListener('click', () => {
+      if (state.playgroundDone) onNextSection && onNextSection();
+    });
 
     if (mode === 'ordered-drill') {
-      const selected = [];
       const list = document.createElement('div');
       list.className = 'k-drill-list';
       const feedback = document.createElement('div');
       feedback.className = 'k-feedback-box k-hidden';
 
+      if (drillSelected.length === items.length && items.length > 0) {
+        feedback.classList.remove('k-hidden');
+        feedback.classList.add('is-good');
+        feedback.textContent = 'All steps completed in the right order! Quick Check is unlocked.';
+      }
+
       items.forEach((step) => {
+        const alreadyPos = drillSelected.indexOf(step.id);
         const btn = document.createElement('button');
         btn.type = 'button';
-        btn.className = 'k-drill-btn';
+        btn.className = `k-drill-btn${alreadyPos >= 0 ? ' is-selected' : ''}`;
         btn.dataset.stepId = String(step.id);
-        btn.innerHTML = `<span class="k-drill-num">?</span><span>${step.label}</span>`;
+        btn.innerHTML = `<span class="k-drill-num">${alreadyPos >= 0 ? alreadyPos + 1 : '?'}</span><span>${step.label}</span>`;
         btn.addEventListener('click', () => {
-          if (selected.includes(step.id)) return;
-          const expectedOrder = selected.length + 1;
+          if (drillSelected.includes(step.id)) return;
+          const expectedOrder = drillSelected.length + 1;
           if (step.order === expectedOrder) {
-            selected.push(step.id);
+            drillSelected.push(step.id);
+            state.playground.drillSelectedIds = [...drillSelected];
             btn.classList.add('is-selected');
             btn.querySelector('.k-drill-num').textContent = String(expectedOrder);
-            progressEl.textContent = `${selected.length} / ${items.length} Done`;
+            progressEl.textContent = `${drillSelected.length} / ${items.length} Done`;
             feedback.classList.remove('k-hidden', 'is-bad');
             feedback.classList.add('is-good');
             feedback.textContent = `Step ${expectedOrder} locked in! ${step.feedback || ''}`;
+            if (drillSelected.length >= items.length) {
+              state.playgroundDone = true;
+              toQuizBtn.disabled = false;
+            }
+            onStateChange();
           } else {
             feedback.classList.remove('k-hidden', 'is-good');
             feedback.classList.add('is-bad');
@@ -112,25 +169,29 @@
       return;
     }
 
-    let completed = 0;
     items.forEach((item, idx) => {
+      const alreadySolved = solvedSet.has(idx);
       const card = document.createElement('div');
       card.className = 'k-pg-item';
       card.innerHTML = `
         <p class="k-pg-prompt">${idx + 1}. ${item.prompt}</p>
         <div class="k-pg-options" data-role="opts"></div>
-        <div class="k-feedback-box k-hidden" data-role="fb"></div>
+        <div class="k-feedback-box ${alreadySolved ? 'is-good' : 'k-hidden'}" data-role="fb">${alreadySolved ? (item.explain || 'Correct!') : ''}</div>
       `;
       const optsEl = card.querySelector('[data-role="opts"]');
       const fbEl = card.querySelector('[data-role="fb"]');
-      let solved = false;
 
       (item.options || []).forEach((opt, oi) => {
         const btn = document.createElement('button');
         btn.type = 'button';
         btn.className = 'k-opt-btn';
         btn.textContent = typeof opt === 'string' ? opt : opt.label;
+        if (alreadySolved) {
+          btn.disabled = true;
+          if (oi === item.correctIndex) btn.classList.add('is-correct');
+        }
         btn.addEventListener('click', () => {
+          if (solvedSet.has(idx)) return;
           const isRight = oi === item.correctIndex;
           optsEl.querySelectorAll('.k-opt-btn').forEach((b) => b.classList.remove('is-wrong'));
           fbEl.classList.remove('k-hidden', 'is-good', 'is-bad');
@@ -139,11 +200,14 @@
             optsEl.querySelectorAll('.k-opt-btn').forEach((b) => { b.disabled = true; });
             fbEl.classList.add('is-good');
             fbEl.textContent = item.explain || 'Correct!';
-            if (!solved) {
-              solved = true;
-              completed += 1;
-              progressEl.textContent = `${completed} / ${items.length} Done`;
+            solvedSet.add(idx);
+            state.playground.solvedIndices = Array.from(solvedSet);
+            progressEl.textContent = `${solvedSet.size} / ${items.length} Done`;
+            if (solvedSet.size >= items.length) {
+              state.playgroundDone = true;
+              toQuizBtn.disabled = false;
             }
+            onStateChange();
           } else {
             btn.classList.add('is-wrong');
             fbEl.classList.add('is-bad');
@@ -318,9 +382,31 @@
       computedDurationMs: computeSceneDurationMs(s)
     }));
     const totalMs = scenes.reduce((sum, s) => sum + s.computedDurationMs, 0);
+    const localKey = `koshify_mid_c${story.classLevel || 6}_s${story.sessionId || 1}`;
     document.title = `${story.title || 'Session'} | Koshify`;
 
-    // Detect embedded mode inside student.html iframe (parent already shows the locked timer pill)
+    // Load local saved state first
+    let state = createDefaultState();
+    try {
+      const savedRaw = JSON.parse(localStorage.getItem(localKey) || 'null');
+      if (savedRaw) state = mergeState(savedRaw);
+    } catch (_) {}
+
+    function persistState() {
+      state.savedAt = Date.now();
+      try {
+        localStorage.setItem(localKey, JSON.stringify(state));
+      } catch (_) {}
+      if (window.parent && window.parent !== window) {
+        window.parent.postMessage({
+          type: 'koshify-mid-progress',
+          sessionId: story.sessionId,
+          state: JSON.parse(JSON.stringify(state))
+        }, '*');
+      }
+    }
+
+    // Embedded mode inside student.html iframe (parent already renders locked timer pill)
     const isEmbedded = new URLSearchParams(window.location.search).get('embedded') === '1';
     if (!isEmbedded) {
       const timerGuard = global.KoshifyUIControls.mountLockedTimerPill({ limitMinutes });
@@ -347,21 +433,36 @@
     `;
 
     const mainEl = root.querySelector('[data-role="main"]');
-    const setPhaseTab = (active) => {
+    const updatePhaseTabs = (active) => {
       const order = ['story', 'playground', 'quiz'];
       const activeIdx = order.indexOf(active);
       root.querySelectorAll('.k-phase-pill').forEach((el) => {
-        const idx = order.indexOf(el.dataset.phase);
+        const phase = el.dataset.phase;
+        const idx = order.indexOf(phase);
+        const unlocked =
+          phase === 'story' ||
+          (phase === 'playground' && state.storyDone) ||
+          (phase === 'quiz' && state.storyDone && state.playgroundDone);
+        el.disabled = !unlocked;
+        el.style.cursor = unlocked ? 'pointer' : 'not-allowed';
+        el.style.opacity = unlocked ? '1' : '0.45';
         el.classList.toggle('is-active', idx === activeIdx);
-        el.classList.toggle('is-done', idx < activeIdx);
+        el.classList.toggle('is-done',
+          (phase === 'story' && state.storyDone && idx !== activeIdx) ||
+          (phase === 'playground' && state.playgroundDone && idx !== activeIdx)
+        );
       });
     };
 
     const goToPhase = (phase) => {
+      if (phase === 'playground' && !state.storyDone) return;
+      if (phase === 'quiz' && (!state.storyDone || !state.playgroundDone)) return;
       if (cleanupActiveStory) {
         cleanupActiveStory();
         cleanupActiveStory = null;
       }
+      state.phase = phase;
+      persistState();
       if (phase === 'story') startStory();
       else if (phase === 'playground') startPlayground();
       else if (phase === 'quiz') startQuiz();
@@ -372,8 +473,9 @@
     });
 
     function startStory() {
-      setPhaseTab('story');
-      let sceneIdx = 0;
+      state.phase = 'story';
+      updatePhaseTabs('story');
+      let sceneIdx = Math.min(Math.max(0, state.sceneIdx), Math.max(0, scenes.length - 1));
       let isPlaying = true;
       let speed = 1;
       let sceneElapsed = 0;
@@ -395,7 +497,7 @@
           </div>
           <div class="k-qc-footer">
             <span></span>
-            <button type="button" class="k-btn k-btn-primary" data-role="skip-to-pg">Next: Playground →</button>
+            <button type="button" class="k-btn k-btn-primary" data-role="skip-to-pg" ${state.storyDone ? '' : 'disabled'}>Next: Playground →</button>
           </div>
         </div>
       `;
@@ -408,9 +510,10 @@
       const overlayEl = stage.querySelector('[data-role="overlay"]');
       const subBar = stage.querySelector('[data-role="sub-bar"]');
       const subText = stage.querySelector('[data-role="sub-text"]');
+      const nextPgBtn = mainEl.querySelector('[data-role="skip-to-pg"]');
 
-      mainEl.querySelector('[data-role="skip-to-pg"]').addEventListener('click', () => {
-        goToPhase(story.playground ? 'playground' : 'quiz');
+      nextPgBtn.addEventListener('click', () => {
+        if (state.storyDone) goToPhase(story.playground ? 'playground' : 'quiz');
       });
 
       function clearTimers() {
@@ -422,6 +525,20 @@
         isPlaying = false;
         clearTimers();
       };
+
+      const isSceneDone = (i) => state.completedScenes.includes(i);
+
+      function syncStoryNav() {
+        const currentCompleted = isSceneDone(sceneIdx);
+        controls.setNavState({
+          isFirst: sceneIdx === 0,
+          isLast: sceneIdx === scenes.length - 1,
+          nextDisabled: !currentCompleted,
+          unlockedMax: state.unlockedSceneMax
+        });
+        nextPgBtn.disabled = !state.storyDone;
+        updatePhaseTabs('story');
+      }
 
       const controls = global.KoshifyUIControls.createVideoControls({
         sceneCount: scenes.length,
@@ -439,23 +556,43 @@
         onPrevScene: () => {
           if (sceneIdx > 0) {
             sceneIdx -= 1;
+            state.sceneIdx = sceneIdx;
             sceneElapsed = 0;
+            persistState();
+            isPlaying = true;
+            controls.setPlaying(true);
             playScene(sceneIdx, false);
           }
         },
         onNextScene: () => {
-          advanceScene();
+          if (!isSceneDone(sceneIdx)) return;
+          if (sceneIdx < scenes.length - 1) {
+            sceneIdx += 1;
+            state.sceneIdx = sceneIdx;
+            sceneElapsed = 0;
+            persistState();
+            isPlaying = true;
+            controls.setPlaying(true);
+            playScene(sceneIdx, false);
+          } else if (state.storyDone) {
+            goToPhase(story.playground ? 'playground' : 'quiz');
+          }
         },
         onRestart: () => {
           sceneIdx = 0;
+          state.sceneIdx = 0;
           sceneElapsed = 0;
+          persistState();
           isPlaying = true;
           controls.setPlaying(true);
           playScene(0, false);
         },
         onSeekScene: (idx) => {
+          if (idx > state.unlockedSceneMax) return;
           sceneIdx = Math.max(0, Math.min(scenes.length - 1, idx));
+          state.sceneIdx = sceneIdx;
           sceneElapsed = 0;
+          persistState();
           isPlaying = true;
           controls.setPlaying(true);
           playScene(sceneIdx, false);
@@ -472,23 +609,39 @@
       function updateScrubber() {
         const scene = scenes[sceneIdx];
         const dur = scene?.computedDurationMs || 6000;
+        const shownElapsed = isSceneDone(sceneIdx) && sceneElapsed === 0 ? dur : sceneElapsed;
         const priorMs = scenes.slice(0, sceneIdx).reduce((s, x) => s + x.computedDurationMs, 0);
         controls.setProgress({
           sceneIndex: sceneIdx,
-          sceneProgress: dur ? sceneElapsed / dur : 0,
-          elapsedMs: priorMs + Math.min(sceneElapsed, dur),
+          sceneProgress: dur ? shownElapsed / dur : 0,
+          elapsedMs: priorMs + Math.min(shownElapsed, dur),
           totalMs
         });
       }
 
-      function advanceScene() {
+      function markSceneCompletedAndAdvance() {
         clearTimers();
+        if (!state.completedScenes.includes(sceneIdx)) {
+          state.completedScenes.push(sceneIdx);
+        }
+        state.unlockedSceneMax = Math.max(state.unlockedSceneMax, Math.min(scenes.length - 1, sceneIdx + 1));
+        if (state.completedScenes.length >= scenes.length) {
+          state.storyDone = true;
+        }
+        persistState();
+        syncStoryNav();
+
         if (sceneIdx < scenes.length - 1) {
           sceneIdx += 1;
+          state.sceneIdx = sceneIdx;
           sceneElapsed = 0;
+          persistState();
           playScene(sceneIdx, false);
         } else {
-          goToPhase(story.playground ? 'playground' : 'quiz');
+          // Completed last scene — keep paused at unlocked state or advance cleanly
+          isPlaying = false;
+          controls.setPlaying(false);
+          updateScrubber();
         }
       }
 
@@ -518,10 +671,7 @@
         subText.textContent = scene.narration || '';
         subBar.classList.toggle('k-hidden', !scene.narration);
 
-        controls.setNavState({
-          isFirst: idx === 0,
-          isLast: idx === scenes.length - 1
-        });
+        syncStoryNav();
       }
 
       function playScene(idx, resumeOnly) {
@@ -529,6 +679,15 @@
         if (!resumeOnly) renderSceneVisuals(idx);
         const scene = scenes[idx];
         if (!scene) return;
+
+        // If already completed, let user freely read/navigate with Next enabled
+        if (isSceneDone(idx)) {
+          isPlaying = false;
+          controls.setPlaying(false);
+          updateScrubber();
+          syncStoryNav();
+          return;
+        }
 
         const durMs = scene.computedDurationMs || 6000;
         const remainingMs = Math.max(400, (durMs - sceneElapsed) / speed);
@@ -545,26 +704,39 @@
             updateScrubber();
           }, 120);
 
-          sceneTimeout = setTimeout(advanceScene, remainingMs);
+          sceneTimeout = setTimeout(markSceneCompletedAndAdvance, remainingMs);
         }
       }
 
-      playScene(0, false);
+      playScene(sceneIdx, false);
     }
 
     function startPlayground() {
-      setPhaseTab('playground');
+      state.phase = 'playground';
+      updatePhaseTabs('playground');
       renderPlayground(mainEl, story.playground || { items: [] }, {
+        state,
+        onStateChange: () => {
+          persistState();
+          updatePhaseTabs('playground');
+        },
         onPrevSection: () => goToPhase('story'),
         onNextSection: () => goToPhase('quiz')
       });
     }
 
     function startQuiz() {
-      setPhaseTab('quiz');
+      state.phase = 'quiz';
+      updatePhaseTabs('quiz');
       global.KoshifyFlashcardEngine.mount(mainEl, flashcards, {
+        initialState: state.quiz,
+        onStateChange: (quizState) => {
+          state.quiz = quizState;
+          persistState();
+        },
         onPrevSection: () => goToPhase(story.playground ? 'playground' : 'story'),
         onComplete(score, total) {
+          try { localStorage.removeItem(localKey); } catch (_) {}
           if (window.parent && window.parent !== window) {
             window.parent.postMessage({
               type: 'koshify-session-complete',
@@ -577,7 +749,32 @@
       });
     }
 
-    startStory();
+    // Boot directly into saved phase/spot
+    function bootCurrentState() {
+      if (state.phase === 'quiz' && state.storyDone && state.playgroundDone) {
+        startQuiz();
+      } else if (state.phase === 'playground' && state.storyDone) {
+        startPlayground();
+      } else {
+        startStory();
+      }
+    }
+
+    // Listen for server-merged state pushed from student.js parent iframe host
+    window.addEventListener('message', (event) => {
+      const msg = event?.data;
+      if (!msg || msg.type !== 'koshify-init-state' || !msg.state) return;
+      const incoming = mergeState(msg.state);
+      if (Number(incoming.savedAt || 0) > Number(state.savedAt || 0)) {
+        if (cleanupActiveStory) { cleanupActiveStory(); cleanupActiveStory = null; }
+        state = incoming;
+        try { localStorage.setItem(localKey, JSON.stringify(state)); } catch (_) {}
+        bootCurrentState();
+      }
+    });
+
+    window.addEventListener('beforeunload', () => persistState());
+    bootCurrentState();
   }
 
   global.KoshifyStoryPlayer = { init };

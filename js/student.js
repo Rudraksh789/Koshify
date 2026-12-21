@@ -304,27 +304,66 @@
     return loadedScriptPromises[sessionId];
   }
 
-  // Receive completion events from modular /koshify-sessions iframe player
+  // Receive mid-session progress & completion events from modular /koshify-sessions iframe player
   window.addEventListener('message', (event) => {
     const data = event?.data;
-    if (!data || data.type !== 'koshify-session-complete') return;
-    const sid = Number(data.sessionId);
-    if (!sid) return;
-    const total = Math.max(1, Number(data.total || 3));
-    const score = Math.max(0, Number(data.score || 0));
-    const stars = score === total ? 3 : score >= Math.ceil(total * 0.66) ? 2 : 1;
-    sessionProgress[String(sid)] = {
-      completed: true,
-      stars,
-      score,
-      total,
-      completedAt: new Date().toISOString()
-    };
-    saveLocalSessions(sessionProgress);
-    if (typeof syncProgressToServer === 'function') {
-      try { syncProgressToServer(sid, stars, score, total); } catch (_) {}
+    if (!data) return;
+
+    if (data.type === 'koshify-mid-progress') {
+      const sid = String(data.sessionId || '');
+      if (!sid || !data.state) return;
+      const prev = sessionProgress[sid] || {};
+      sessionProgress[sid] = {
+        completed: Boolean(prev.completed),
+        stars: Number(prev.stars || 0),
+        inProgress: data.state
+      };
+      saveLocalSessions();
+      saveLastScreenState(getCurrentTab(), Number(sid), data.state.phase || 'story');
+
+      if (midProgressDebounce) clearTimeout(midProgressDebounce);
+      midProgressDebounce = setTimeout(async () => {
+        const user = window.auth?.currentUser;
+        const studentId = window.CURRENT_AUTH?.studentId;
+        if (!user || !studentId) return;
+        try {
+          const token = await user.getIdToken();
+          await fetch('/api/student-save-progress', {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+              Authorization: `Bearer ${token}`
+            },
+            body: JSON.stringify({
+              action: 'save-mid-progress',
+              studentId,
+              sessionId: Number(sid),
+              tab: getCurrentTab(),
+              inProgress: data.state
+            })
+          });
+        } catch (_) {}
+      }, 450);
+      return;
     }
-    renderCurriculum();
+
+    if (data.type === 'koshify-session-complete') {
+      const sid = Number(data.sessionId);
+      if (!sid) return;
+      const total = Math.max(1, Number(data.total || 3));
+      const score = Math.max(0, Number(data.score || 0));
+      const stars = score === total ? 3 : score >= Math.ceil(total * 0.66) ? 2 : 1;
+      sessionProgress[String(sid)] = {
+        completed: true,
+        stars,
+        score,
+        total,
+        completedAt: new Date().toISOString()
+      };
+      saveLocalSessions();
+      clearMidProgress(sid);
+      renderCurriculum();
+    }
   });
 
   let videoSubtitles = true;
@@ -710,14 +749,22 @@
       playerBody.style.maxWidth = 'none';
       playerBody.style.overflow = 'hidden';
       const iframeUrl = getModularSessionUrl(id);
+      const savedState = resumeSaved ? sessionProgress[String(id)]?.inProgress : null;
       playerBody.innerHTML = `
         <iframe
+          id="koshify-session-iframe"
           src="${iframeUrl}"
           title="${meta ? `Session ${meta.id}: ${meta.title}` : `Session ${id}`}"
           style="width:100%;height:100%;min-height:calc(100vh - 68px);border:0;display:block;background:#F8F7F4;"
           allow="autoplay; fullscreen"
         ></iframe>
       `;
+      if (savedState && !sessionProgress[String(id)]?.completed) {
+        const iframe = playerBody.querySelector('#koshify-session-iframe');
+        iframe?.addEventListener('load', () => {
+          iframe.contentWindow?.postMessage({ type: 'koshify-init-state', state: savedState }, '*');
+        });
+      }
     }
 
     activeSession = { id, title: meta?.title || `Session ${id}`, isModular: true };

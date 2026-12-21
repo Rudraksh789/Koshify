@@ -142,6 +142,7 @@
       seg.addEventListener('click', (e) => {
         e.stopPropagation();
         const idx = Number(seg.dataset.scene);
+        if (seg.dataset.locked === '1') return;
         onSeekScene && onSeekScene(idx);
       });
     });
@@ -155,10 +156,19 @@
       setSpeed(rate) {
         speedBtn.textContent = `${rate}x`;
       },
-      setNavState({ isFirst, isLast }) {
+      setNavState({ isFirst, isLast, nextDisabled, unlockedMax = 0 }) {
         prevBtn.disabled = Boolean(isFirst);
         prevBtn.style.opacity = isFirst ? '0.45' : '1';
+        nextBtn.disabled = Boolean(nextDisabled);
+        nextBtn.style.opacity = nextDisabled ? '0.45' : '1';
+        nextBtn.title = nextDisabled ? 'Finish this scene to unlock Next' : (isLast ? 'Go to Playground' : 'Next scene');
         nextBtn.textContent = isLast ? 'Playground →' : 'Next →';
+        bar.querySelectorAll('.k-scrub-seg').forEach((seg, idx) => {
+          const locked = idx > unlockedMax;
+          seg.dataset.locked = locked ? '1' : '0';
+          seg.style.cursor = locked ? 'not-allowed' : 'pointer';
+          seg.style.opacity = locked ? '0.45' : '1';
+        });
       },
       setProgress({ sceneIndex, sceneProgress, elapsedMs, totalMs }) {
         segFills.forEach((fill, idx) => {
