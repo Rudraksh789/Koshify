@@ -10,30 +10,53 @@ window.KOSHIFY_SESSIONS[1] = {
   icon: 'bank',
   phases: {
     story: {
-      heading: 'Aarav vs. Diya',
+      heading: 'Aarav vs. Diya — Animated Story',
       duration: '0:00 – 4:00',
-      noteImg: 'Assets/Notes/500.avif',
-      coins: [
-        'Assets/Coins/1.jpeg',
-        'Assets/Coins/2.jpeg',
-        'Assets/Coins/5.jpeg',
-        'Assets/Coins/10.jpeg'
-      ],
-      beats: [
+      scenes: [
         {
-          id: 'aarav',
-          label: 'Aarav',
-          text: 'Aarav carried his ₹500 birthday note to school in his bag — and it slipped out on the playground.',
-          outcome: 'Lost forever'
+          title: 'Birthday Morning!',
+          text: 'Aarav and his sister Diya both receive a crisp ₹500 birthday note from their grandparents.',
+          noteImg: 'Assets/Notes/500.avif',
+          chip: 'Both start with ₹500',
+          tone: 'gold'
         },
         {
-          id: 'diya',
-          label: 'Diya',
-          text: 'Diya deposited her ₹500 note into her student bank account supervised by her parents.',
-          outcome: 'Safe in digital vault'
+          title: 'Aarav Takes Cash to School',
+          text: 'Aarav folds his ₹500 note and puts it loosely inside his school bag pocket before leaving for school.',
+          noteImg: 'Assets/Notes/500.avif',
+          chip: 'Risky: Loose cash in bag',
+          tone: 'danger'
+        },
+        {
+          title: 'Recess Accident',
+          text: 'While running on the playground, Aarav unzips his bag for a water bottle — and his ₹500 note flutters away unnoticed.',
+          noteImg: 'Assets/Notes/500.avif',
+          noteAnim: 'danger',
+          chip: 'Lost forever: ₹0 left',
+          tone: 'danger'
+        },
+        {
+          title: 'Diya Visits the Bank With Parents',
+          text: 'Instead of carrying her cash everywhere, Diya deposits her ₹500 note into her student bank account supervised by her parents.',
+          noteImg: 'Assets/Notes/500.avif',
+          chip: 'Deposited safely: ₹500',
+          tone: 'gold'
+        },
+        {
+          title: 'Safe Like a Digital Vault',
+          text: 'Even if Diya forgets her bag or drops her wallet, her ₹500 stays safely recorded inside the bank under her parent-linked account.',
+          coins: ['Assets/Coins/1.jpeg', 'Assets/Coins/2.jpeg', 'Assets/Coins/5.jpeg', 'Assets/Coins/10.jpeg'],
+          chip: 'Protected 24×7',
+          tone: 'gold'
+        },
+        {
+          title: 'The Big Lesson',
+          text: 'A bank is a secure digital vault supervised by parents — and money must be stored digitally in a bank before you can use it on payment apps.',
+          noteImg: 'Assets/Notes/500.avif',
+          chip: 'Bank = Safe Digital Vault',
+          tone: 'gold'
         }
-      ],
-      takeaway: 'A bank is a secure digital vault supervised by your parents.'
+      ]
     },
     activity: {
       type: 'safe-risky-poll',

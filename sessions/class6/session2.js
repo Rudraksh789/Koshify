@@ -10,22 +10,43 @@ window.KOSHIFY_SESSIONS[2] = {
   icon: 'card',
   phases: {
     story: {
-      heading: 'Student Welcome Kit',
+      heading: 'Student Welcome Kit — Animated Tour',
       duration: '0:00 – 4:00',
-      card: {
-        bankName: 'Koshify Student Bank',
-        holder: 'Diya Sharma',
-        accountNo: '2048 0091 7342',
-        type: 'Zero-Balance Savings'
-      },
-      terms: [
+      scenes: [
         {
-          term: 'Zero-Balance',
-          detail: 'No fine or penalty even if the account balance drops to ₹0.'
+          title: 'Opening Your Welcome Kit',
+          text: 'When a parent helps open a student savings account, you get a welcome folder with your own student bank card and account details.',
+          card: { bankName: 'Koshify Student Bank', holder: 'Diya Sharma', accountNo: '2048 0091 7342', type: 'Zero-Balance Savings' },
+          chip: 'Welcome Kit Ready',
+          tone: 'gold'
         },
         {
-          term: 'Account Number',
-          detail: 'The unique digital address where your savings live safely.'
+          title: 'Meet Your Account Number',
+          text: 'Every savings account has a unique Account Number — just like a digital home address so the bank always knows which rupees belong to you.',
+          card: { bankName: 'Koshify Student Bank', holder: 'Diya Sharma', accountNo: '2048 0091 7342', type: 'Unique Address' },
+          chip: 'Account No: 2048 0091 7342',
+          tone: 'gold'
+        },
+        {
+          title: 'What Does Zero-Balance Mean?',
+          text: 'Some adult accounts charge a fine if the balance gets low. A Zero-Balance student account lets you keep ₹500, ₹50, or even ₹0 with zero fine.',
+          noteImg: 'Assets/Notes/500.avif',
+          chip: 'Minimum Balance Required: ₹0',
+          tone: 'gold'
+        },
+        {
+          title: 'Even at ₹50 or ₹0 — No Penalty!',
+          text: 'Whether you spend down to ₹50 or withdraw everything down to ₹0 for a school project, the bank charges ₹0 penalty.',
+          noteImg: 'Assets/Notes/50.avif',
+          chip: 'Penalty Fee: ₹0',
+          tone: 'gold'
+        },
+        {
+          title: 'Your Money Always Stays Yours',
+          text: 'Depositing money in a bank never hands away ownership. Every rupee saved belongs to you, protected until you and your parents choose to use it.',
+          coins: ['Assets/Coins/10.jpeg', 'Assets/Coins/20.avif'],
+          chip: '100% Owned by the Saver',
+          tone: 'gold'
         }
       ]
     },

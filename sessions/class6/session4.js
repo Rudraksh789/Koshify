@@ -12,11 +12,43 @@ window.KOSHIFY_SESSIONS[4] = {
     story: {
       heading: '₹1,000 Bicycle Speed Race',
       duration: '0:00 – 4:00',
-      noteImg: 'Assets/Notes/500.avif',
-      racers: [
-        { id: 'digital', label: 'Digital Transfer', time: '2 seconds', speed: 1.0, detail: 'One tap sends ₹1,000 instantly.' },
-        { id: 'cash', label: 'Physical Cash', time: '18 seconds', speed: 0.55, detail: 'Counting two ₹500 notes by hand.' },
-        { id: 'check', label: 'Paper Check', time: '2–3 days', speed: 0.22, detail: 'Signed, deposited, and cleared by banks.' }
+      scenes: [
+        {
+          title: 'Three Friends, One ₹1,000 Bicycle!',
+          text: 'At the exact same second, three buyers try to pay ₹1,000 for a shiny new bicycle using three different tools: Cash, Paper Check, and Digital Transfer.',
+          noteImg: 'Assets/Notes/500.avif',
+          chip: 'Race Distance: ₹1,000 Payment',
+          tone: 'gold'
+        },
+        {
+          title: 'Lane 1: Digital Transfer — 2 Seconds!',
+          text: 'One parent approves the transfer with a tap and PIN. The money jumps straight from bank to shop in just 2 seconds!',
+          race: { label: 'Digital Transfer', pct: 100, time: '2 seconds' },
+          chip: 'WINNER · Fastest',
+          tone: 'gold'
+        },
+        {
+          title: 'Lane 2: Physical Cash — 18 Seconds',
+          text: 'Counting two ₹500 notes by hand and checking them takes about 18 seconds. Great for quick in-person buys without internet!',
+          noteImg: 'Assets/Notes/500.avif',
+          race: { label: 'Physical Cash', pct: 58, time: '18 seconds' },
+          chip: '2nd Place · Works Offline',
+          tone: 'gold'
+        },
+        {
+          title: 'Lane 3: Paper Check — 2 to 3 Days',
+          text: 'Writing a paper check, signing it, taking it to the bank, and waiting for clearance takes 2–3 full days — best for formal records.',
+          race: { label: 'Paper Check', pct: 22, time: '2–3 days' },
+          chip: '3rd Place · Formal Record',
+          tone: 'danger'
+        },
+        {
+          title: 'Parents Approve Big Transfers & Checks',
+          text: 'For small snacks without internet, cash is king. For checks and digital bank transfers, parents or guardians always sign and approve.',
+          coins: ['Assets/Coins/10.jpeg', 'Assets/Coins/20.avif'],
+          chip: 'Pick the right tool for the job!',
+          tone: 'gold'
+        }
       ]
     },
     activity: {

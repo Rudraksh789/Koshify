@@ -63,7 +63,18 @@
   const btn10s = document.getElementById('btn-time-10s');
   const btnLock = document.getElementById('btn-time-lock');
   const btnFreeze = document.getElementById('btn-time-freeze');
-  const timeButtons = [btnReset, btn10s, btnLock, btnFreeze];
+  const btnSessionsCompleteAll = document.getElementById('btn-sessions-complete-all');
+  const btnSessionsResetAll = document.getElementById('btn-sessions-reset-all');
+  const sessionsGrid = document.getElementById('dev-sessions-grid');
+  const timeButtons = [btnReset, btn10s, btnLock, btnFreeze, btnSessionsCompleteAll, btnSessionsResetAll];
+
+  const DEV_SESSIONS = [
+    { id: 1, title: 'What Is a Bank?' },
+    { id: 2, title: 'Student Savings' },
+    { id: 3, title: 'Simple Passbook' },
+    { id: 4, title: 'Cash & Transfers' },
+    { id: 5, title: 'Card Safety' }
+  ];
 
   function showToast(msg, tone = 'emerald') {
     if (!toastEl) return;
@@ -130,6 +141,53 @@
 
     if (btnFreeze) btnFreeze.textContent = frozen ? 'Unfreeze Timer' : 'Freeze Timer';
     setButtonsDisabled(false);
+    renderSessionsPanel();
+  }
+
+  function renderSessionsPanel() {
+    if (!sessionsGrid) return;
+    if (!selectedStudent) {
+      sessionsGrid.innerHTML = '';
+      return;
+    }
+    const sessionsMap = selectedStudent.progress?.sessions || {};
+    sessionsGrid.innerHTML = DEV_SESSIONS.map((s) => {
+      const rec = sessionsMap[String(s.id)] || {};
+      const done = Boolean(rec.completed);
+      const stars = Number(rec.stars ?? rec.score ?? 0);
+      const inProg = Boolean(rec.inProgress && !done);
+      return `
+        <div class="dev-session-card ${done ? 'is-done' : ''}">
+          <div>
+            <div class="dev-s-num">Session ${s.id}</div>
+            <div class="dev-s-title">${s.title}</div>
+            <div class="dev-s-meta">${done ? `Done · ${stars}★` : inProg ? 'In Progress' : 'Locked / Ready'}</div>
+          </div>
+          <div class="dev-s-actions">
+            <button type="button" class="dev-s-btn is-complete" data-dev-s-done="${s.id}">3★</button>
+            <button type="button" class="dev-s-btn is-reset" data-dev-s-reset="${s.id}">Reset</button>
+          </div>
+        </div>
+      `;
+    }).join('');
+
+    sessionsGrid.querySelectorAll('[data-dev-s-done]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const sid = Number(btn.dataset.devSDone);
+        const curSessions = { ...(selectedStudent.progress?.sessions || {}) };
+        curSessions[String(sid)] = { completed: true, stars: 3, score: 3, completedAt: Date.now() };
+        saveProgressUpdate({ sessions: curSessions }, `Session ${sid} marked complete (3★).`, 'emerald');
+      });
+    });
+
+    sessionsGrid.querySelectorAll('[data-dev-s-reset]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const sid = Number(btn.dataset.devSReset);
+        const curSessions = { ...(selectedStudent.progress?.sessions || {}) };
+        delete curSessions[String(sid)];
+        saveProgressUpdate({ sessions: curSessions, sessionsResetAt: Date.now() }, `Session ${sid} reset.`, 'gold');
+      });
+    });
   }
 
   function populateSelect() {
@@ -331,6 +389,18 @@
       !currentlyFrozen ? 'Timer frozen.' : 'Timer unfrozen.',
       !currentlyFrozen ? 'gold' : 'emerald'
     );
+  });
+
+  btnSessionsCompleteAll?.addEventListener('click', () => {
+    const nextSessions = {};
+    DEV_SESSIONS.forEach((s) => {
+      nextSessions[String(s.id)] = { completed: true, stars: 3, score: 3, completedAt: Date.now() };
+    });
+    saveProgressUpdate({ sessions: nextSessions }, 'All 5 sessions marked complete (3★).', 'emerald');
+  });
+
+  btnSessionsResetAll?.addEventListener('click', () => {
+    saveProgressUpdate({ sessions: {}, lastScreen: null, sessionsResetAt: Date.now() }, 'All sessions reset.', 'rose');
   });
 
   if (window.auth) {

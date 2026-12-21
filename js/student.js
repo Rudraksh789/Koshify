@@ -220,6 +220,11 @@
                 resetAnchor(secondsUsedToday);
               }
               timerFrozen = incomingFrozen;
+              if (prog.sessionsResetAt && Number(prog.sessionsResetAt) > Number(localStorage.getItem(getStudentScopedKey('koshify_reset_ts')) || 0)) {
+                localStorage.setItem(getStudentScopedKey('koshify_reset_ts'), String(prog.sessionsResetAt));
+                sessionProgress = {};
+                saveLocalSessions();
+              }
               if (prog.sessions && typeof prog.sessions === 'object') {
                 mergeServerSessions(prog.sessions);
               }
@@ -355,6 +360,16 @@
   let activePhase = 'story';
   let quizAnswers = {};
   let activityState = {};
+  let videoPlaying = true;
+  let videoTimer = null;
+  const VIDEO_SCENE_MS = 4600;
+
+  function stopVideoTimer() {
+    if (videoTimer) {
+      clearInterval(videoTimer);
+      videoTimer = null;
+    }
+  }
 
   function loadLocalSessions() {
     try {
@@ -378,7 +393,7 @@
       if (!s || typeof s !== 'object') return;
       const merged = {
         completed: Boolean(prev.completed || s.completed),
-        stars: Math.max(Number(prev.stars || 0), Number(s.stars || 0))
+        stars: Math.max(Number(prev.stars || 0), Number(s.stars ?? s.score ?? 0))
       };
       if (!merged.completed) {
         const localIn = prev.inProgress;
@@ -650,6 +665,7 @@
   }
 
   function closeSessionPlayer() {
+    stopVideoTimer();
     if (activeSession && !sessionProgress[String(activeSession.id)]?.completed) {
       saveCurrentMidProgress();
     }
@@ -661,7 +677,9 @@
 
   function setPhase(phase) {
     if (!PHASE_ORDER.includes(phase)) return;
+    stopVideoTimer();
     activePhase = phase;
+    if (phase === 'story') videoPlaying = true;
     if (activeSession && !sessionProgress[String(activeSession.id)]?.completed) {
       saveCurrentMidProgress();
     }
@@ -695,112 +713,132 @@
 
   function renderStoryPhase(s) {
     const st = s.phases.story;
-    if (s.id === 1) {
-      return `
-        <h3 class="phase-heading">${st.heading}</h3>
-        <p class="phase-desc">Compare carrying cash with keeping savings inside a bank.</p>
-        <div class="story-split">
-          <div class="story-lane is-lost">
-            <h4>${st.beats[0].label}</h4>
-            <div class="story-note-anim">${renderNote(st.noteImg)}</div>
-            <p>${st.beats[0].text}</p>
-            <div class="story-outcome">${st.beats[0].outcome}</div>
+    const scenes = Array.isArray(st.scenes) ? st.scenes : [];
+    if (!scenes.length) return '';
+    const idx = Math.min(Math.max(0, Number(activityState.storySceneIdx || 0)), scenes.length - 1);
+    const sc = scenes[idx];
+    const pct = ((idx + 1) / scenes.length) * 100;
+
+    let visualHtml = '';
+    if (sc.noteImg) {
+      visualHtml += `<div class="video-note ${sc.noteAnim === 'danger' ? 'is-danger' : ''}">${renderNote(sc.noteImg)}</div>`;
+    }
+    if (sc.coins) {
+      visualHtml += `<div class="video-coins">${sc.coins.map((c) => `<img src="${c}" class="coin-img" alt="Indian coin" loading="lazy" />`).join('')}</div>`;
+    }
+    if (sc.card) {
+      visualHtml += `
+        <div class="mock-bank-card" style="width:min(360px,85vw);margin:0;">
+          <div class="mock-card-bank">${sc.card.bankName}</div>
+          <div class="mock-card-num">${sc.card.accountNo}</div>
+          <div class="mock-card-foot"><span>${sc.card.holder}</span><span>${sc.card.type}</span></div>
+        </div>
+      `;
+    }
+    if (typeof sc.hpPct === 'number') {
+      visualHtml += `
+        <div style="width:min(420px,85vw);">
+          <div class="hp-bar-track"><div class="hp-bar-fill" style="width:${sc.hpPct}%;"></div></div>
+        </div>
+      `;
+    }
+    if (sc.race) {
+      visualHtml += `
+        <div class="race-lane" style="width:min(480px,88vw);background:rgba(255,255,255,0.08);border-color:rgba(255,255,255,0.16);color:#fff;">
+          <div class="race-head"><span>${sc.race.label}</span><span>${sc.race.time}</span></div>
+          <div class="race-track" style="background:rgba(255,255,255,0.14);"><div class="race-bar" data-race-pct="${sc.race.pct}"></div></div>
+        </div>
+      `;
+    }
+
+    return `
+      <h3 class="phase-heading">${st.heading}</h3>
+      <p class="phase-desc">Animated walkthrough — watch or step through each scene.</p>
+      <div class="video-player">
+        <div class="video-stage">
+          <div class="video-scene-wrap" key="scene-${idx}">
+            <span class="video-counter">Scene ${idx + 1} of ${scenes.length}</span>
+            <h4 class="video-scene-title">${sc.title}</h4>
+            <div class="video-visual-box">${visualHtml}</div>
+            <p class="video-scene-text">${sc.text}</p>
+            ${sc.chip ? `<span class="video-badge-chip ${sc.tone === 'danger' ? 'is-danger' : 'is-gold'}">${sc.chip}</span>` : ''}
           </div>
-          <div class="story-lane is-safe">
-            <h4>${st.beats[1].label}</h4>
-            <div class="story-note-anim">${renderNote(st.noteImg)}</div>
-            <p>${st.beats[1].text}</p>
-            <div class="story-outcome">${st.beats[1].outcome}</div>
+        </div>
+        <div class="video-progress-rail">
+          <div class="video-progress-bar" style="width:${pct}%;"></div>
+        </div>
+        <div class="video-controls">
+          <div class="video-ctrl-group">
+            <button type="button" class="video-ctrl-btn is-play" id="video-play-toggle">${videoPlaying ? '❚❚ Pause' : '▶ Play'}</button>
+            <button type="button" class="video-ctrl-btn" id="video-prev-scene" ${idx === 0 ? 'disabled' : ''}>Prev</button>
+            <button type="button" class="video-ctrl-btn" id="video-next-scene" ${idx === scenes.length - 1 ? 'disabled' : ''}>Next</button>
+          </div>
+          <div class="video-dots" aria-label="Scene timeline">
+            ${scenes.map((_, di) => `<button type="button" class="video-dot ${di === idx ? 'is-active' : di < idx ? 'is-done' : ''}" data-scene-idx="${di}" aria-label="Go to scene ${di + 1}"></button>`).join('')}
           </div>
         </div>
-        <div class="coin-row">
-          ${st.coins.map((c) => `<img src="${c}" class="coin-img" alt="Indian coin" loading="lazy" />`).join('')}
-        </div>
-        <div class="story-takeaway">${st.takeaway}</div>
-      `;
-    }
-    if (s.id === 2) {
-      return `
-        <h3 class="phase-heading">${st.heading}</h3>
-        <p class="phase-desc">Meet your mock student savings card and two key terms.</p>
-        <div class="mock-bank-card">
-          <div class="mock-card-bank">${st.card.bankName}</div>
-          <div class="mock-card-num">${st.card.accountNo}</div>
-          <div class="mock-card-foot">
-            <span>${st.card.holder}</span>
-            <span>${st.card.type}</span>
-          </div>
-        </div>
-        <div class="term-grid">
-          ${st.terms.map((t) => `<div class="term-box"><strong>${t.term}</strong><p>${t.detail}</p></div>`).join('')}
-        </div>
-      `;
-    }
-    if (s.id === 3) {
-      return `
-        <h3 class="phase-heading">${st.heading}</h3>
-        <p class="phase-desc">${st.analogy}</p>
-        <table class="passbook-table">
-          <thead><tr><th>Date</th><th>Details</th><th>Money In (+)</th><th>Money Out (−)</th><th>Balance</th></tr></thead>
-          <tbody>
-            ${st.rows.map((r) => `
-              <tr>
-                <td>${r.date}</td>
-                <td>${r.details}</td>
-                <td class="num-in">${r.moneyIn ? `+₹${r.moneyIn}` : '—'}</td>
-                <td class="num-out">${r.moneyOut ? `−₹${r.moneyOut}` : '—'}</td>
-                <td class="num-bal">₹${r.balance}</td>
-              </tr>
-            `).join('')}
-          </tbody>
-        </table>
-        <div class="hp-bar-wrap">
-          <div class="hp-bar-track"><div class="hp-bar-fill" style="width: 90%;"></div></div>
-        </div>
-      `;
-    }
-    if (s.id === 4) {
-      return `
-        <h3 class="phase-heading">${st.heading}</h3>
-        <p class="phase-desc">Three people pay ₹1,000 for a bicycle at the same time.</p>
-        <div class="race-list">
-          ${st.racers.map((r) => `
-            <div class="race-lane">
-              <div class="race-head"><span>${r.label}</span><span>${r.time}</span></div>
-              <div class="race-track"><div class="race-bar" data-race-pct="${Math.round(r.speed * 100)}"></div></div>
-              <p style="margin-top:6px;font-size:12.5px;color:#64748B;">${r.detail}</p>
-            </div>
-          `).join('')}
-        </div>
-        <div style="max-width:220px;margin:16px auto 0;">${renderNote(st.noteImg)}</div>
-      `;
-    }
-    if (s.id === 5) {
-      return `
-        <h3 class="phase-heading">${st.heading}</h3>
-        <p class="phase-desc">Key safety buttons inside a parent's banking app.</p>
-        <div class="app-mockup">
-          <strong style="font-family:'Fredoka',sans-serif;color:#E5A93B;font-size:1.1rem;">Parent Safety Controls</strong>
-          ${st.controls.map((c) => `
-            <div class="app-row">
-              <span>${c.label}</span>
-              <strong style="font-family:'DM Mono',monospace;font-size:12px;color:#E5A93B;">${c.state}</strong>
-            </div>
-          `).join('')}
-          <div class="app-sms-pop">SMS Alert: ₹50 spent at Book Store</div>
-        </div>
-      `;
-    }
-    return '';
+      </div>
+    `;
   }
 
   function bindStoryEvents(s) {
-    if (s.id === 4) {
-      requestAnimationFrame(() => {
-        playerBody.querySelectorAll('.race-bar').forEach((bar) => {
-          bar.style.width = `${bar.dataset.racePct}%`;
-        });
+    const scenes = s.phases.story?.scenes || [];
+    if (!scenes.length) return;
+    stopVideoTimer();
+
+    requestAnimationFrame(() => {
+      playerBody.querySelectorAll('.race-bar').forEach((bar) => {
+        bar.style.width = `${bar.dataset.racePct}%`;
       });
+    });
+
+    const goToScene = (targetIdx) => {
+      const clamped = Math.min(Math.max(0, targetIdx), scenes.length - 1);
+      activityState.storySceneIdx = clamped;
+      saveCurrentMidProgress();
+      renderPlayerPhase();
+    };
+
+    document.getElementById('video-prev-scene')?.addEventListener('click', () => {
+      videoPlaying = false;
+      goToScene((Number(activityState.storySceneIdx) || 0) - 1);
+    });
+
+    document.getElementById('video-next-scene')?.addEventListener('click', () => {
+      goToScene((Number(activityState.storySceneIdx) || 0) + 1);
+    });
+
+    document.getElementById('video-play-toggle')?.addEventListener('click', () => {
+      videoPlaying = !videoPlaying;
+      if (videoPlaying && (Number(activityState.storySceneIdx) || 0) >= scenes.length - 1) {
+        activityState.storySceneIdx = 0;
+      }
+      renderPlayerPhase();
+    });
+
+    playerBody.querySelectorAll('.video-dot[data-scene-idx]').forEach((dot) => {
+      dot.addEventListener('click', () => {
+        goToScene(Number(dot.dataset.sceneIdx));
+      });
+    });
+
+    if (videoPlaying) {
+      videoTimer = setInterval(() => {
+        if (!activeSession || activePhase !== 'story' || !videoPlaying) {
+          stopVideoTimer();
+          return;
+        }
+        const cur = Number(activityState.storySceneIdx) || 0;
+        if (cur < scenes.length - 1) {
+          activityState.storySceneIdx = cur + 1;
+          renderPlayerPhase();
+        } else {
+          videoPlaying = false;
+          stopVideoTimer();
+          const btn = document.getElementById('video-play-toggle');
+          if (btn) btn.textContent = '↻ Replay';
+        }
+      }, VIDEO_SCENE_MS);
     }
   }
 
