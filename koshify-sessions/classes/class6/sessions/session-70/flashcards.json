@@ -1,0 +1,55 @@
+{
+  "heading": "Quick Check · Unit 7 Mastery",
+  "questions": [
+    {
+      "q": "Unknown caller demands your 6-digit OTP to cancel a fee:",
+      "options": [
+        "Hang up and tell a parent",
+        "Read the OTP right away",
+        "Send the code via email"
+      ],
+      "correct": "A",
+      "explain": "Genuine organizations never ask you to read secret OTP codes."
+    },
+    {
+      "q": "A calculator app asks for Microphone and Contacts access:",
+      "options": [
+        "Deny unnecessary requests",
+        "Allow all permissions now",
+        "Share your contact backup"
+      ],
+      "correct": "A",
+      "explain": "Deny permissions that have nothing to do with an app's job."
+    },
+    {
+      "q": "What happens if a hacker gets your password when 2FA is active?",
+      "options": [
+        "Blocked without second proof",
+        "Full access in one second",
+        "Phone locks for ten years"
+      ],
+      "correct": "A",
+      "explain": "2FA stops login without your second verification factor."
+    },
+    {
+      "q": "Finished on a shared library computer. Correct final action?",
+      "options": [
+        "Log out and close browser",
+        "Click 'Save Password' now",
+        "Walk away with tab open"
+      ],
+      "correct": "A",
+      "explain": "Always log out and close the browser on shared computers."
+    },
+    {
+      "q": "What is the golden rule of daily cyber safety for students?",
+      "options": [
+        "Pause, verify, keep keys private",
+        "Click fast on urgent links",
+        "Share PINs with close friends"
+      ],
+      "correct": "A",
+      "explain": "Staying calm, verifying requests, and guarding secret keys keeps you safe."
+    }
+  ]
+}

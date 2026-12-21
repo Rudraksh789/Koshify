@@ -1,0 +1,55 @@
+{
+  "heading": "Quick Check · Public Wi-Fi & Shoulder Surfing",
+  "questions": [
+    {
+      "q": "Why avoid banking logins on free, open public Wi-Fi?",
+      "options": [
+        "Others may spy on network data",
+        "It drains batteries in 2 min",
+        "It lowers your bank balance"
+      ],
+      "correct": "A",
+      "explain": "Unsecured public networks expose sensitive activity to nearby attackers."
+    },
+    {
+      "q": "What is the safer option for important logins while out?",
+      "options": [
+        "Mobile data or home Wi-Fi",
+        "Open airport guest Wi-Fi",
+        "Nearest unencrypted hotspot"
+      ],
+      "correct": "A",
+      "explain": "Mobile data and trusted home Wi-Fi are far safer than open hotspots."
+    },
+    {
+      "q": "What is 'shoulder surfing'?",
+      "options": [
+        "Peeking at your PIN or screen",
+        "Browsing beach websites online",
+        "Adjusting your laptop height"
+      ],
+      "correct": "A",
+      "explain": "Shoulder surfing means looking over someone's shoulder to read secrets."
+    },
+    {
+      "q": "How can you prevent shoulder surfing in a crowded spot?",
+      "options": [
+        "Shield screen while typing PIN",
+        "Raise screen brightness fully",
+        "Read your code aloud slowly"
+      ],
+      "correct": "A",
+      "explain": "Blocking the view with your hand keeps your PIN hidden from onlookers."
+    },
+    {
+      "q": "Which habit helps keep devices safer in public places?",
+      "options": [
+        "Private networks and awareness",
+        "Auto-joining every free Wi-Fi",
+        "Leaving apps open on tables"
+      ],
+      "correct": "A",
+      "explain": "Choosing private networks and staying aware protects your accounts."
+    }
+  ]
+}

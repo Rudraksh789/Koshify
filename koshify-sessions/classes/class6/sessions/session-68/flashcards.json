@@ -1,0 +1,55 @@
+{
+  "heading": "Quick Check · Shared Devices & Safe Logouts",
+  "questions": [
+    {
+      "q": "A shared school PC asks 'Save password?' What should you click?",
+      "options": [
+        "Never / Don't Save",
+        "Yes, always save it",
+        "Share it with class"
+      ],
+      "correct": "A",
+      "explain": "Saving passwords on shared computers lets the next user log in as you."
+    },
+    {
+      "q": "After finishing email on a library computer, what must you do?",
+      "options": [
+        "Log out, then close browser",
+        "Leave the tab open cleanly",
+        "Turn off only the monitor"
+      ],
+      "correct": "A",
+      "explain": "Logging out and closing the browser ends your session cleanly."
+    },
+    {
+      "q": "Why set a short auto-lock timer (like 30 seconds) on a phone?",
+      "options": [
+        "Protects data if left unattended",
+        "Increases your Wi-Fi speed",
+        "Clears all your old photos"
+      ],
+      "correct": "A",
+      "explain": "Auto-lock quickly secures your device when you step away."
+    },
+    {
+      "q": "Is closing a browser tab the same as logging out?",
+      "options": [
+        "No, sessions may stay open",
+        "Yes, it deletes passwords",
+        "Yes, always logs everyone out"
+      ],
+      "correct": "A",
+      "explain": "Many websites keep you signed in until you explicitly click Log Out."
+    },
+    {
+      "q": "Which screen lock helps protect a misplaced phone best?",
+      "options": [
+        "PIN, passphrase, or biometric",
+        "Swipe up with no passcode",
+        "A bright wallpaper photo"
+      ],
+      "correct": "A",
+      "explain": "A strong lock screen blocks unauthorized access to your apps."
+    }
+  ]
+}

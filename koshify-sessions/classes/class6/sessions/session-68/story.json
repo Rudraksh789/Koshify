@@ -1,0 +1,94 @@
+{
+  "sessionId": 68,
+  "classLevel": 6,
+  "unit": 7,
+  "title": "Shared Devices, Auto-Lock & Safe Logouts",
+  "subtitle": "Closing Sessions Properly",
+  "durationMinutes": 15,
+  "scenes": [
+    {
+      "sceneId": 1,
+      "title": "School & Library Computers",
+      "background": "classroom",
+      "cameraPreset": "kenBurnsSlow",
+      "characters": [
+        { "id": "aarav", "position": "left", "emotion": "thinking" },
+        { "id": "diya", "position": "right", "emotion": "explaining" }
+      ],
+      "speaker": "Diya",
+      "visualProps": [
+        { "id": "shield", "label": "Shared PC Safety", "sub": "Don't save passwords • Always log out", "animation": "popBubble", "variant": "safe" }
+      ],
+      "caption": "On a school or library computer, decline 'Save Password' and log out before standing up!"
+    },
+    {
+      "sceneId": 2,
+      "title": "Auto-Lock & Screen PIN",
+      "background": "phone-screen",
+      "cameraPreset": "kenBurnsSlow",
+      "characters": [],
+      "speaker": "Aarav",
+      "overlay": {
+        "type": "split-screen",
+        "left": { "title": "Auto-Lock: 30 sec", "subtitle": "Locks when idle" },
+        "right": { "title": "Screen Lock: ON", "subtitle": "PIN / Biometric" }
+      },
+      "caption": "Turning on auto-lock and a screen PIN protects my phone if I accidentally set it down."
+    },
+    {
+      "sceneId": 3,
+      "title": "Log Out, Then Close",
+      "background": "classroom",
+      "cameraPreset": "kenBurnsSlow",
+      "characters": [
+        { "id": "diya", "position": "left", "emotion": "explaining" }
+      ],
+      "speaker": "Diya",
+      "visualProps": [
+        { "id": "passbook", "label": "1. Click Log Out", "sub": "2. Close Browser Window", "animation": "popBubble", "variant": "safe" }
+      ],
+      "caption": "Closing the tab alone isn't enough—click Log Out first, then close the browser."
+    },
+    {
+      "sceneId": 4,
+      "title": "Three Small Habits",
+      "background": "home",
+      "cameraPreset": "irisZoomOut",
+      "fxPreset": ["sparkleBurst"],
+      "characters": [
+        { "id": "aarav", "position": "left", "emotion": "happy" },
+        { "id": "diya", "position": "right", "emotion": "happy" }
+      ],
+      "speaker": "Caption",
+      "visualProps": [
+        { "id": "shield", "label": "Lock • Log Out • Never Save", "sub": "Safe on personal & shared devices", "animation": "shieldLockIn", "variant": "safe" }
+      ],
+      "caption": "Three small habits keep your accounts safe on both personal and shared devices."
+    }
+  ],
+  "playground": {
+    "mode": "ordered-drill",
+    "heading": "Shared Lab Checklist",
+    "instruction": "Tap the 3 steps in the correct order for finishing on a shared school computer.",
+    "items": [
+      {
+        "id": "step-logout",
+        "order": 2,
+        "label": "Click \"Log Out\" inside your account",
+        "feedback": "Always end your active session before closing the browser."
+      },
+      {
+        "id": "step-decline",
+        "order": 1,
+        "label": "Decline \"Save Password\" prompt",
+        "feedback": "Never store passwords on shared computers."
+      },
+      {
+        "id": "step-close",
+        "order": 3,
+        "label": "Close the browser window",
+        "feedback": "Closing the window after logging out leaves things clean and safe."
+      }
+    ]
+  }
+}

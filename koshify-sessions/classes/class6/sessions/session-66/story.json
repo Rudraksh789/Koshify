@@ -1,0 +1,97 @@
+{
+  "sessionId": 66,
+  "classLevel": 6,
+  "unit": 7,
+  "title": "Public Wi-Fi & Shoulder Surfing Risks",
+  "subtitle": "Safer Networks & Screen Privacy",
+  "durationMinutes": 15,
+  "scenes": [
+    {
+      "sceneId": 1,
+      "title": "Risky Free Wi-Fi",
+      "background": "market",
+      "cameraPreset": "kenBurnsSlow",
+      "characters": [
+        { "id": "aarav", "position": "left", "emotion": "curious" },
+        { "id": "diya", "position": "right", "emotion": "warning" }
+      ],
+      "speaker": "Diya",
+      "visualProps": [
+        { "id": "scam-alert", "label": "Free_Cafe_WiFi (Unsecured)", "sub": "Skip banking & password logins", "animation": "popBubble", "variant": "alert" }
+      ],
+      "caption": "Free open Wi-Fi in cafés or markets can be monitored—skip banking or password logins on it!"
+    },
+    {
+      "sceneId": 2,
+      "title": "Choose a Safer Connection",
+      "background": "phone-screen",
+      "cameraPreset": "kenBurnsSlow",
+      "characters": [],
+      "speaker": "Aarav",
+      "overlay": {
+        "type": "split-screen",
+        "left": { "title": "Open Public Wi-Fi", "subtitle": "Risky for logins" },
+        "right": { "title": "Mobile Data / Home Wi-Fi", "subtitle": "Much safer option" }
+      },
+      "caption": "For important logins or payments, switching to mobile data or private home Wi-Fi is much safer."
+    },
+    {
+      "sceneId": 3,
+      "title": "Watch Out for Shoulder Surfing",
+      "background": "market",
+      "cameraPreset": "kenBurnsSlow",
+      "characters": [
+        { "id": "diya", "position": "right", "emotion": "explaining" }
+      ],
+      "speaker": "Diya",
+      "visualProps": [
+        { "id": "shield", "label": "SHOULDER SURFING", "sub": "Shield PINs & passwords in public", "animation": "popBubble", "variant": "safe" }
+      ],
+      "caption": "Watch out for shoulder surfing too—someone nearby peeking at your PIN or password."
+    },
+    {
+      "sceneId": 4,
+      "title": "Public Safety Habits",
+      "background": "home",
+      "cameraPreset": "irisZoomOut",
+      "fxPreset": ["sparkleBurst"],
+      "characters": [
+        { "id": "aarav", "position": "left", "emotion": "happy" },
+        { "id": "diya", "position": "right", "emotion": "happy" }
+      ],
+      "speaker": "Caption",
+      "visualProps": [
+        { "id": "shield", "label": "Private Network + Shielded Screen", "sub": "= Safe Public Habits", "animation": "shieldLockIn", "variant": "safe" }
+      ],
+      "caption": "A quick glance around and the right network keep private accounts protected."
+    }
+  ],
+  "playground": {
+    "mode": "threat-test",
+    "heading": "Safe Connection Picker",
+    "instruction": "Pick the safest choice for each public situation.",
+    "items": [
+      {
+        "prompt": "Best network for checking a family banking app?",
+        "options": ["Mobile data / home Wi-Fi", "Free café open Wi-Fi", "Unknown mall hotspot"],
+        "correctIndex": 0,
+        "explain": "Private networks protect sensitive login and payment data much better than open Wi-Fi.",
+        "wrongHint": "Avoid free, unencrypted public hotspots for sensitive logins."
+      },
+      {
+        "prompt": "Someone peeking over your shoulder while you enter a PIN is:",
+        "options": ["Shoulder surfing", "Phishing email", "Two-factor lock"],
+        "correctIndex": 0,
+        "explain": "Shoulder surfing is watching someone's screen or keypad to steal secret codes.",
+        "wrongHint": "Which term describes physically looking over someone's shoulder?"
+      },
+      {
+        "prompt": "What should you do when entering a PIN in public?",
+        "options": ["Shield screen with hand", "Read digits out loud", "Use max brightness"],
+        "correctIndex": 0,
+        "explain": "Shielding the keypad or screen blocks nearby eyes from seeing your code.",
+        "wrongHint": "Make it hard for anyone nearby to see what you type."
+      }
+    ]
+  }
+}

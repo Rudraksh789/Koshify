@@ -136,7 +136,12 @@
     { id: 62, title: 'Strong Passwords' },
     { id: 63, title: '2FA Mechanics' },
     { id: 64, title: 'Phishing 101' },
-    { id: 65, title: 'Cyber Triage Lab' }
+    { id: 65, title: 'Cyber Triage Lab' },
+    { id: 66, title: 'Public Wi-Fi Risks' },
+    { id: 67, title: 'App Permissions' },
+    { id: 68, title: 'Safe Logouts' },
+    { id: 69, title: 'Unit 7 Revision' },
+    { id: 70, title: 'Unit 7 Mastery' }
   ];
 
   function showToast(msg, tone = 'emerald') {

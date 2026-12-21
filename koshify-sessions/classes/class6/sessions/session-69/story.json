@@ -1,0 +1,84 @@
+{
+  "sessionId": 69,
+  "classLevel": 6,
+  "unit": 7,
+  "title": "Unit 7 Comprehensive Revision",
+  "subtitle": "Digital Safety & Cybersecurity",
+  "durationMinutes": 15,
+  "scenes": [
+    {
+      "sceneId": 1,
+      "title": "Four Cyber Safety Pillars",
+      "background": "classroom",
+      "cameraPreset": "kenBurnsSlow",
+      "characters": [
+        { "id": "aarav", "position": "left", "emotion": "confident" },
+        { "id": "diya", "position": "right", "emotion": "happy" }
+      ],
+      "speaker": "Caption",
+      "visualProps": [
+        { "id": "shield", "label": "SECRET KEYS | 2FA", "sub": "PHISHING | SAFE DEVICES", "animation": "popBubble", "variant": "safe" }
+      ],
+      "caption": "Unit 7 Recap: Strong keys, 2FA locks, phishing radar, and safe device habits!"
+    },
+    {
+      "sceneId": 2,
+      "title": "Strong Keys & 2FA",
+      "background": "classroom",
+      "cameraPreset": "kenBurnsSlow",
+      "characters": [
+        { "id": "diya", "position": "left", "emotion": "explaining" }
+      ],
+      "speaker": "Diya",
+      "overlay": {
+        "type": "split-screen",
+        "left": { "title": "Passphrase (12+ chars)", "subtitle": "Enable 2FA everywhere" },
+        "right": { "title": "Never Share OTP / PIN", "subtitle": "Even on 'bank' calls" }
+      },
+      "caption": "Use long passphrases with 2FA enabled—and never share OTPs or PINs with anyone."
+    },
+    {
+      "sceneId": 3,
+      "title": "Safe Public & Shared Habits",
+      "background": "classroom",
+      "cameraPreset": "irisZoomOut",
+      "fxPreset": ["sparkleBurst"],
+      "characters": [
+        { "id": "aarav", "position": "right", "emotion": "explaining" }
+      ],
+      "speaker": "Aarav",
+      "visualProps": [
+        { "id": "shield", "label": "Private Wi-Fi • Deny Extras", "sub": "Always log out on shared PCs", "animation": "shieldLockIn", "variant": "safe" }
+      ],
+      "caption": "Avoid banking on public Wi-Fi, deny extra app permissions, and log out on shared PCs."
+    }
+  ],
+  "playground": {
+    "mode": "threat-test",
+    "heading": "Cyber Safety Rapid Quiz",
+    "instruction": "Review the key Unit 7 defenses.",
+    "items": [
+      {
+        "prompt": "Adds a second proof beyond your password:",
+        "options": ["Two-Factor Auth (2FA)", "Public Wi-Fi", "Shoulder surfing"],
+        "correctIndex": 0,
+        "explain": "2FA requires a second proof of identity before granting access.",
+        "wrongHint": "Which feature adds a second lock to your account?"
+      },
+      {
+        "prompt": "Caller demands your OTP to 'unlock' your account:",
+        "options": ["Hang up & tell parent", "Read OTP quickly", "Text PIN instead"],
+        "correctIndex": 0,
+        "explain": "Real banks never demand secret OTPs over phone calls.",
+        "wrongHint": "Never share one-time codes with callers."
+      },
+      {
+        "prompt": "On a shared PC, always click:",
+        "options": ["Log Out & Don't Save", "Save Password", "Leave Tab Open"],
+        "correctIndex": 0,
+        "explain": "Declining saved passwords and logging out protects the next session.",
+        "wrongHint": "Leave no saved credentials behind on a shared computer."
+      }
+    ]
+  }
+}

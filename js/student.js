@@ -342,7 +342,12 @@
     { id: 62, unit: 7, title: 'Constructing Strong, Uncrackable Passwords', subtitle: 'Passphrases & Unique Logins', duration: '15 min', icon: 'bank' },
     { id: 63, unit: 7, title: 'Multi-Factor Authentication (2FA) Mechanics', subtitle: 'Two Locks Are Better Than One', duration: '15 min', icon: 'transfer' },
     { id: 64, unit: 7, title: 'Phishing 101: Spotting Trick Links, Texts & Emails', subtitle: 'Hover, Check & Tell a Parent', duration: '15 min', icon: 'shield' },
-    { id: 65, unit: 7, title: 'Mid-Unit Consolidation: Cyber Threat Triage Lab', subtitle: 'Spotting Scams & Responding Fast', duration: '15 min', icon: 'card' }
+    { id: 65, unit: 7, title: 'Mid-Unit Consolidation: Cyber Threat Triage Lab', subtitle: 'Spotting Scams & Responding Fast', duration: '15 min', icon: 'card' },
+    { id: 66, unit: 7, title: 'Public Wi-Fi & Shoulder Surfing Risks', subtitle: 'Safer Networks & Screen Privacy', duration: '15 min', icon: 'shield' },
+    { id: 67, unit: 7, title: 'App Permissions & Oversharing Online', subtitle: 'Least Privilege & Private Profiles', duration: '15 min', icon: 'passbook' },
+    { id: 68, unit: 7, title: 'Shared Devices, Auto-Lock & Safe Logouts', subtitle: 'Closing Sessions Properly', duration: '15 min', icon: 'bank' },
+    { id: 69, unit: 7, title: 'Unit 7 Comprehensive Revision', subtitle: 'Digital Safety & Cybersecurity', duration: '15 min', icon: 'transfer' },
+    { id: 70, unit: 7, title: 'Unit 7 Mastery Challenge: Chief Cybersecurity Defender', subtitle: 'Three Final Defense Missions', duration: '15 min', icon: 'card' }
   ];
   const SESSION_IDS = SESSION_CATALOG.map((c) => c.id);
   const loadedScriptPromises = {};

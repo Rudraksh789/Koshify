@@ -1,0 +1,100 @@
+{
+  "sessionId": 67,
+  "classLevel": 6,
+  "unit": 7,
+  "title": "App Permissions & Oversharing Online",
+  "subtitle": "Least Privilege & Private Profiles",
+  "durationMinutes": 15,
+  "scenes": [
+    {
+      "sceneId": 1,
+      "title": "Suspicious Permission Requests",
+      "background": "phone-screen",
+      "cameraPreset": "kenBurnsSlow",
+      "characters": [],
+      "speaker": "Aarav",
+      "visualProps": [
+        { "id": "scam-alert", "label": "Flashlight App Requests:", "sub": "Contacts • Location • Microphone (RED FLAG)", "animation": "popBubble", "variant": "alert" }
+      ],
+      "caption": "Why would a simple flashlight app ask to read my contacts and microphone?"
+    },
+    {
+      "sceneId": 2,
+      "title": "Deny Unnecessary Access",
+      "background": "phone-screen",
+      "cameraPreset": "kenBurnsSlow",
+      "characters": [],
+      "speaker": "Diya",
+      "visualProps": [
+        { "id": "shield", "label": "DENY Extra Permissions", "sub": "Only allow what the app truly needs", "animation": "popBubble", "variant": "safe" }
+      ],
+      "caption": "Apps should only get the permissions they truly need—tap Deny on extra requests!"
+    },
+    {
+      "sceneId": 3,
+      "title": "Avoid Oversharing Details",
+      "background": "home",
+      "cameraPreset": "kenBurnsSlow",
+      "characters": [
+        { "id": "diya", "position": "right", "emotion": "explaining" },
+        { "id": "aarav", "position": "left", "emotion": "thinking" }
+      ],
+      "speaker": "Diya",
+      "visualProps": [
+        { "id": "scam-alert", "label": "Keep Personal Info Private", "sub": "No home address • School ID • Phone #", "animation": "popBubble", "variant": "alert" }
+      ],
+      "caption": "Never overshare personal details online—scammers use them to guess passwords or run scams."
+    },
+    {
+      "sceneId": 4,
+      "title": "Least Privilege Habit",
+      "background": "home",
+      "cameraPreset": "irisZoomOut",
+      "fxPreset": ["sparkleBurst"],
+      "characters": [
+        { "id": "aarav", "position": "left", "emotion": "happy" },
+        { "id": "diya", "position": "right", "emotion": "happy" }
+      ],
+      "speaker": "Caption",
+      "visualProps": [
+        { "id": "shield", "label": "Least Privilege + Private Profile", "sub": "Harder for scammers to target", "animation": "shieldLockIn", "variant": "safe" }
+      ],
+      "caption": "Sharing less online keeps your identity and accounts much harder to target."
+    }
+  ],
+  "playground": {
+    "mode": "card-builder",
+    "heading": "Permission Gatekeeper",
+    "instruction": "Decide whether to Allow or Deny each app permission request.",
+    "items": [
+      {
+        "prompt": "Flashlight app asking for Contacts:",
+        "options": ["Deny", "Allow"],
+        "correctIndex": 0,
+        "explain": "A flashlight only needs light control—never your contact list.",
+        "wrongHint": "Does a flashlight need to know your friends' phone numbers?"
+      },
+      {
+        "prompt": "Camera app asking for Camera:",
+        "options": ["Allow", "Deny"],
+        "correctIndex": 0,
+        "explain": "A camera app genuinely needs camera access to take photos.",
+        "wrongHint": "Can a camera app work without the camera?"
+      },
+      {
+        "prompt": "Calculator app asking for Microphone:",
+        "options": ["Deny", "Allow"],
+        "correctIndex": 0,
+        "explain": "A basic calculator does math and does not need your microphone.",
+        "wrongHint": "Does adding numbers require listening through the mic?"
+      },
+      {
+        "prompt": "Map app asking for Location while using:",
+        "options": ["Allow", "Deny"],
+        "correctIndex": 0,
+        "explain": "Map apps need your location while open to give directions.",
+        "wrongHint": "How can a map show your route without knowing where you are?"
+      }
+    ]
+  }
+}

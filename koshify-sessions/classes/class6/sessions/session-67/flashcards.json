@@ -1,0 +1,55 @@
+{
+  "heading": "Quick Check · App Permissions & Oversharing",
+  "questions": [
+    {
+      "q": "A flashlight app asks for your Contacts and Microphone. Action?",
+      "options": [
+        "Deny unnecessary permissions",
+        "Allow everything quickly",
+        "Share your contact list"
+      ],
+      "correct": "A",
+      "explain": "Only grant permissions that match an app's actual function."
+    },
+    {
+      "q": "Why should you avoid posting your school ID or home address publicly?",
+      "options": [
+        "Scammers misuse personal info",
+        "It slows down app downloads",
+        "It deletes your photo gallery"
+      ],
+      "correct": "A",
+      "explain": "Public personal details help scammers target you or guess passwords."
+    },
+    {
+      "q": "Which permission makes sense for a navigation map app?",
+      "options": [
+        "Location while using the app",
+        "Full access to call history",
+        "Permission to read text OTPs"
+      ],
+      "correct": "A",
+      "explain": "Location access while in use lets navigation apps guide your trip."
+    },
+    {
+      "q": "What does the 'least privilege' habit mean for apps?",
+      "options": [
+        "Grant only needed permissions",
+        "Give every app full control",
+        "Install extra unknown apps"
+      ],
+      "correct": "A",
+      "explain": "Least privilege limits every app to the minimum access required."
+    },
+    {
+      "q": "Keeping social profiles private mainly helps protect:",
+      "options": [
+        "Personal privacy and safety",
+        "Your phone charging speed",
+        "Monthly mobile data limits"
+      ],
+      "correct": "A",
+      "explain": "Private profiles reduce what strangers can collect about you."
+    }
+  ]
+}

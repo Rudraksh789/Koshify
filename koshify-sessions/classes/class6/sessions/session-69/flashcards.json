@@ -1,0 +1,55 @@
+{
+  "heading": "Quick Check · Unit 7 Revision",
+  "questions": [
+    {
+      "q": "Which password choice is strongest against automated cracking?",
+      "options": [
+        "Long random passphrase (12+)",
+        "\"123456\" or \"password\"",
+        "Your birthday and first name"
+      ],
+      "correct": "A",
+      "explain": "Long random passphrases are far harder for cracking tools to guess."
+    },
+    {
+      "q": "What does Two-Factor Authentication (2FA) add?",
+      "options": [
+        "A second proof of identity",
+        "Free mobile data packages",
+        "Automatic app downloads"
+      ],
+      "correct": "A",
+      "explain": "2FA protects your account even if your password leaks."
+    },
+    {
+      "q": "How should you respond to a suspicious urgent bank SMS link?",
+      "options": [
+        "Ignore link; ask a parent",
+        "Click quickly before timer",
+        "Reply with your account PIN"
+      ],
+      "correct": "A",
+      "explain": "Ignore suspicious links and verify directly inside the official app."
+    },
+    {
+      "q": "Which network is safer for important account logins?",
+      "options": [
+        "Mobile data or home Wi-Fi",
+        "Open unencrypted café Wi-Fi",
+        "Random mall guest network"
+      ],
+      "correct": "A",
+      "explain": "Private networks reduce the risk of eavesdropping."
+    },
+    {
+      "q": "Best final step before leaving a shared school computer?",
+      "options": [
+        "Log out and close browser",
+        "Save password for next time",
+        "Leave account tab minimized"
+      ],
+      "correct": "A",
+      "explain": "Logging out and closing the browser keeps your account private."
+    }
+  ]
+}

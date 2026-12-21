@@ -1,0 +1,97 @@
+{
+  "sessionId": 70,
+  "classLevel": 6,
+  "unit": 7,
+  "title": "Unit 7 Mastery Challenge: Chief Cybersecurity Defender",
+  "subtitle": "Three Final Defense Missions",
+  "durationMinutes": 15,
+  "scenes": [
+    {
+      "sceneId": 1,
+      "title": "Final Defense Briefing",
+      "background": "classroom",
+      "cameraPreset": "kenBurnsSlow",
+      "characters": [
+        { "id": "aarav", "position": "left", "emotion": "confident" },
+        { "id": "diya", "position": "right", "emotion": "happy" }
+      ],
+      "speaker": "Caption",
+      "visualProps": [
+        { "id": "shield", "label": "UNIT 7 MASTERY", "sub": "Chief Cybersecurity Defender", "animation": "popBubble", "variant": "safe" }
+      ],
+      "caption": "Three final defense missions stand between you and your Unit 7 Defender badge!"
+    },
+    {
+      "sceneId": 2,
+      "title": "Block Calls & Extra Permissions",
+      "background": "phone-screen",
+      "cameraPreset": "kenBurnsSlow",
+      "characters": [],
+      "speaker": "Diya",
+      "overlay": {
+        "type": "split-screen",
+        "left": { "title": "Mission 1", "subtitle": "Reject fake OTP call" },
+        "right": { "title": "Mission 2", "subtitle": "Deny calculator mic" }
+      },
+      "caption": "Block the fake OTP call, deny a calculator asking for your mic, and stick to private networks."
+    },
+    {
+      "sceneId": 3,
+      "title": "Complete Protection Stack",
+      "background": "classroom",
+      "cameraPreset": "kenBurnsSlow",
+      "characters": [
+        { "id": "aarav", "position": "left", "emotion": "happy" }
+      ],
+      "speaker": "Aarav",
+      "visualProps": [
+        { "id": "shield", "label": "Passphrase + 2FA + Safe Logout", "sub": "= Complete Protection", "animation": "popBubble", "variant": "safe" }
+      ],
+      "caption": "Pair strong passphrases with 2FA and safe logouts to keep every account protected!"
+    },
+    {
+      "sceneId": 4,
+      "title": "Lock In Unit 7",
+      "background": "classroom",
+      "cameraPreset": "irisZoomOut",
+      "fxPreset": ["sparkleBurst"],
+      "characters": [
+        { "id": "aarav", "position": "left", "emotion": "happy" },
+        { "id": "diya", "position": "right", "emotion": "happy" }
+      ],
+      "speaker": "Caption",
+      "visualProps": [
+        { "id": "shield", "label": "CHIEF CYBERSECURITY DEFENDER", "sub": "Unit 7 Mastery Badge", "animation": "shieldLockIn", "variant": "safe" }
+      ],
+      "caption": "Complete the defense mission below to lock in Unit 7!"
+    }
+  ],
+  "playground": {
+    "mode": "threat-test",
+    "heading": "Defender Final Gauntlet",
+    "instruction": "Pass all three defense missions to master Unit 7.",
+    "items": [
+      {
+        "prompt": "Unknown caller: 'Read your 6-digit OTP now to cancel a fee!'",
+        "options": ["Hang up & tell parent", "Share OTP politely", "Give half the digits"],
+        "correctIndex": 0,
+        "explain": "Real banks never demand OTPs over calls—hang up immediately.",
+        "wrongHint": "Never read any part of a secret OTP to callers."
+      },
+      {
+        "prompt": "Simple calculator app asks for Microphone & Contacts:",
+        "options": ["Deny permissions", "Allow both right away", "Uninstall phone OS"],
+        "correctIndex": 0,
+        "explain": "Calculators do math and do not need your mic or contacts.",
+        "wrongHint": "Follow the least-privilege rule for app requests."
+      },
+      {
+        "prompt": "Finished checking school email on a library computer:",
+        "options": ["Log out & close browser", "Save login for tomorrow", "Leave window open"],
+        "correctIndex": 0,
+        "explain": "Logging out and closing the browser keeps your account secure.",
+        "wrongHint": "Make sure the next person cannot enter your email."
+      }
+    ]
+  }
+}
