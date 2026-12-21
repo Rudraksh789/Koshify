@@ -1,0 +1,101 @@
+{
+  "sessionId": 51,
+  "classLevel": 6,
+  "unit": 6,
+  "title": "Basic Function vs. Brand Hype",
+  "subtitle": "Paying for Function, Not Logos",
+  "durationMinutes": 15,
+  "scenes": [
+    {
+      "sceneId": 1,
+      "title": "Same Books, Different Price",
+      "background": "market",
+      "cameraPreset": "kenBurnsSlow",
+      "characters": [
+        { "id": "aarav", "position": "left", "emotion": "curious" },
+        { "id": "diya", "position": "right", "emotion": "calm" }
+      ],
+      "speaker": "Aarav",
+      "overlay": {
+        "type": "split-screen",
+        "left": { "title": "Plain Backpack: 10", "subtitle": "Carries all schoolbooks" },
+        "right": { "title": "Designer Backpack: 90", "subtitle": "Same books + logo" }
+      },
+      "caption": "Both backpacks carry the exact same schoolbooks—why does one cost 80 more?"
+    },
+    {
+      "sceneId": 2,
+      "title": "What You're Really Paying For",
+      "background": "classroom",
+      "cameraPreset": "kenBurnsSlow",
+      "characters": [
+        { "id": "diya", "position": "left", "emotion": "explaining" }
+      ],
+      "speaker": "Diya",
+      "overlay": {
+        "type": "split-screen",
+        "left": { "title": "Basic Function", "subtitle": "The real job it does" },
+        "right": { "title": "Extra 80", "subtitle": "Brand logo hype & ads" }
+      },
+      "caption": "Basic function is the job an item does. That extra 80 mostly pays for logo hype and ads."
+    },
+    {
+      "sceneId": 3,
+      "title": "Plain vs. Designer Notebook",
+      "background": "market",
+      "cameraPreset": "kenBurnsSlow",
+      "characters": [
+        { "id": "aarav", "position": "left", "emotion": "thinking" }
+      ],
+      "speaker": "Aarav",
+      "visualProps": [
+        { "id": "passbook", "label": "10 Plain = 40 Designer", "sub": "Holds the exact same notes!", "animation": "popBubble", "variant": "safe" }
+      ],
+      "caption": "A 10 plain notebook holds class notes just as well as a 40 designer one!"
+    },
+    {
+      "sceneId": 4,
+      "title": "Durability & Function First",
+      "background": "home",
+      "cameraPreset": "irisZoomOut",
+      "fxPreset": ["sparkleBurst"],
+      "characters": [
+        { "id": "aarav", "position": "left", "emotion": "happy" },
+        { "id": "diya", "position": "right", "emotion": "happy" }
+      ],
+      "speaker": "Diya",
+      "visualProps": [
+        { "id": "shield", "label": "Function First", "sub": "Branded items = planned Wants", "animation": "shieldLockIn", "variant": "safe" }
+      ],
+      "caption": "Branded items are fine if saved for as a Want—just focus on durability and function first."
+    }
+  ],
+  "playground": {
+    "mode": "card-builder",
+    "heading": "Function vs. Hype Audit",
+    "instruction": "Evaluate each smart shopping choice.",
+    "items": [
+      {
+        "prompt": "10 sturdy bag vs 90 logo bag (same space). Extra 80 pays for:",
+        "options": ["Logo hype and ads", "Ten times more space", "Extra textbook pages"],
+        "correctIndex": 0,
+        "explain": "When function is identical, big price gaps mostly pay for branding and ads.",
+        "wrongHint": "Both bags hold the exact same books!"
+      },
+      {
+        "prompt": "When pocket money is limited, smart shoppers check first:",
+        "options": ["Durability and function", "Highest logo price", "Brightest box color"],
+        "correctIndex": 0,
+        "explain": "Focusing on quality and function gets the best value per rupee.",
+        "wrongHint": "What matters most once you actually use an item every day?"
+      },
+      {
+        "prompt": "Buying a branded item you saved for is okay when you know it's a:",
+        "options": ["Planned Want", "Basic Need", "Hidden Bank Fee"],
+        "correctIndex": 0,
+        "explain": "Branded upgrades are fine when budgeted honestly as a Want.",
+        "wrongHint": "Is a famous logo required for survival, or is it a Want?"
+      }
+    ]
+  }
+}

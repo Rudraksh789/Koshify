@@ -1,0 +1,55 @@
+{
+  "heading": "Quick Check · Advertising Tactics",
+  "questions": [
+    {
+      "q": "Why do cereal ads use colorful mascots and fun music?",
+      "options": [
+        "To build emotional brand ties",
+        "Because cereal boxes can sing",
+        "To lower store shelf prices"
+      ],
+      "correct": "A",
+      "explain": "Mascots and catchy music connect products with fun feelings."
+    },
+    {
+      "q": "Claiming '9 out of 10 cool kids use this bag' is:",
+      "options": [
+        "Social proof tactic",
+        "Factual lab testing",
+        "Legal bank tender"
+      ],
+      "correct": "A",
+      "explain": "Social proof nudges you to copy what others supposedly buy."
+    },
+    {
+      "q": "Saying shoes will 'make you jump over houses' is:",
+      "options": [
+        "Advertising exaggeration",
+        "Proven scientific truth",
+        "Official safety standard"
+      ],
+      "correct": "A",
+      "explain": "Impossible claims are exaggerated for attention."
+    },
+    {
+      "q": "What is 'False Urgency' in an advertisement?",
+      "options": [
+        "Fake scarcity to rush buyers",
+        "Real building fire alarms",
+        "Bank SMS balance alerts"
+      ],
+      "correct": "A",
+      "explain": "Countdown timers and 'only 2 left!' messages rush decisions."
+    },
+    {
+      "q": "What is the main goal of every commercial ad?",
+      "options": [
+        "Convincing buyers to spend",
+        "Free public school lessons",
+        "Protecting student savings"
+      ],
+      "correct": "A",
+      "explain": "Commercial ads exist to drive sales and company profits."
+    }
+  ]
+}

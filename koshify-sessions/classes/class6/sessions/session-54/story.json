@@ -1,0 +1,100 @@
+{
+  "sessionId": 54,
+  "classLevel": 6,
+  "unit": 6,
+  "title": "Commercial Advertising Deconstructed",
+  "subtitle": "4 Common Marketing Tactics",
+  "durationMinutes": 15,
+  "scenes": [
+    {
+      "sceneId": 1,
+      "title": "Four Classic Ad Tricks",
+      "background": "classroom",
+      "cameraPreset": "kenBurnsSlow",
+      "characters": [
+        { "id": "diya", "position": "left", "emotion": "explaining" },
+        { "id": "aarav", "position": "right", "emotion": "curious" }
+      ],
+      "speaker": "Diya",
+      "visualProps": [
+        { "id": "scam-alert", "label": "EXAGGERATION", "animation": "cardFlipIn", "variant": "danger" },
+        { "id": "passbook", "label": "SOCIAL PROOF", "animation": "cardFlipIn", "variant": "warn" },
+        { "id": "shield", "label": "FLATTERY", "animation": "cardFlipIn", "variant": "warn" },
+        { "id": "scam-alert", "label": "FALSE URGENCY", "animation": "cardFlipIn", "variant": "danger" }
+      ],
+      "caption": "Every commercial ad is built to make you spend. Let's unmask four classic ad tricks!"
+    },
+    {
+      "sceneId": 2,
+      "title": "Exaggeration & Social Proof",
+      "background": "phone-screen",
+      "cameraPreset": "kenBurnsSlow",
+      "characters": [],
+      "speaker": "Aarav",
+      "overlay": {
+        "type": "split-screen",
+        "left": { "title": "Exaggeration", "subtitle": "\"Jump over houses!\"" },
+        "right": { "title": "Social Proof", "subtitle": "\"9 out of 10 cool kids!\"" }
+      },
+      "caption": "Wild claims are exaggeration, and '9 out of 10 cool kids' uses social proof!"
+    },
+    {
+      "sceneId": 3,
+      "title": "False Urgency Pop-Up",
+      "background": "phone-screen",
+      "cameraPreset": "kenBurnsSlow",
+      "fxPreset": ["alertRingPulse"],
+      "characters": [],
+      "speaker": "Diya",
+      "overlay": {
+        "type": "sms",
+        "text": "ONLY 2 LEFT! BUY NOW!  (Often fake scarcity to rush you!)"
+      },
+      "caption": "False urgency shouts 'Only 2 left!' to rush you—even when warehouses are completely full."
+    },
+    {
+      "sceneId": 4,
+      "title": "Let Facts Guide Spending",
+      "background": "classroom",
+      "cameraPreset": "irisZoomOut",
+      "fxPreset": ["sparkleBurst"],
+      "characters": [
+        { "id": "aarav", "position": "left", "emotion": "happy" },
+        { "id": "diya", "position": "right", "emotion": "happy" }
+      ],
+      "speaker": "Caption",
+      "visualProps": [
+        { "id": "shield", "label": "Ad Goal = Profit", "sub": "Facts > Commercials!", "animation": "shieldLockIn", "variant": "safe" }
+      ],
+      "caption": "Spot the trick, pause, and let facts—not commercials—guide your spending."
+    }
+  ],
+  "playground": {
+    "mode": "card-builder",
+    "heading": "Ad Trick Detective",
+    "instruction": "Match each ad line to the persuasion tactic it uses.",
+    "items": [
+      {
+        "prompt": "\"These sneakers make you jump over houses!\"",
+        "options": ["Exaggeration", "Social Proof", "False Urgency"],
+        "correctIndex": 0,
+        "explain": "Making impossible wild claims is advertising exaggeration.",
+        "wrongHint": "Can sneakers really make you jump over a house?"
+      },
+      {
+        "prompt": "\"9 out of 10 cool kids wear this backpack!\"",
+        "options": ["Exaggeration", "Social Proof", "False Urgency"],
+        "correctIndex": 1,
+        "explain": "Claiming everyone popular uses it is the Social Proof tactic.",
+        "wrongHint": "Which tactic makes you want to fit in with the crowd?"
+      },
+      {
+        "prompt": "\"Only 2 left — buy in the next 60 seconds!\"",
+        "options": ["Exaggeration", "Social Proof", "False Urgency"],
+        "correctIndex": 2,
+        "explain": "Pressuring you with a fake countdown is False Urgency.",
+        "wrongHint": "Which tactic tries to rush your decision?"
+      }
+    ]
+  }
+}

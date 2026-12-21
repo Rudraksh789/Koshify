@@ -1,0 +1,99 @@
+{
+  "sessionId": 55,
+  "classLevel": 6,
+  "unit": 6,
+  "title": "The Mall Temptation Gauntlet",
+  "subtitle": "Mid-Unit Consolidation",
+  "durationMinutes": 15,
+  "scenes": [
+    {
+      "sceneId": 1,
+      "title": "50 Birthday Cash • 3 Traps",
+      "background": "market",
+      "cameraPreset": "kenBurnsSlow",
+      "characters": [
+        { "id": "aarav", "position": "left", "emotion": "confident" },
+        { "id": "diya", "position": "right", "emotion": "happy" }
+      ],
+      "speaker": "Caption",
+      "visualProps": [
+        { "id": "rupee", "label": "50 Birthday Cash", "sub": "Dodge 3 classic mall traps!", "animation": "popBubble", "variant": "warn" }
+      ],
+      "caption": "Walk through the mall with 50 in birthday cash—spot and dodge three classic marketing traps!"
+    },
+    {
+      "sceneId": 2,
+      "title": "Trap 1: The 'Free Gift' Hook",
+      "background": "market",
+      "cameraPreset": "kenBurnsSlow",
+      "characters": [
+        { "id": "aarav", "position": "left", "emotion": "thinking" }
+      ],
+      "speaker": "Aarav",
+      "visualProps": [
+        { "id": "scam-alert", "label": "Buy 30 Shirt → Free Whistle", "sub": "Skip = Saves 30!", "animation": "bounceAlert", "variant": "danger" }
+      ],
+      "caption": "Trap 1: don't buy a 30 shirt you don't need just to grab a free plastic whistle!"
+    },
+    {
+      "sceneId": 3,
+      "title": "Traps 2 & 3: Flattery & Trend",
+      "background": "market",
+      "cameraPreset": "kenBurnsSlow",
+      "characters": [
+        { "id": "diya", "position": "right", "emotion": "explaining" }
+      ],
+      "speaker": "Diya",
+      "overlay": {
+        "type": "split-screen",
+        "left": { "title": "Flattery", "subtitle": "\"You look like a champion!\"" },
+        "right": { "title": "25 Trending Gadget", "subtitle": "Apply the 48-Hour Rule" }
+      },
+      "caption": "Spot flattery immediately—and apply the 48-Hour Rule to that 25 trending gadget."
+    },
+    {
+      "sceneId": 4,
+      "title": "You Control Money",
+      "background": "home",
+      "cameraPreset": "irisZoomOut",
+      "fxPreset": ["sparkleBurst"],
+      "characters": [
+        { "id": "aarav", "position": "left", "emotion": "happy" },
+        { "id": "diya", "position": "right", "emotion": "happy" }
+      ],
+      "speaker": "Caption",
+      "visualProps": [
+        { "id": "shield", "label": "You > Ads", "sub": "Master your impulses!", "animation": "shieldLockIn", "variant": "safe" }
+      ],
+      "caption": "Mastering consumer impulses means you control your money instead of ads controlling you."
+    }
+  ],
+  "playground": {
+    "mode": "threat-test",
+    "heading": "Mall Temptation Gauntlet",
+    "instruction": "Dodge all 3 marketing traps cleanly.",
+    "items": [
+      {
+        "prompt": "Banner: 'Buy 30 shirt, get a free whistle!' (You don't need a shirt).",
+        "options": ["Skip it — save 30", "Buy for the whistle", "Buy two shirts"],
+        "correctIndex": 0,
+        "explain": "A 'free' whistle is not free if it costs 30 for an unneeded shirt.",
+        "wrongHint": "Think about how much money actually leaves your wallet!"
+      },
+      {
+        "prompt": "Seller says: 'You look like a champion! Grab this 40 cap!'",
+        "options": ["Flattery tactic", "Basic function", "Unit pricing"],
+        "correctIndex": 0,
+        "explain": "Compliments used to push quick buys are the flattery tactic.",
+        "wrongHint": "Which persuasion trick uses compliments to make you spend?"
+      },
+      {
+        "prompt": "Apply the 48-Hour Rule to a 25 gadget you later skip → Saved?",
+        "options": ["25 saved", "0 saved", "25 lost"],
+        "correctIndex": 0,
+        "explain": "Walking away after the urge fades keeps all 25 safely in your pocket.",
+        "wrongHint": "If you didn't buy the 25 gadget, how much stayed saved?"
+      }
+    ]
+  }
+}

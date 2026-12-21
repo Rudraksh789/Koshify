@@ -57,6 +57,11 @@ window.KOSHIFY_CLASS6_CONFIG = {
     { sessionId: 47, slug: 'session-47', unit: 5, title: 'Sinking Funds for School & Hobbies', subtitle: 'Plan Ahead, Zero Stress', duration: '15 min', thumbnail: 'piggy-bank.svg', path: './sessions/session-47/index.html', unlockOrder: 47 },
     { sessionId: 48, slug: 'session-48', unit: 5, title: 'Digital Spreadsheet Budgeting', subtitle: 'Google Sheets & Excel Basics', duration: '15 min', thumbnail: 'upi.svg', path: './sessions/session-48/index.html', unlockOrder: 48 },
     { sessionId: 49, slug: 'session-49', unit: 5, title: 'Unit 5 Comprehensive Revision', subtitle: 'Tracking, Jars & Spreadsheets', duration: '15 min', thumbnail: 'bank-vault.svg', path: './sessions/session-49/index.html', unlockOrder: 49 },
-    { sessionId: 50, slug: 'session-50', unit: 5, title: 'The Student Budget Architect', subtitle: 'Unit 5 Mastery Challenge', duration: '15 min', thumbnail: 'shield.svg', path: './sessions/session-50/index.html', unlockOrder: 50 }
+    { sessionId: 50, slug: 'session-50', unit: 5, title: 'The Student Budget Architect', subtitle: 'Unit 5 Mastery Challenge', duration: '15 min', thumbnail: 'shield.svg', path: './sessions/session-50/index.html', unlockOrder: 50 },
+    { sessionId: 51, slug: 'session-51', unit: 6, title: 'Basic Function vs. Brand Hype', subtitle: 'Paying for Function, Not Logos', duration: '15 min', thumbnail: 'passbook.svg', path: './sessions/session-51/index.html', unlockOrder: 51 },
+    { sessionId: 52, slug: 'session-52', unit: 6, title: 'Peer Pressure & The Bandwagon Effect', subtitle: 'Buying for Yourself, Not the Crowd', duration: '15 min', thumbnail: 'scam-alert.svg', path: './sessions/session-52/index.html', unlockOrder: 52 },
+    { sessionId: 53, slug: 'session-53', unit: 6, title: 'The 48-Hour Cooling-Off Rule', subtitle: 'Pause Before You Buy', duration: '15 min', thumbnail: 'shield.svg', path: './sessions/session-53/index.html', unlockOrder: 53 },
+    { sessionId: 54, slug: 'session-54', unit: 6, title: 'Commercial Advertising Deconstructed', subtitle: '4 Common Marketing Tactics', duration: '15 min', thumbnail: 'upi.svg', path: './sessions/session-54/index.html', unlockOrder: 54 },
+    { sessionId: 55, slug: 'session-55', unit: 6, title: 'The Mall Temptation Gauntlet', subtitle: 'Mid-Unit Consolidation', duration: '15 min', thumbnail: 'rupee.svg', path: './sessions/session-55/index.html', unlockOrder: 55 }
   ]
 };

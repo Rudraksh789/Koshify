@@ -1,0 +1,55 @@
+{
+  "heading": "Quick Check · Mall Temptation Gauntlet",
+  "questions": [
+    {
+      "q": "You don't need a shirt, yet a sign offers a free whistle with a 30 shirt:",
+      "options": [
+        "Skip it; saves 30 wasted",
+        "Buy it for the free whistle",
+        "Borrow 30 for two shirts"
+      ],
+      "correct": "A",
+      "explain": "Never spend 30 on an unneeded item just for a tiny freebie."
+    },
+    {
+      "q": "'You look like a champion! Need this 40 cap!' uses:",
+      "options": [
+        "Flattery for impulse sales",
+        "Official sports licensing",
+        "Unit weight price math"
+      ],
+      "correct": "A",
+      "explain": "Sellers use compliments to make buyers feel rushed to purchase."
+    },
+    {
+      "q": "See a 25 trending gadget all friends bought. Best rule?",
+      "options": [
+        "48-Hour Cooling-Off Rule",
+        "Buy three right away",
+        "Skip checking your budget"
+      ],
+      "correct": "A",
+      "explain": "Waiting two days protects you from the bandwagon impulse."
+    },
+    {
+      "q": "After 48 hours, you skip that useless 25 gadget. Saved?",
+      "options": [
+        "25",
+        "10",
+        "0"
+      ],
+      "correct": "A",
+      "explain": "You kept the entire 25 inside your savings."
+    },
+    {
+      "q": "What does mastering consumer impulses really mean?",
+      "options": [
+        "You control your own money",
+        "Never enter any store again",
+        "Always buy trending ads"
+      ],
+      "correct": "A",
+      "explain": "Smart habits keep you in charge instead of marketing traps."
+    }
+  ]
+}

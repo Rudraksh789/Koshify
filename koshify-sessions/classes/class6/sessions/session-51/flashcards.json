@@ -1,0 +1,55 @@
+{
+  "heading": "Quick Check · Basic Function vs. Brand Hype",
+  "questions": [
+    {
+      "q": "What is a product's 'basic function'?",
+      "options": [
+        "The practical job it performs",
+        "The color of its brand logo",
+        "The cost of its TV commercials"
+      ],
+      "correct": "A",
+      "explain": "Basic function is simply what the product actually does for you."
+    },
+    {
+      "q": "A 10 bag and a 90 logo bag hold the same books. Extra 80 pays for?",
+      "options": [
+        "Brand hype and advertising",
+        "Ten times more storage space",
+        "Free annual school textbooks"
+      ],
+      "correct": "A",
+      "explain": "Large markups for identical function mostly cover branding and ads."
+    },
+    {
+      "q": "Is it wrong to buy a branded item you saved up for?",
+      "options": [
+        "No, if treated as a Want",
+        "Yes, it breaks school rules",
+        "Yes, banks fine logo buyers"
+      ],
+      "correct": "A",
+      "explain": "Planned wants are fine when you save for them honestly."
+    },
+    {
+      "q": "With limited pocket money, smart shoppers focus first on:",
+      "options": [
+        "Durability and real function",
+        "Highest price for famous logos",
+        "Most popular celebrity poster"
+      ],
+      "correct": "A",
+      "explain": "Quality and function stretch every rupee further."
+    },
+    {
+      "q": "Judging items by function instead of logo helps you:",
+      "options": [
+        "Save more for bigger goals",
+        "Lose all your school friends",
+        "Pay extra brand markup fees"
+      ],
+      "correct": "A",
+      "explain": "Skipping unnecessary hype leaves more cash for real goals."
+    }
+  ]
+}

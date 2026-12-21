@@ -1,0 +1,97 @@
+{
+  "sessionId": 52,
+  "classLevel": 6,
+  "unit": 6,
+  "title": "Peer Pressure & The Bandwagon Effect",
+  "subtitle": "Buying for Yourself, Not the Crowd",
+  "durationMinutes": 15,
+  "scenes": [
+    {
+      "sceneId": 1,
+      "title": "Everyone Else Has One!",
+      "background": "market",
+      "cameraPreset": "kenBurnsSlow",
+      "characters": [
+        { "id": "aarav", "position": "left", "emotion": "confused" },
+        { "id": "diya", "position": "right", "emotion": "calm" }
+      ],
+      "speaker": "Aarav",
+      "visualProps": [
+        { "id": "scam-alert", "label": "Trendy Phone Charm", "sub": "Everyone else bought one!", "animation": "popBubble", "variant": "warn" }
+      ],
+      "caption": "Five friends bought the same trendy phone charm—suddenly I feel like I need one too!"
+    },
+    {
+      "sceneId": 2,
+      "title": "The Bandwagon Effect",
+      "background": "classroom",
+      "cameraPreset": "kenBurnsSlow",
+      "characters": [
+        { "id": "diya", "position": "left", "emotion": "explaining" }
+      ],
+      "speaker": "Diya",
+      "visualProps": [
+        { "id": "passbook", "label": "BANDWAGON EFFECT", "sub": "Buying just to fit in", "animation": "cardFlipIn", "variant": "warn" }
+      ],
+      "caption": "That's the Bandwagon Effect—the urge to buy something just because many others are buying it."
+    },
+    {
+      "sceneId": 3,
+      "title": "Short-Lived Fads Drain Savings",
+      "background": "home",
+      "cameraPreset": "kenBurnsSlow",
+      "characters": [
+        { "id": "aarav", "position": "right", "emotion": "thinking" }
+      ],
+      "speaker": "Aarav",
+      "visualProps": [
+        { "id": "scam-alert", "label": "Chasing Fads", "sub": "Empties your savings jar!", "animation": "bounceAlert", "variant": "danger" }
+      ],
+      "caption": "If I buy every school trend, my savings vanish on fads forgotten in a few weeks."
+    },
+    {
+      "sceneId": 4,
+      "title": "Confidence Without Spending",
+      "background": "classroom",
+      "cameraPreset": "irisZoomOut",
+      "fxPreset": ["sparkleBurst"],
+      "characters": [
+        { "id": "aarav", "position": "left", "emotion": "confident" },
+        { "id": "diya", "position": "right", "emotion": "happy" }
+      ],
+      "speaker": "Diya",
+      "visualProps": [
+        { "id": "shield", "label": "Saving for MY Goal!", "sub": "True confidence = character & skills", "animation": "shieldLockIn", "variant": "safe" }
+      ],
+      "caption": "True confidence comes from your character and skills—not showing off expensive gadgets."
+    }
+  ],
+  "playground": {
+    "mode": "threat-test",
+    "heading": "Peer Pressure Response Picker",
+    "instruction": "Pick the smartest response to each peer pressure moment.",
+    "items": [
+      {
+        "prompt": "Five friends buy a pricey trending charm. What triggers your urge?",
+        "options": ["Bandwagon Effect", "Basic Need", "Simple Interest"],
+        "correctIndex": 0,
+        "explain": "The Bandwagon Effect pushes you to copy what others buy.",
+        "wrongHint": "Which psychology term describes copying the crowd?"
+      },
+      {
+        "prompt": "Best confident reply when friends push you to buy an expensive gadget?",
+        "options": ["Saving for my own goal!", "Borrow cash right now", "Buy two to impress them"],
+        "correctIndex": 0,
+        "explain": "A calm, confident reply protects your savings and earns respect.",
+        "wrongHint": "Stand firm on your own goal without spending recklessly."
+      },
+      {
+        "prompt": "Result of always buying every short-lived school fad:",
+        "options": ["Drains savings fast", "Doubles bank balance", "Builds long-term wealth"],
+        "correctIndex": 0,
+        "explain": "Chasing every trend empties savings on forgotten items.",
+        "wrongHint": "What happens to your jar when fads fade in weeks?"
+      }
+    ]
+  }
+}

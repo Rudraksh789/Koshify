@@ -1,0 +1,55 @@
+{
+  "heading": "Quick Check · The 48-Hour Rule",
+  "questions": [
+    {
+      "q": "What is the '48-Hour Cooling-Off Rule'?",
+      "options": [
+        "Waiting two days before wants",
+        "Putting new shoes in a freezer",
+        "Asking cashiers to hold lines"
+      ],
+      "correct": "A",
+      "explain": "A 48-hour pause separates real wants from quick impulses."
+    },
+    {
+      "q": "Which brain chemical sparks excitement at shiny displays?",
+      "options": [
+        "Dopamine",
+        "Vitamin C",
+        "Simple Interest"
+      ],
+      "correct": "A",
+      "explain": "Dopamine spikes quickly and usually settles down within two days."
+    },
+    {
+      "q": "What happens to most impulse urges after 48 hours?",
+      "options": [
+        "The excitement fades away",
+        "The desire doubles nightly",
+        "Store prices drop to zero"
+      ],
+      "correct": "A",
+      "explain": "Most sudden urges lose their intensity after a short pause."
+    },
+    {
+      "q": "Wait 48 hours, still want it, and it fits your budget:",
+      "options": [
+        "Buy calmly with zero regret",
+        "Lock money away for 10 yrs",
+        "Borrow extra cash right now"
+      ],
+      "correct": "A",
+      "explain": "Thoughtful, budgeted buys bring satisfaction without regret."
+    },
+    {
+      "q": "The 48-hour rule is a proven tool to:",
+      "options": [
+        "Stop regretful impulse buys",
+        "Slow down store cashiers",
+        "Skip tracking pocket money"
+      ],
+      "correct": "A",
+      "explain": "Pausing protects your savings from unplanned impulse spending."
+    }
+  ]
+}

@@ -120,7 +120,12 @@
     { id: 47, title: 'Sinking Funds' },
     { id: 48, title: 'Spreadsheets' },
     { id: 49, title: 'Unit 5 Revision' },
-    { id: 50, title: 'Unit 5 Mastery' }
+    { id: 50, title: 'Unit 5 Mastery' },
+    { id: 51, title: 'Function vs. Hype' },
+    { id: 52, title: 'Bandwagon Effect' },
+    { id: 53, title: '48-Hour Rule' },
+    { id: 54, title: 'Ad Tactics' },
+    { id: 55, title: 'Mall Gauntlet' }
   ];
 
   function showToast(msg, tone = 'emerald') {

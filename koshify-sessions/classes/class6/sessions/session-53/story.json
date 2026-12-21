@@ -1,0 +1,100 @@
+{
+  "sessionId": 53,
+  "classLevel": 6,
+  "unit": 6,
+  "title": "The 48-Hour Cooling-Off Rule",
+  "subtitle": "Pause Before You Buy",
+  "durationMinutes": 15,
+  "scenes": [
+    {
+      "sceneId": 1,
+      "title": "Pause for 48 Hours",
+      "background": "market",
+      "cameraPreset": "kenBurnsSlow",
+      "fxPreset": ["alertRingPulse"],
+      "characters": [
+        { "id": "aarav", "position": "left", "emotion": "excited" },
+        { "id": "diya", "position": "right", "emotion": "calm" }
+      ],
+      "speaker": "Diya",
+      "visualProps": [
+        { "id": "shield", "label": "48 HOURS", "sub": "Pause before non-essential buys", "animation": "popBubble", "variant": "warn" }
+      ],
+      "caption": "See a shiny want in the store? Pause with the 48-Hour Cooling-Off Rule before buying!"
+    },
+    {
+      "sceneId": 2,
+      "title": "The Dopamine Rush",
+      "background": "classroom",
+      "cameraPreset": "kenBurnsSlow",
+      "characters": [
+        { "id": "diya", "position": "left", "emotion": "explaining" }
+      ],
+      "speaker": "Diya",
+      "visualProps": [
+        { "id": "rupee", "label": "Dopamine Rush", "sub": "Instant excitement fades in 2 days", "animation": "cardFlipIn", "variant": "warn" }
+      ],
+      "caption": "Shiny displays trigger dopamine—a quick excitement rush that usually fades after two days."
+    },
+    {
+      "sceneId": 3,
+      "title": "Two Calm Outcomes",
+      "background": "home",
+      "cameraPreset": "kenBurnsSlow",
+      "characters": [
+        { "id": "aarav", "position": "left", "emotion": "thinking" }
+      ],
+      "speaker": "Aarav",
+      "overlay": {
+        "type": "split-screen",
+        "left": { "title": "Urge Fades", "subtitle": "Money stays saved!" },
+        "right": { "title": "Still Want & Budgeted", "subtitle": "Calm buy, zero regret!" }
+      },
+      "caption": "After 48 hours, either the urge fades and I save the money—or I buy calmly with zero regret."
+    },
+    {
+      "sceneId": 4,
+      "title": "The Impulse Killer",
+      "background": "home",
+      "cameraPreset": "irisZoomOut",
+      "fxPreset": ["sparkleBurst"],
+      "characters": [
+        { "id": "aarav", "position": "left", "emotion": "happy" },
+        { "id": "diya", "position": "right", "emotion": "happy" }
+      ],
+      "speaker": "Caption",
+      "visualProps": [
+        { "id": "shield", "label": "48-Hour Rule", "sub": "Two days of patience saves cash!", "animation": "shieldLockIn", "variant": "safe" }
+      ],
+      "caption": "Two days of patience protects your savings from regretful impulse purchases."
+    }
+  ],
+  "playground": {
+    "mode": "threat-test",
+    "heading": "Impulse vs. Wait Simulator",
+    "instruction": "Clear all 3 cooling-off rule checks.",
+    "items": [
+      {
+        "prompt": "Brain chemical triggered by shiny new store items:",
+        "options": ["Dopamine", "Vitamin C", "Inflation"],
+        "correctIndex": 0,
+        "explain": "Dopamine creates a fast excitement rush that fades over 48 hours.",
+        "wrongHint": "Which brain chemical sparks instant excitement?"
+      },
+      {
+        "prompt": "How long should you wait before buying a non-essential want?",
+        "options": ["48 hours", "48 seconds", "48 years"],
+        "correctIndex": 0,
+        "explain": "Two full days (48 hours) lets impulse excitement cool down.",
+        "wrongHint": "Think about the 2-day Cooling-Off Rule!"
+      },
+      {
+        "prompt": "Still genuinely want it AND it's in your budget after 48 hours?",
+        "options": ["Buy calmly, zero regret", "Wait another 10 years", "Borrow with high fees"],
+        "correctIndex": 0,
+        "explain": "When a want passes both time and budget checks, it's a calm purchase.",
+        "wrongHint": "It already passed the 48-hour check and fits your budget!"
+      }
+    ]
+  }
+}
