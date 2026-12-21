@@ -274,16 +274,21 @@
     saveLastScreenState(tab, activeSession ? activeSession.id : null, activePhase);
   }
 
-  // ================= CURRICULUM & LAZY-LOADED SESSION PLAYER =================
+  // ================= CURRICULUM & MODULAR /koshify-sessions PLAYER =================
   const SESSION_CATALOG = [
-    { id: 1, title: 'What Is a Bank?', subtitle: 'Beyond the Piggy Bank', duration: '15 min', icon: 'bank' },
-    { id: 2, title: 'Student Savings Accounts', subtitle: 'Zero-Balance Basics', duration: '15 min', icon: 'card' },
-    { id: 3, title: 'Reading a Simple Passbook', subtitle: 'Track Every Rupee', duration: '15 min', icon: 'passbook' },
-    { id: 4, title: 'Cash, Checks & Digital Transfers', subtitle: 'Speed Race', duration: '15 min', icon: 'transfer' },
-    { id: 5, title: 'Parent Controls & Card Safety', subtitle: 'Stay Protected', duration: '15 min', icon: 'shield' }
+    { id: 1, title: 'What Is a Bank?', subtitle: 'The Great ₹2,000 Cookie Jar Incident', duration: '15 min', icon: 'bank' },
+    { id: 2, title: 'Student Savings Accounts', subtitle: 'The ₹0 Penalty Mystery', duration: '15 min', icon: 'card' },
+    { id: 3, title: 'Reading a Simple Passbook', subtitle: 'The Diary That Never Forgets', duration: '15 min', icon: 'passbook' },
+    { id: 4, title: 'Cash, Checks & Digital Transfers', subtitle: 'The Three-Lane Payment Race', duration: '15 min', icon: 'transfer' },
+    { id: 5, title: 'Parent Controls & Card Safety', subtitle: 'Operation Freeze', duration: '15 min', icon: 'shield' }
   ];
   const SESSION_IDS = SESSION_CATALOG.map((c) => c.id);
   const loadedScriptPromises = {};
+
+  function getModularSessionUrl(sessionId) {
+    const slug = String(sessionId).padStart(2, '0');
+    return `koshify-sessions/classes/class6/sessions/session-${slug}/index.html?embedded=1`;
+  }
 
   function loadSessionScript(sessionId) {
     if (window.KOSHIFY_SESSIONS?.[sessionId]) return Promise.resolve(window.KOSHIFY_SESSIONS[sessionId]);
@@ -298,6 +303,29 @@
     });
     return loadedScriptPromises[sessionId];
   }
+
+  // Receive completion events from modular /koshify-sessions iframe player
+  window.addEventListener('message', (event) => {
+    const data = event?.data;
+    if (!data || data.type !== 'koshify-session-complete') return;
+    const sid = Number(data.sessionId);
+    if (!sid) return;
+    const total = Math.max(1, Number(data.total || 3));
+    const score = Math.max(0, Number(data.score || 0));
+    const stars = score === total ? 3 : score >= Math.ceil(total * 0.66) ? 2 : 1;
+    sessionProgress[String(sid)] = {
+      completed: true,
+      stars,
+      score,
+      total,
+      completedAt: new Date().toISOString()
+    };
+    saveLocalSessions(sessionProgress);
+    if (typeof syncProgressToServer === 'function') {
+      try { syncProgressToServer(sid, stars, score, total); } catch (_) {}
+    }
+    renderCurriculum();
+  });
 
   let videoSubtitles = true;
   window.KOSHIFY_ON_VIDEO_COMPLETE = function onVideoComplete(sessionId) {
@@ -666,41 +694,48 @@
   // ================= SESSION PLAYER ENGINE =================
   async function openSessionPlayer(sessionId, resumeSaved = true) {
     if (!playerModal) return;
-    const meta = SESSION_CATALOG.find((c) => c.id === Number(sessionId));
+    const id = Number(sessionId);
+    const meta = SESSION_CATALOG.find((c) => c.id === id);
     if (playerTitle && meta) playerTitle.textContent = `Session ${meta.id}: ${meta.title}`;
     playerModal.hidden = false;
+
+    // Hide legacy modal footer & phase tabs when running the modular /koshify-sessions player
+    const playerHeaderNav = playerModal.querySelector('.player-phases');
+    const playerFooter = playerModal.querySelector('.player-footer');
+    if (playerHeaderNav) playerHeaderNav.style.display = 'none';
+    if (playerFooter) playerFooter.style.display = 'none';
+
     if (playerBody) {
-      playerBody.innerHTML = '<div style="padding:60px 20px;text-align:center;color:#64748B;font-weight:600;">Loading session...</div>';
+      playerBody.style.padding = '0';
+      playerBody.style.overflow = 'hidden';
+      const iframeUrl = getModularSessionUrl(id);
+      playerBody.innerHTML = `
+        <iframe
+          src="${iframeUrl}"
+          title="${meta ? `Session ${meta.id}: ${meta.title}` : `Session ${id}`}"
+          style="width:100%;height:100%;min-height:calc(100vh - 68px);border:0;display:block;background:#F8F7F4;"
+          allow="autoplay; fullscreen"
+        ></iframe>
+      `;
     }
-    let s = null;
-    try {
-      s = await loadSessionScript(Number(sessionId));
-    } catch (_) {}
-    if (!s) return;
-    activeSession = s;
-    const saved = resumeSaved ? sessionProgress[String(sessionId)]?.inProgress : null;
-    if (saved && !sessionProgress[String(sessionId)]?.completed) {
-      activePhase = PHASE_ORDER.includes(saved.phase) ? saved.phase : 'story';
-      activityState = saved.activityState && typeof saved.activityState === 'object'
-        ? JSON.parse(JSON.stringify(saved.activityState))
-        : {};
-      quizAnswers = saved.quizAnswers && typeof saved.quizAnswers === 'object'
-        ? Object.assign({}, saved.quizAnswers)
-        : {};
-    } else {
-      activePhase = 'story';
-      quizAnswers = {};
-      activityState = {};
-    }
-    videoPlaying = true;
-    if (playerTitle) playerTitle.textContent = `Session ${s.id}: ${s.title}`;
-    saveLastScreenState(getCurrentTab(), s.id, activePhase);
-    renderPlayerPhase();
+
+    activeSession = { id, title: meta?.title || `Session ${id}`, isModular: true };
+    activePhase = 'story';
+    saveLastScreenState(getCurrentTab(), id, 'story');
   }
 
   function closeSessionPlayer() {
     stopVideoTimer();
-    if (activeSession && !sessionProgress[String(activeSession.id)]?.completed) {
+    const playerHeaderNav = playerModal?.querySelector('.player-phases');
+    const playerFooter = playerModal?.querySelector('.player-footer');
+    if (playerHeaderNav) playerHeaderNav.style.display = '';
+    if (playerFooter) playerFooter.style.display = '';
+    if (playerBody) {
+      playerBody.style.padding = '';
+      playerBody.style.overflow = '';
+      playerBody.innerHTML = '';
+    }
+    if (activeSession && !activeSession.isModular && !sessionProgress[String(activeSession.id)]?.completed) {
       saveCurrentMidProgress();
     }
     if (playerModal) playerModal.hidden = true;

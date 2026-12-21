@@ -329,13 +329,16 @@
     const totalMs = scenes.reduce((sum, s) => sum + (s.durationMs || 9000), 0);
     document.title = `${story.title || 'Session'} | Koshify`;
 
-    // Mount locked fixed top-right timer pill (matches student.html/.css)
-    const timerGuard = global.KoshifyUIControls.mountLockedTimerPill({ limitMinutes });
-    timerGuard.start();
+    // Detect embedded mode inside student.html iframe (parent already shows the locked timer pill)
+    const isEmbedded = new URLSearchParams(window.location.search).get('embedded') === '1';
+    if (!isEmbedded) {
+      const timerGuard = global.KoshifyUIControls.mountLockedTimerPill({ limitMinutes });
+      timerGuard.start();
+    }
 
     root.innerHTML = `
       <div class="k-app">
-        <header class="k-header">
+        <header class="k-header"${isEmbedded ? ' style="padding-right:0;"' : ''}>
           <div>
             <div class="k-brand-row">
               <span class="k-badge">${story.badge || `Class ${story.classLevel || ''} · Session ${story.sessionId || ''}`}</span>
@@ -623,7 +626,18 @@
 
     function startQuiz() {
       setPhaseTab('quiz');
-      global.KoshifyFlashcardEngine.mount(mainEl, flashcards);
+      global.KoshifyFlashcardEngine.mount(mainEl, flashcards, {
+        onComplete(score, total) {
+          if (window.parent && window.parent !== window) {
+            window.parent.postMessage({
+              type: 'koshify-session-complete',
+              sessionId: story.sessionId,
+              score,
+              total
+            }, '*');
+          }
+        }
+      });
     }
 
     startStory();
