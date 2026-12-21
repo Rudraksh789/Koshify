@@ -495,7 +495,7 @@ body.is-verifying .student-layout {
   position: fixed;
   top: 20px;
   right: 22px;
-  z-index: 35;
+  z-index: 110;
   display: inline-flex;
   align-items: center;
   gap: 10px;
@@ -1747,7 +1747,7 @@ body.is-verifying .student-layout {
   align-items: center;
   justify-content: space-between;
   gap: 14px;
-  padding: 16px 22px;
+  padding: 16px 206px 16px 22px;
   border-bottom: 1px solid var(--border);
   background: var(--parchment);
 }

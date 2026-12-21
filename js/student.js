@@ -287,7 +287,7 @@
 
   function getModularSessionUrl(sessionId) {
     const slug = String(sessionId).padStart(2, '0');
-    return `koshify-sessions/classes/class6/sessions/session-${slug}/index.html?embedded=1`;
+    return `/koshify-sessions/classes/class6/sessions/session-${slug}?embedded=1`;
   }
 
   function loadSessionScript(sessionId) {
@@ -707,6 +707,7 @@
 
     if (playerBody) {
       playerBody.style.padding = '0';
+      playerBody.style.maxWidth = 'none';
       playerBody.style.overflow = 'hidden';
       const iframeUrl = getModularSessionUrl(id);
       playerBody.innerHTML = `
@@ -732,6 +733,7 @@
     if (playerFooter) playerFooter.style.display = '';
     if (playerBody) {
       playerBody.style.padding = '';
+      playerBody.style.maxWidth = '';
       playerBody.style.overflow = '';
       playerBody.innerHTML = '';
     }
