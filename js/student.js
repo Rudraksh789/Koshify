@@ -183,7 +183,7 @@
 
       sessionProgress = loadLocalSessions();
       document.body.classList.remove('is-verifying');
-      restoreResumeScreen();
+      setActiveTab('dashboard');
       const cur = navItems.find((b) => b.classList.contains('is-active')) || navItems[0];
       if (cur) moveActivePill(cur);
 
@@ -230,10 +230,6 @@
               }
               renderTimerUI();
               renderCurriculum();
-              if (!didRestoreFromServer && !activeSession && prog.lastScreen) {
-                didRestoreFromServer = true;
-                restoreLastScreenFromData(prog.lastScreen);
-              }
               startTimerLoops();
             },
             () => {}
