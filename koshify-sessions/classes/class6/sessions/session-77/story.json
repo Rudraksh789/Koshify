@@ -1,0 +1,102 @@
+{
+  "sessionId": 77,
+  "classLevel": 6,
+  "unit": 8,
+  "title": "Daily Spending Limits & Transaction Alerts",
+  "subtitle": "Your Everyday Safety Net",
+  "durationMinutes": 15,
+  "scenes": [
+    {
+      "sceneId": 1,
+      "title": "Two Everyday App Tools",
+      "background": "phone-screen",
+      "cameraPreset": "kenBurnsSlow",
+      "characters": [],
+      "speaker": "Diya",
+      "visualProps": [
+        { "id": "shield", "label": "Daily Limit: ₹200 / ₹500", "sub": "SMS / App Alerts: ON", "animation": "popBubble", "variant": "safe" }
+      ],
+      "caption": "Two simple app tools protect family accounts every day: daily spending limits and instant alerts."
+    },
+    {
+      "sceneId": 2,
+      "title": "Capping Potential Loss",
+      "background": "home",
+      "cameraPreset": "kenBurnsSlow",
+      "characters": [
+        { "id": "aarav", "position": "left", "emotion": "curious" },
+        { "id": "diya", "position": "right", "emotion": "explaining" }
+      ],
+      "speaker": "Aarav",
+      "overlay": {
+        "type": "split-screen",
+        "left": { "title": "No Daily Limit", "subtitle": "Big loss risk" },
+        "right": { "title": "₹200 Daily Limit", "subtitle": "Damage strictly capped" }
+      },
+      "caption": "A small daily limit caps how much can leave in one day—blocking big accidental or unauthorized payments."
+    },
+    {
+      "sceneId": 3,
+      "title": "Real-Time Transaction Alerts",
+      "background": "phone-screen",
+      "cameraPreset": "kenBurnsSlow",
+      "characters": [],
+      "speaker": "Diya",
+      "visualProps": [
+        { "id": "upi", "label": "INSTANT ALERT", "sub": "₹150 spent at Book Store • 10:15 AM", "animation": "popBubble", "variant": "safe" }
+      ],
+      "caption": "Instant alerts notify a parent the second money moves, so strange activity gets caught immediately."
+    },
+    {
+      "sceneId": 4,
+      "title": "Quiet Background Safety",
+      "background": "home",
+      "cameraPreset": "irisZoomOut",
+      "fxPreset": ["sparkleBurst"],
+      "characters": [
+        { "id": "aarav", "position": "left", "emotion": "happy" },
+        { "id": "diya", "position": "right", "emotion": "happy" }
+      ],
+      "speaker": "Caption",
+      "visualProps": [
+        { "id": "shield", "label": "Limits + Alerts", "sub": "= Everyday Safety Net", "animation": "shieldLockIn", "variant": "safe" }
+      ],
+      "caption": "Spending limits and real-time alerts work quietly in the background to keep accounts safe."
+    }
+  ],
+  "playground": {
+    "mode": "card-builder",
+    "heading": "Safety Setting Switchboard",
+    "instruction": "Sort each setting into Smart Safety Habit or Risky Habit.",
+    "items": [
+      {
+        "prompt": "Keep instant SMS/app alerts turned ON:",
+        "options": ["Smart Safety Habit", "Risky Habit"],
+        "correctIndex": 0,
+        "explain": "Instant alerts let parents spot unauthorized charges immediately.",
+        "wrongHint": "Knowing the second money moves helps keep accounts safe."
+      },
+      {
+        "prompt": "Set a modest daily spending limit:",
+        "options": ["Smart Safety Habit", "Risky Habit"],
+        "correctIndex": 0,
+        "explain": "Low limits cap mistakes and unauthorized payments each day.",
+        "wrongHint": "Does capping daily spending lower risk?"
+      },
+      {
+        "prompt": "Turn off all payment notifications:",
+        "options": ["Risky Habit", "Smart Safety Habit"],
+        "correctIndex": 0,
+        "explain": "Without alerts, unauthorized spending can go unnoticed for days.",
+        "wrongHint": "If notifications are off, how will you notice a strange charge?"
+      },
+      {
+        "prompt": "Leave maximum limit open for small buys:",
+        "options": ["Risky Habit", "Smart Safety Habit"],
+        "correctIndex": 0,
+        "explain": "Leaving limits wide open exposes the entire balance unnecessarily.",
+        "wrongHint": "Match daily limits to what you actually need."
+      }
+    ]
+  }
+}

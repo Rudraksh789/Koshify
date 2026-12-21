@@ -146,7 +146,12 @@
     { id: 72, title: 'Verify Before Paying' },
     { id: 73, title: 'Digital Receipts' },
     { id: 74, title: 'Pending Payments' },
-    { id: 75, title: 'Payment Safety Lab' }
+    { id: 75, title: 'Payment Safety Lab' },
+    { id: 76, title: 'Cash vs. Digital Logs' },
+    { id: 77, title: 'Limits & Alerts' },
+    { id: 78, title: 'Refund & Collect Scams' },
+    { id: 79, title: 'Unit 8 Revision' },
+    { id: 80, title: 'Unit 8 Mastery' }
   ];
 
   function showToast(msg, tone = 'emerald') {

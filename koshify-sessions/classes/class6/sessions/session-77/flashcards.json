@@ -1,0 +1,55 @@
+{
+  "heading": "Quick Check · Daily Limits & Alerts",
+  "questions": [
+    {
+      "q": "How does a daily spending limit protect a family account?",
+      "options": [
+        "Caps losses and accidental buys",
+        "Blocks all SMS alerts forever",
+        "Doubles your monthly interest"
+      ],
+      "correct": "A",
+      "explain": "A daily cap limits how much can leave in a single day."
+    },
+    {
+      "q": "What do instant transaction alerts do when money leaves an account?",
+      "options": [
+        "Notify the owner right away",
+        "Cancel the payment automatically",
+        "Print a paper receipt at home"
+      ],
+      "correct": "A",
+      "explain": "Real-time notifications report activity immediately."
+    },
+    {
+      "q": "Parent gets an alert for a ₹150 purchase nobody made. Best step?",
+      "options": [
+        "Check & lock card via bank app",
+        "Ignore the alert until next week",
+        "Delete the SMS notification"
+      ],
+      "correct": "A",
+      "explain": "Quickly checking and locking the card stops further unauthorized charges."
+    },
+    {
+      "q": "Why keep daily limits low for everyday student or pocket spending?",
+      "options": [
+        "Matches real needs safely",
+        "Makes snacks cost half price",
+        "Avoids using a PIN forever"
+      ],
+      "correct": "A",
+      "explain": "Keeping limits close to daily needs minimizes potential loss."
+    },
+    {
+      "q": "Which pair works together as a daily digital safety net?",
+      "options": [
+        "Spending limits and alerts",
+        "High limits and muted alerts",
+        "Open Wi-Fi and shared PINs"
+      ],
+      "correct": "A",
+      "explain": "Limits cap risk while alerts notify you immediately of every move."
+    }
+  ]
+}

@@ -1,0 +1,95 @@
+{
+  "sessionId": 80,
+  "classLevel": 6,
+  "unit": 8,
+  "title": "Unit 8 Mastery Challenge: Smart Digital Payer",
+  "subtitle": "Final Checkout Mastery",
+  "durationMinutes": 15,
+  "scenes": [
+    {
+      "sceneId": 1,
+      "title": "Final Checkout Mission",
+      "background": "market",
+      "cameraPreset": "kenBurnsSlow",
+      "characters": [
+        { "id": "aarav", "position": "left", "emotion": "confident" },
+        { "id": "diya", "position": "right", "emotion": "happy" }
+      ],
+      "speaker": "Caption",
+      "visualProps": [
+        { "id": "shield", "label": "UNIT 8 MASTERY", "sub": "Smart Digital Payer", "animation": "popBubble", "variant": "safe" }
+      ],
+      "caption": "Handle three final checkout challenges to earn your Smart Digital Payer badge!"
+    },
+    {
+      "sceneId": 2,
+      "title": "Catch the Extra Zero",
+      "background": "phone-screen",
+      "cameraPreset": "kenBurnsSlow",
+      "characters": [],
+      "speaker": "Aarav",
+      "overlay": {
+        "type": "split-screen",
+        "left": { "title": "Check: ₹150 ≠ ₹1,500", "subtitle": "Fix before paying" },
+        "right": { "title": "Status: PENDING", "subtitle": "Wait calmly" }
+      },
+      "caption": "Catch the extra zero before paying—and wait calmly if the screen reads Pending."
+    },
+    {
+      "sceneId": 3,
+      "title": "Block Fake Prize Requests",
+      "background": "phone-screen",
+      "cameraPreset": "kenBurnsSlow",
+      "characters": [],
+      "speaker": "Diya",
+      "visualProps": [
+        { "id": "scam-alert", "label": "Collect Request: \"₹500 Prize\"", "sub": "DECLINED ✓ • Alerts Active", "animation": "popBubble", "variant": "alert" }
+      ],
+      "caption": "Decline fake prize collect requests and keep instant alerts active for family safety."
+    },
+    {
+      "sceneId": 4,
+      "title": "Lock In Unit 8",
+      "background": "classroom",
+      "cameraPreset": "irisZoomOut",
+      "fxPreset": ["sparkleBurst"],
+      "characters": [
+        { "id": "aarav", "position": "left", "emotion": "happy" },
+        { "id": "diya", "position": "right", "emotion": "happy" }
+      ],
+      "speaker": "Caption",
+      "visualProps": [
+        { "id": "shield", "label": "SMART DIGITAL PAYER", "sub": "Unit 8 Mastery Badge", "animation": "shieldLockIn", "variant": "safe" }
+      ],
+      "caption": "Complete the mastery challenge below to lock in Unit 8!"
+    }
+  ],
+  "playground": {
+    "mode": "threat-test",
+    "heading": "Smart Digital Payer Gauntlet",
+    "instruction": "Pass all three checkout checks to master Unit 8.",
+    "items": [
+      {
+        "prompt": "Bill is ₹150, app shows ₹1,500. Action?",
+        "options": ["Fix to ₹150 before paying", "Pay ₹1,500 quickly", "Turn off alerts"],
+        "correctIndex": 0,
+        "explain": "Always correct extra zeros before entering your PIN.",
+        "wrongHint": "Compare ₹150 with ₹1,500 carefully!"
+      },
+      {
+        "prompt": "Unexpected 'Prize Collect Request' asks for your PIN:",
+        "options": ["Decline & tell parent", "Enter PIN to claim", "Forward to friends"],
+        "correctIndex": 0,
+        "explain": "Unexpected collect requests asking for a PIN are always scams.",
+        "wrongHint": "Never enter a PIN to claim a surprise prize."
+      },
+      {
+        "prompt": "Payment reads FAILED after money left account. Save:",
+        "options": ["Screenshot with Txn ID", "Nothing; ignore it", "Photo of your PIN"],
+        "correctIndex": 0,
+        "explain": "The Transaction ID is essential proof for official bank support.",
+        "wrongHint": "What receipt code helps trace the failed transfer?"
+      }
+    ]
+  }
+}

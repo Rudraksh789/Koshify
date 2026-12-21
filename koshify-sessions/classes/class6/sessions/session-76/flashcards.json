@@ -1,0 +1,55 @@
+{
+  "heading": "Quick Check · Cash vs. Digital Receipts",
+  "questions": [
+    {
+      "q": "What is a key benefit of digital payment history over paper slips?",
+      "options": [
+        "Easy to search without fading",
+        "Adds free money every month",
+        "Works without any screen"
+      ],
+      "correct": "A",
+      "explain": "Digital logs stay searchable inside the app and never tear or fade."
+    },
+    {
+      "q": "How can students track small physical cash purchases reliably?",
+      "options": [
+        "Write them down right away",
+        "Throw receipts in the trash",
+        "Guess the total next year"
+      ],
+      "correct": "A",
+      "explain": "Logging cash purchases immediately keeps your tracker accurate."
+    },
+    {
+      "q": "Why is it smart to review both cash notes and app logs together?",
+      "options": [
+        "Shows the full spending picture",
+        "Increases your monthly allowance",
+        "Stops prices from rising yearly"
+      ],
+      "correct": "A",
+      "explain": "Combining both ensures no small spending leaks are missed."
+    },
+    {
+      "q": "Which receipt detail can fade quickly in warm pockets or bags?",
+      "options": [
+        "Thermal paper ink",
+        "Digital app history",
+        "Bank SMS alerts"
+      ],
+      "correct": "A",
+      "explain": "Thermal paper receipts fade over time when exposed to heat or friction."
+    },
+    {
+      "q": "Keeping clean spending records helps families:",
+      "options": [
+        "Spot patterns and save more",
+        "Buy twice as many snacks",
+        "Hide purchases from parents"
+      ],
+      "correct": "A",
+      "explain": "Clear records make it easier to see habits and reach savings goals."
+    }
+  ]
+}

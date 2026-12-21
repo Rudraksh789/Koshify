@@ -82,6 +82,11 @@ window.KOSHIFY_CLASS6_CONFIG = {
     { sessionId: 72, slug: 'session-72', unit: 8, title: 'Verify Before You Pay: Name, Amount & Stickers', subtitle: 'Three Calm Seconds Before Confirming', duration: '15 min', thumbnail: 'scam-alert.svg', path: './sessions/session-72/index.html', unlockOrder: 72 },
     { sessionId: 73, slug: 'session-73', unit: 8, title: 'Digital Receipts & Transaction IDs', subtitle: 'Proof of Every Payment', duration: '15 min', thumbnail: 'passbook.svg', path: './sessions/session-73/index.html', unlockOrder: 73 },
     { sessionId: 74, slug: 'session-74', unit: 8, title: 'Pending & Failed Payments: Staying Calm', subtitle: 'Never Rush a Second Payment', duration: '15 min', thumbnail: 'upi.svg', path: './sessions/session-74/index.html', unlockOrder: 74 },
-    { sessionId: 75, slug: 'session-75', unit: 8, title: 'Mid-Unit Consolidation: Payment Safety Check Lab', subtitle: 'QR, Receipt & Pending Drills', duration: '15 min', thumbnail: 'shield.svg', path: './sessions/session-75/index.html', unlockOrder: 75 }
+    { sessionId: 75, slug: 'session-75', unit: 8, title: 'Mid-Unit Consolidation: Payment Safety Check Lab', subtitle: 'QR, Receipt & Pending Drills', duration: '15 min', thumbnail: 'shield.svg', path: './sessions/session-75/index.html', unlockOrder: 75 },
+    { sessionId: 76, slug: 'session-76', unit: 8, title: 'Cash vs. Digital Receipts: Keeping Good Records', subtitle: 'Combine App Logs & Cash Notes', duration: '15 min', thumbnail: 'passbook.svg', path: './sessions/session-76/index.html', unlockOrder: 76 },
+    { sessionId: 77, slug: 'session-77', unit: 8, title: 'Daily Spending Limits & Transaction Alerts', subtitle: 'Your Everyday Safety Net', duration: '15 min', thumbnail: 'shield.svg', path: './sessions/session-77/index.html', unlockOrder: 77 },
+    { sessionId: 78, slug: 'session-78', unit: 8, title: 'Spotting Fake Refund, Cashback & Collect-Request Scams', subtitle: 'Never Tap Accept for Surprises', duration: '15 min', thumbnail: 'scam-alert.svg', path: './sessions/session-78/index.html', unlockOrder: 78 },
+    { sessionId: 79, slug: 'session-79', unit: 8, title: 'Unit 8 Comprehensive Revision', subtitle: 'Digital Payments & UPI Safety', duration: '15 min', thumbnail: 'bank-vault.svg', path: './sessions/session-79/index.html', unlockOrder: 79 },
+    { sessionId: 80, slug: 'session-80', unit: 8, title: 'Unit 8 Mastery Challenge: Smart Digital Payer', subtitle: 'Final Checkout Mastery', duration: '15 min', thumbnail: 'upi.svg', path: './sessions/session-80/index.html', unlockOrder: 80 }
   ]
 };

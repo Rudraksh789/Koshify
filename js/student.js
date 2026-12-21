@@ -352,7 +352,12 @@
     { id: 72, unit: 8, title: 'Verify Before You Pay: Name, Amount & Stickers', subtitle: 'Three Calm Seconds Before Confirming', duration: '15 min', icon: 'shield' },
     { id: 73, unit: 8, title: 'Digital Receipts & Transaction IDs', subtitle: 'Proof of Every Payment', duration: '15 min', icon: 'passbook' },
     { id: 74, unit: 8, title: 'Pending & Failed Payments: Staying Calm', subtitle: 'Never Rush a Second Payment', duration: '15 min', icon: 'bank' },
-    { id: 75, unit: 8, title: 'Mid-Unit Consolidation: Payment Safety Check Lab', subtitle: 'QR, Receipt & Pending Drills', duration: '15 min', icon: 'card' }
+    { id: 75, unit: 8, title: 'Mid-Unit Consolidation: Payment Safety Check Lab', subtitle: 'QR, Receipt & Pending Drills', duration: '15 min', icon: 'card' },
+    { id: 76, unit: 8, title: 'Cash vs. Digital Receipts: Keeping Good Records', subtitle: 'Combine App Logs & Cash Notes', duration: '15 min', icon: 'passbook' },
+    { id: 77, unit: 8, title: 'Daily Spending Limits & Transaction Alerts', subtitle: 'Your Everyday Safety Net', duration: '15 min', icon: 'shield' },
+    { id: 78, unit: 8, title: 'Spotting Fake Refund, Cashback & Collect-Request Scams', subtitle: 'Never Tap Accept for Surprises', duration: '15 min', icon: 'bank' },
+    { id: 79, unit: 8, title: 'Unit 8 Comprehensive Revision', subtitle: 'Digital Payments & UPI Safety', duration: '15 min', icon: 'transfer' },
+    { id: 80, unit: 8, title: 'Unit 8 Mastery Challenge: Smart Digital Payer', subtitle: 'Final Checkout Mastery', duration: '15 min', icon: 'card' }
   ];
   const SESSION_IDS = SESSION_CATALOG.map((c) => c.id);
   const loadedScriptPromises = {};

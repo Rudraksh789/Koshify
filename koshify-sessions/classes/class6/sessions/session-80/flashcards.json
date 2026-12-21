@@ -1,0 +1,55 @@
+{
+  "heading": "Quick Check · Unit 8 Mastery",
+  "questions": [
+    {
+      "q": "Bill is ₹150, but your app screen shows ₹1,500. First action?",
+      "options": [
+        "Change to ₹150 before paying",
+        "Tap Pay to save time",
+        "Turn off SMS notifications"
+      ],
+      "correct": "A",
+      "explain": "Always fix digit mistakes before confirming payment."
+    },
+    {
+      "q": "An unexpected 'Prize Collect Request' asks for your PIN:",
+      "options": [
+        "Decline and inform a parent",
+        "Enter PIN to claim the prize",
+        "Share it in a group chat"
+      ],
+      "correct": "A",
+      "explain": "Decline surprise collect requests immediately and tell a parent."
+    },
+    {
+      "q": "A payment shows 'FAILED' even though money was deducted:",
+      "options": [
+        "Save receipt with Txn ID",
+        "Delete the banking app",
+        "Pay the shop twice more"
+      ],
+      "correct": "A",
+      "explain": "Save the Transaction ID so the bank can verify or reverse it."
+    },
+    {
+      "q": "Which setting caps the maximum amount leaving in one day?",
+      "options": [
+        "Daily spending limit",
+        "Screen brightness level",
+        "Phone ringtone volume"
+      ],
+      "correct": "A",
+      "explain": "A daily spending limit restricts total outgoing transfers per day."
+    },
+    {
+      "q": "What makes someone a smart, safe digital payer?",
+      "options": [
+        "Verifies details and stays calm",
+        "Taps Pay without checking",
+        "Shares PINs for fast refunds"
+      ],
+      "correct": "A",
+      "explain": "Careful verification and calm habits prevent both errors and scams."
+    }
+  ]
+}

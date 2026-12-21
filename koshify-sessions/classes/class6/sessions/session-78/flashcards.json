@@ -1,0 +1,55 @@
+{
+  "heading": "Quick Check · Refund & Cashback Scams",
+  "questions": [
+    {
+      "q": "What does approving an unexpected 'Collect Request' do?",
+      "options": [
+        "Sends money out of your account",
+        "Deposits free cashback inside",
+        "Updates your app wallpaper"
+      ],
+      "correct": "A",
+      "explain": "A collect request transfers money from your account to the requester."
+    },
+    {
+      "q": "Do genuine refunds or cashback rewards ask for your secret PIN?",
+      "options": [
+        "No, they arrive automatically",
+        "Yes, every single time",
+        "Yes, via unknown phone calls"
+      ],
+      "correct": "A",
+      "explain": "Legitimate refunds never require entering your PIN."
+    },
+    {
+      "q": "Unknown contact sends: 'Claim ₹2,000 prize—enter PIN now!'",
+      "options": [
+        "Decline and inform a parent",
+        "Enter PIN quickly to claim",
+        "Forward the link to class"
+      ],
+      "correct": "A",
+      "explain": "Decline surprise prize requests and alert a parent right away."
+    },
+    {
+      "q": "Why do scammers label fake payment requests as 'Refund' or 'Prize'?",
+      "options": [
+        "To trick victims into paying",
+        "To lower store shelf prices",
+        "To speed up bank refunds"
+      ],
+      "correct": "A",
+      "explain": "Friendly labels disguise an outgoing payment as an incoming reward."
+    },
+    {
+      "q": "Best habit when any money-related notification surprises you?",
+      "options": [
+        "Pause, read closely, verify",
+        "Tap Accept right away",
+        "Read your OTP aloud"
+      ],
+      "correct": "A",
+      "explain": "Pausing to read the prompt stops most payment-request tricks."
+    }
+  ]
+}

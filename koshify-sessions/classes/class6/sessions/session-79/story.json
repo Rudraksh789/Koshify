@@ -1,0 +1,84 @@
+{
+  "sessionId": 79,
+  "classLevel": 6,
+  "unit": 8,
+  "title": "Unit 8 Comprehensive Revision",
+  "subtitle": "Digital Payments & UPI Safety",
+  "durationMinutes": 15,
+  "scenes": [
+    {
+      "sceneId": 1,
+      "title": "Four Safe Payment Pillars",
+      "background": "classroom",
+      "cameraPreset": "kenBurnsSlow",
+      "characters": [
+        { "id": "aarav", "position": "left", "emotion": "confident" },
+        { "id": "diya", "position": "right", "emotion": "happy" }
+      ],
+      "speaker": "Caption",
+      "visualProps": [
+        { "id": "shield", "label": "QR CHECK | RECEIPTS", "sub": "LIMITS & ALERTS | NO PIN TO RECEIVE", "animation": "popBubble", "variant": "safe" }
+      ],
+      "caption": "Unit 8 Recap: Safe QR payments, clear receipts, pending patience, and scam defense!"
+    },
+    {
+      "sceneId": 2,
+      "title": "Verify & Wait Calmly",
+      "background": "classroom",
+      "cameraPreset": "kenBurnsSlow",
+      "characters": [
+        { "id": "diya", "position": "left", "emotion": "explaining" }
+      ],
+      "speaker": "Diya",
+      "overlay": {
+        "type": "split-screen",
+        "left": { "title": "Verify Name + Amount", "subtitle": "Before confirming" },
+        "right": { "title": "Pending → Wait", "subtitle": "Don't pay twice" }
+      },
+      "caption": "Always check the receiver name and digits before paying—and pause on pending screens."
+    },
+    {
+      "sceneId": 3,
+      "title": "Receipts, Alerts & Collect Scams",
+      "background": "classroom",
+      "cameraPreset": "irisZoomOut",
+      "fxPreset": ["sparkleBurst"],
+      "characters": [
+        { "id": "aarav", "position": "right", "emotion": "explaining" }
+      ],
+      "speaker": "Aarav",
+      "visualProps": [
+        { "id": "shield", "label": "Save Txn ID • Alerts ON", "sub": "Decline fake collect requests", "animation": "shieldLockIn", "variant": "safe" }
+      ],
+      "caption": "Save Transaction IDs for receipts, keep alerts on, and never enter a PIN to receive money."
+    }
+  ],
+  "playground": {
+    "mode": "threat-test",
+    "heading": "Unit 8 Rapid Review",
+    "instruction": "Review the core digital payment habits from Unit 8.",
+    "items": [
+      {
+        "prompt": "Check these two details before tapping Pay on a QR scan:",
+        "options": ["Name & exact amount", "Wallpaper & font", "Brightness & sound"],
+        "correctIndex": 0,
+        "explain": "Checking name and amount prevents wrong recipients and extra zeros.",
+        "wrongHint": "Focus on who gets paid and how much."
+      },
+      {
+        "prompt": "Screen shows PENDING while Wi-Fi is slow:",
+        "options": ["Wait & check history", "Pay a second time", "Delete the app"],
+        "correctIndex": 0,
+        "explain": "Waiting and checking status prevents double charges.",
+        "wrongHint": "Never rush a duplicate payment."
+      },
+      {
+        "prompt": "Unique reference code on every digital payment receipt:",
+        "options": ["Transaction ID", "Wi-Fi Password", "Store Slogan"],
+        "correctIndex": 0,
+        "explain": "Banks use the Transaction ID to trace any specific transfer.",
+        "wrongHint": "Which ID uniquely tracks one payment?"
+      }
+    ]
+  }
+}

@@ -1,0 +1,55 @@
+{
+  "heading": "Quick Check · Unit 8 Revision",
+  "questions": [
+    {
+      "q": "Which two details must you check before confirming a QR payment?",
+      "options": [
+        "Receiver name and exact amount",
+        "Phone theme and volume level",
+        "Store poster and shelf height"
+      ],
+      "correct": "A",
+      "explain": "Verify who is receiving the money and the exact digits before paying."
+    },
+    {
+      "q": "Why keep daily spending limits and instant alerts turned ON?",
+      "options": [
+        "Caps risk and alerts fast",
+        "Adds free monthly cashback",
+        "Skips entering payment PINs"
+      ],
+      "correct": "A",
+      "explain": "Limits cap daily losses while alerts spot strange activity right away."
+    },
+    {
+      "q": "A payment shows 'PENDING'. What is the smart next step?",
+      "options": [
+        "Wait and check app status",
+        "Send the amount again now",
+        "Share your OTP with support"
+      ],
+      "correct": "A",
+      "explain": "Check your payment history calmly before retrying."
+    },
+    {
+      "q": "Which code helps a bank track one exact digital payment?",
+      "options": [
+        "Transaction ID",
+        "Your secret PIN",
+        "Home street code"
+      ],
+      "correct": "A",
+      "explain": "The Transaction ID uniquely identifies each payment."
+    },
+    {
+      "q": "Should you enter your PIN to accept a cashback or refund?",
+      "options": [
+        "Never; PIN is only to send",
+        "Yes, for every refund",
+        "Yes, if under ₹100"
+      ],
+      "correct": "A",
+      "explain": "Real refunds and cashback arrive automatically without a PIN."
+    }
+  ]
+}

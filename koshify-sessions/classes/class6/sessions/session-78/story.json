@@ -1,0 +1,93 @@
+{
+  "sessionId": 78,
+  "classLevel": 6,
+  "unit": 8,
+  "title": "Spotting Fake Refund, Cashback & Collect-Request Scams",
+  "subtitle": "Never Tap Accept for Surprises",
+  "durationMinutes": 15,
+  "scenes": [
+    {
+      "sceneId": 1,
+      "title": "Fake Cashback Pop-Ups",
+      "background": "phone-screen",
+      "cameraPreset": "kenBurnsSlow",
+      "characters": [],
+      "speaker": "Diya",
+      "visualProps": [
+        { "id": "scam-alert", "label": "WIN ₹2,000 CASHBACK!", "sub": "\"Enter PIN to Accept\" — RED WARNING", "animation": "popBubble", "variant": "alert" }
+      ],
+      "caption": "Fake cashback and refund messages trick people into tapping 'Pay' when they expect to receive money!"
+    },
+    {
+      "sceneId": 2,
+      "title": "How Collect Requests Work",
+      "background": "phone-screen",
+      "cameraPreset": "kenBurnsSlow",
+      "characters": [],
+      "speaker": "Aarav",
+      "visualProps": [
+        { "id": "scam-alert", "label": "COLLECT REQUEST: ₹1,000", "sub": "Pulls money OUT — Declined ✓", "animation": "popBubble", "variant": "alert" }
+      ],
+      "caption": "A 'Collect Request' pulls money OUT of your account—decline any request you didn't expect!"
+    },
+    {
+      "sceneId": 3,
+      "title": "Real Refunds Are Automatic",
+      "background": "home",
+      "cameraPreset": "kenBurnsSlow",
+      "characters": [
+        { "id": "diya", "position": "right", "emotion": "warning" },
+        { "id": "aarav", "position": "left", "emotion": "thinking" }
+      ],
+      "speaker": "Diya",
+      "visualProps": [
+        { "id": "shield", "label": "Real Refunds & Cashback", "sub": "= Automatic (NO PIN Needed)", "animation": "popBubble", "variant": "safe" }
+      ],
+      "caption": "Genuine store refunds and cashback arrive automatically—you never have to enter a secret PIN."
+    },
+    {
+      "sceneId": 4,
+      "title": "Decline & Tell a Parent",
+      "background": "home",
+      "cameraPreset": "irisZoomOut",
+      "fxPreset": ["sparkleBurst"],
+      "characters": [
+        { "id": "aarav", "position": "left", "emotion": "happy" },
+        { "id": "diya", "position": "right", "emotion": "happy" }
+      ],
+      "speaker": "Caption",
+      "visualProps": [
+        { "id": "shield", "label": "Unexpected Request?", "sub": "Decline & Tell a Parent", "animation": "shieldLockIn", "variant": "safe" }
+      ],
+      "caption": "Pause, read the prompt carefully, and decline unexpected payment requests immediately."
+    }
+  ],
+  "playground": {
+    "mode": "threat-test",
+    "heading": "Scam Request Shield",
+    "instruction": "Spot and block every fake cashback or collect request.",
+    "items": [
+      {
+        "prompt": "Message: 'Tap Accept and enter PIN to claim ₹500 cashback!'",
+        "options": ["Decline & tell parent", "Enter PIN right away", "Share with friends"],
+        "correctIndex": 0,
+        "explain": "Real cashback never requires tapping Accept or entering a secret PIN.",
+        "wrongHint": "A PIN only authorizes money going OUT of your account."
+      },
+      {
+        "prompt": "What does approving a 'Collect Request' do?",
+        "options": ["Sends your money out", "Adds free money in", "Checks bank balance"],
+        "correctIndex": 0,
+        "explain": "Collect requests pull money from your account to the requester.",
+        "wrongHint": "Read the label carefully: someone is asking to COLLECT money from you."
+      },
+      {
+        "prompt": "How do genuine store refunds usually arrive?",
+        "options": ["Automatically without PIN", "By texting your password", "Via random chat links"],
+        "correctIndex": 0,
+        "explain": "Official refunds credit back automatically with zero PIN entry.",
+        "wrongHint": "You never need to type a PIN or password to receive a refund."
+      }
+    ]
+  }
+}

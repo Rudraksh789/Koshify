@@ -1,0 +1,104 @@
+{
+  "sessionId": 76,
+  "classLevel": 6,
+  "unit": 8,
+  "title": "Cash vs. Digital Receipts: Keeping Good Records",
+  "subtitle": "Combine App Logs & Cash Notes",
+  "durationMinutes": 15,
+  "scenes": [
+    {
+      "sceneId": 1,
+      "title": "Paper Slips vs. Digital History",
+      "background": "market",
+      "cameraPreset": "kenBurnsSlow",
+      "characters": [
+        { "id": "aarav", "position": "left", "emotion": "confused" },
+        { "id": "diya", "position": "right", "emotion": "calm" }
+      ],
+      "speaker": "Aarav",
+      "overlay": {
+        "type": "split-screen",
+        "left": { "title": "Paper Cash Slip", "subtitle": "Can fade or tear" },
+        "right": { "title": "Digital App History", "subtitle": "Saved & searchable" }
+      },
+      "caption": "Paper receipts always vanish from my pocket—digital payment history stays saved inside the app!"
+    },
+    {
+      "sceneId": 2,
+      "title": "Search Past Payments Fast",
+      "background": "phone-screen",
+      "cameraPreset": "kenBurnsSlow",
+      "characters": [],
+      "speaker": "Diya",
+      "visualProps": [
+        { "id": "passbook", "label": "Filter Payment History", "sub": "This Week • This Month • By Shop", "animation": "popBubble", "variant": "safe" }
+      ],
+      "caption": "Digital logs let families search past payments by date or shop name in seconds."
+    },
+    {
+      "sceneId": 3,
+      "title": "Log Cash Purchases Right Away",
+      "background": "home",
+      "cameraPreset": "kenBurnsSlow",
+      "characters": [
+        { "id": "aarav", "position": "left", "emotion": "thinking" }
+      ],
+      "speaker": "Aarav",
+      "visualProps": [
+        { "id": "passbook", "label": "Cash Buy → Note It Down", "sub": "Write it in your tracker right away", "animation": "popBubble", "variant": "safe" }
+      ],
+      "caption": "When I pay with physical cash, I write it in my money tracker right away so it doesn't get forgotten."
+    },
+    {
+      "sceneId": 4,
+      "title": "Complete Spending Picture",
+      "background": "home",
+      "cameraPreset": "irisZoomOut",
+      "fxPreset": ["sparkleBurst"],
+      "characters": [
+        { "id": "aarav", "position": "left", "emotion": "happy" },
+        { "id": "diya", "position": "right", "emotion": "happy" }
+      ],
+      "speaker": "Caption",
+      "visualProps": [
+        { "id": "shield", "label": "App Logs + Cash Notes", "sub": "= Complete Monthly Picture", "animation": "shieldLockIn", "variant": "safe" }
+      ],
+      "caption": "Combining app logs with quick cash notes gives a complete picture of monthly spending."
+    }
+  ],
+  "playground": {
+    "mode": "card-builder",
+    "heading": "Receipt Habit Matcher",
+    "instruction": "Match each record-keeping action to the right habit.",
+    "items": [
+      {
+        "prompt": "Keep faded slips in a dry folder:",
+        "options": ["Paper Receipt Habit", "Digital History Habit"],
+        "correctIndex": 0,
+        "explain": "Paper thermal slips need dry storage so ink stays readable.",
+        "wrongHint": "Is a physical slip a paper receipt or an app log?"
+      },
+      {
+        "prompt": "Search past shop payments by month:",
+        "options": ["Digital History Habit", "Paper Receipt Habit"],
+        "correctIndex": 0,
+        "explain": "App logs let you filter transactions by date or merchant in seconds.",
+        "wrongHint": "Where can you search payments instantly by month?"
+      },
+      {
+        "prompt": "Write cash snacks in tracker right away:",
+        "options": ["Paper Receipt Habit", "Digital History Habit"],
+        "correctIndex": 0,
+        "explain": "Cash leaves no digital trail, so writing it down immediately keeps records accurate.",
+        "wrongHint": "Cash spending must be recorded manually."
+      },
+      {
+        "prompt": "Check app status and Transaction ID:",
+        "options": ["Digital History Habit", "Paper Receipt Habit"],
+        "correctIndex": 0,
+        "explain": "Status and Transaction IDs are stored in your digital payment history.",
+        "wrongHint": "Where do you find a Transaction ID after scanning?"
+      }
+    ]
+  }
+}
