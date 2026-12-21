@@ -10,41 +10,37 @@ window.KOSHIFY_SESSIONS[5] = {
   icon: 'shield',
   phases: {
     story: {
-      heading: 'Parent Banking App — Safety Tour',
-      duration: '0:00 – 4:00',
+      heading: 'Parent Controls & Card Safety',
+      duration: '1:30',
+      ctaLabel: 'Start Emergency Drill',
       scenes: [
         {
-          title: 'Meet Your Safety Shield',
-          text: 'A student bank card never travels alone. It stays linked to your parent’s banking app with instant safety controls built right in.',
-          card: { bankName: 'Parent Control App', holder: 'Linked Student Card', accountNo: '•••• •••• •••• 4821', type: 'Protected Mode' },
-          chip: 'Real-Time Protection Active',
-          tone: 'gold'
+          id: 's5-1',
+          time: '0:00 – 0:20',
+          durationMs: 20000,
+          title: 'Card Dropped at the Park!',
+          caption: 'Imagine you accidentally drop your student bank card at the park. What keeps your savings safe?'
         },
         {
-          title: 'Button 1: Freeze Card',
-          text: 'Lost your card at school or in the park? One tap on Freeze Card locks it instantly so nobody else can spend even ₹1.',
-          chip: 'Freeze Card: LOCKED Instantly',
-          tone: 'danger'
+          id: 's5-2',
+          time: '0:20 – 0:45',
+          durationMs: 25000,
+          title: 'Freeze / Lock Card Instantly',
+          caption: 'With one tap in the banking app, a parent can instantly freeze a misplaced card so nobody can spend a single rupee.'
         },
         {
-          title: 'Button 2: Daily Spend Limit (₹200)',
-          text: 'Parents can set a small daily limit like ₹200 so a student card can never spend more than planned in a single day.',
-          noteImg: 'Assets/Notes/200.avif',
-          chip: 'Daily Spend Limit: ₹200 / day',
-          tone: 'gold'
+          id: 's5-3',
+          time: '0:45 – 1:10',
+          durationMs: 25000,
+          title: 'Daily Limits & SMS Alerts',
+          caption: 'Parents also set daily spending limits and receive instant SMS alerts every time money moves.'
         },
         {
-          title: 'Feature 3: Instant SMS Alert',
-          text: 'Every time money leaves the account, an SMS pops up on your parent’s phone right away showing the exact rupee amount and shop.',
-          noteImg: 'Assets/Notes/50.avif',
-          chip: 'SMS Alert: ₹50 spent at Book Store',
-          tone: 'gold'
-        },
-        {
-          title: 'Fast Action Beats Mistakes',
-          text: 'Turning off your phone or deleting the app does NOT stop a lost card. Telling your parent right away so they can tap Freeze Card does!',
-          chip: '1. Tell Parent → 2. Freeze → 3. Check SMS',
-          tone: 'gold'
+          id: 's5-4',
+          time: '1:10 – 1:30',
+          durationMs: 20000,
+          title: '3-Step Emergency Order',
+          caption: 'Step 1: Tell Parent Right Away  →  Step 2: Freeze Card in App  →  Step 3: Check SMS Alerts.'
         }
       ]
     },

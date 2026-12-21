@@ -10,43 +10,37 @@ window.KOSHIFY_SESSIONS[2] = {
   icon: 'card',
   phases: {
     story: {
-      heading: 'Student Welcome Kit — Animated Tour',
-      duration: '0:00 – 4:00',
+      heading: 'Student Savings Accounts',
+      duration: '1:30',
+      ctaLabel: 'Start Activity',
       scenes: [
         {
-          title: 'Opening Your Welcome Kit',
-          text: 'When a parent helps open a student savings account, you get a welcome folder with your own student bank card and account details.',
-          card: { bankName: 'Koshify Student Bank', holder: 'Diya Sharma', accountNo: '2048 0091 7342', type: 'Zero-Balance Savings' },
-          chip: 'Welcome Kit Ready',
-          tone: 'gold'
+          id: 's2-1',
+          time: '0:00 – 0:20',
+          durationMs: 20000,
+          title: 'Junior Student Welcome Kit',
+          caption: "When you open a student savings account with a parent, the bank gives you a unique Account Number—your money's personal address."
         },
         {
-          title: 'Meet Your Account Number',
-          text: 'Every savings account has a unique Account Number — just like a digital home address so the bank always knows which rupees belong to you.',
-          card: { bankName: 'Koshify Student Bank', holder: 'Diya Sharma', accountNo: '2048 0091 7342', type: 'Unique Address' },
-          chip: 'Account No: 2048 0091 7342',
-          tone: 'gold'
+          id: 's2-2',
+          time: '0:20 – 0:45',
+          durationMs: 25000,
+          title: 'Regular vs. Zero-Balance Account',
+          caption: 'Regular accounts often charge fines if your balance gets too low. Zero-Balance student accounts charge zero penalty fees—even at ₹0!'
         },
         {
-          title: 'What Does Zero-Balance Mean?',
-          text: 'Some adult accounts charge a fine if the balance gets low. A Zero-Balance student account lets you keep ₹500, ₹50, or even ₹0 with zero fine.',
-          noteImg: 'Assets/Notes/500.avif',
-          chip: 'Minimum Balance Required: ₹0',
-          tone: 'gold'
+          id: 's2-3',
+          time: '0:45 – 1:10',
+          durationMs: 25000,
+          title: 'Who Owns the Money?',
+          caption: 'Even though the bank holds your money safely and your parent supervises it, every single rupee still belongs 100% to you.'
         },
         {
-          title: 'Even at ₹50 or ₹0 — No Penalty!',
-          text: 'Whether you spend down to ₹50 or withdraw everything down to ₹0 for a school project, the bank charges ₹0 penalty.',
-          noteImg: 'Assets/Notes/50.avif',
-          chip: 'Penalty Fee: ₹0',
-          tone: 'gold'
-        },
-        {
-          title: 'Your Money Always Stays Yours',
-          text: 'Depositing money in a bank never hands away ownership. Every rupee saved belongs to you, protected until you and your parents choose to use it.',
-          coins: ['Assets/Coins/10.jpeg', 'Assets/Coins/20.avif'],
-          chip: '100% Owned by the Saver',
-          tone: 'gold'
+          id: 's2-4',
+          time: '1:10 – 1:30',
+          durationMs: 20000,
+          title: 'Interactive Penalty Calculator',
+          caption: 'Tap any balance below to see how much penalty fee a Zero-Balance student account charges.'
         }
       ]
     },

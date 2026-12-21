@@ -10,52 +10,38 @@ window.KOSHIFY_SESSIONS[3] = {
   icon: 'passbook',
   phases: {
     story: {
-      heading: 'Reading a Passbook — Animated Demo',
-      duration: '0:00 – 4:00',
+      heading: 'Reading a Simple Passbook',
+      duration: '1:30',
+      ctaLabel: 'Start Activity',
       scenes: [
         {
-          title: 'Your Money Diary',
-          text: 'A passbook is a simple notebook printed by the bank that lists every single rupee moving into and out of your account.',
-          noteImg: 'Assets/Notes/100.webp',
-          chip: '5 Columns: Date · Details · In · Out · Balance',
-          tone: 'gold'
+          id: 's3-1',
+          time: '0:00 – 0:20',
+          durationMs: 20000,
+          title: 'Passbook → Digital Ledger',
+          caption: 'A passbook is like a scoreboard for your savings—it records every rupee entering and leaving your account.'
         },
         {
-          title: 'Like a Video Game Health Bar',
-          text: 'Think of your Balance like a health bar: deposits push it UP (+), and spending brings it DOWN (−).',
-          hpPct: 75,
-          chip: 'Balance Health Bar: 75%',
-          tone: 'gold'
+          id: 's3-2',
+          time: '0:20 – 0:45',
+          durationMs: 25000,
+          title: 'Money In (+₹100)',
+          caption: "Any deposit or gift added to your account is recorded under 'Money In' and increases your Balance Left."
         },
         {
-          title: 'Step 1: Opening Savings (+₹300)',
-          text: 'On 01 Jun, you deposit ₹300. Because it is added to your savings, it goes in the Money In (+) column. Balance: ₹300.',
-          noteImg: 'Assets/Notes/200.avif',
-          hpPct: 60,
-          chip: '01 Jun · Money In: +₹300 · Balance: ₹300',
-          tone: 'gold'
+          id: 's3-3',
+          time: '0:45 – 1:10',
+          durationMs: 25000,
+          title: 'Money Out (−₹50)',
+          caption: "Whenever you withdraw or spend money, it appears under 'Money Out' and subtracts from your balance."
         },
         {
-          title: 'Step 2: Birthday Gift (+₹200)',
-          text: 'On 04 Jun, you deposit a ₹200 birthday gift. Your running total climbs: ₹300 + ₹200 = ₹500.',
-          noteImg: 'Assets/Notes/200.avif',
-          hpPct: 100,
-          chip: '04 Jun · Money In: +₹200 · Balance: ₹500',
-          tone: 'gold'
-        },
-        {
-          title: 'Step 3: Notebook & Pen (−₹50)',
-          text: 'On 07 Jun, you spend ₹50 on stationery. It goes in Money Out (−). Running total drops: ₹500 − ₹50 = ₹450.',
-          noteImg: 'Assets/Notes/50.avif',
-          hpPct: 90,
-          chip: '07 Jun · Money Out: −₹50 · Balance: ₹450',
-          tone: 'danger'
+          id: 's3-4',
+          time: '1:10 – 1:30',
+          durationMs: 20000,
+          title: 'Solve Row 4 Balance',
+          caption: 'Tap the right balance chip for Art Supplies (−₹100) before moving to the class activity.'
         }
-      ],
-      rows: [
-        { date: '01 Jun', details: 'Opening Savings', moneyIn: 300, moneyOut: null, balance: 300 },
-        { date: '04 Jun', details: 'Birthday Gift', moneyIn: 200, moneyOut: null, balance: 500 },
-        { date: '07 Jun', details: 'Notebook & Pen', moneyIn: null, moneyOut: 50, balance: 450 }
       ]
     },
     activity: {

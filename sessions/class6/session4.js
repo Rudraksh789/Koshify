@@ -10,44 +10,37 @@ window.KOSHIFY_SESSIONS[4] = {
   icon: 'transfer',
   phases: {
     story: {
-      heading: '₹1,000 Bicycle Speed Race',
-      duration: '0:00 – 4:00',
+      heading: 'Cash, Checks & Digital Transfers',
+      duration: '1:30',
+      ctaLabel: 'Start Activity',
       scenes: [
         {
-          title: 'Three Friends, One ₹1,000 Bicycle!',
-          text: 'At the exact same second, three buyers try to pay ₹1,000 for a shiny new bicycle using three different tools: Cash, Paper Check, and Digital Transfer.',
-          noteImg: 'Assets/Notes/500.avif',
-          chip: 'Race Distance: ₹1,000 Payment',
-          tone: 'gold'
+          id: 's4-1',
+          time: '0:00 – 0:20',
+          durationMs: 20000,
+          title: 'Payment Speed Race Setup',
+          caption: "Families have three everyday ways to pay: Cash, Checks, and Digital Transfers. Let's see how each one moves!"
         },
         {
-          title: 'Lane 1: Digital Transfer — 2 Seconds!',
-          text: 'One parent approves the transfer with a tap and PIN. The money jumps straight from bank to shop in just 2 seconds!',
-          race: { label: 'Digital Transfer', pct: 100, time: '2 seconds' },
-          chip: 'WINNER · Fastest',
-          tone: 'gold'
+          id: 's4-2',
+          time: '0:20 – 0:45',
+          durationMs: 25000,
+          title: 'And They Are Off!',
+          caption: 'Digital transfers move money in seconds—even across cities—while paper checks take time for banks to verify.'
         },
         {
-          title: 'Lane 2: Physical Cash — 18 Seconds',
-          text: 'Counting two ₹500 notes by hand and checking them takes about 18 seconds. Great for quick in-person buys without internet!',
-          noteImg: 'Assets/Notes/500.avif',
-          race: { label: 'Physical Cash', pct: 58, time: '18 seconds' },
-          chip: '2nd Place · Works Offline',
-          tone: 'gold'
+          id: 's4-3',
+          time: '0:45 – 1:10',
+          durationMs: 25000,
+          title: 'Who Approves Payments?',
+          caption: 'Important rule: Only parents or legal guardians can sign checks or approve bank transfers for a family.'
         },
         {
-          title: 'Lane 3: Paper Check — 2 to 3 Days',
-          text: 'Writing a paper check, signing it, taking it to the bank, and waiting for clearance takes 2–3 full days — best for formal records.',
-          race: { label: 'Paper Check', pct: 22, time: '2–3 days' },
-          chip: '3rd Place · Formal Record',
-          tone: 'danger'
-        },
-        {
-          title: 'Parents Approve Big Transfers & Checks',
-          text: 'For small snacks without internet, cash is king. For checks and digital bank transfers, parents or guardians always sign and approve.',
-          coins: ['Assets/Coins/10.jpeg', 'Assets/Coins/20.avif'],
-          chip: 'Pick the right tool for the job!',
-          tone: 'gold'
+          id: 's4-4',
+          time: '1:10 – 1:30',
+          durationMs: 20000,
+          title: 'Compare All Three Tools',
+          caption: 'Pick the right payment tool for each real-life situation.'
         }
       ]
     },

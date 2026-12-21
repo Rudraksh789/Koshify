@@ -278,8 +278,38 @@
     saveLastScreenState(tab, activeSession ? activeSession.id : null, activePhase);
   }
 
-  // ================= CURRICULUM & SESSION PLAYER =================
-  const SESSION_IDS = [1, 2, 3, 4, 5];
+  // ================= CURRICULUM & LAZY-LOADED SESSION PLAYER =================
+  const SESSION_CATALOG = [
+    { id: 1, title: 'What Is a Bank?', subtitle: 'Beyond the Piggy Bank', duration: '15 min', icon: 'bank' },
+    { id: 2, title: 'Student Savings Accounts', subtitle: 'Zero-Balance Basics', duration: '15 min', icon: 'card' },
+    { id: 3, title: 'Reading a Simple Passbook', subtitle: 'Track Every Rupee', duration: '15 min', icon: 'passbook' },
+    { id: 4, title: 'Cash, Checks & Digital Transfers', subtitle: 'Speed Race', duration: '15 min', icon: 'transfer' },
+    { id: 5, title: 'Parent Controls & Card Safety', subtitle: 'Stay Protected', duration: '15 min', icon: 'shield' }
+  ];
+  const SESSION_IDS = SESSION_CATALOG.map((c) => c.id);
+  const loadedScriptPromises = {};
+
+  function loadSessionScript(sessionId) {
+    if (window.KOSHIFY_SESSIONS?.[sessionId]) return Promise.resolve(window.KOSHIFY_SESSIONS[sessionId]);
+    if (loadedScriptPromises[sessionId]) return loadedScriptPromises[sessionId];
+    loadedScriptPromises[sessionId] = new Promise((resolve, reject) => {
+      const script = document.createElement('script');
+      script.src = `sessions/class6/session${sessionId}.js`;
+      script.async = true;
+      script.onload = () => resolve(window.KOSHIFY_SESSIONS?.[sessionId] || null);
+      script.onerror = () => reject(new Error(`Failed to load session ${sessionId}`));
+      document.head.appendChild(script);
+    });
+    return loadedScriptPromises[sessionId];
+  }
+
+  let videoSubtitles = true;
+  window.KOSHIFY_ON_VIDEO_COMPLETE = function onVideoComplete(sessionId) {
+    if (activeSession && activeSession.id === Number(sessionId)) {
+      stopVideoTimer();
+      setPhase('activity');
+    }
+  };
   const LOCAL_PROGRESS_KEY_BASE = 'koshify_c6_progress';
   const LOCAL_SCREEN_KEY_BASE = 'koshify_last_screen';
   let sessionProgress = loadLocalSessions();
@@ -321,7 +351,7 @@
     if (screen.tab && tabPanels[screen.tab]) {
       setActiveTab(screen.tab);
     }
-    if (screen.sessionId && window.KOSHIFY_SESSIONS?.[Number(screen.sessionId)]) {
+    if (screen.sessionId && SESSION_IDS.includes(Number(screen.sessionId))) {
       const sid = Number(screen.sessionId);
       const saved = sessionProgress[String(sid)]?.inProgress;
       if (!sessionProgress[String(sid)]?.completed || saved) {
@@ -362,11 +392,10 @@
   let activityState = {};
   let videoPlaying = true;
   let videoTimer = null;
-  const VIDEO_SCENE_MS = 4600;
 
   function stopVideoTimer() {
     if (videoTimer) {
-      clearInterval(videoTimer);
+      clearTimeout(videoTimer);
       videoTimer = null;
     }
   }
@@ -547,9 +576,8 @@
     let totalStars = 0;
     const nextId = getNextUnlockedId();
 
-    const cardsHtml = SESSION_IDS.map((id) => {
-      const s = sessions[id];
-      if (!s) return '';
+    const cardsHtml = SESSION_CATALOG.map((s) => {
+      const id = s.id;
       const prog = sessionProgress[String(id)] || {};
       const isDone = Boolean(prog.completed);
       const isUnlocked = id === 1 || Boolean(sessionProgress[String(id - 1)]?.completed) || isDone;
@@ -592,7 +620,7 @@
     if (currStarsCount) currStarsCount.textContent = `${totalStars} / ${SESSION_IDS.length * 3}`;
     if (unit1ProgressFill) unit1ProgressFill.style.width = `${pct}%`;
 
-    const targetSession = sessions[nextId];
+    const targetSession = SESSION_CATALOG.find((c) => c.id === nextId);
     if (currGoalLabel && targetSession) {
       currGoalLabel.textContent = completedCount === SESSION_IDS.length
         ? 'Unit 1 Complete! Replay any session.'
@@ -640,9 +668,19 @@
   });
 
   // ================= SESSION PLAYER ENGINE =================
-  function openSessionPlayer(sessionId, resumeSaved = true) {
-    const s = window.KOSHIFY_SESSIONS?.[sessionId];
-    if (!s || !playerModal) return;
+  async function openSessionPlayer(sessionId, resumeSaved = true) {
+    if (!playerModal) return;
+    const meta = SESSION_CATALOG.find((c) => c.id === Number(sessionId));
+    if (playerTitle && meta) playerTitle.textContent = `Session ${meta.id}: ${meta.title}`;
+    playerModal.hidden = false;
+    if (playerBody) {
+      playerBody.innerHTML = '<div style="padding:60px 20px;text-align:center;color:#64748B;font-weight:600;">Loading session...</div>';
+    }
+    let s = null;
+    try {
+      s = await loadSessionScript(Number(sessionId));
+    } catch (_) {}
+    if (!s) return;
     activeSession = s;
     const saved = resumeSaved ? sessionProgress[String(sessionId)]?.inProgress : null;
     if (saved && !sessionProgress[String(sessionId)]?.completed) {
@@ -658,8 +696,8 @@
       quizAnswers = {};
       activityState = {};
     }
+    videoPlaying = true;
     if (playerTitle) playerTitle.textContent = `Session ${s.id}: ${s.title}`;
-    playerModal.hidden = false;
     saveLastScreenState(getCurrentTab(), s.id, activePhase);
     renderPlayerPhase();
   }
@@ -711,6 +749,246 @@
     return `<div class="note-crop ${cls}"><img src="${src}" alt="Indian currency note" loading="lazy" /></div>`;
   }
 
+  function renderStorySceneVisual(sessionId, sceneIdx) {
+    // Session 1: What Is a Bank?
+    if (sessionId === 1) {
+      if (sceneIdx === 0) {
+        return `
+          <div class="v-split">
+            <div class="v-card">
+              <h5>Aarav · Clay Piggy Bank</h5>
+              <div class="v-note-sm">${renderNote('Assets/Notes/500.avif')}</div>
+              <p>Puts ₹500 inside a clay piggy bank on his study desk</p>
+            </div>
+            <div class="v-card is-safe">
+              <h5>Diya · Bank Counter</h5>
+              <div class="v-note-sm">${renderNote('Assets/Notes/500.avif')}</div>
+              <p>Hands ₹500 to parent → glowing <strong>+₹500</strong> in digital vault</p>
+            </div>
+          </div>`;
+      }
+      if (sceneIdx === 1) {
+        return `
+          <div class="v-split">
+            <div class="v-card is-danger v-pulse-warn">
+              <h5>Aarav · Lost at School!</h5>
+              <div class="v-note-sm">${renderNote('Assets/Notes/500.avif')}</div>
+              <p>Crumpled & lost under books in school bag</p>
+            </div>
+            <div class="v-card is-safe">
+              <h5>Diya · Locked Shield</h5>
+              <span class="video-badge-chip is-gold">Parent-Supervised Bank Account</span>
+              <p>₹500 stays locked safely inside the digital vault</p>
+            </div>
+          </div>`;
+      }
+      if (sceneIdx === 2) {
+        return `
+          <div class="v-split">
+            <div class="v-card is-safe">
+              <h5>Diya · ₹150 Science Kit</h5>
+              <div class="v-flow">
+                <span class="v-flow-pill">Bank Vault</span><span>→</span>
+                <span class="v-flow-pill">Parent ✓</span><span>→</span>
+                <span class="v-flow-pill">Delivery Box</span>
+              </div>
+              <p>Digital money works instantly online!</p>
+            </div>
+            <div class="v-card is-danger">
+              <h5>Aarav · Bounces Off Screen!</h5>
+              <div class="v-note-sm v-boing">${renderNote('Assets/Notes/500.avif')}</div>
+              <p>Paper note bounces off tablet with a <strong>boing!</strong></p>
+            </div>
+          </div>`;
+      }
+      return `
+        <div style="display:flex;flex-direction:column;align-items:center;gap:14px;width:100%;">
+          <div class="v-tri">
+            <div class="v-card is-gold v-pop-1"><h5>1. Safe</h5><p>Protected from loss & theft</p></div>
+            <div class="v-card is-safe v-pop-2"><h5>2. Supervised</h5><p>Linked with parent controls</p></div>
+            <div class="v-card is-gold v-pop-3"><h5>3. Digital Ready</h5><p>Ready for online payments</p></div>
+          </div>
+          <button type="button" class="v-cta-btn" id="video-complete-cta">Start Class Poll</button>
+        </div>`;
+    }
+    // Session 2: Student Savings Accounts
+    if (sessionId === 2) {
+      if (sceneIdx === 0) {
+        return `
+          <div class="v-slide-in" style="display:flex;flex-direction:column;align-items:center;gap:12px;">
+            <div class="mock-bank-card" style="width:min(360px,82vw);margin:0;">
+              <div class="mock-card-bank">Junior Student Bank Welcome Kit</div>
+              <div class="mock-card-num">4092 •••• •••• 0881</div>
+              <div class="mock-card-foot"><span>Riya Sharma</span><span>Zero-Balance</span></div>
+            </div>
+            <span class="video-badge-chip is-gold">Account Number: 4092-XXXX-881</span>
+          </div>`;
+      }
+      if (sceneIdx === 1) {
+        return `
+          <div class="v-split">
+            <div class="v-card is-danger v-pulse-warn">
+              <h5>Adult Regular Account</h5>
+              <div style="font-family:'DM Mono',monospace;font-size:1.5rem;color:#FECACA;">₹0</div>
+              <span class="video-badge-chip is-danger">−₹250 Penalty Fee!</span>
+            </div>
+            <div class="v-card is-safe">
+              <h5>Zero-Balance Student Account</h5>
+              <div style="font-family:'DM Mono',monospace;font-size:1.5rem;color:#A7F3D0;">₹500 → ₹0</div>
+              <span class="video-badge-chip is-gold">₹0 Penalty! Safe at Zero</span>
+            </div>
+          </div>`;
+      }
+      if (sceneIdx === 2) {
+        return `
+          <div class="v-card is-gold" style="max-width:480px;width:100%;">
+            <h5>100% Ownership Diagram</h5>
+            <div class="v-note-md">${renderNote('Assets/Notes/200.avif')}</div>
+            <span class="video-badge-chip is-gold">Owner: Riya | Supervisor: Parent</span>
+            <p>Every single rupee deposited in the bank still belongs to you.</p>
+          </div>`;
+      }
+      const pickedBal = activityState.s2CalcBal ?? 0;
+      return `
+        <div class="v-card is-safe" style="max-width:520px;width:100%;gap:14px;">
+          <h5>Zero-Balance Fee Calculator</h5>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center;">
+            ${[1000, 25, 0].map((v) => `<button type="button" class="v-inline-btn ${pickedBal === v ? 'is-active' : ''}" data-s2-calc="${v}">₹${v.toLocaleString('en-IN')}</button>`).join('')}
+          </div>
+          <div style="font-family:'Fredoka',sans-serif;font-size:1.6rem;color:#FCE09B;">Penalty Fee: ₹0</div>
+          <button type="button" class="v-cta-btn" id="video-complete-cta">Start Activity</button>
+        </div>`;
+    }
+    // Session 3: Reading a Simple Passbook
+    if (sessionId === 3) {
+      const hp = sceneIdx === 0 ? 64 : sceneIdx === 1 ? 80 : sceneIdx === 2 ? 72 : (activityState.s3StoryAns === 350 ? 56 : 72);
+      const showRow2 = sceneIdx >= 1;
+      const showRow3 = sceneIdx >= 2;
+      const showRow4 = sceneIdx >= 3;
+      const ans = activityState.s3StoryAns;
+      return `
+        <div style="width:100%;display:flex;flex-direction:column;gap:10px;">
+          <div style="display:flex;align-items:center;gap:10px;">
+            <span style="font-family:'DM Mono',monospace;font-size:11.5px;color:#E5A93B;white-space:nowrap;">Savings Health Bar</span>
+            <div class="hp-bar-track" style="flex:1;background:rgba(255,255,255,0.14);"><div class="hp-bar-fill" style="width:${hp}%;"></div></div>
+          </div>
+          <table class="v-ledger">
+            <thead><tr><th>Date</th><th>Details</th><th>Money In (+)</th><th>Money Out (−)</th><th>Balance Left</th></tr></thead>
+            <tbody>
+              <tr><td>01 Aug</td><td>Opening Savings</td><td>—</td><td>—</td><td>₹400</td></tr>
+              ${showRow2 ? '<tr class="is-new-green"><td>05 Aug</td><td>Birthday Gift</td><td>+₹100</td><td>—</td><td>₹500</td></tr>' : ''}
+              ${showRow3 ? '<tr class="is-new-red"><td>10 Aug</td><td>Book Fair</td><td>—</td><td>−₹50</td><td>₹450</td></tr>' : ''}
+              ${showRow4 ? `<tr class="is-new-red"><td>15 Aug</td><td>Art Supplies</td><td>—</td><td>−₹100</td><td><strong>${ans === 350 ? '₹350 ✓' : '[ ? ]'}</strong></td></tr>` : ''}
+            </tbody>
+          </table>
+          ${sceneIdx === 2 ? '<div style="text-align:center;font-family:\'DM Mono\',monospace;color:#FCE09B;font-size:13px;">₹500 − ₹50 = ₹450</div>' : ''}
+          ${showRow4 ? `
+            <div style="display:flex;gap:10px;justify-content:center;align-items:center;flex-wrap:wrap;">
+              ${[350, 550, 400].map((v) => `<button type="button" class="v-inline-btn ${ans === v ? 'is-active' : ''}" data-s3-chip="${v}">₹${v}</button>`).join('')}
+              <button type="button" class="v-cta-btn" id="video-complete-cta" style="margin-top:0;">Start Activity</button>
+            </div>
+          ` : ''}
+        </div>`;
+    }
+    // Session 4: Cash, Checks & Digital Transfers
+    if (sessionId === 4) {
+      if (sceneIdx === 0 || sceneIdx === 1) {
+        const racing = sceneIdx === 1;
+        return `
+          <div style="width:100%;display:flex;flex-direction:column;gap:12px;">
+            <div class="v-race-lane">
+              <div style="display:flex;justify-content:space-between;font-size:13px;font-weight:700;"><span>Lane 1: Physical Cash</span><span>${racing ? 'Fast in person' : 'Ready'}</span></div>
+              <div class="v-race-track"><div class="v-race-fill" style="width:${racing ? 68 : 8}%;"></div></div>
+            </div>
+            <div class="v-race-lane">
+              <div style="display:flex;justify-content:space-between;font-size:13px;font-weight:700;"><span>Lane 2: Paper Bank Check</span><span>${racing ? '1–2 Days clearing' : 'Ready'}</span></div>
+              <div class="v-race-track"><div class="v-race-fill" style="width:${racing ? 26 : 8}%;"></div></div>
+            </div>
+            <div class="v-race-lane">
+              <div style="display:flex;justify-content:space-between;font-size:13px;font-weight:700;"><span>Lane 3: Digital Transfer ⚡</span><span>${racing ? 'Instant! (2 sec)' : 'Ready'}</span></div>
+              <div class="v-race-track"><div class="v-race-fill" style="width:${racing ? 100 : 8}%;"></div></div>
+            </div>
+          </div>`;
+      }
+      if (sceneIdx === 2) {
+        return `
+          <div class="v-split">
+            <div class="v-card is-gold">
+              <h5>Paper Check Signature</h5>
+              <div style="width:100%;padding:12px;border-radius:10px;background:rgba(255,255,255,0.92);color:#1A2536;font-family:'DM Mono',monospace;font-size:12px;">
+                Pay: Bicycle Shop · ₹1,000<br><br>
+                <span style="border-bottom:2px solid #E5A93B;padding:0 18px;">Parent Signature</span>
+              </div>
+            </div>
+            <div class="v-card is-safe">
+              <h5>Digital Approval Screen</h5>
+              <span class="video-badge-chip is-gold">Parent Fingerprint / PIN</span>
+              <p>Only parents or guardians approve transfers!</p>
+            </div>
+          </div>`;
+      }
+      return `
+        <div style="display:flex;flex-direction:column;align-items:center;gap:14px;width:100%;">
+          <div class="v-tri">
+            <div class="v-card v-pop-1"><h5>Cash</h5><p>Best for small local shops, no internet needed</p></div>
+            <div class="v-card v-pop-2"><h5>Check</h5><p>Written paper order for large payments</p></div>
+            <div class="v-card is-gold v-pop-3"><h5>Digital</h5><p>Fastest & tracks automatically</p></div>
+          </div>
+          <button type="button" class="v-cta-btn" id="video-complete-cta">Start Activity</button>
+        </div>`;
+    }
+    // Session 5: Parent Controls & Card Safety
+    if (sessionId === 5) {
+      if (sceneIdx === 0) {
+        return `
+          <div class="v-card is-danger v-pulse-warn" style="max-width:460px;width:100%;">
+            <h5>Park Bench — Lost Card!</h5>
+            <div class="mock-bank-card" style="width:min(280px,72vw);margin:0;transform:rotate(-6deg);">
+              <div class="mock-card-bank">Junior Debit Card</div>
+              <div class="mock-card-num">•••• •••• •••• 4821</div>
+            </div>
+            <p>A stranger spots your dropped card near the bench...</p>
+          </div>`;
+      }
+      if (sceneIdx === 1) {
+        return `
+          <div class="v-split">
+            <div class="v-card is-safe">
+              <h5>Parent Banking App</h5>
+              <span class="video-badge-chip is-gold">Freeze / Lock Card: ON</span>
+              <p>One tap wraps the lost card in an icy shield</p>
+            </div>
+            <div class="v-card is-danger v-pulse-warn">
+              <h5>Card Tap Attempt</h5>
+              <span class="video-badge-chip is-danger">CARD LOCKED — DECLINED</span>
+              <p>Nobody can spend even ₹1!</p>
+            </div>
+          </div>`;
+      }
+      if (sceneIdx === 2) {
+        return `
+          <div style="display:flex;flex-direction:column;align-items:center;gap:14px;width:100%;max-width:560px;">
+            <div class="v-sms-banner">Instant SMS Alert: ₹50 spent at Book Store</div>
+            <div class="v-card is-gold" style="width:100%;">
+              <h5>Daily Spend Limit: ₹200 / day</h5>
+              <div class="hp-bar-track" style="width:100%;background:rgba(255,255,255,0.16);"><div class="hp-bar-fill" style="width:40%;"></div></div>
+              <p>Blocks a ₹500 purchase attempt automatically!</p>
+            </div>
+          </div>`;
+      }
+      return `
+        <div style="display:flex;flex-direction:column;align-items:center;gap:14px;width:100%;">
+          <div class="v-tri">
+            <div class="v-card is-gold v-pop-1"><h5>Step 1</h5><p>Tell Parent Right Away</p></div>
+            <div class="v-card is-safe v-pop-2"><h5>Step 2</h5><p>Freeze Card in App</p></div>
+            <div class="v-card is-gold v-pop-3"><h5>Step 3</h5><p>Check SMS Alerts</p></div>
+          </div>
+          <button type="button" class="v-cta-btn" id="video-complete-cta">Start Emergency Drill</button>
+        </div>`;
+    }
+    return '';
+  }
+
   function renderStoryPhase(s) {
     const st = s.phases.story;
     const scenes = Array.isArray(st.scenes) ? st.scenes : [];
@@ -719,50 +997,17 @@
     const sc = scenes[idx];
     const pct = ((idx + 1) / scenes.length) * 100;
 
-    let visualHtml = '';
-    if (sc.noteImg) {
-      visualHtml += `<div class="video-note ${sc.noteAnim === 'danger' ? 'is-danger' : ''}">${renderNote(sc.noteImg)}</div>`;
-    }
-    if (sc.coins) {
-      visualHtml += `<div class="video-coins">${sc.coins.map((c) => `<img src="${c}" class="coin-img" alt="Indian coin" loading="lazy" />`).join('')}</div>`;
-    }
-    if (sc.card) {
-      visualHtml += `
-        <div class="mock-bank-card" style="width:min(360px,85vw);margin:0;">
-          <div class="mock-card-bank">${sc.card.bankName}</div>
-          <div class="mock-card-num">${sc.card.accountNo}</div>
-          <div class="mock-card-foot"><span>${sc.card.holder}</span><span>${sc.card.type}</span></div>
-        </div>
-      `;
-    }
-    if (typeof sc.hpPct === 'number') {
-      visualHtml += `
-        <div style="width:min(420px,85vw);">
-          <div class="hp-bar-track"><div class="hp-bar-fill" style="width:${sc.hpPct}%;"></div></div>
-        </div>
-      `;
-    }
-    if (sc.race) {
-      visualHtml += `
-        <div class="race-lane" style="width:min(480px,88vw);background:rgba(255,255,255,0.08);border-color:rgba(255,255,255,0.16);color:#fff;">
-          <div class="race-head"><span>${sc.race.label}</span><span>${sc.race.time}</span></div>
-          <div class="race-track" style="background:rgba(255,255,255,0.14);"><div class="race-bar" data-race-pct="${sc.race.pct}"></div></div>
-        </div>
-      `;
-    }
-
     return `
-      <h3 class="phase-heading">${st.heading}</h3>
-      <p class="phase-desc">Animated walkthrough — watch or step through each scene.</p>
-      <div class="video-player">
-        <div class="video-stage">
-          <div class="video-scene-wrap" key="scene-${idx}">
-            <span class="video-counter">Scene ${idx + 1} of ${scenes.length}</span>
-            <h4 class="video-scene-title">${sc.title}</h4>
-            <div class="video-visual-box">${visualHtml}</div>
-            <p class="video-scene-text">${sc.text}</p>
-            ${sc.chip ? `<span class="video-badge-chip ${sc.tone === 'danger' ? 'is-danger' : 'is-gold'}">${sc.chip}</span>` : ''}
+      <div class="v16x9-shell">
+        <div class="v16x9-stage">
+          <div class="v16x9-topbar">
+            <span class="v16x9-time">${sc.time || ''} · Scene ${idx + 1}/${scenes.length}</span>
+            <h3 class="v16x9-scene-title">${sc.title || st.heading}</h3>
           </div>
+          <div class="v16x9-canvas">
+            ${renderStorySceneVisual(s.id, idx)}
+          </div>
+          ${videoSubtitles ? `<div class="v16x9-caption">${sc.caption || sc.text || ''}</div>` : ''}
         </div>
         <div class="video-progress-rail">
           <div class="video-progress-bar" style="width:${pct}%;"></div>
@@ -770,11 +1015,13 @@
         <div class="video-controls">
           <div class="video-ctrl-group">
             <button type="button" class="video-ctrl-btn is-play" id="video-play-toggle">${videoPlaying ? '❚❚ Pause' : '▶ Play'}</button>
+            <button type="button" class="video-ctrl-btn" id="video-replay-btn">↻ Replay</button>
             <button type="button" class="video-ctrl-btn" id="video-prev-scene" ${idx === 0 ? 'disabled' : ''}>Prev</button>
             <button type="button" class="video-ctrl-btn" id="video-next-scene" ${idx === scenes.length - 1 ? 'disabled' : ''}>Next</button>
+            <button type="button" class="video-ctrl-btn" id="video-cc-toggle">${videoSubtitles ? 'CC On' : 'CC Off'}</button>
           </div>
           <div class="video-dots" aria-label="Scene timeline">
-            ${scenes.map((_, di) => `<button type="button" class="video-dot ${di === idx ? 'is-active' : di < idx ? 'is-done' : ''}" data-scene-idx="${di}" aria-label="Go to scene ${di + 1}"></button>`).join('')}
+            ${scenes.map((sceneObj, di) => `<button type="button" class="video-dot ${di === idx ? 'is-active' : di < idx ? 'is-done' : ''}" data-scene-idx="${di}" title="${sceneObj.time || ''}"></button>`).join('')}
           </div>
         </div>
       </div>
@@ -785,12 +1032,6 @@
     const scenes = s.phases.story?.scenes || [];
     if (!scenes.length) return;
     stopVideoTimer();
-
-    requestAnimationFrame(() => {
-      playerBody.querySelectorAll('.race-bar').forEach((bar) => {
-        bar.style.width = `${bar.dataset.racePct}%`;
-      });
-    });
 
     const goToScene = (targetIdx) => {
       const clamped = Math.min(Math.max(0, targetIdx), scenes.length - 1);
@@ -808,12 +1049,23 @@
       goToScene((Number(activityState.storySceneIdx) || 0) + 1);
     });
 
+    document.getElementById('video-replay-btn')?.addEventListener('click', () => {
+      videoPlaying = true;
+      goToScene(0);
+    });
+
+    document.getElementById('video-cc-toggle')?.addEventListener('click', () => {
+      videoSubtitles = !videoSubtitles;
+      renderPlayerPhase();
+    });
+
     document.getElementById('video-play-toggle')?.addEventListener('click', () => {
       videoPlaying = !videoPlaying;
-      if (videoPlaying && (Number(activityState.storySceneIdx) || 0) >= scenes.length - 1) {
-        activityState.storySceneIdx = 0;
-      }
       renderPlayerPhase();
+    });
+
+    document.getElementById('video-complete-cta')?.addEventListener('click', () => {
+      window.KOSHIFY_ON_VIDEO_COMPLETE(s.id);
     });
 
     playerBody.querySelectorAll('.video-dot[data-scene-idx]').forEach((dot) => {
@@ -822,23 +1074,34 @@
       });
     });
 
+    playerBody.querySelectorAll('[data-s2-calc]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        activityState.s2CalcBal = Number(btn.dataset.s2Calc);
+        videoPlaying = false;
+        renderPlayerPhase();
+      });
+    });
+
+    playerBody.querySelectorAll('[data-s3-chip]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        activityState.s3StoryAns = Number(btn.dataset.s3Chip);
+        videoPlaying = false;
+        renderPlayerPhase();
+      });
+    });
+
     if (videoPlaying) {
-      videoTimer = setInterval(() => {
-        if (!activeSession || activePhase !== 'story' || !videoPlaying) {
-          stopVideoTimer();
-          return;
-        }
-        const cur = Number(activityState.storySceneIdx) || 0;
+      const cur = Number(activityState.storySceneIdx) || 0;
+      const waitMs = Number(scenes[cur]?.durationMs || 20000);
+      videoTimer = setTimeout(() => {
+        if (!activeSession || activePhase !== 'story' || !videoPlaying) return;
         if (cur < scenes.length - 1) {
           activityState.storySceneIdx = cur + 1;
           renderPlayerPhase();
         } else {
-          videoPlaying = false;
-          stopVideoTimer();
-          const btn = document.getElementById('video-play-toggle');
-          if (btn) btn.textContent = '↻ Replay';
+          window.KOSHIFY_ON_VIDEO_COMPLETE(s.id);
         }
-      }, VIDEO_SCENE_MS);
+      }, waitMs);
     }
   }
 

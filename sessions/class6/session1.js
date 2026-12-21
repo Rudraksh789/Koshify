@@ -10,51 +10,37 @@ window.KOSHIFY_SESSIONS[1] = {
   icon: 'bank',
   phases: {
     story: {
-      heading: 'Aarav vs. Diya — Animated Story',
-      duration: '0:00 – 4:00',
+      heading: 'What Is a Bank?',
+      duration: '1:30',
+      ctaLabel: 'Start Class Poll',
       scenes: [
         {
-          title: 'Birthday Morning!',
-          text: 'Aarav and his sister Diya both receive a crisp ₹500 birthday note from their grandparents.',
-          noteImg: 'Assets/Notes/500.avif',
-          chip: 'Both start with ₹500',
-          tone: 'gold'
+          id: 's1-1',
+          time: '0:00 – 0:20',
+          durationMs: 20000,
+          title: 'Two Choices for ₹500',
+          caption: 'Meet Aarav and Diya. Both received ₹500 for their birthday—but chose two very different places to keep it.'
         },
         {
-          title: 'Aarav Takes Cash to School',
-          text: 'Aarav folds his ₹500 note and puts it loosely inside his school bag pocket before leaving for school.',
-          noteImg: 'Assets/Notes/500.avif',
-          chip: 'Risky: Loose cash in bag',
-          tone: 'danger'
+          id: 's1-2',
+          time: '0:20 – 0:45',
+          durationMs: 25000,
+          title: 'Piggy Bank vs. Digital Vault',
+          caption: 'Cash at home or in a bag can be lost, damaged, or stolen. Money in a bank stays protected inside a digital vault.'
         },
         {
-          title: 'Recess Accident',
-          text: 'While running on the playground, Aarav unzips his bag for a water bottle — and his ₹500 note flutters away unnoticed.',
-          noteImg: 'Assets/Notes/500.avif',
-          noteAnim: 'danger',
-          chip: 'Lost forever: ₹0 left',
-          tone: 'danger'
+          id: 's1-3',
+          time: '0:45 – 1:10',
+          durationMs: 25000,
+          title: 'Paying for a ₹150 Science Kit',
+          caption: "You can't push paper notes into a screen! Banks turn physical cash into safe digital money."
         },
         {
-          title: 'Diya Visits the Bank With Parents',
-          text: 'Instead of carrying her cash everywhere, Diya deposits her ₹500 note into her student bank account supervised by her parents.',
-          noteImg: 'Assets/Notes/500.avif',
-          chip: 'Deposited safely: ₹500',
-          tone: 'gold'
-        },
-        {
-          title: 'Safe Like a Digital Vault',
-          text: 'Even if Diya forgets her bag or drops her wallet, her ₹500 stays safely recorded inside the bank under her parent-linked account.',
-          coins: ['Assets/Coins/1.jpeg', 'Assets/Coins/2.jpeg', 'Assets/Coins/5.jpeg', 'Assets/Coins/10.jpeg'],
-          chip: 'Protected 24×7',
-          tone: 'gold'
-        },
-        {
-          title: 'The Big Lesson',
-          text: 'A bank is a secure digital vault supervised by parents — and money must be stored digitally in a bank before you can use it on payment apps.',
-          noteImg: 'Assets/Notes/500.avif',
-          chip: 'Bank = Safe Digital Vault',
-          tone: 'gold'
+          id: 's1-4',
+          time: '1:10 – 1:30',
+          durationMs: 20000,
+          title: 'Why Families Choose Banks',
+          caption: '1. Safe from Loss/Theft  ·  2. Parent Supervised  ·  3. Ready for Digital Payments.'
         }
       ]
     },
