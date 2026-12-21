@@ -1,0 +1,55 @@
+{
+  "heading": "Quick Check · Money In vs. Money Out",
+  "questions": [
+    {
+      "q": "What is 'Money In' (Cash Inflow) for a student?",
+      "options": [
+        "Allowance, chores, or gifts",
+        "Canteen food and stationery",
+        "Fees paid for school trips"
+      ],
+      "correct": "A",
+      "explain": "Allowance, chores, and gifts bring money into your balance."
+    },
+    {
+      "q": "What is 'Money Out' (Cash Outflow)?",
+      "options": [
+        "Money spent or given away",
+        "Money added to your savings",
+        "Birthday envelopes received"
+      ],
+      "correct": "A",
+      "explain": "Money Out covers anything spent or given away."
+    },
+    {
+      "q": "Monthly Money In is 80 and Money Out is 60. What remains?",
+      "options": [
+        "A surplus of 20",
+        "A shortage of 20",
+        "A balance of 140"
+      ],
+      "correct": "A",
+      "explain": "80 − 60 = 20 surplus left over."
+    },
+    {
+      "q": "What happens if Money Out exceeds Money In every month?",
+      "options": [
+        "Savings drain or debt grows",
+        "Savings double automatically",
+        "Bank interest triples yearly"
+      ],
+      "correct": "A",
+      "explain": "Consistently spending more than you receive drains savings."
+    },
+    {
+      "q": "What is the first step to being smart with pocket money?",
+      "options": [
+        "Track where money goes",
+        "Hide receipts under beds",
+        "Spend cash before Monday"
+      ],
+      "correct": "A",
+      "explain": "Tracking inflows and outflows puts you in full control."
+    }
+  ]
+}

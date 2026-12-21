@@ -317,7 +317,12 @@
     { id: 37, unit: 4, title: 'Idle Cash vs. Interest-Earning Savings', subtitle: 'Simple 3-Year Comparison', duration: '15 min', icon: 'bank' },
     { id: 38, unit: 4, title: 'Why Borrowing for Wants Hurts Goals', subtitle: 'Opportunity Cost & Debt', duration: '15 min', icon: 'transfer' },
     { id: 39, unit: 4, title: 'Unit 4 Comprehensive Revision', subtitle: 'Goals, Consistency, Inflation & Debt-Free', duration: '15 min', icon: 'passbook' },
-    { id: 40, unit: 4, title: 'The Junior Goal & Savings Strategist', subtitle: 'Unit 4 Mastery Challenge', duration: '15 min', icon: 'card' }
+    { id: 40, unit: 4, title: 'The Junior Goal & Savings Strategist', subtitle: 'Unit 4 Mastery Challenge', duration: '15 min', icon: 'card' },
+    { id: 41, unit: 5, title: 'The Flow of Money: Money In vs. Money Out', subtitle: 'Cash Inflows & Outflows', duration: '15 min', icon: 'transfer' },
+    { id: 42, unit: 5, title: 'Setting Up a Money-In / Money-Out Tracker', subtitle: 'The 5-Column Habit', duration: '15 min', icon: 'passbook' },
+    { id: 43, unit: 5, title: 'Detecting Micro-Spending Leaks', subtitle: 'Small Daily Buys Add Up', duration: '15 min', icon: 'shield' },
+    { id: 44, unit: 5, title: 'The Three-Jar System for Allowances', subtitle: 'Spend (50%), Save (40%), Give (10%)', duration: '15 min', icon: 'bank' },
+    { id: 45, unit: 5, title: 'Pocket Money Tracker Audit', subtitle: 'Mid-Unit Consolidation', duration: '15 min', icon: 'card' }
   ];
   const SESSION_IDS = SESSION_CATALOG.map((c) => c.id);
   const loadedScriptPromises = {};
@@ -815,6 +820,8 @@
     const unit3ProgressFill = document.getElementById('unit3-progress-fill');
     const unit4SessionGrid = document.getElementById('unit4-session-grid');
     const unit4ProgressFill = document.getElementById('unit4-progress-fill');
+    const unit5SessionGrid = document.getElementById('unit5-session-grid');
+    const unit5ProgressFill = document.getElementById('unit5-progress-fill');
     if (unit2SessionGrid) {
       unit2SessionGrid.innerHTML = SESSION_CATALOG.filter((s) => s.unit === 2).map((s) => renderSessionCard(s)).join('');
     }
@@ -824,14 +831,19 @@
     if (unit4SessionGrid) {
       unit4SessionGrid.innerHTML = SESSION_CATALOG.filter((s) => s.unit === 4).map((s) => renderSessionCard(s)).join('');
     }
+    if (unit5SessionGrid) {
+      unit5SessionGrid.innerHTML = SESSION_CATALOG.filter((s) => s.unit === 5).map((s) => renderSessionCard(s)).join('');
+    }
     const unit1List = SESSION_CATALOG.filter((s) => (s.unit || 1) === 1);
     const unit2List = SESSION_CATALOG.filter((s) => s.unit === 2);
     const unit3List = SESSION_CATALOG.filter((s) => s.unit === 3);
     const unit4List = SESSION_CATALOG.filter((s) => s.unit === 4);
+    const unit5List = SESSION_CATALOG.filter((s) => s.unit === 5);
     const unit1Done = unit1List.filter((s) => Boolean(sessionProgress[String(s.id)]?.completed)).length;
     const unit2Done = unit2List.filter((s) => Boolean(sessionProgress[String(s.id)]?.completed)).length;
     const unit3Done = unit3List.filter((s) => Boolean(sessionProgress[String(s.id)]?.completed)).length;
     const unit4Done = unit4List.filter((s) => Boolean(sessionProgress[String(s.id)]?.completed)).length;
+    const unit5Done = unit5List.filter((s) => Boolean(sessionProgress[String(s.id)]?.completed)).length;
     const unit1Cleared = unit1List.length > 0 && unit1List.every((s) => {
       const p = sessionProgress[String(s.id)];
       return Boolean(p?.completed) && Number(p?.stars || 0) >= MIN_STARS_TO_UNLOCK;
@@ -848,17 +860,23 @@
       const p = sessionProgress[String(s.id)];
       return Boolean(p?.completed) && Number(p?.stars || 0) >= MIN_STARS_TO_UNLOCK;
     });
+    const unit5Cleared = unit5List.length > 0 && unit5List.every((s) => {
+      const p = sessionProgress[String(s.id)];
+      return Boolean(p?.completed) && Number(p?.stars || 0) >= MIN_STARS_TO_UNLOCK;
+    });
     if (unit1ProgressFill) unit1ProgressFill.style.width = `${Math.round((unit1Done / Math.max(1, unit1List.length)) * 100)}%`;
     if (unit2ProgressFill) unit2ProgressFill.style.width = `${Math.round((unit2Done / Math.max(1, unit2List.length)) * 100)}%`;
     if (unit3ProgressFill) unit3ProgressFill.style.width = `${Math.round((unit3Done / Math.max(1, unit3List.length)) * 100)}%`;
     if (unit4ProgressFill) unit4ProgressFill.style.width = `${Math.round((unit4Done / Math.max(1, unit4List.length)) * 100)}%`;
+    if (unit5ProgressFill) unit5ProgressFill.style.width = `${Math.round((unit5Done / Math.max(1, unit5List.length)) * 100)}%`;
 
     // Sync unit card states: completed = green & minimized, current = open, locked = greyed out & non-expandable
     const unitStates = [
       { num: 1, done: unit1Cleared, locked: false },
       { num: 2, done: unit2Cleared, locked: !unit1Cleared },
       { num: 3, done: unit3Cleared, locked: !unit2Cleared },
-      { num: 4, done: unit4Cleared, locked: !unit3Cleared }
+      { num: 4, done: unit4Cleared, locked: !unit3Cleared },
+      { num: 5, done: unit5Cleared, locked: !unit4Cleared }
     ];
     unitStates.forEach(({ num, done, locked }) => {
       const card = document.querySelector(`.unit-card[data-unit="${num}"]`);
@@ -909,7 +927,7 @@
       currHeroCta.dataset.openSession = String(nextId);
     }
 
-    [unit1SessionGrid, unit2SessionGrid, unit3SessionGrid, unit4SessionGrid].filter(Boolean).forEach((grid) => {
+    [unit1SessionGrid, unit2SessionGrid, unit3SessionGrid, unit4SessionGrid, unit5SessionGrid].filter(Boolean).forEach((grid) => {
       grid.querySelectorAll('[data-open-session]').forEach((btn) => {
         btn.addEventListener('click', (e) => {
           e.stopPropagation();

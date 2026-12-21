@@ -1,0 +1,55 @@
+{
+  "heading": "Quick Check · Three-Jar System",
+  "questions": [
+    {
+      "q": "In the 50/40/10 system, what is the Spend jar (50%) for?",
+      "options": [
+        "Routine needs and planned wants",
+        "Paying monthly bank loan taxes",
+        "Locking cash away for ten years"
+      ],
+      "correct": "A",
+      "explain": "The Spend jar handles routine needs and small treats."
+    },
+    {
+      "q": "What is the Save jar (40%) reserved for?",
+      "options": [
+        "Bigger goals and emergencies",
+        "Buying candy on every recess",
+        "Replacing lost school rulers"
+      ],
+      "correct": "A",
+      "explain": "The Save jar builds toward bigger goals and surprises."
+    },
+    {
+      "q": "What is the Give jar (10%) dedicated to?",
+      "options": [
+        "Helping causes or loved ones",
+        "Paying for daily arcade games",
+        "Storing loose lost shirt buttons"
+      ],
+      "correct": "A",
+      "explain": "The Give jar encourages generosity and thoughtful gifts."
+    },
+    {
+      "q": "On a 50 allowance, how much goes into the Save jar (40%)?",
+      "options": [
+        "10",
+        "20",
+        "25"
+      ],
+      "correct": "B",
+      "explain": "40% of 50 = 20."
+    },
+    {
+      "q": "What does rule-based jar allocation prevent?",
+      "options": [
+        "Spending 100% on quick treats",
+        "Receiving monthly pocket money",
+        "Reaching medium-term goals"
+      ],
+      "correct": "A",
+      "explain": "Clear percentages protect saving and giving automatically."
+    }
+  ]
+}

@@ -1,0 +1,104 @@
+{
+  "sessionId": 44,
+  "classLevel": 6,
+  "unit": 5,
+  "title": "The Three-Jar System for Allowances",
+  "subtitle": "Spend (50%), Save (40%), Give (10%)",
+  "durationMinutes": 15,
+  "scenes": [
+    {
+      "sceneId": 1,
+      "title": "Split Money Into 3 Jars",
+      "background": "home",
+      "cameraPreset": "kenBurnsSlow",
+      "characters": [
+        { "id": "diya", "position": "left", "emotion": "explaining" },
+        { "id": "aarav", "position": "right", "emotion": "curious" }
+      ],
+      "speaker": "Diya",
+      "visualProps": [
+        { "id": "rupee", "label": "SPEND (50%)", "animation": "cardFlipIn", "variant": "warn" },
+        { "id": "piggy-bank", "label": "SAVE (40%)", "animation": "cardFlipIn", "variant": "safe" },
+        { "id": "shield", "label": "GIVE (10%)", "animation": "cardFlipIn", "variant": "safe" }
+      ],
+      "caption": "Whenever money arrives, split it right away into three jars: 50% Spend, 40% Save, 10% Give!"
+    },
+    {
+      "sceneId": 2,
+      "title": "50 Allowance Split",
+      "background": "phone-screen",
+      "cameraPreset": "kenBurnsSlow",
+      "characters": [],
+      "speaker": "Aarav",
+      "overlay": {
+        "type": "racetrack",
+        "lanes": [
+          { "label": "Spend Jar (50%)", "tag": "25", "color": "#E5A93B", "width": "50%" },
+          { "label": "Save Jar (40%)", "tag": "20", "color": "#166552", "width": "40%" },
+          { "label": "Give Jar (10%)", "tag": "5", "color": "#24826B", "width": "18%" }
+        ]
+      },
+      "caption": "On a 50 allowance, 25 goes to Spend, 20 to Save, and 5 to Give!"
+    },
+    {
+      "sceneId": 3,
+      "title": "What Each Jar Covers",
+      "background": "home",
+      "cameraPreset": "kenBurnsSlow",
+      "characters": [
+        { "id": "diya", "position": "right", "emotion": "explaining" }
+      ],
+      "speaker": "Diya",
+      "visualProps": [
+        { "id": "rupee", "label": "Spend", "sub": "Needs & treats", "animation": "popBubble", "variant": "warn" },
+        { "id": "bank-vault", "label": "Save", "sub": "Big goals", "animation": "popBubble", "variant": "safe" },
+        { "id": "shield", "label": "Give", "sub": "Helping others", "animation": "popBubble", "variant": "safe" }
+      ],
+      "caption": "Spend covers routine needs and treats, Save builds big goals, and Give supports causes or gifts."
+    },
+    {
+      "sceneId": 4,
+      "title": "Rule-Based Split Wins",
+      "background": "home",
+      "cameraPreset": "irisZoomOut",
+      "fxPreset": ["sparkleBurst"],
+      "characters": [
+        { "id": "aarav", "position": "left", "emotion": "happy" },
+        { "id": "diya", "position": "right", "emotion": "happy" }
+      ],
+      "speaker": "Caption",
+      "visualProps": [
+        { "id": "shield", "label": "50 / 40 / 10 Rule", "sub": "Stops impulse spending!", "animation": "shieldLockIn", "variant": "safe" }
+      ],
+      "caption": "Splitting by rule stops you from accidentally spending 100% on quick treats."
+    }
+  ],
+  "playground": {
+    "mode": "passbook-audit",
+    "heading": "50/40/10 Jar Allocator",
+    "instruction": "Split a 50 allowance across all three jars.",
+    "items": [
+      {
+        "prompt": "50 allowance → How much goes to the Save jar (40%)?",
+        "options": ["10", "20", "25"],
+        "correctIndex": 1,
+        "explain": "40% of 50 = 20.",
+        "wrongHint": "Multiply 50 × 0.40!"
+      },
+      {
+        "prompt": "50 allowance → How much goes to the Spend jar (50%)?",
+        "options": ["15", "20", "25"],
+        "correctIndex": 2,
+        "explain": "50% of 50 = 25.",
+        "wrongHint": "Half of 50 is 25!"
+      },
+      {
+        "prompt": "50 allowance → How much goes to the Give jar (10%)?",
+        "options": ["5", "10", "15"],
+        "correctIndex": 0,
+        "explain": "10% of 50 = 5.",
+        "wrongHint": "Multiply 50 × 0.10!"
+      }
+    ]
+  }
+}

@@ -1,0 +1,103 @@
+{
+  "sessionId": 43,
+  "classLevel": 6,
+  "unit": 5,
+  "title": "Detecting Micro-Spending Leaks",
+  "subtitle": "Small Daily Buys Add Up",
+  "durationMinutes": 15,
+  "scenes": [
+    {
+      "sceneId": 1,
+      "title": "A Tiny Daily Leak",
+      "background": "market",
+      "cameraPreset": "kenBurnsSlow",
+      "characters": [
+        { "id": "aarav", "position": "left", "emotion": "confused" },
+        { "id": "diya", "position": "right", "emotion": "calm" }
+      ],
+      "speaker": "Diya",
+      "visualProps": [
+        { "id": "scam-alert", "label": "3 / Day", "sub": "Small impulse buys", "animation": "popBubble", "variant": "warn" }
+      ],
+      "caption": "A tiny 3 snack each school day feels harmless—until you add up the whole month!"
+    },
+    {
+      "sceneId": 2,
+      "title": "One Month Total",
+      "background": "classroom",
+      "cameraPreset": "kenBurnsSlow",
+      "characters": [
+        { "id": "diya", "position": "left", "emotion": "explaining" }
+      ],
+      "speaker": "Diya",
+      "overlay": {
+        "type": "meter",
+        "label": "3/day × 20 school days",
+        "valueText": "60 / month",
+        "width": "60%"
+      },
+      "caption": "Over 20 school days a month, that 3 daily leak drains 60!"
+    },
+    {
+      "sceneId": 3,
+      "title": "One School Year Total",
+      "background": "classroom",
+      "cameraPreset": "kenBurnsSlow",
+      "characters": [
+        { "id": "aarav", "position": "right", "emotion": "shocked" }
+      ],
+      "speaker": "Aarav",
+      "overlay": {
+        "type": "meter",
+        "label": "60/mo × 10 school months",
+        "valueText": "600 / year!",
+        "width": "95%"
+      },
+      "caption": "Whoa—600 over a 10-month school year! That could fund a major savings goal!"
+    },
+    {
+      "sceneId": 4,
+      "title": "Plug Leaks, Fund Goals",
+      "background": "home",
+      "cameraPreset": "irisZoomOut",
+      "fxPreset": ["sparkleBurst"],
+      "characters": [
+        { "id": "aarav", "position": "left", "emotion": "happy" },
+        { "id": "diya", "position": "right", "emotion": "happy" }
+      ],
+      "speaker": "Caption",
+      "visualProps": [
+        { "id": "shield", "label": "Plug Small Leaks", "sub": "Fund big goals instead!", "animation": "shieldLockIn", "variant": "safe" }
+      ],
+      "caption": "Plugging small spending leaks frees up cash for the goals that truly matter."
+    }
+  ],
+  "playground": {
+    "mode": "passbook-audit",
+    "heading": "Spending Leak Calculator",
+    "instruction": "Calculate how fast tiny daily buys grow.",
+    "items": [
+      {
+        "prompt": "3/day candy × 20 school days → Monthly leak?",
+        "options": ["20", "60", "100"],
+        "correctIndex": 1,
+        "explain": "3 × 20 = 60 per month.",
+        "wrongHint": "Multiply 3 by 20 school days!"
+      },
+      {
+        "prompt": "60/month × 10 school months → School-year total?",
+        "options": ["60", "300", "600"],
+        "correctIndex": 2,
+        "explain": "60 × 10 = 600 per school year.",
+        "wrongHint": "Multiply 60 by 10 months!"
+      },
+      {
+        "prompt": "Plugging a micro-spending leak means:",
+        "options": ["Mindful spending choices", "Never buying anything", "Closing bank accounts"],
+        "correctIndex": 0,
+        "explain": "Plugging leaks means redirecting small impulse money toward real priorities.",
+        "wrongHint": "It's about choosing what matters most — not spending zero!"
+      }
+    ]
+  }
+}

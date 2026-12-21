@@ -110,7 +110,12 @@
     { id: 37, title: 'Drawer vs. Bank' },
     { id: 38, title: 'Borrowing for Wants' },
     { id: 39, title: 'Unit 4 Revision' },
-    { id: 40, title: 'Unit 4 Mastery' }
+    { id: 40, title: 'Unit 4 Mastery' },
+    { id: 41, title: 'Money In vs Out' },
+    { id: 42, title: '5-Column Tracker' },
+    { id: 43, title: 'Spending Leaks' },
+    { id: 44, title: 'Three-Jar System' },
+    { id: 45, title: 'Tracker Audit' }
   ];
 
   function showToast(msg, tone = 'emerald') {

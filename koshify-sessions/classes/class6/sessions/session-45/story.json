@@ -1,0 +1,101 @@
+{
+  "sessionId": 45,
+  "classLevel": 6,
+  "unit": 5,
+  "title": "Pocket Money Tracker Audit",
+  "subtitle": "Mid-Unit Consolidation",
+  "durationMinutes": 15,
+  "scenes": [
+    {
+      "sceneId": 1,
+      "title": "30-Day Tracker Audit Lab",
+      "background": "classroom",
+      "cameraPreset": "kenBurnsSlow",
+      "characters": [
+        { "id": "aarav", "position": "left", "emotion": "confident" },
+        { "id": "diya", "position": "right", "emotion": "happy" }
+      ],
+      "speaker": "Caption",
+      "visualProps": [
+        { "id": "passbook", "label": "30-Day Audit Lab", "sub": "Fix math • Spot missing • Plug leaks", "animation": "popBubble", "variant": "safe" }
+      ],
+      "caption": "Time to audit a 30-day student tracker: fix math errors, spot missing entries, and plug leaks!"
+    },
+    {
+      "sceneId": 2,
+      "title": "Catch the Math Mistake",
+      "background": "phone-screen",
+      "cameraPreset": "kenBurnsSlow",
+      "characters": [],
+      "speaker": "Aarav",
+      "overlay": {
+        "type": "ledger",
+        "rows": [
+          { "day": "Written", "detail": "85 − 15", "change": "ERROR", "balance": "60", "kind": "out" },
+          { "day": "Actual", "detail": "85 − 15", "change": "Fixed", "balance": "70", "kind": "in" }
+        ]
+      },
+      "caption": "Caught a math mistake! 85 minus 15 equals 70—not 60!"
+    },
+    {
+      "sceneId": 3,
+      "title": "Wallet vs. Tracker Gap",
+      "background": "home",
+      "cameraPreset": "kenBurnsSlow",
+      "characters": [
+        { "id": "diya", "position": "left", "emotion": "explaining" },
+        { "id": "aarav", "position": "right", "emotion": "thinking" }
+      ],
+      "speaker": "Diya",
+      "overlay": {
+        "type": "split-screen",
+        "left": { "title": "Wallet Cash: 55", "subtitle": "Actual cash inside" },
+        "right": { "title": "Tracker: 65", "subtitle": "10 forgotten expense" }
+      },
+      "caption": "Wallet shows 55 while tracker says 65? That means a 10 expense wasn't written down."
+    },
+    {
+      "sceneId": 4,
+      "title": "Redirect the Leak",
+      "background": "market",
+      "cameraPreset": "irisZoomOut",
+      "fxPreset": ["sparkleBurst"],
+      "characters": [
+        { "id": "aarav", "position": "left", "emotion": "happy" }
+      ],
+      "speaker": "Aarav",
+      "visualProps": [
+        { "id": "shield", "label": "45 Token Leak Plugged", "sub": "45 closer to my real goal!", "animation": "shieldLockIn", "variant": "safe" }
+      ],
+      "caption": "Spotting that 45 monthly token leak moves me 45 closer to my real goal!"
+    }
+  ],
+  "playground": {
+    "mode": "passbook-audit",
+    "heading": "Tracker Audit Detective",
+    "instruction": "Catch the math error, missing entry, and spending leak.",
+    "items": [
+      {
+        "prompt": "Row shows Balance 85, Out 15, Written 60. Real balance?",
+        "options": ["60", "70", "80"],
+        "correctIndex": 1,
+        "explain": "85 − 15 = 70 (not 60!).",
+        "wrongHint": "Double-check the subtraction: 85 − 15!"
+      },
+      {
+        "prompt": "Wallet has 55, tracker shows 65. What does the 10 gap mean?",
+        "options": ["Forgotten 10 expense", "Free bonus cash", "Bank interest paid"],
+        "correctIndex": 0,
+        "explain": "If actual cash is 10 lower, a 10 expense was left unrecorded.",
+        "wrongHint": "Missing cash compared to the tracker usually means an unrecorded spend."
+      },
+      {
+        "prompt": "Monthly 45 spent on arcade tokens is a:",
+        "options": ["Micro-spending leak", "Essential textbook", "Sinking fund"],
+        "correctIndex": 0,
+        "explain": "Repeated impulse spending like arcade tokens is a micro-spending leak.",
+        "wrongHint": "Which term describes small repeated impulse spends?"
+      }
+    ]
+  }
+}

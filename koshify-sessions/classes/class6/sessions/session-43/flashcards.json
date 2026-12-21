@@ -1,0 +1,55 @@
+{
+  "heading": "Quick Check · Micro-Spending Leaks",
+  "questions": [
+    {
+      "q": "What is a 'micro-spending leak'?",
+      "options": [
+        "Small daily buys that add up",
+        "A burst pipe under the sink",
+        "A large planned yearly fee"
+      ],
+      "correct": "A",
+      "explain": "Tiny repeated impulse purchases silently drain savings over time."
+    },
+    {
+      "q": "Spend 3 on candy for 20 school days. Monthly cost?",
+      "options": [
+        "20",
+        "60",
+        "100"
+      ],
+      "correct": "B",
+      "explain": "3 × 20 = 60."
+    },
+    {
+      "q": "At 60 per month, total cost over a 10-month school year?",
+      "options": [
+        "60",
+        "300",
+        "600"
+      ],
+      "correct": "C",
+      "explain": "60 × 10 = 600."
+    },
+    {
+      "q": "What could that saved 600 help fund instead?",
+      "options": [
+        "A major meaningful savings goal",
+        "Extra daily bank penalty fees",
+        "More random impulse candies"
+      ],
+      "correct": "A",
+      "explain": "Saved leaks easily pay for meaningful long-term goals."
+    },
+    {
+      "q": "What does plugging a spending leak really mean?",
+      "options": [
+        "Redirecting cash to priorities",
+        "Never spending a single rupee",
+        "Ignoring small receipts daily"
+      ],
+      "correct": "A",
+      "explain": "It means choosing priorities over small daily impulses."
+    }
+  ]
+}

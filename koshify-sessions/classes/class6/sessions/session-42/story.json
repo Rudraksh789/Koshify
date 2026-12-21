@@ -1,0 +1,104 @@
+{
+  "sessionId": 42,
+  "classLevel": 6,
+  "unit": 5,
+  "title": "Setting Up a Money-In / Money-Out Tracker",
+  "subtitle": "The 5-Column Habit",
+  "durationMinutes": 15,
+  "scenes": [
+    {
+      "sceneId": 1,
+      "title": "The 5-Column Tracker",
+      "background": "classroom",
+      "cameraPreset": "kenBurnsSlow",
+      "characters": [
+        { "id": "diya", "position": "left", "emotion": "explaining" },
+        { "id": "aarav", "position": "right", "emotion": "curious" }
+      ],
+      "speaker": "Diya",
+      "overlay": {
+        "type": "ledger",
+        "rows": [
+          { "day": "Date", "detail": "Item / Note", "change": "In / Out", "balance": "Balance", "kind": "" }
+        ]
+      },
+      "caption": "Ditch messy notes! Use a neat 5-column tracker: Date, Item, Money In, Money Out, and Balance Left."
+    },
+    {
+      "sceneId": 2,
+      "title": "Recording Money Out",
+      "background": "phone-screen",
+      "cameraPreset": "kenBurnsSlow",
+      "characters": [],
+      "speaker": "Aarav",
+      "overlay": {
+        "type": "ledger",
+        "rows": [
+          { "day": "Day 1", "detail": "Starting Balance", "change": "—", "balance": "100", "kind": "" },
+          { "day": "Day 2", "detail": "Notebook", "change": "−25", "balance": "75", "kind": "out" }
+        ]
+      },
+      "caption": "Start with 100. Spend 25 on a notebook, and update Balance Left right away to 75!"
+    },
+    {
+      "sceneId": 3,
+      "title": "Recording Money In",
+      "background": "phone-screen",
+      "cameraPreset": "kenBurnsSlow",
+      "characters": [],
+      "speaker": "Diya",
+      "overlay": {
+        "type": "ledger",
+        "rows": [
+          { "day": "Day 2", "detail": "Notebook", "change": "−25", "balance": "75", "kind": "out" },
+          { "day": "Day 4", "detail": "Weekend Chores", "change": "+50", "balance": "125", "kind": "in" }
+        ]
+      },
+      "caption": "Earn 50 from weekend chores, add it to 75, and your updated balance is 125."
+    },
+    {
+      "sceneId": 4,
+      "title": "Zero Mystery Spending",
+      "background": "home",
+      "cameraPreset": "irisZoomOut",
+      "fxPreset": ["sparkleBurst"],
+      "characters": [
+        { "id": "aarav", "position": "left", "emotion": "happy" },
+        { "id": "diya", "position": "right", "emotion": "happy" }
+      ],
+      "speaker": "Caption",
+      "visualProps": [
+        { "id": "shield", "label": "Honest Notes", "sub": "Zero mystery spending!", "animation": "shieldLockIn", "variant": "safe" }
+      ],
+      "caption": "Clear notes and row-by-row updates stop you from wondering where pocket money vanished."
+    }
+  ],
+  "playground": {
+    "mode": "passbook-audit",
+    "heading": "5-Column Tracker Practice",
+    "instruction": "Update the running balance and pick the clearest item note.",
+    "items": [
+      {
+        "prompt": "Start 100, spend 25 on a notebook → Balance Left?",
+        "options": ["75", "100", "125"],
+        "correctIndex": 0,
+        "explain": "100 − 25 = 75 left.",
+        "wrongHint": "Subtract 25 from 100!"
+      },
+      {
+        "prompt": "Balance 75, receive 50 for chores → New Balance?",
+        "options": ["75", "125", "150"],
+        "correctIndex": 1,
+        "explain": "75 + 50 = 125 updated balance.",
+        "wrongHint": "Add 50 to 75!"
+      },
+      {
+        "prompt": "Best entry for the Item/Note column?",
+        "options": ["Art sketchbook", "Random doodle", "Leave blank"],
+        "correctIndex": 0,
+        "explain": "A clear description lets you recall every purchase later.",
+        "wrongHint": "Write a short, clear note describing what you bought."
+      }
+    ]
+  }
+}

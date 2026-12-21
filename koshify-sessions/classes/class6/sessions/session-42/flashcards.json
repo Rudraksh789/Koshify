@@ -1,0 +1,55 @@
+{
+  "heading": "Quick Check · 5-Column Tracker",
+  "questions": [
+    {
+      "q": "Start at 100 and spend 25 (Money Out). Updated Balance Left?",
+      "options": [
+        "75",
+        "100",
+        "125"
+      ],
+      "correct": "A",
+      "explain": "100 − 25 = 75."
+    },
+    {
+      "q": "From 75, add 50 (Money In) for chores. New Balance Left?",
+      "options": [
+        "75",
+        "125",
+        "150"
+      ],
+      "correct": "B",
+      "explain": "75 + 50 = 125."
+    },
+    {
+      "q": "Why update 'Balance Left' after every single entry?",
+      "options": [
+        "You know your exact total",
+        "It fills notebook pages fast",
+        "It lowers shop prices daily"
+      ],
+      "correct": "A",
+      "explain": "A live running balance prevents surprises and overspending."
+    },
+    {
+      "q": "What belongs in the 'Item/Note' column of a tracker?",
+      "options": [
+        "A clear purchase note",
+        "Random page doodles",
+        "Your secret ATM PIN"
+      ],
+      "correct": "A",
+      "explain": "Write clear item notes — never secret PINs."
+    },
+    {
+      "q": "Keeping a neat 5-column tracker helps prevent:",
+      "options": [
+        "Accidental overspending",
+        "Enjoying planned treats",
+        "Receiving birthday gifts"
+      ],
+      "correct": "A",
+      "explain": "Seeing every rupee clearly keeps spending under control."
+    }
+  ]
+}

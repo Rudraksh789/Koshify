@@ -47,6 +47,11 @@ window.KOSHIFY_CLASS6_CONFIG = {
     { sessionId: 37, slug: 'session-37', unit: 4, title: 'Idle Cash vs. Interest-Earning Savings', subtitle: 'Simple 3-Year Comparison', duration: '15 min', thumbnail: 'bank-vault.svg', path: './sessions/session-37/index.html', unlockOrder: 37 },
     { sessionId: 38, slug: 'session-38', unit: 4, title: 'Why Borrowing for Wants Hurts Goals', subtitle: 'Opportunity Cost & Debt', duration: '15 min', thumbnail: 'rupee.svg', path: './sessions/session-38/index.html', unlockOrder: 38 },
     { sessionId: 39, slug: 'session-39', unit: 4, title: 'Unit 4 Comprehensive Revision', subtitle: 'Goals, Consistency, Inflation & Debt-Free', duration: '15 min', thumbnail: 'passbook.svg', path: './sessions/session-39/index.html', unlockOrder: 39 },
-    { sessionId: 40, slug: 'session-40', unit: 4, title: 'The Junior Goal & Savings Strategist', subtitle: 'Unit 4 Mastery Challenge', duration: '15 min', thumbnail: 'shield.svg', path: './sessions/session-40/index.html', unlockOrder: 40 }
+    { sessionId: 40, slug: 'session-40', unit: 4, title: 'The Junior Goal & Savings Strategist', subtitle: 'Unit 4 Mastery Challenge', duration: '15 min', thumbnail: 'shield.svg', path: './sessions/session-40/index.html', unlockOrder: 40 },
+    { sessionId: 41, slug: 'session-41', unit: 5, title: 'The Flow of Money: Money In vs. Money Out', subtitle: 'Cash Inflows & Outflows', duration: '15 min', thumbnail: 'rupee-transfer.svg', path: './sessions/session-41/index.html', unlockOrder: 41 },
+    { sessionId: 42, slug: 'session-42', unit: 5, title: 'Setting Up a Money-In / Money-Out Tracker', subtitle: 'The 5-Column Habit', duration: '15 min', thumbnail: 'passbook.svg', path: './sessions/session-42/index.html', unlockOrder: 42 },
+    { sessionId: 43, slug: 'session-43', unit: 5, title: 'Detecting Micro-Spending Leaks', subtitle: 'Small Daily Buys Add Up', duration: '15 min', thumbnail: 'scam-alert.svg', path: './sessions/session-43/index.html', unlockOrder: 43 },
+    { sessionId: 44, slug: 'session-44', unit: 5, title: 'The Three-Jar System for Allowances', subtitle: 'Spend (50%), Save (40%), Give (10%)', duration: '15 min', thumbnail: 'piggy-bank.svg', path: './sessions/session-44/index.html', unlockOrder: 44 },
+    { sessionId: 45, slug: 'session-45', unit: 5, title: 'Pocket Money Tracker Audit', subtitle: 'Mid-Unit Consolidation', duration: '15 min', thumbnail: 'shield.svg', path: './sessions/session-45/index.html', unlockOrder: 45 }
   ]
 };

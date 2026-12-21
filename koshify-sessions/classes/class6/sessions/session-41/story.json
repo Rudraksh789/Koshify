@@ -1,0 +1,110 @@
+{
+  "sessionId": 41,
+  "classLevel": 6,
+  "unit": 5,
+  "title": "The Flow of Money: Money In vs. Money Out",
+  "subtitle": "Cash Inflows & Outflows",
+  "durationMinutes": 15,
+  "scenes": [
+    {
+      "sceneId": 1,
+      "title": "Two Directions of Money",
+      "background": "home",
+      "cameraPreset": "kenBurnsSlow",
+      "characters": [
+        { "id": "diya", "position": "left", "emotion": "explaining" },
+        { "id": "aarav", "position": "right", "emotion": "curious" }
+      ],
+      "speaker": "Diya",
+      "overlay": {
+        "type": "split-screen",
+        "left": { "title": "MONEY IN (+)", "subtitle": "Allowance, Chores, Gifts" },
+        "right": { "title": "MONEY OUT (−)", "subtitle": "Snacks, Stationery, Games" }
+      },
+      "caption": "Every rupee you handle flows in two directions: Money In you receive, and Money Out you spend."
+    },
+    {
+      "sceneId": 2,
+      "title": "Surplus: Keeping More",
+      "background": "classroom",
+      "cameraPreset": "kenBurnsSlow",
+      "characters": [
+        { "id": "aarav", "position": "right", "emotion": "thinking" }
+      ],
+      "speaker": "Aarav",
+      "overlay": {
+        "type": "meter",
+        "label": "Money In (80) − Money Out (60)",
+        "valueText": "Surplus: 20",
+        "width": "75%"
+      },
+      "caption": "If I receive 80 and spend 60, I have a surplus of 20 left over!"
+    },
+    {
+      "sceneId": 3,
+      "title": "Deficit: Spending Too Much",
+      "background": "home",
+      "cameraPreset": "kenBurnsSlow",
+      "characters": [
+        { "id": "diya", "position": "left", "emotion": "warning" },
+        { "id": "aarav", "position": "right", "emotion": "confused" }
+      ],
+      "speaker": "Diya",
+      "visualProps": [
+        { "id": "scam-alert", "label": "Money Out > Money In", "sub": "Deficit drains savings!", "animation": "bounceAlert", "variant": "danger" }
+      ],
+      "caption": "Spend more than comes in every month, and you run out of savings or have to borrow."
+    },
+    {
+      "sceneId": 4,
+      "title": "Step 1: Track Every Rupee",
+      "background": "home",
+      "cameraPreset": "irisZoomOut",
+      "fxPreset": ["sparkleBurst"],
+      "characters": [
+        { "id": "aarav", "position": "left", "emotion": "happy" },
+        { "id": "diya", "position": "right", "emotion": "happy" }
+      ],
+      "speaker": "Caption",
+      "visualProps": [
+        { "id": "passbook", "label": "Track Every Rupee", "sub": "First step to mastery!", "animation": "shieldLockIn", "variant": "safe" }
+      ],
+      "caption": "Tracking Money In and Money Out is the very first step to mastering pocket money."
+    }
+  ],
+  "playground": {
+    "mode": "card-builder",
+    "heading": "Cash Flow Sorter",
+    "instruction": "Sort each item into Money In (+) or Money Out (−).",
+    "items": [
+      {
+        "prompt": "Birthday gift money:",
+        "options": ["Money In (+)", "Money Out (−)"],
+        "correctIndex": 0,
+        "explain": "Gifts add money to your balance — Money In (+).",
+        "wrongHint": "Does a gift increase or decrease your cash?"
+      },
+      {
+        "prompt": "School canteen snack:",
+        "options": ["Money In (+)", "Money Out (−)"],
+        "correctIndex": 1,
+        "explain": "Buying a snack spends money — Money Out (−).",
+        "wrongHint": "You pay cash to buy a snack!"
+      },
+      {
+        "prompt": "Weekend chore reward:",
+        "options": ["Money In (+)", "Money Out (−)"],
+        "correctIndex": 0,
+        "explain": "Earning a chore reward adds money — Money In (+).",
+        "wrongHint": "Rewards increase your available money!"
+      },
+      {
+        "prompt": "New art sketchbook:",
+        "options": ["Money In (+)", "Money Out (−)"],
+        "correctIndex": 1,
+        "explain": "Buying supplies is Money Out (−).",
+        "wrongHint": "Does buying a sketchbook add or spend money?"
+      }
+    ]
+  }
+}

@@ -1,0 +1,55 @@
+{
+  "heading": "Quick Check · Tracker Audit Lab",
+  "questions": [
+    {
+      "q": "Balance 85, Money Out 15. Written balance says 60. Right or wrong?",
+      "options": [
+        "Wrong; 85 − 15 equals 70",
+        "Right; 85 − 15 equals 60",
+        "Right; banks round down"
+      ],
+      "correct": "A",
+      "explain": "Always verify subtraction: 85 − 15 = 70."
+    },
+    {
+      "q": "Wallet holds 55, tracker says 65. What does the 10 gap mean?",
+      "options": [
+        "A 10 expense was forgotten",
+        "Free magic cash appeared",
+        "A 10 interest bonus arrived"
+      ],
+      "correct": "A",
+      "explain": "Cash lower than the tracker means an entry was missed."
+    },
+    {
+      "q": "Spending 45 monthly on daily arcade tokens is an example of:",
+      "options": [
+        "Small impulse spending leaks",
+        "Essential school textbooks",
+        "Long-term savings deposits"
+      ],
+      "correct": "A",
+      "explain": "Repeated small fun spends can silently drain goal money."
+    },
+    {
+      "q": "Save that 45 next month instead of buying tokens. What happens?",
+      "options": [
+        "You move 45 closer to goals",
+        "Your savings balance shrinks",
+        "Your wallet loses 45 extra"
+      ],
+      "correct": "A",
+      "explain": "Redirecting leaks speeds up progress toward real goals."
+    },
+    {
+      "q": "What is the real purpose of keeping a student money tracker?",
+      "options": [
+        "Stay in control of spending",
+        "Fill empty notebook pages",
+        "Hide purchases from parents"
+      ],
+      "correct": "A",
+      "explain": "Trackers keep every rupee clear and under your control."
+    }
+  ]
+}
