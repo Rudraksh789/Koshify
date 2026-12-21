@@ -290,9 +290,59 @@
   const SESSION_IDS = SESSION_CATALOG.map((c) => c.id);
   const loadedScriptPromises = {};
 
-  function getModularSessionUrl(sessionId) {
+  function getModularSessionUrl(sessionId, alreadyCompleted = false) {
     const slug = String(sessionId).padStart(2, '0');
-    return `/koshify-sessions/classes/class6/sessions/session-${slug}?embedded=1`;
+    return `/koshify-sessions/classes/class6/sessions/session-${slug}?embedded=1${alreadyCompleted ? '&completed=1' : ''}`;
+  }
+
+  function getTodayDateKeyIST() {
+    try {
+      return new Intl.DateTimeFormat('en-CA', {
+        timeZone: 'Asia/Kolkata',
+        year: 'numeric',
+        month: '2-digit',
+        day: '2-digit'
+      }).format(new Date());
+    } catch (_) {
+      const d = new Date();
+      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+    }
+  }
+
+  function toISTDateKey(isoOrMs) {
+    if (!isoOrMs) return '';
+    try {
+      return new Intl.DateTimeFormat('en-CA', {
+        timeZone: 'Asia/Kolkata',
+        year: 'numeric',
+        month: '2-digit',
+        day: '2-digit'
+      }).format(new Date(isoOrMs));
+    } catch (_) {
+      return '';
+    }
+  }
+
+  const DAILY_NEW_SESSION_LIMIT = 1;
+  function getNewSessionsCompletedToday() {
+    const today = getTodayDateKeyIST();
+    return SESSION_IDS.filter((id) => {
+      const p = sessionProgress[String(id)];
+      return Boolean(p?.completed) && toISTDateKey(p?.completedAt) === today;
+    }).length;
+  }
+
+  const dailyLimitModal = document.getElementById('daily-session-limit-modal');
+  const dailyLimitOkBtn = document.getElementById('daily-limit-ok-btn');
+  dailyLimitOkBtn?.addEventListener('click', () => {
+    if (dailyLimitModal) dailyLimitModal.hidden = true;
+  });
+  dailyLimitModal?.addEventListener('click', (e) => {
+    if (e.target === dailyLimitModal) dailyLimitModal.hidden = true;
+  });
+
+  function showDailyLimitPopup() {
+    if (dailyLimitModal) dailyLimitModal.hidden = false;
   }
 
   function loadSessionScript(sessionId) {
@@ -352,18 +402,25 @@
       return;
     }
 
+    if (data.type === 'koshify-return-home') {
+      closeSessionPlayer();
+      return;
+    }
+
     if (data.type === 'koshify-session-complete') {
       const sid = Number(data.sessionId);
       if (!sid) return;
+      const prev = sessionProgress[String(sid)] || {};
       const total = Math.max(1, Number(data.total || 3));
       const score = Math.max(0, Number(data.score || 0));
       const stars = score === total ? 3 : score >= Math.ceil(total * 0.66) ? 2 : 1;
       sessionProgress[String(sid)] = {
         completed: true,
-        stars,
+        stars: Math.max(Number(prev.stars || 0), stars),
         score,
         total,
-        completedAt: new Date().toISOString()
+        // Preserve original completedAt on replay so replays never consume today's new-session slot
+        completedAt: prev.completed && prev.completedAt ? prev.completedAt : new Date().toISOString()
       };
       saveLocalSessions();
       clearMidProgress(sid);
@@ -685,6 +742,15 @@
     if (currRingFill) currRingFill.style.strokeDashoffset = String(circ - (circ * pct) / 100);
     if (currRingPct) currRingPct.textContent = `${pct}%`;
     if (currHeroSub) currHeroSub.textContent = `${completedCount} of ${SESSION_IDS.length} sessions complete`;
+    const currDailyLimitEl = document.getElementById('curr-daily-limit');
+    if (currDailyLimitEl) {
+      const doneToday = getNewSessionsCompletedToday();
+      const reached = doneToday >= DAILY_NEW_SESSION_LIMIT;
+      currDailyLimitEl.textContent = reached
+        ? `Daily limit reached (${doneToday} / ${DAILY_NEW_SESSION_LIMIT} today) · Replays open`
+        : `Daily limit: ${doneToday} / ${DAILY_NEW_SESSION_LIMIT} new session today`;
+      currDailyLimitEl.classList.toggle('is-reached', reached);
+    }
     if (currStarsCount) currStarsCount.textContent = `${totalStars} / ${SESSION_IDS.length * 3}`;
     if (unit1ProgressFill) unit1ProgressFill.style.width = `${pct}%`;
 
@@ -739,6 +805,14 @@
   async function openSessionPlayer(sessionId, resumeSaved = true) {
     if (!playerModal) return;
     const id = Number(sessionId);
+    const isAlreadyDone = Boolean(sessionProgress[String(id)]?.completed);
+
+    // Enforce 1 new session per day (replays of already-completed sessions are always allowed)
+    if (!isAlreadyDone && getNewSessionsCompletedToday() >= DAILY_NEW_SESSION_LIMIT) {
+      showDailyLimitPopup();
+      return;
+    }
+
     const meta = SESSION_CATALOG.find((c) => c.id === id);
     if (playerTitle && meta) playerTitle.textContent = `Session ${meta.id}: ${meta.title}`;
     playerModal.hidden = false;
@@ -753,8 +827,8 @@
       playerBody.style.padding = '0';
       playerBody.style.maxWidth = 'none';
       playerBody.style.overflow = 'hidden';
-      const iframeUrl = getModularSessionUrl(id);
-      const savedState = resumeSaved ? sessionProgress[String(id)]?.inProgress : null;
+      const iframeUrl = getModularSessionUrl(id, isAlreadyDone);
+      const savedState = resumeSaved && !isAlreadyDone ? sessionProgress[String(id)]?.inProgress : null;
       playerBody.innerHTML = `
         <iframe
           id="koshify-session-iframe"

@@ -35,7 +35,7 @@
     return order;
   }
 
-  function mount(containerEl, data, { initialState, onStateChange, onPrevSection, onComplete } = {}) {
+  function mount(containerEl, data, { initialState, onStateChange, onPrevSection, onReturnHome, onComplete } = {}) {
     const questions = Array.isArray(data?.questions) ? data.questions : [];
     const heading = data?.heading || 'Quick Check';
     let index = Math.min(Math.max(0, Number(initialState?.index || 0)), Math.max(0, questions.length - 1));
@@ -185,6 +185,7 @@
           <div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center;">
             <button type="button" class="k-btn" data-role="back-pg">← Back to Playground</button>
             <button type="button" class="k-btn k-btn-primary" data-role="retry">↻ Retry Quick Check</button>
+            <button type="button" class="k-btn k-btn-gold" data-role="return-home">Return to Home</button>
           </div>
         </div>
       `;
@@ -198,6 +199,9 @@
         orderMap = buildOrder(questions, null);
         emitState();
         renderQuestion();
+      });
+      shell.querySelector('[data-role="return-home"]').addEventListener('click', () => {
+        if (typeof onReturnHome === 'function') onReturnHome();
       });
       if (typeof onComplete === 'function') onComplete(score, questions.length);
     }

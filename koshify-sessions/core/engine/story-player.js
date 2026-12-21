@@ -389,6 +389,10 @@
     const localKey = `koshify_mid_c${story.classLevel || 6}_s${story.sessionId || 1}`;
     document.title = `${story.title || 'Session'} | Koshify`;
 
+    const urlParams = new URLSearchParams(window.location.search);
+    const isEmbedded = urlParams.get('embedded') === '1';
+    const isAlreadyCompleted = urlParams.get('completed') === '1';
+
     // Load local saved state first
     let state = createDefaultState();
     try {
@@ -396,7 +400,16 @@
       if (savedRaw) state = mergeState(savedRaw);
     } catch (_) {}
 
+    // Already-completed sessions keep every scene, section & Next button unlocked!
+    if (isAlreadyCompleted) {
+      state.completedScenes = scenes.map((_, i) => i);
+      state.unlockedSceneMax = Math.max(0, scenes.length - 1);
+      state.storyDone = true;
+      state.playgroundDone = true;
+    }
+
     function persistState() {
+      if (isAlreadyCompleted) return;
       state.savedAt = Date.now();
       try {
         localStorage.setItem(localKey, JSON.stringify(state));
@@ -411,7 +424,6 @@
     }
 
     // Embedded mode inside student.html iframe (parent already renders locked timer pill)
-    const isEmbedded = new URLSearchParams(window.location.search).get('embedded') === '1';
     if (!isEmbedded) {
       const timerGuard = global.KoshifyUIControls.mountLockedTimerPill({ limitMinutes });
       timerGuard.start();
@@ -754,6 +766,13 @@
           persistState();
         },
         onPrevSection: () => goToPhase(story.playground ? 'playground' : 'story'),
+        onReturnHome: () => {
+          if (window.parent && window.parent !== window) {
+            window.parent.postMessage({ type: 'koshify-return-home' }, '*');
+          } else {
+            window.location.href = '/student.html';
+          }
+        },
         onComplete(score, total) {
           try { localStorage.removeItem(localKey); } catch (_) {}
           if (window.parent && window.parent !== window) {

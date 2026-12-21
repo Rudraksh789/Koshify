@@ -73,7 +73,12 @@
     { id: 2, title: 'Student Savings' },
     { id: 3, title: 'Simple Passbook' },
     { id: 4, title: 'Cash & Transfers' },
-    { id: 5, title: 'Card Safety' }
+    { id: 5, title: 'Card Safety' },
+    { id: 6, title: 'Digital Summaries' },
+    { id: 7, title: 'Savings Interest' },
+    { id: 8, title: 'Balance Mini-Audit' },
+    { id: 9, title: 'Unit 1 Rapid Recap' },
+    { id: 10, title: 'Banking Explorer' }
   ];
 
   function showToast(msg, tone = 'emerald') {

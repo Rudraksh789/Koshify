@@ -1747,7 +1747,7 @@ body.is-verifying .student-layout {
   align-items: center;
   justify-content: space-between;
   gap: 14px;
-  padding: 16px 236px 16px 22px;
+  padding: 16px 268px 16px 22px;
   border-bottom: 1px solid var(--border);
   background: var(--parchment);
 }
@@ -2411,6 +2411,100 @@ body.is-verifying .student-layout {
     flex-wrap: wrap;
     padding: 58px 16px 14px;
   }
+}
+
+.hero-sub-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.hero-daily-limit {
+  font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: rgba(248, 247, 244, 0.92);
+  text-align: right;
+  margin: 0;
+}
+
+.hero-daily-limit.is-reached {
+  color: var(--gold);
+}
+
+.daily-limit-backdrop[hidden] {
+  display: none !important;
+}
+
+.daily-limit-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 130;
+  background: rgba(26, 37, 54, 0.72);
+  backdrop-filter: blur(6px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.daily-limit-card {
+  max-width: 440px;
+  width: 100%;
+  background: var(--parchment);
+  border: 2px solid rgba(22, 101, 82, 0.25);
+  border-radius: 22px;
+  padding: 28px 24px;
+  text-align: center;
+  box-shadow: 0 24px 60px rgba(26, 37, 54, 0.28);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.daily-limit-icon {
+  width: 60px;
+  height: 60px;
+  border-radius: 18px;
+  background: rgba(229, 169, 59, 0.16);
+  border: 1.5px solid rgba(229, 169, 59, 0.55);
+  color: var(--gold);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.daily-limit-title {
+  font-family: 'Fredoka', 'Plus Jakarta Sans', sans-serif;
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.daily-limit-text {
+  font-size: 0.94rem;
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+.daily-limit-btn {
+  margin-top: 4px;
+  border: none;
+  border-radius: 999px;
+  background: var(--emerald);
+  color: var(--parchment);
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 0.92rem;
+  font-weight: 700;
+  padding: 11px 24px;
+  cursor: pointer;
+}
+
+.daily-limit-btn:hover {
+  background: var(--teal);
 }
 
 @media (max-width: 680px) {
