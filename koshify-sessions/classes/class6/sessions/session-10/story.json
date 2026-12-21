@@ -1,0 +1,101 @@
+{
+  "sessionId": 10,
+  "classLevel": 6,
+  "unit": 1,
+  "title": "Junior Banking Explorer",
+  "subtitle": "Unit 1 Check-In",
+  "durationMinutes": 15,
+  "scenes": [
+    {
+      "sceneId": 1,
+      "title": "Unit 1 Check-In Mission",
+      "background": "classroom",
+      "cameraPreset": "kenBurnsSlow",
+      "characters": [
+        { "id": "aarav", "position": "left", "emotion": "confident" },
+        { "id": "diya", "position": "right", "emotion": "happy" }
+      ],
+      "speaker": "Caption",
+      "visualProps": [
+        { "id": "shield", "label": "UNIT 1 CHECK-IN", "sub": "Junior Banking Explorer", "animation": "popBubble", "variant": "safe" }
+      ],
+      "caption": "Final Unit 1 check-in: apply your banking skills to a real-world scenario!"
+    },
+    {
+      "sceneId": 2,
+      "title": "Check the Math",
+      "background": "home",
+      "cameraPreset": "kenBurnsSlow",
+      "characters": [
+        { "id": "aarav", "position": "left", "emotion": "thinking" }
+      ],
+      "speaker": "Aarav",
+      "overlay": {
+        "type": "ledger",
+        "rows": [
+          { "day": "Start", "detail": "Opening Balance", "change": "—", "balance": "₹300", "kind": "" },
+          { "day": "Gift", "detail": "Birthday Money", "change": "+₹150", "balance": "₹450", "kind": "in" },
+          { "day": "Spend", "detail": "Notebook", "change": "−₹80", "balance": "₹370", "kind": "out" }
+        ]
+      },
+      "caption": "Start with ₹300, add ₹150 birthday gift, spend ₹80 on a notebook—₹370 left!"
+    },
+    {
+      "sceneId": 3,
+      "title": "Safety Settings Active",
+      "background": "phone-screen",
+      "cameraPreset": "kenBurnsSlow",
+      "characters": [],
+      "speaker": "Diya",
+      "overlay": {
+        "type": "sms",
+        "text": "Digital Summary: ON  •  Card Lock: READY  •  SMS Alerts: ON"
+      },
+      "caption": "Free digital summaries are on, SMS alerts active, and Card Lock is always one tap away."
+    },
+    {
+      "sceneId": 4,
+      "title": "Ready for Check-In!",
+      "background": "classroom",
+      "cameraPreset": "irisZoomOut",
+      "fxPreset": ["sparkleBurst"],
+      "characters": [
+        { "id": "aarav", "position": "left", "emotion": "happy" },
+        { "id": "diya", "position": "right", "emotion": "happy" }
+      ],
+      "speaker": "Caption",
+      "visualProps": [
+        { "id": "bank-vault", "label": "JUNIOR BANKING EXPLORER", "sub": "Unit 1 Ready!", "animation": "shieldLockIn", "variant": "safe" }
+      ],
+      "caption": "Ready for the check-in challenge below!"
+    }
+  ],
+  "playground": {
+    "mode": "threat-test",
+    "heading": "Unit 1 Mission Control",
+    "instruction": "Solve all 3 real-world banking missions.",
+    "items": [
+      {
+        "prompt": "Start ₹300 + ₹150 gift − ₹80 notebook = ?",
+        "options": ["₹230", "₹370", "₹450"],
+        "correctIndex": 1,
+        "explain": "₹300 + ₹150 = ₹450, then ₹450 − ₹80 = ₹370.",
+        "wrongHint": "Add ₹150 to ₹300, then subtract ₹80."
+      },
+      {
+        "prompt": "Card misplaced at school — what is the smartest action?",
+        "options": ["Lock card in app with parent", "Wait until Monday", "Order a new bag"],
+        "correctIndex": 0,
+        "explain": "Freezing the card right away with a parent protects your family's savings.",
+        "wrongHint": "Act immediately with a parent to block any unauthorized spending."
+      },
+      {
+        "prompt": "How do you avoid a monthly paper statement fee?",
+        "options": ["Free digital summary", "Extra paper copy", "Ignore balance"],
+        "correctIndex": 0,
+        "explain": "Digital summaries are free, instant, and save paper.",
+        "wrongHint": "Pick the eco-friendly ₹0 option!"
+      }
+    ]
+  }
+}

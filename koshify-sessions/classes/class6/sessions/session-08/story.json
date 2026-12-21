@@ -1,0 +1,94 @@
+{
+  "sessionId": 8,
+  "classLevel": 6,
+  "unit": 1,
+  "title": "Checking Your Balance With a Parent",
+  "subtitle": "Mini-Audit",
+  "durationMinutes": 15,
+  "scenes": [
+    {
+      "sceneId": 1,
+      "title": "5-Minute Monthly Check",
+      "background": "home",
+      "cameraPreset": "kenBurnsSlow",
+      "characters": [
+        { "id": "aarav", "position": "left", "emotion": "curious" },
+        { "id": "diya", "position": "right", "emotion": "calm" }
+      ],
+      "speaker": "Diya",
+      "visualProps": [
+        { "id": "passbook", "label": "Monthly Audit", "sub": "Check every line together", "animation": "popBubble", "variant": "safe" }
+      ],
+      "caption": "Once a month, take 5 minutes with a parent to check every line on your passbook."
+    },
+    {
+      "sceneId": 2,
+      "title": "Verify the Math First",
+      "background": "phone-screen",
+      "cameraPreset": "kenBurnsSlow",
+      "characters": [],
+      "speaker": "Caption",
+      "overlay": {
+        "type": "ledger",
+        "rows": [
+          { "day": "Start", "detail": "Opening Balance", "change": "—", "balance": "₹500", "kind": "" },
+          { "day": "Add", "detail": "Gift Deposit", "change": "+₹200", "balance": "₹700", "kind": "in" },
+          { "day": "Spend", "detail": "School Books", "change": "−₹100", "balance": "₹600", "kind": "out" }
+        ]
+      },
+      "caption": "Check the math first: ₹500 + ₹200 − ₹100 = ₹600 balance left."
+    },
+    {
+      "sceneId": 3,
+      "title": "Spotting an Unknown Charge",
+      "background": "phone-screen",
+      "cameraPreset": "kenBurnsSlow",
+      "fxPreset": ["alertRingPulse"],
+      "characters": [
+        { "id": "aarav", "position": "left", "emotion": "shocked" }
+      ],
+      "speaker": "Aarav",
+      "visualProps": [
+        { "id": "scam-alert", "label": "Unknown Game App", "sub": "−₹99 unfamiliar charge!", "animation": "bounceAlert", "variant": "danger" }
+      ],
+      "caption": "Wait—what is this −₹99 charge? I never bought that!"
+    },
+    {
+      "sceneId": 4,
+      "title": "Tell Your Parent Right Away",
+      "background": "home",
+      "cameraPreset": "irisZoomOut",
+      "fxPreset": ["sparkleBurst"],
+      "characters": [
+        { "id": "aarav", "position": "left", "emotion": "happy" },
+        { "id": "diya", "position": "right", "emotion": "confident" }
+      ],
+      "speaker": "Diya",
+      "visualProps": [
+        { "id": "shield", "label": "Spot & Report", "sub": "Tell your parent right away", "animation": "shieldLockIn", "variant": "safe" }
+      ],
+      "caption": "Spot something unfamiliar? Tell your parent right away—never ignore it."
+    }
+  ],
+  "playground": {
+    "mode": "passbook-audit",
+    "heading": "5-Line Passbook Mini-Audit",
+    "instruction": "Verify the math and spot the suspicious entry.",
+    "items": [
+      {
+        "prompt": "Check the math: Start ₹500 + ₹200 − ₹100 = ?",
+        "options": ["₹400", "₹600", "₹800"],
+        "correctIndex": 1,
+        "explain": "₹500 + ₹200 = ₹700, minus ₹100 leaves ₹600.",
+        "wrongHint": "Add ₹200 first, then subtract ₹100."
+      },
+      {
+        "prompt": "Tap the suspicious entry you should report to your parent:",
+        "options": ["School Book −₹100", "Grandpa Gift +₹200", "Unknown App −₹99"],
+        "correctIndex": 2,
+        "explain": "Any unfamiliar charge like 'Unknown App −₹99' should be reported to a parent immediately.",
+        "wrongHint": "Look for the entry you did not recognize or approve."
+      }
+    ]
+  }
+}

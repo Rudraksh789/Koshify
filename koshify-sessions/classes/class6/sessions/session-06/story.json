@@ -1,0 +1,105 @@
+{
+  "sessionId": 6,
+  "classLevel": 6,
+  "unit": 1,
+  "title": "Free Digital Summaries vs. Paper Slips",
+  "subtitle": "Save Paper, Avoid Fees",
+  "durationMinutes": 15,
+  "scenes": [
+    {
+      "sceneId": 1,
+      "title": "The Monthly Paper Envelope",
+      "background": "home",
+      "cameraPreset": "kenBurnsSlow",
+      "characters": [
+        { "id": "aarav", "position": "left", "emotion": "confused" },
+        { "id": "diya", "position": "right", "emotion": "calm" }
+      ],
+      "speaker": "Aarav",
+      "visualProps": [
+        { "id": "passbook", "label": "Paper Statement", "sub": "Fee: ₹5… ₹10… ₹25", "animation": "popBubble", "variant": "warn" }
+      ],
+      "caption": "Why does a paper bank envelope arrive every month with a small fee at the bottom?"
+    },
+    {
+      "sceneId": 2,
+      "title": "Paper Slip vs. Digital Summary",
+      "background": "phone-screen",
+      "cameraPreset": "kenBurnsSlow",
+      "characters": [],
+      "speaker": "Diya",
+      "overlay": {
+        "type": "split-screen",
+        "left": { "title": "PAPER SLIP", "subtitle": "Fee + Paper Waste" },
+        "right": { "title": "DIGITAL SUMMARY", "subtitle": "₹0 Free • Instant" }
+      },
+      "caption": "Digital summaries arrive free on a parent's phone or email—no paper waste, no extra fee."
+    },
+    {
+      "sceneId": 3,
+      "title": "Protect Your Card & Passbook",
+      "background": "home",
+      "cameraPreset": "kenBurnsSlow",
+      "characters": [
+        { "id": "aarav", "position": "left", "emotion": "thinking" },
+        { "id": "diya", "position": "right", "emotion": "warning" }
+      ],
+      "speaker": "Diya",
+      "visualProps": [
+        { "id": "card", "label": "Replacement Fee", "sub": "₹150 if lost or bent", "animation": "bounceAlert", "variant": "danger" }
+      ],
+      "caption": "Caring for your passbook and card also avoids replacement fees that eat into savings."
+    },
+    {
+      "sceneId": 4,
+      "title": "Ask Your Parent First",
+      "background": "home",
+      "cameraPreset": "irisZoomOut",
+      "fxPreset": ["sparkleBurst"],
+      "characters": [
+        { "id": "aarav", "position": "left", "emotion": "happy" },
+        { "id": "diya", "position": "right", "emotion": "happy" }
+      ],
+      "speaker": "Diya",
+      "visualProps": [
+        { "id": "shield", "label": "Student → Parent → Bank", "sub": "Always ask a trusted adult", "animation": "shieldLockIn", "variant": "safe" }
+      ],
+      "caption": "Have a question about any bank fee? Always ask your parent or guardian—never a stranger."
+    }
+  ],
+  "playground": {
+    "mode": "card-builder",
+    "heading": "Eco & Fee Sorter",
+    "instruction": "Sort each item into Saves Money (Free/Smart) or Costs Extra (Fee/Waste).",
+    "items": [
+      {
+        "prompt": "Monthly e-statement sent to parent email:",
+        "options": ["Saves Money (Free/Smart)", "Costs Extra (Fee/Waste)"],
+        "correctIndex": 0,
+        "explain": "Digital e-statements arrive instantly for ₹0 and save paper.",
+        "wrongHint": "Email summaries are free and eco-friendly!"
+      },
+      {
+        "prompt": "Requesting mailed paper slips every month:",
+        "options": ["Saves Money (Free/Smart)", "Costs Extra (Fee/Waste)"],
+        "correctIndex": 1,
+        "explain": "Mailed paper slips can carry monthly fees and create paper waste.",
+        "wrongHint": "Paper mailings often cost extra fees."
+      },
+      {
+        "prompt": "Keeping your passbook in a dry sleeve:",
+        "options": ["Saves Money (Free/Smart)", "Costs Extra (Fee/Waste)"],
+        "correctIndex": 0,
+        "explain": "Protecting your passbook avoids damage and replacement fees.",
+        "wrongHint": "Taking care of your passbook saves money!"
+      },
+      {
+        "prompt": "Losing your card and ordering a replacement:",
+        "options": ["Saves Money (Free/Smart)", "Costs Extra (Fee/Waste)"],
+        "correctIndex": 1,
+        "explain": "Replacing a lost or damaged card often carries a fee.",
+        "wrongHint": "Replacement cards usually cost extra."
+      }
+    ]
+  }
+}

@@ -280,7 +280,12 @@
     { id: 2, title: 'Student Savings Accounts', subtitle: 'The ₹0 Penalty Mystery', duration: '15 min', icon: 'card' },
     { id: 3, title: 'Reading a Simple Passbook', subtitle: 'The Diary That Never Forgets', duration: '15 min', icon: 'passbook' },
     { id: 4, title: 'Cash, Checks & Digital Transfers', subtitle: 'The Three-Lane Payment Race', duration: '15 min', icon: 'transfer' },
-    { id: 5, title: 'Parent Controls & Card Safety', subtitle: 'Operation Freeze', duration: '15 min', icon: 'shield' }
+    { id: 5, title: 'Parent Controls & Card Safety', subtitle: 'Operation Freeze', duration: '15 min', icon: 'shield' },
+    { id: 6, title: 'Free Digital Summaries vs. Paper Slips', subtitle: 'Save Paper, Avoid Fees', duration: '15 min', icon: 'passbook' },
+    { id: 7, title: 'Introductory Savings Interest', subtitle: 'The Bonus Seed', duration: '15 min', icon: 'bank' },
+    { id: 8, title: 'Checking Your Balance With a Parent', subtitle: 'Mini-Audit', duration: '15 min', icon: 'shield' },
+    { id: 9, title: 'Unit 1 Rapid Recap: Banking Basics', subtitle: '5 Smart Skills Unlocked', duration: '15 min', icon: 'transfer' },
+    { id: 10, title: 'Junior Banking Explorer', subtitle: 'Unit 1 Check-In', duration: '15 min', icon: 'card' }
   ];
   const SESSION_IDS = SESSION_CATALOG.map((c) => c.id);
   const loadedScriptPromises = {};

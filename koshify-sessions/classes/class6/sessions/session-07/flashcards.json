@@ -1,0 +1,35 @@
+{
+  "heading": "Quick Check · Savings Interest",
+  "questions": [
+    {
+      "q": "What is savings interest in a bank account?",
+      "options": [
+        "A small reward added to savings",
+        "A yearly fine for saving cash",
+        "A fee for opening a passbook"
+      ],
+      "correct": "A",
+      "explain": "Interest is a small reward the bank pays you for keeping savings deposited."
+    },
+    {
+      "q": "Does cash kept inside a piggy bank at home earn bank interest?",
+      "options": [
+        "Yes, it grows every single week",
+        "No, it stays the exact same",
+        "Yes, if shaken once a month"
+      ],
+      "correct": "B",
+      "explain": "Cash stored at home earns 0% interest."
+    },
+    {
+      "q": "If ₹1,000 earns 3% interest in one year, how much reward is added?",
+      "options": [
+        "₹3",
+        "₹30",
+        "₹300"
+      ],
+      "correct": "B",
+      "explain": "3% of ₹1,000 equals ₹30 added as interest."
+    }
+  ]
+}

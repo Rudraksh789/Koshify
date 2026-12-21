@@ -1,0 +1,105 @@
+{
+  "sessionId": 7,
+  "classLevel": 6,
+  "unit": 1,
+  "title": "Introductory Savings Interest",
+  "subtitle": "The Bonus Seed",
+  "durationMinutes": 15,
+  "scenes": [
+    {
+      "sceneId": 1,
+      "title": "Piggy Bank After 365 Days",
+      "background": "home",
+      "cameraPreset": "kenBurnsSlow",
+      "characters": [
+        { "id": "aarav", "position": "left", "emotion": "thinking" }
+      ],
+      "speaker": "Aarav",
+      "overlay": {
+        "type": "split-screen",
+        "left": { "title": "DAY 1 — Piggy Bank", "subtitle": "₹1,000" },
+        "right": { "title": "DAY 365 — Piggy Bank", "subtitle": "₹1,000 (0% Growth)" }
+      },
+      "caption": "Wait—if I leave ₹1,000 in my piggy bank for a full year, it stays exactly ₹1,000?"
+    },
+    {
+      "sceneId": 2,
+      "title": "A Thank-You Reward",
+      "background": "classroom",
+      "cameraPreset": "kenBurnsSlow",
+      "characters": [
+        { "id": "aarav", "position": "left", "emotion": "curious" },
+        { "id": "diya", "position": "right", "emotion": "happy" }
+      ],
+      "speaker": "Diya",
+      "visualProps": [
+        { "id": "bank-vault", "label": "Bank Vault", "sub": "Keeps savings safe", "animation": "shieldLockIn", "variant": "safe" },
+        { "id": "rupee", "label": "+₹30 Reward", "sub": "Savings Interest", "animation": "coinDrop", "variant": "warn" }
+      ],
+      "caption": "Yes! But in a bank account, you earn interest—a small thank-you reward for saving over time."
+    },
+    {
+      "sceneId": 3,
+      "title": "Simple 3% Interest Math",
+      "background": "classroom",
+      "cameraPreset": "kenBurnsSlow",
+      "characters": [
+        { "id": "diya", "position": "right", "emotion": "explaining" }
+      ],
+      "speaker": "Diya",
+      "overlay": {
+        "type": "meter",
+        "label": "₹1,000 × 3% = +₹30",
+        "valueText": "Total: ₹1,030",
+        "width": "65%"
+      },
+      "caption": "At 3% interest for one year, ₹1,000 earns ₹30 extra—giving you ₹1,030 total."
+    },
+    {
+      "sceneId": 4,
+      "title": "Safe & Growing Slowly",
+      "background": "home",
+      "cameraPreset": "irisZoomOut",
+      "fxPreset": ["sparkleBurst"],
+      "characters": [
+        { "id": "aarav", "position": "left", "emotion": "happy" },
+        { "id": "diya", "position": "right", "emotion": "happy" }
+      ],
+      "speaker": "Aarav",
+      "overlay": {
+        "type": "split-screen",
+        "left": { "title": "PIGGY BANK", "subtitle": "0% Growth" },
+        "right": { "title": "BANK SAVINGS", "subtitle": "Small Reward Every Year" }
+      },
+      "caption": "Awesome! Keeping long-term savings in a bank helps them stay safe and grow slowly."
+    }
+  ],
+  "playground": {
+    "mode": "passbook-audit",
+    "heading": "Piggy Bank vs. Bank Growth Lab",
+    "instruction": "Calculate the total after 1 full year for each savings choice.",
+    "items": [
+      {
+        "prompt": "₹1,000 in a bank account at 3% interest for 1 year:",
+        "options": ["₹1,000", "₹1,030", "₹1,300"],
+        "correctIndex": 1,
+        "explain": "3% of ₹1,000 is ₹30, so your total is ₹1,030.",
+        "wrongHint": "3% of ₹1,000 is ₹30 extra — add ₹30 to ₹1,000."
+      },
+      {
+        "prompt": "₹2,000 in a bank account at 3% interest for 1 year:",
+        "options": ["₹2,006", "₹2,060", "₹2,600"],
+        "correctIndex": 1,
+        "explain": "3% of ₹2,000 is ₹60, so your total is ₹2,060.",
+        "wrongHint": "Double ₹30 to get the reward on ₹2,000!"
+      },
+      {
+        "prompt": "₹1,000 inside a home piggy bank (0% interest) for 1 year:",
+        "options": ["₹1,000", "₹1,030", "₹1,050"],
+        "correctIndex": 0,
+        "explain": "Cash in a piggy bank earns 0% interest and stays ₹1,000.",
+        "wrongHint": "Piggy banks do not pay interest."
+      }
+    ]
+  }
+}

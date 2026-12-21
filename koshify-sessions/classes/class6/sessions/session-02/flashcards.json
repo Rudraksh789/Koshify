@@ -2,31 +2,31 @@
   "heading": "Quick Check · Student Savings Accounts",
   "questions": [
     {
-      "q": "Riya has a Zero-Balance Student Account with ₹250. She withdraws all ₹250 for her school trip, leaving ₹0. How much penalty does the bank charge her?",
+      "q": "Riya's Zero-Balance Student Account drops from ₹250 to ₹0 after a school trip. What penalty does the bank charge?",
       "options": [
-        "₹50 fine",
-        "₹0 — no penalty fee",
-        "Her account is closed forever"
+        "A ₹50 penalty fee",
+        "No penalty fee (₹0)",
+        "An account closure fee"
       ],
       "correct": "B",
       "explain": "Zero-balance student accounts charge no minimum-balance penalty even at ₹0."
     },
     {
-      "q": "Why does every bank account need a unique Account Number instead of just using the student's first name?",
+      "q": "Why does every bank account need a unique Account Number instead of just a student's first name?",
       "options": [
-        "Because many people share the same name, so a unique number ensures money goes to the exact right person",
-        "Because banks are not allowed to store names",
-        "To make it harder for the owner to remember"
+        "To identify the exact right owner",
+        "To hide the owner's full name",
+        "To limit how much you save"
       ],
       "correct": "A",
-      "explain": "An Account Number routes every rupee accurately to your exact vault."
+      "explain": "An Account Number routes every rupee accurately to your exact account."
     },
     {
-      "q": "If you deposit ₹500 into your student savings account today, who owns that ₹500?",
+      "q": "If you deposit ₹500 into your student savings account today, who owns that money?",
       "options": [
-        "The bank manager",
-        "You (the saver) — the bank only keeps it safe for you",
-        "The government"
+        "The bank branch manager",
+        "You, the account saver",
+        "The local post office"
       ],
       "correct": "B",
       "explain": "You always own 100% of every rupee deposited in your savings account."

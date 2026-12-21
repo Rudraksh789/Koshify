@@ -1,0 +1,35 @@
+{
+  "heading": "Quick Check · Checking Your Balance",
+  "questions": [
+    {
+      "q": "Start with ₹500, add ₹200, and spend ₹100. What is the new balance?",
+      "options": [
+        "₹400",
+        "₹600",
+        "₹800"
+      ],
+      "correct": "B",
+      "explain": "₹500 + ₹200 − ₹100 = ₹600."
+    },
+    {
+      "q": "What should you do if you see an unfamiliar charge on an account summary?",
+      "options": [
+        "Tell your parent right away",
+        "Ignore it until next year",
+        "Guess and delete the email"
+      ],
+      "correct": "A",
+      "explain": "Always inform a parent or guardian immediately about unfamiliar charges."
+    },
+    {
+      "q": "What is the main goal of checking a passbook with a parent regularly?",
+      "options": [
+        "Tracking progress accurately",
+        "Printing extra bank notes",
+        "Skipping school homework"
+      ],
+      "correct": "A",
+      "explain": "Regular checks keep your savings accurate and catch mistakes early."
+    }
+  ]
+}

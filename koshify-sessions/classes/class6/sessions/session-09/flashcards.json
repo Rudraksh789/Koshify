@@ -1,0 +1,35 @@
+{
+  "heading": "Quick Check · Unit 1 Rapid Recap",
+  "questions": [
+    {
+      "q": "In a simple passbook, money added to your savings account is recorded as:",
+      "options": [
+        "Money In / Deposit",
+        "Money Out / Withdrawal",
+        "Replacement Fee"
+      ],
+      "correct": "A",
+      "explain": "Deposits are always recorded under Money In (+)."
+    },
+    {
+      "q": "Which app control stops spending on a misplaced family bank card?",
+      "options": [
+        "Instant Card Lock / Freeze",
+        "Free Digital Summary",
+        "Paper Statement Mail"
+      ],
+      "correct": "A",
+      "explain": "Freezing the card stops transactions immediately."
+    },
+    {
+      "q": "Why is a bank savings account safer than cash under a mattress?",
+      "options": [
+        "Protection and small interest",
+        "Unlimited free spending",
+        "Zero need for a passbook"
+      ],
+      "correct": "A",
+      "explain": "Banks protect savings from loss/theft and pay small interest."
+    }
+  ]
+}

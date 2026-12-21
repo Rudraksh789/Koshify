@@ -1,19 +1,48 @@
 /**
  * Koshify Quick Check Engine
  * Renders 3-option (A/B/C) situational Quick Check questions from flashcards.json.
- * Supports restoring mid-quiz progress (index & answers) and emits state changes.
- * Stops cleanly at the final score card with "Retry Quick Check" — NO wrap-up/outro/teaser.
+ * - Fisher–Yates option shuffle on initial load AND every "Retry Quick Check".
+ * - Tracks correct answer by ORIGINAL option index so scoring is 100% accurate.
+ * - Persists shuffled order & answers for exact mid-session resume.
+ * - Stops cleanly at the final score card — NO wrap-up/outro/teaser.
  */
 (function (global) {
   const LETTERS = ['A', 'B', 'C', 'D'];
+
+  function shuffleArray(arr) {
+    const out = arr.slice();
+    for (let i = out.length - 1; i > 0; i -= 1) {
+      const j = Math.floor(Math.random() * (i + 1));
+      const tmp = out[i];
+      out[i] = out[j];
+      out[j] = tmp;
+    }
+    return out;
+  }
+
+  function buildOrder(questions, existingOrder) {
+    const order = {};
+    questions.forEach((q, qi) => {
+      const key = String(qi);
+      const count = Array.isArray(q.options) ? q.options.length : 0;
+      const saved = existingOrder && existingOrder[key];
+      if (Array.isArray(saved) && saved.length === count) {
+        order[key] = saved.slice();
+      } else {
+        order[key] = shuffleArray(Array.from({ length: count }, (_, idx) => idx));
+      }
+    });
+    return order;
+  }
 
   function mount(containerEl, data, { initialState, onStateChange, onPrevSection, onComplete } = {}) {
     const questions = Array.isArray(data?.questions) ? data.questions : [];
     const heading = data?.heading || 'Quick Check';
     let index = Math.min(Math.max(0, Number(initialState?.index || 0)), Math.max(0, questions.length - 1));
     const answers = Object.assign({}, initialState?.answers || {});
+    let orderMap = buildOrder(questions, initialState?.order);
 
-    function getCorrectIdx(q) {
+    function getCorrectOrigIdx(q) {
       return typeof q.correct === 'number'
         ? q.correct
         : LETTERS.indexOf(String(q.correct || 'A').toUpperCase());
@@ -21,15 +50,22 @@
 
     function computeScore() {
       return questions.reduce((sum, q, qi) => (
-        answers[String(qi)] === getCorrectIdx(q) ? sum + 1 : sum
+        answers[String(qi)] === getCorrectOrigIdx(q) ? sum + 1 : sum
       ), 0);
     }
 
     function emitState() {
       if (typeof onStateChange === 'function') {
-        onStateChange({ index, answers: Object.assign({}, answers) });
+        onStateChange({
+          index,
+          answers: Object.assign({}, answers),
+          order: JSON.parse(JSON.stringify(orderMap))
+        });
       }
     }
+
+    // Persist initial generated shuffle order once
+    emitState();
 
     containerEl.innerHTML = '';
     const shell = document.createElement('section');
@@ -44,9 +80,11 @@
     function renderQuestion() {
       const q = questions[index];
       const opts = Array.isArray(q.options) ? q.options : [];
-      const correctIdx = getCorrectIdx(q);
-      const savedChoice = answers[String(index)];
-      const hasAnswered = typeof savedChoice === 'number';
+      const order = orderMap[String(index)] || opts.map((_, i) => i);
+      const correctOrigIdx = getCorrectOrigIdx(q);
+      const correctDisplayPos = order.indexOf(correctOrigIdx);
+      const savedOrigChoice = answers[String(index)];
+      const hasAnswered = typeof savedOrigChoice === 'number';
       const score = computeScore();
 
       shell.innerHTML = `
@@ -60,8 +98,8 @@
         <div class="k-qc-body">
           <p class="k-qc-question">${q.q}</p>
           <div class="k-qc-options" data-role="options"></div>
-          <div class="k-feedback-box ${hasAnswered ? (savedChoice === correctIdx ? 'is-good' : 'is-bad') : 'k-hidden'}" data-role="feedback">
-            ${hasAnswered ? `${savedChoice === correctIdx ? 'Correct! ' : `Not quite (Answer: ${LETTERS[correctIdx]}). `}${q.explain || ''}` : ''}
+          <div class="k-feedback-box ${hasAnswered ? (savedOrigChoice === correctOrigIdx ? 'is-good' : 'is-bad') : 'k-hidden'}" data-role="feedback">
+            ${hasAnswered ? `${savedOrigChoice === correctOrigIdx ? 'Correct! ' : `Not quite (Answer: ${LETTERS[correctDisplayPos] || ''}). `}${q.explain || ''}` : ''}
           </div>
           <div class="k-qc-footer">
             <button type="button" class="k-btn" data-role="prev-q">
@@ -90,30 +128,35 @@
         }
       });
 
-      opts.forEach((optText, i) => {
+      order.forEach((origIdx, displayPos) => {
+        const optText = opts[origIdx];
         const btn = document.createElement('button');
         btn.type = 'button';
         btn.className = 'k-opt-btn';
-        btn.innerHTML = `<span class="k-opt-letter">${LETTERS[i] || i + 1}</span><span>${optText}</span>`;
+        btn.dataset.origIndex = String(origIdx);
+        btn.innerHTML = `<span class="k-opt-letter">${LETTERS[displayPos] || displayPos + 1}</span><span>${optText}</span>`;
+
         if (hasAnswered) {
           btn.disabled = true;
-          if (i === correctIdx) btn.classList.add('is-correct');
-          else if (i === savedChoice && savedChoice !== correctIdx) btn.classList.add('is-wrong');
+          if (origIdx === correctOrigIdx) btn.classList.add('is-correct');
+          else if (origIdx === savedOrigChoice && savedOrigChoice !== correctOrigIdx) btn.classList.add('is-wrong');
         }
+
         btn.addEventListener('click', () => {
           if (typeof answers[String(index)] === 'number') return;
-          answers[String(index)] = i;
-          const isCorrect = i === correctIdx;
+          answers[String(index)] = origIdx;
+          const isCorrect = origIdx === correctOrigIdx;
 
-          optsEl.querySelectorAll('.k-opt-btn').forEach((b, bi) => {
+          optsEl.querySelectorAll('.k-opt-btn').forEach((b) => {
+            const bOrig = Number(b.dataset.origIndex);
             b.disabled = true;
-            if (bi === correctIdx) b.classList.add('is-correct');
-            else if (bi === i && !isCorrect) b.classList.add('is-wrong');
+            if (bOrig === correctOrigIdx) b.classList.add('is-correct');
+            else if (bOrig === origIdx && !isCorrect) b.classList.add('is-wrong');
           });
 
           feedbackEl.classList.remove('k-hidden', 'is-good', 'is-bad');
           feedbackEl.classList.add(isCorrect ? 'is-good' : 'is-bad');
-          feedbackEl.textContent = `${isCorrect ? 'Correct! ' : `Not quite (Answer: ${LETTERS[correctIdx]}). `}${q.explain || ''}`;
+          feedbackEl.textContent = `${isCorrect ? 'Correct! ' : `Not quite (Answer: ${LETTERS[correctDisplayPos] || ''}). `}${q.explain || ''}`;
           scoreEl.textContent = `Score: ${computeScore()} / ${questions.length}`;
           nextBtn.classList.remove('k-hidden');
           emitState();
@@ -151,13 +194,14 @@
       shell.querySelector('[data-role="retry"]').addEventListener('click', () => {
         index = 0;
         Object.keys(answers).forEach((k) => delete answers[k]);
+        // Fresh shuffle on every retry
+        orderMap = buildOrder(questions, null);
         emitState();
         renderQuestion();
       });
       if (typeof onComplete === 'function') onComplete(score, questions.length);
     }
 
-    // If all questions already answered on resume, stay at the saved index
     renderQuestion();
   }
 

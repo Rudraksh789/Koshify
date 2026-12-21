@@ -2,14 +2,14 @@
   "heading": "Quick Check · What Is a Bank?",
   "questions": [
     {
-      "q": "Aarav keeps ₹1,000 in his desk drawer. What is the BIGGEST advantage of moving it to a bank instead?",
+      "q": "Aarav keeps ₹1,000 in his desk drawer. What is the main advantage of moving it to a bank instead?",
       "options": [
-        "It cannot be lost to accidents, theft, or house emergencies",
-        "The cash turns into gold coins automatically",
-        "He can spend it without anyone knowing"
+        "Protection from theft, loss, and accidents",
+        "Earning automatic gold coins every week",
+        "Spending money with zero adult approval"
       ],
       "correct": "A",
-      "explain": "Banks keep your money recorded safely so accidents, loss, or theft cannot wipe it out."
+      "explain": "Banks keep your savings protected from theft, loss, and household accidents."
     },
     {
       "q": "Who legally opens and supervises a bank account for a Class 6 student?",
@@ -24,9 +24,9 @@
     {
       "q": "Which of these is the safest place to keep long-term savings of ₹5,000?",
       "options": [
-        "Inside a biscuit tin under the bed",
-        "In a bank savings account supervised by a parent",
-        "Inside a zippered pencil pouch in your school bag"
+        "A biscuit tin under the bed",
+        "A parent-supervised bank account",
+        "A zippered pouch in your bag"
       ],
       "correct": "B",
       "explain": "Long-term savings stay safest inside a parent-supervised bank account."

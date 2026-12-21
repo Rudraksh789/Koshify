@@ -1,0 +1,35 @@
+{
+  "heading": "Quick Check · Digital Summaries vs. Paper Slips",
+  "questions": [
+    {
+      "q": "How can a family avoid paying extra fees for monthly paper statements?",
+      "options": [
+        "Choose free digital summaries",
+        "Stop checking account balances",
+        "Close the bank account early"
+      ],
+      "correct": "A",
+      "explain": "Digital summaries are delivered free and instantly with zero paper waste."
+    },
+    {
+      "q": "Why should a student keep a passbook or card safely in a sleeve?",
+      "options": [
+        "To avoid card replacement fees",
+        "To increase the interest rate",
+        "To prevent water from freezing"
+      ],
+      "correct": "A",
+      "explain": "Protecting your passbook and card prevents damage and replacement charges."
+    },
+    {
+      "q": "Who should you ask if you have a question about a bank service fee?",
+      "options": [
+        "A parent or legal guardian",
+        "A stranger near the ATM",
+        "A classmate during recess"
+      ],
+      "correct": "A",
+      "explain": "Always ask a parent or legal guardian about bank fees or messages."
+    }
+  ]
+}

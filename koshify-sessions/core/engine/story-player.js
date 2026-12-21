@@ -24,8 +24,12 @@
     return `${basePath}/assets/icons/${name}.svg`;
   }
 
+  function getCaptionText(scene) {
+    return String(scene?.caption || scene?.narration || '').trim();
+  }
+
   function computeSceneDurationMs(scene) {
-    const text = String(scene?.narration || '').trim();
+    const text = getCaptionText(scene);
     if (!text) return Math.max(4500, scene?.durationMs || 6000);
     const words = text.split(/\s+/).filter(Boolean).length;
     return Math.max(4500, Math.round(words * 420 + 2200));
@@ -660,16 +664,31 @@
         badgeEl.textContent = `Scene ${scene.sceneId || idx + 1} / ${scenes.length} · ${scene.title || ''}`;
 
         charsEl.innerHTML = '';
+        const isPhoneBg = /phone-screen/.test(String(scene.background || ''));
+        const activeSpeaker = String(scene.speaker || '').toLowerCase();
         (scene.characters || []).forEach((c, ci) => {
           const node = global.KoshifyCharacterRig.render(c, coreBasePath);
+          if (isPhoneBg) {
+            node.style.height = '45%';
+            if (c.position === 'left') node.style.left = '4%';
+            if (c.position === 'right') node.style.right = '4%';
+          }
+          if (activeSpeaker && activeSpeaker !== 'caption' && activeSpeaker !== 'narrator') {
+            const isSpeaking = String(c.id || '').toLowerCase() === activeSpeaker;
+            node.style.opacity = isSpeaking ? '1' : '0.78';
+            node.style.transform = isSpeaking ? 'scale(1.03)' : 'scale(1)';
+          }
           charsEl.appendChild(node);
           global.KoshifyAnimations.slideCharIn(node, c.position === 'right' ? 'right' : 'left', ci * 0.12);
           global.KoshifyAnimations.bobIdle(node);
         });
 
         renderOverlay(overlayEl, scene, coreBasePath);
-        subText.textContent = scene.narration || '';
-        subBar.classList.toggle('k-hidden', !scene.narration);
+        const capText = getCaptionText(scene);
+        subText.textContent = scene.speaker && scene.speaker !== 'Caption' && capText
+          ? `${scene.speaker}: ${capText}`
+          : capText;
+        subBar.classList.toggle('k-hidden', !capText);
 
         syncStoryNav();
       }

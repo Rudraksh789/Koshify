@@ -1,0 +1,35 @@
+{
+  "heading": "Quick Check · Junior Banking Explorer",
+  "questions": [
+    {
+      "q": "A passbook starts at ₹300, adds ₹150, and subtracts ₹80. What is the balance?",
+      "options": [
+        "₹230",
+        "₹370",
+        "₹530"
+      ],
+      "correct": "B",
+      "explain": "₹300 + ₹150 − ₹80 = ₹370."
+    },
+    {
+      "q": "Which app tool protects a family right away if a card is misplaced?",
+      "options": [
+        "Instant Card Lock / Freeze",
+        "Deleting phone contacts",
+        "Turning on airplane mode"
+      ],
+      "correct": "A",
+      "explain": "Instant Card Lock / Freeze blocks spending right away."
+    },
+    {
+      "q": "Which choice helps keep a zero-balance student account fee-free and easy to track?",
+      "options": [
+        "Choosing free digital summaries",
+        "Ordering extra paper statements",
+        "Replacing the card every month"
+      ],
+      "correct": "A",
+      "explain": "Free digital summaries keep tracking easy with zero paper fees."
+    }
+  ]
+}

@@ -1,0 +1,105 @@
+{
+  "sessionId": 9,
+  "classLevel": 6,
+  "unit": 1,
+  "title": "Unit 1 Rapid Recap: Banking Basics",
+  "subtitle": "5 Smart Skills Unlocked",
+  "durationMinutes": 15,
+  "scenes": [
+    {
+      "sceneId": 1,
+      "title": "Five Smart Basics Unlocked",
+      "background": "classroom",
+      "cameraPreset": "kenBurnsSlow",
+      "characters": [
+        { "id": "diya", "position": "left", "emotion": "happy" },
+        { "id": "aarav", "position": "right", "emotion": "happy" }
+      ],
+      "speaker": "Caption",
+      "visualProps": [
+        { "id": "bank-vault", "label": "VAULT", "animation": "cardFlipIn", "variant": "safe" },
+        { "id": "rupee", "label": "₹0 FEE", "animation": "cardFlipIn", "variant": "safe" },
+        { "id": "passbook", "label": "PASSBOOK", "animation": "cardFlipIn", "variant": "safe" },
+        { "id": "upi", "label": "PAYMENTS", "animation": "cardFlipIn", "variant": "warn" },
+        { "id": "shield", "label": "LOCK", "animation": "cardFlipIn", "variant": "safe" }
+      ],
+      "caption": "Unit 1 Recap: Five smart banking basics unlocked!"
+    },
+    {
+      "sceneId": 2,
+      "title": "Vault & Student Account",
+      "background": "classroom",
+      "cameraPreset": "kenBurnsSlow",
+      "characters": [
+        { "id": "diya", "position": "left", "emotion": "explaining" }
+      ],
+      "speaker": "Diya",
+      "overlay": {
+        "type": "split-screen",
+        "left": { "title": "Bank = Safe", "subtitle": "Always parent supervised" },
+        "right": { "title": "Student Account", "subtitle": "Zero-Balance = ₹0 Penalty" }
+      },
+      "caption": "Banks protect savings with parent supervision, and student zero-balance accounts carry no penalty."
+    },
+    {
+      "sceneId": 3,
+      "title": "Passbook & Payment Lanes",
+      "background": "classroom",
+      "cameraPreset": "kenBurnsSlow",
+      "characters": [
+        { "id": "aarav", "position": "right", "emotion": "explaining" }
+      ],
+      "speaker": "Aarav",
+      "overlay": {
+        "type": "split-screen",
+        "left": { "title": "Passbook", "subtitle": "Money In (+) / Money Out (−)" },
+        "right": { "title": "Payments", "subtitle": "Digital = Fastest • Cash = Offline" }
+      },
+      "caption": "Passbooks track deposits and withdrawals. Cash works offline, while digital transfers are fastest."
+    },
+    {
+      "sceneId": 4,
+      "title": "Protection & Small Reward",
+      "background": "classroom",
+      "cameraPreset": "irisZoomOut",
+      "fxPreset": ["sparkleBurst"],
+      "characters": [
+        { "id": "diya", "position": "left", "emotion": "happy" },
+        { "id": "aarav", "position": "right", "emotion": "happy" }
+      ],
+      "speaker": "Diya",
+      "visualProps": [
+        { "id": "shield", "label": "Card Lock • SMS Alerts", "sub": "Plus small savings interest", "animation": "shieldLockIn", "variant": "safe" }
+      ],
+      "caption": "Instant Card Lock, daily limits, and SMS alerts protect cards—and interest adds a small reward."
+    }
+  ],
+  "playground": {
+    "mode": "card-builder",
+    "heading": "Rapid-Fire Term Matcher",
+    "instruction": "Match each definition to the right banking term.",
+    "items": [
+      {
+        "prompt": "Money added to a savings account:",
+        "options": ["Deposit (Money In)", "Withdrawal (Money Out)", "Replacement Fee"],
+        "correctIndex": 0,
+        "explain": "Money In / Deposit increases your bank balance.",
+        "wrongHint": "Look for the term that adds money to your savings."
+      },
+      {
+        "prompt": "Stops anyone from using a misplaced card:",
+        "options": ["Instant Card Lock", "Paper Statement", "Cash Envelope"],
+        "correctIndex": 0,
+        "explain": "Instant Card Lock / Freeze blocks all card spending right away.",
+        "wrongHint": "Which app tool freezes a lost card instantly?"
+      },
+      {
+        "prompt": "Small thank-you reward paid by a bank:",
+        "options": ["Penalty Fine", "Savings Interest", "Account Number"],
+        "correctIndex": 1,
+        "explain": "Savings interest is a small reward paid for saving over time.",
+        "wrongHint": "Which word means a small bonus reward on savings?"
+      }
+    ]
+  }
+}
