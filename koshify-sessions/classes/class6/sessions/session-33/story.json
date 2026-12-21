@@ -1,0 +1,104 @@
+{
+  "sessionId": 33,
+  "classLevel": 6,
+  "unit": 4,
+  "title": "Short-, Medium- & Long-Term Goals",
+  "subtitle": "Organizing Wishes by Timeline",
+  "durationMinutes": 15,
+  "scenes": [
+    {
+      "sceneId": 1,
+      "title": "Three Goal Horizons",
+      "background": "classroom",
+      "cameraPreset": "kenBurnsSlow",
+      "characters": [
+        { "id": "diya", "position": "left", "emotion": "explaining" },
+        { "id": "aarav", "position": "right", "emotion": "curious" }
+      ],
+      "speaker": "Diya",
+      "visualProps": [
+        { "id": "rupee", "label": "SHORT", "sub": "1–4 weeks", "animation": "cardFlipIn", "variant": "safe" },
+        { "id": "passbook", "label": "MEDIUM", "sub": "2–6 months", "animation": "cardFlipIn", "variant": "warn" },
+        { "id": "bank-vault", "label": "LONG", "sub": "1+ year", "animation": "cardFlipIn", "variant": "safe" }
+      ],
+      "caption": "Organize your wishes by timeline: Short-term, Medium-term, and Long-term goals!"
+    },
+    {
+      "sceneId": 2,
+      "title": "Real Examples",
+      "background": "market",
+      "cameraPreset": "kenBurnsSlow",
+      "characters": [
+        { "id": "aarav", "position": "left", "emotion": "happy" }
+      ],
+      "speaker": "Aarav",
+      "visualProps": [
+        { "id": "passbook", "label": "₹20 Sketchbook", "sub": "Short (2 wks)", "animation": "popBubble", "variant": "safe" },
+        { "id": "shield", "label": "₹240 Racket", "sub": "Medium (4 mo)", "animation": "popBubble", "variant": "warn" },
+        { "id": "rupee", "label": "₹1,200 Bicycle", "sub": "Long (12 mo)", "animation": "popBubble", "variant": "safe" }
+      ],
+      "caption": "A sketchbook is short-term, a badminton racket is medium-term, and a bicycle is long-term."
+    },
+    {
+      "sceneId": 3,
+      "title": "Divide Cost by Months",
+      "background": "classroom",
+      "cameraPreset": "kenBurnsSlow",
+      "characters": [
+        { "id": "diya", "position": "right", "emotion": "explaining" }
+      ],
+      "speaker": "Diya",
+      "overlay": {
+        "type": "meter",
+        "label": "₹1,200 Bicycle ÷ 12 Months",
+        "valueText": "₹100 / Month",
+        "width": "70%"
+      },
+      "caption": "Divide the goal cost by the months you have: a ₹1,200 bicycle over 12 months needs ₹100/month."
+    },
+    {
+      "sceneId": 4,
+      "title": "Write Down Your Goal",
+      "background": "home",
+      "cameraPreset": "irisZoomOut",
+      "fxPreset": ["sparkleBurst"],
+      "characters": [
+        { "id": "aarav", "position": "left", "emotion": "happy" },
+        { "id": "diya", "position": "right", "emotion": "happy" }
+      ],
+      "speaker": "Caption",
+      "visualProps": [
+        { "id": "shield", "label": "Name + Price + Date", "sub": "Stops impulse buys!", "animation": "shieldLockIn", "variant": "safe" }
+      ],
+      "caption": "Writing down your goal, price, and target date keeps you motivated and stops impulse buys."
+    }
+  ],
+  "playground": {
+    "mode": "card-builder",
+    "heading": "Goal Horizon Sorter",
+    "instruction": "Sort each goal into the right timeline.",
+    "items": [
+      {
+        "prompt": "₹20 art sketchbook (2 weeks):",
+        "options": ["Short-Term", "Medium-Term", "Long-Term"],
+        "correctIndex": 0,
+        "explain": "A 2-week goal is Short-Term (1–4 weeks).",
+        "wrongHint": "2 weeks fits inside the 1–4 week Short-Term horizon."
+      },
+      {
+        "prompt": "₹240 badminton racket (4 months):",
+        "options": ["Short-Term", "Medium-Term", "Long-Term"],
+        "correctIndex": 1,
+        "explain": "A 4-month goal is Medium-Term (2–6 months).",
+        "wrongHint": "4 months sits between 2 and 6 months!"
+      },
+      {
+        "prompt": "₹1,200 bicycle (12 months):",
+        "options": ["Short-Term", "Medium-Term", "Long-Term"],
+        "correctIndex": 2,
+        "explain": "A 12-month goal is Long-Term (1+ year).",
+        "wrongHint": "12 months is a full year — Long-Term!"
+      }
+    ]
+  }
+}

@@ -1,0 +1,55 @@
+{
+  "heading": "Quick Check · Pay Yourself First",
+  "questions": [
+    {
+      "q": "What does the golden rule 'Pay Yourself First' mean?",
+      "options": [
+        "Save first before spending on wants",
+        "Buy favorite snacks on day one",
+        "Wait until month-end to save cash"
+      ],
+      "correct": "A",
+      "explain": "Saving first guarantees your goals get funded every time."
+    },
+    {
+      "q": "Why does saving 'whatever is left over' usually fail?",
+      "options": [
+        "Small buys eat up the money first",
+        "Pocket money expires each Friday",
+        "Banks reject leftover coin notes"
+      ],
+      "correct": "A",
+      "explain": "Unplanned spending quickly leaves zero for savings."
+    },
+    {
+      "q": "On a ₹100 allowance, saving 30% first sets aside how much?",
+      "options": [
+        "₹10",
+        "₹30",
+        "₹70"
+      ],
+      "correct": "B",
+      "explain": "30% of ₹100 is ₹30."
+    },
+    {
+      "q": "After saving ₹30 from a ₹100 allowance, how much remains?",
+      "options": [
+        "₹30",
+        "₹50",
+        "₹70"
+      ],
+      "correct": "C",
+      "explain": "₹100 − ₹30 = ₹70."
+    },
+    {
+      "q": "Practicing 'Pay Yourself First' turns saving into:",
+      "options": [
+        "An automatic lifelong habit",
+        "A confusing monthly penalty",
+        "A reason to skip goal lists"
+      ],
+      "correct": "A",
+      "explain": "Consistent early saving builds an automatic habit for life."
+    }
+  ]
+}

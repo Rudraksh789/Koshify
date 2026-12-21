@@ -1,0 +1,55 @@
+{
+  "heading": "Quick Check · 1-Year Goal Roadmap",
+  "questions": [
+    {
+      "q": "Your goal is a ₹600 telescope in 6 months. Monthly target?",
+      "options": [
+        "₹60 per month",
+        "₹100 per month",
+        "₹120 per month"
+      ],
+      "correct": "B",
+      "explain": "600 ÷ 6 = ₹100/month."
+    },
+    {
+      "q": "You saved ₹300 toward a ₹600 goal. What percent is done?",
+      "options": [
+        "25%",
+        "50%",
+        "75%"
+      ],
+      "correct": "B",
+      "explain": "300 ÷ 600 = 0.50 = 50%."
+    },
+    {
+      "q": "Short by ₹40 in Month 4. How do you catch up in Months 5 and 6?",
+      "options": [
+        "Save ₹20 extra in both months",
+        "Quit saving for the telescope",
+        "Spend another ₹40 on snacks"
+      ],
+      "correct": "A",
+      "explain": "Adding ₹20 in each of the last 2 months recovers the ₹40 slip."
+    },
+    {
+      "q": "Using Pay Yourself First on Day 1 of each month prevents:",
+      "options": [
+        "Accidentally spending goal cash",
+        "Receiving your monthly allowance",
+        "Checking your savings progress"
+      ],
+      "correct": "A",
+      "explain": "Setting goal money aside first protects it from impulse spending."
+    },
+    {
+      "q": "What does a clear 1-year goal roadmap turn big wishes into?",
+      "options": [
+        "Achievable monthly steps",
+        "Impossible distant dreams",
+        "High monthly loan debts"
+      ],
+      "correct": "A",
+      "explain": "Breaking a big goal into small monthly steps makes it doable."
+    }
+  ]
+}

@@ -1,0 +1,55 @@
+{
+  "heading": "Quick Check · Goal Horizons",
+  "questions": [
+    {
+      "q": "Which is a Short-Term savings goal for a Class 6 student?",
+      "options": [
+        "A ₹20 sketchbook in 2 weeks",
+        "A family car over 8 years",
+        "A ₹1,200 bicycle in 1 year"
+      ],
+      "correct": "A",
+      "explain": "Short-term goals usually take 1–4 weeks."
+    },
+    {
+      "q": "Which is a Medium-Term goal taking 2 to 6 months?",
+      "options": [
+        "A ₹240 racket in 4 months",
+        "A ₹5 pencil bought today",
+        "A house bought at age 30"
+      ],
+      "correct": "A",
+      "explain": "Medium-term goals take a few months of steady saving."
+    },
+    {
+      "q": "A ₹1,200 bicycle saved over 12 months requires saving:",
+      "options": [
+        "₹10 per month",
+        "₹100 per month",
+        "₹200 per month"
+      ],
+      "correct": "B",
+      "explain": "₹1,200 ÷ 12 = ₹100/month."
+    },
+    {
+      "q": "Why write down your goal name, price, and target date?",
+      "options": [
+        "It keeps focus and curbs impulses",
+        "It cuts store prices in half",
+        "It adds extra bank interest"
+      ],
+      "correct": "A",
+      "explain": "Clear written goals keep motivation strong."
+    },
+    {
+      "q": "Balancing short-, medium-, and long-term goals helps you:",
+      "options": [
+        "Enjoy small wins and big dreams",
+        "Spend every rupee on day one",
+        "Avoid tracking target dates"
+      ],
+      "correct": "A",
+      "explain": "Mixing timelines keeps saving rewarding at every stage."
+    }
+  ]
+}

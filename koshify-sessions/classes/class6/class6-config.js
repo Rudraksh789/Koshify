@@ -37,6 +37,11 @@ window.KOSHIFY_CLASS6_CONFIG = {
     { sessionId: 27, slug: 'session-27', unit: 3, title: 'Comparing Rates & Timelines', subtitle: 'Finding the Better Deal', duration: '15 min', thumbnail: 'passbook.svg', path: './sessions/session-27/index.html', unlockOrder: 27 },
     { sessionId: 28, slug: 'session-28', unit: 3, title: 'The Cost of Borrowing', subtitle: 'Understanding Simple Loan Interest', duration: '15 min', thumbnail: 'rupee.svg', path: './sessions/session-28/index.html', unlockOrder: 28 },
     { sessionId: 29, slug: 'session-29', unit: 3, title: 'Unit 3 Comprehensive Revision', subtitle: 'Percentages, Interest & Smart Math', duration: '15 min', thumbnail: 'bank-vault.svg', path: './sessions/session-29/index.html', unlockOrder: 29 },
-    { sessionId: 30, slug: 'session-30', unit: 3, title: 'The Junior Savings & Goal Planner', subtitle: 'Unit 3 Mastery Challenge', duration: '15 min', thumbnail: 'shield.svg', path: './sessions/session-30/index.html', unlockOrder: 30 }
+    { sessionId: 30, slug: 'session-30', unit: 3, title: 'The Junior Savings & Goal Planner', subtitle: 'Unit 3 Mastery Challenge', duration: '15 min', thumbnail: 'shield.svg', path: './sessions/session-30/index.html', unlockOrder: 30 },
+    { sessionId: 31, slug: 'session-31', unit: 4, title: 'How Students Earn & Build Savings', subtitle: 'Effort Makes Every Rupee Count', duration: '15 min', thumbnail: 'rupee.svg', path: './sessions/session-31/index.html', unlockOrder: 31 },
+    { sessionId: 32, slug: 'session-32', unit: 4, title: 'Pay Yourself First', subtitle: 'The Golden Rule of Saving', duration: '15 min', thumbnail: 'piggy-bank.svg', path: './sessions/session-32/index.html', unlockOrder: 32 },
+    { sessionId: 33, slug: 'session-33', unit: 4, title: 'Short-, Medium- & Long-Term Goals', subtitle: 'Organizing Wishes by Timeline', duration: '15 min', thumbnail: 'passbook.svg', path: './sessions/session-33/index.html', unlockOrder: 33 },
+    { sessionId: 34, slug: 'session-34', unit: 4, title: 'Consistent Saving Multiplies Totals', subtitle: 'Small Weekly Steps = Big Results', duration: '15 min', thumbnail: 'bank-vault.svg', path: './sessions/session-34/index.html', unlockOrder: 34 },
+    { sessionId: 35, slug: 'session-35', unit: 4, title: 'The 1-Year Goal Roadmap Challenge', subtitle: 'Mid-Unit Consolidation', duration: '15 min', thumbnail: 'shield.svg', path: './sessions/session-35/index.html', unlockOrder: 35 }
   ]
 };

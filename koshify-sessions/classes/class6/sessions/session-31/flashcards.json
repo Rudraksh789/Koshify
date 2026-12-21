@@ -1,0 +1,55 @@
+{
+  "heading": "Quick Check · Earning & Effort",
+  "questions": [
+    {
+      "q": "Which is an age-appropriate way for a Class 6 student to build savings?",
+      "options": [
+        "Extra chores or handmade crafts",
+        "Working a full-time office job",
+        "Borrowing weekly from classmates"
+      ],
+      "correct": "A",
+      "explain": "Simple chores and crafts teach effort safely alongside school."
+    },
+    {
+      "q": "Why does self-earned money often get spent more carefully?",
+      "options": [
+        "You remember the effort it took",
+        "Shops charge half price for it",
+        "It earns double bank interest"
+      ],
+      "correct": "A",
+      "explain": "Hard work makes every rupee feel more meaningful."
+    },
+    {
+      "q": "Earn ₹40/week washing the car and save half. Total saved in 4 weeks?",
+      "options": [
+        "₹40",
+        "₹80",
+        "₹160"
+      ],
+      "correct": "B",
+      "explain": "Half of ₹160 (₹40 × 4) is ₹80 saved."
+    },
+    {
+      "q": "What is the smartest first step on the day you receive gift money?",
+      "options": [
+        "Set aside your savings goal first",
+        "Spend it all at the toy store",
+        "Hide it loose in your school bag"
+      ],
+      "correct": "A",
+      "explain": "Deciding your savings first protects your goal from impulse buys."
+    },
+    {
+      "q": "Learning to earn and save small amounts in Class 6 builds:",
+      "options": [
+        "Confidence and strong work habits",
+        "Stress and unnecessary spending",
+        "Faster wear on school supplies"
+      ],
+      "correct": "A",
+      "explain": "Small steps build confidence and lasting money habits."
+    }
+  ]
+}

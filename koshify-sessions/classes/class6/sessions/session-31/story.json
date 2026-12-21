@@ -1,0 +1,109 @@
+{
+  "sessionId": 31,
+  "classLevel": 6,
+  "unit": 4,
+  "title": "How Students Earn & Build Savings",
+  "subtitle": "Effort Makes Every Rupee Count",
+  "durationMinutes": 15,
+  "scenes": [
+    {
+      "sceneId": 1,
+      "title": "Ways to Build Savings",
+      "background": "market",
+      "cameraPreset": "kenBurnsSlow",
+      "characters": [
+        { "id": "aarav", "position": "left", "emotion": "happy" },
+        { "id": "diya", "position": "right", "emotion": "calm" }
+      ],
+      "speaker": "Diya",
+      "visualProps": [
+        { "id": "shield", "label": "Extra Chores", "animation": "cardFlipIn", "variant": "safe" },
+        { "id": "passbook", "label": "Handmade Crafts", "animation": "cardFlipIn", "variant": "warn" },
+        { "id": "rupee", "label": "Festival Gifts", "animation": "cardFlipIn", "variant": "safe" }
+      ],
+      "caption": "Even in Class 6, you can build savings through extra chores, crafts, or saving festival gifts."
+    },
+    {
+      "sceneId": 2,
+      "title": "Weekly Effort Math",
+      "background": "home",
+      "cameraPreset": "kenBurnsSlow",
+      "characters": [
+        { "id": "aarav", "position": "left", "emotion": "thinking" }
+      ],
+      "speaker": "Aarav",
+      "overlay": {
+        "type": "meter",
+        "label": "₹40/wk × 4 wks = ₹160 (Save Half)",
+        "valueText": "₹80 Saved",
+        "width": "50%"
+      },
+      "caption": "If I earn ₹40 a week washing the car and save half, I build ₹80 in four weeks!"
+    },
+    {
+      "sceneId": 3,
+      "title": "Effort Changes How You Spend",
+      "background": "home",
+      "cameraPreset": "kenBurnsSlow",
+      "characters": [
+        { "id": "diya", "position": "right", "emotion": "explaining" }
+      ],
+      "speaker": "Diya",
+      "visualProps": [
+        { "id": "bank-vault", "label": "Earned Through Effort", "sub": "Spent more carefully", "animation": "popBubble", "variant": "safe" }
+      ],
+      "caption": "Money earned through your own effort feels more valuable—so you think twice before spending it."
+    },
+    {
+      "sceneId": 4,
+      "title": "Decide Savings First",
+      "background": "home",
+      "cameraPreset": "irisZoomOut",
+      "fxPreset": ["sparkleBurst"],
+      "characters": [
+        { "id": "aarav", "position": "left", "emotion": "happy" },
+        { "id": "diya", "position": "right", "emotion": "happy" }
+      ],
+      "speaker": "Aarav",
+      "visualProps": [
+        { "id": "piggy-bank", "label": "SAVE GOAL", "sub": "Set aside gifts first!", "animation": "shieldLockIn", "variant": "safe" }
+      ],
+      "caption": "Next time I get birthday gift money, I'll decide my savings amount before spending a single rupee!"
+    }
+  ],
+  "playground": {
+    "mode": "card-builder",
+    "heading": "Student Earning Planner",
+    "instruction": "Sort age-appropriate earning ideas and solve the weekly saving math.",
+    "items": [
+      {
+        "prompt": "Extra weekend family chores:",
+        "options": ["Age-Appropriate Earning", "Not Suitable"],
+        "correctIndex": 0,
+        "explain": "Helping with extra chores at home is a safe, age-appropriate way to earn.",
+        "wrongHint": "Extra chores at home are great for Class 6 students!"
+      },
+      {
+        "prompt": "Selling handmade craft bookmarks:",
+        "options": ["Age-Appropriate Earning", "Not Suitable"],
+        "correctIndex": 0,
+        "explain": "Making simple crafts with parent guidance builds creativity and savings.",
+        "wrongHint": "Safe hobby crafts are great for learning!"
+      },
+      {
+        "prompt": "Full-time factory shift work:",
+        "options": ["Age-Appropriate Earning", "Not Suitable"],
+        "correctIndex": 1,
+        "explain": "Students should focus on school and safe, small family/hobby efforts.",
+        "wrongHint": "Full-time factory shifts are not safe or suitable for students!"
+      },
+      {
+        "prompt": "Earn ₹40/week and save half for 4 weeks → Saved?",
+        "options": ["₹40", "₹80", "₹160"],
+        "correctIndex": 1,
+        "explain": "₹40 × 4 = ₹160 earned; saving half gives ₹80.",
+        "wrongHint": "Find the 4-week total first, then take half!"
+      }
+    ]
+  }
+}

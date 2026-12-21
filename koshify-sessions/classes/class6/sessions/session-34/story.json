@@ -1,0 +1,104 @@
+{
+  "sessionId": 34,
+  "classLevel": 6,
+  "unit": 4,
+  "title": "Consistent Saving Multiplies Totals",
+  "subtitle": "Small Weekly Steps = Big Results",
+  "durationMinutes": 15,
+  "scenes": [
+    {
+      "sceneId": 1,
+      "title": "₹50 Every Week",
+      "background": "classroom",
+      "cameraPreset": "kenBurnsSlow",
+      "characters": [
+        { "id": "diya", "position": "left", "emotion": "explaining" },
+        { "id": "aarav", "position": "right", "emotion": "curious" }
+      ],
+      "speaker": "Diya",
+      "overlay": {
+        "type": "split-screen",
+        "left": { "title": "10 Weeks", "subtitle": "₹50 × 10 = ₹500" },
+        "right": { "title": "52 Weeks (1 Year)", "subtitle": "₹50 × 52 = ₹2,600" }
+      },
+      "caption": "Saving just ₹50 every single week builds ₹500 in 10 weeks—and ₹2,600 in one full year!"
+    },
+    {
+      "sceneId": 2,
+      "title": "Over 3 Full Years",
+      "background": "classroom",
+      "cameraPreset": "kenBurnsSlow",
+      "characters": [
+        { "id": "aarav", "position": "right", "emotion": "shocked" }
+      ],
+      "speaker": "Aarav",
+      "overlay": {
+        "type": "racetrack",
+        "lanes": [
+          { "label": "Year 1", "tag": "₹2,600", "color": "#E5A93B", "width": "34%" },
+          { "label": "Year 2", "tag": "₹5,200", "color": "#24826B", "width": "67%" },
+          { "label": "Year 3", "tag": "₹7,800", "color": "#166552", "width": "100%" }
+        ]
+      },
+      "caption": "Whoa! Over 3 years without skipping a week, ₹50/week turns into ₹7,800!"
+    },
+    {
+      "sceneId": 3,
+      "title": "Steady vs. Occasional",
+      "background": "phone-screen",
+      "cameraPreset": "kenBurnsSlow",
+      "characters": [],
+      "speaker": "Diya",
+      "overlay": {
+        "type": "split-screen",
+        "left": { "title": "Saver A (Steady)", "subtitle": "₹200 × 12 mo = ₹2,400" },
+        "right": { "title": "Saver B (Bursts)", "subtitle": "₹500 × 2 = ₹1,000" }
+      },
+      "caption": "Steady consistency beats occasional bursts—Saver A saves more than double what Saver B saves."
+    },
+    {
+      "sceneId": 4,
+      "title": "Consistency Wins",
+      "background": "home",
+      "cameraPreset": "irisZoomOut",
+      "fxPreset": ["sparkleBurst"],
+      "characters": [
+        { "id": "aarav", "position": "left", "emotion": "happy" },
+        { "id": "diya", "position": "right", "emotion": "happy" }
+      ],
+      "speaker": "Caption",
+      "visualProps": [
+        { "id": "shield", "label": "Small Weekly Steps", "sub": "Lead to big totals!", "animation": "shieldLockIn", "variant": "safe" }
+      ],
+      "caption": "You don't need huge lump sums—just consistent weekly habits."
+    }
+  ],
+  "playground": {
+    "mode": "passbook-audit",
+    "heading": "Multi-Year Savings Multiplier",
+    "instruction": "Multiply ₹50/week across weeks and years.",
+    "items": [
+      {
+        "prompt": "Save ₹50 every week for 10 weeks → Total?",
+        "options": ["₹250", "₹500", "₹1,000"],
+        "correctIndex": 1,
+        "explain": "₹50 × 10 = ₹500.",
+        "wrongHint": "Multiply 50 by 10!"
+      },
+      {
+        "prompt": "Save ₹50 every week for 52 weeks (1 year) → Total?",
+        "options": ["₹520", "₹1,040", "₹2,600"],
+        "correctIndex": 2,
+        "explain": "₹50 × 52 = ₹2,600.",
+        "wrongHint": "Half of 52 is 26, times 100 = ₹2,600!"
+      },
+      {
+        "prompt": "Over 3 years at ₹2,600/year → Total principal?",
+        "options": ["₹5,200", "₹7,800", "₹10,400"],
+        "correctIndex": 1,
+        "explain": "₹2,600 × 3 = ₹7,800.",
+        "wrongHint": "Multiply 2,600 by 3!"
+      }
+    ]
+  }
+}

@@ -1,0 +1,101 @@
+{
+  "sessionId": 32,
+  "classLevel": 6,
+  "unit": 4,
+  "title": "Pay Yourself First",
+  "subtitle": "The Golden Rule of Saving",
+  "durationMinutes": 15,
+  "scenes": [
+    {
+      "sceneId": 1,
+      "title": "The Golden Rule",
+      "background": "home",
+      "cameraPreset": "kenBurnsSlow",
+      "characters": [
+        { "id": "diya", "position": "left", "emotion": "explaining" },
+        { "id": "aarav", "position": "right", "emotion": "curious" }
+      ],
+      "speaker": "Diya",
+      "visualProps": [
+        { "id": "rupee", "label": "PAY YOURSELF FIRST", "sub": "Save the moment money arrives", "animation": "popBubble", "variant": "safe" }
+      ],
+      "caption": "The golden rule of saving is Pay Yourself First—move savings aside the moment money arrives."
+    },
+    {
+      "sceneId": 2,
+      "title": "Why Leftovers Fail",
+      "background": "home",
+      "cameraPreset": "kenBurnsSlow",
+      "characters": [
+        { "id": "aarav", "position": "right", "emotion": "confused" }
+      ],
+      "speaker": "Aarav",
+      "overlay": {
+        "type": "split-screen",
+        "left": { "title": "Save Leftovers", "subtitle": "Often ₹0 left at month-end" },
+        "right": { "title": "Save First", "subtitle": "Goal gets funded every time" }
+      },
+      "caption": "Saving whatever is left at month-end usually fails—snacks eat up every rupee first!"
+    },
+    {
+      "sceneId": 3,
+      "title": "30% First on ₹100",
+      "background": "phone-screen",
+      "cameraPreset": "kenBurnsSlow",
+      "characters": [],
+      "speaker": "Diya",
+      "overlay": {
+        "type": "ledger",
+        "rows": [
+          { "day": "Save", "detail": "30% Pay Yourself First", "change": "First", "balance": "₹30", "kind": "in" },
+          { "day": "Rest", "detail": "Spend & Give Balance", "change": "Left", "balance": "₹70", "kind": "" }
+        ]
+      },
+      "caption": "Get ₹100 allowance? Move 30%—that's ₹30—straight into savings first. You still have ₹70 left."
+    },
+    {
+      "sceneId": 4,
+      "title": "Lifelong Habit",
+      "background": "home",
+      "cameraPreset": "irisZoomOut",
+      "fxPreset": ["sparkleBurst"],
+      "characters": [
+        { "id": "aarav", "position": "left", "emotion": "happy" },
+        { "id": "diya", "position": "right", "emotion": "happy" }
+      ],
+      "speaker": "Caption",
+      "visualProps": [
+        { "id": "shield", "label": "Automatic Habit", "sub": "Built from age 11–12", "animation": "shieldLockIn", "variant": "safe" }
+      ],
+      "caption": "Practicing Pay Yourself First from age 11–12 turns saving into an automatic habit."
+    }
+  ],
+  "playground": {
+    "mode": "passbook-audit",
+    "heading": "Allowance-First Simulator",
+    "instruction": "Split a ₹100 allowance using Pay Yourself First.",
+    "items": [
+      {
+        "prompt": "Allowance ₹100, Pay Yourself First 30% → Saved right away?",
+        "options": ["₹10", "₹30", "₹70"],
+        "correctIndex": 1,
+        "explain": "30% of ₹100 = ₹30 moved straight to savings.",
+        "wrongHint": "30% means 30 out of 100!"
+      },
+      {
+        "prompt": "Remaining amount for monthly spending & giving?",
+        "options": ["₹30", "₹50", "₹70"],
+        "correctIndex": 2,
+        "explain": "₹100 − ₹30 = ₹70 left for spending and giving.",
+        "wrongHint": "Subtract ₹30 from ₹100."
+      },
+      {
+        "prompt": "Why does 'saving leftovers' usually fail?",
+        "options": ["Snacks eat up cash first", "Pockets tear every week", "Banks close on Mondays"],
+        "correctIndex": 0,
+        "explain": "Small everyday buys quickly consume unallocated money.",
+        "wrongHint": "What usually happens to loose allowance money before month-end?"
+      }
+    ]
+  }
+}

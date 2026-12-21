@@ -63,10 +63,12 @@
   const btn10s = document.getElementById('btn-time-10s');
   const btnLock = document.getElementById('btn-time-lock');
   const btnFreeze = document.getElementById('btn-time-freeze');
+  const btnSessionLimitReset = document.getElementById('btn-session-limit-reset');
+  const btnSessionLimitLock = document.getElementById('btn-session-limit-lock');
   const btnSessionsCompleteAll = document.getElementById('btn-sessions-complete-all');
   const btnSessionsResetAll = document.getElementById('btn-sessions-reset-all');
   const sessionsGrid = document.getElementById('dev-sessions-grid');
-  const timeButtons = [btnReset, btn10s, btnLock, btnFreeze, btnSessionsCompleteAll, btnSessionsResetAll];
+  const timeButtons = [btnReset, btn10s, btnLock, btnFreeze, btnSessionLimitReset, btnSessionLimitLock, btnSessionsCompleteAll, btnSessionsResetAll];
 
   const DEV_SESSIONS = [
     { id: 1, title: 'What Is a Bank?' },
@@ -98,7 +100,12 @@
     { id: 27, title: 'Compare Rates' },
     { id: 28, title: 'Cost of Borrowing' },
     { id: 29, title: 'Unit 3 Revision' },
-    { id: 30, title: 'Unit 3 Mastery' }
+    { id: 30, title: 'Unit 3 Mastery' },
+    { id: 31, title: 'Earning & Effort' },
+    { id: 32, title: 'Pay Yourself First' },
+    { id: 33, title: 'Goal Horizons' },
+    { id: 34, title: 'Consistent Saving' },
+    { id: 35, title: '1-Year Roadmap' }
   ];
 
   function showToast(msg, tone = 'emerald') {
@@ -416,12 +423,28 @@
     );
   });
 
+  btnSessionLimitReset?.addEventListener('click', () => {
+    saveProgressUpdate(
+      { dailySessionOverride: 'reset', dailySessionOverrideDate: getTodayDateKey() },
+      'Daily session limit reset (0 / 1 for today).',
+      'emerald'
+    );
+  });
+
+  btnSessionLimitLock?.addEventListener('click', () => {
+    saveProgressUpdate(
+      { dailySessionOverride: 'locked', dailySessionOverrideDate: getTodayDateKey() },
+      'Daily session limit locked (1 / 1 for today).',
+      'rose'
+    );
+  });
+
   btnSessionsCompleteAll?.addEventListener('click', () => {
     const nextSessions = {};
     DEV_SESSIONS.forEach((s) => {
       nextSessions[String(s.id)] = { completed: true, stars: 3, score: 3, completedAt: Date.now() };
     });
-    saveProgressUpdate({ sessions: nextSessions }, 'All 5 sessions marked complete (3★).', 'emerald');
+    saveProgressUpdate({ sessions: nextSessions }, `All ${DEV_SESSIONS.length} sessions marked complete (3★).`, 'emerald');
   });
 
   btnSessionsResetAll?.addEventListener('click', () => {

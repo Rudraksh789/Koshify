@@ -1,0 +1,101 @@
+{
+  "sessionId": 35,
+  "classLevel": 6,
+  "unit": 4,
+  "title": "The 1-Year Goal Roadmap Challenge",
+  "subtitle": "Mid-Unit Consolidation",
+  "durationMinutes": 15,
+  "scenes": [
+    {
+      "sceneId": 1,
+      "title": "Goal: ₹600 Telescope in 6 Months",
+      "background": "classroom",
+      "cameraPreset": "kenBurnsSlow",
+      "characters": [
+        { "id": "aarav", "position": "left", "emotion": "confident" },
+        { "id": "diya", "position": "right", "emotion": "happy" }
+      ],
+      "speaker": "Caption",
+      "visualProps": [
+        { "id": "passbook", "label": "₹600 Telescope", "sub": "6 months = ₹100 / month", "animation": "popBubble", "variant": "safe" }
+      ],
+      "caption": "Map out a clear roadmap: ₹600 telescope ÷ 6 months = ₹100 saved every month!"
+    },
+    {
+      "sceneId": 2,
+      "title": "Halfway Milestone",
+      "background": "phone-screen",
+      "cameraPreset": "kenBurnsSlow",
+      "characters": [],
+      "speaker": "Aarav",
+      "overlay": {
+        "type": "meter",
+        "label": "Month 3 Progress",
+        "valueText": "₹300 / ₹600 (50%)",
+        "width": "50%"
+      },
+      "caption": "After 3 months, I've saved ₹300—right at the halfway mark, 50% complete!"
+    },
+    {
+      "sceneId": 3,
+      "title": "Recovering From a Slip",
+      "background": "home",
+      "cameraPreset": "kenBurnsSlow",
+      "characters": [
+        { "id": "aarav", "position": "left", "emotion": "thinking" },
+        { "id": "diya", "position": "right", "emotion": "calm" }
+      ],
+      "speaker": "Diya",
+      "overlay": {
+        "type": "split-screen",
+        "left": { "title": "Month 4 Slip", "subtitle": "−₹40 impulse buy" },
+        "right": { "title": "Easy Recovery", "subtitle": "+₹20 in Mo 5 & Mo 6" }
+      },
+      "caption": "Slipped by ₹40 in Month 4? Don't quit—save ₹120 in Months 5 and 6 to finish right on time!"
+    },
+    {
+      "sceneId": 4,
+      "title": "Debt-Free Goal Complete",
+      "background": "classroom",
+      "cameraPreset": "irisZoomOut",
+      "fxPreset": ["sparkleBurst"],
+      "characters": [
+        { "id": "aarav", "position": "left", "emotion": "happy" },
+        { "id": "diya", "position": "right", "emotion": "happy" }
+      ],
+      "speaker": "Caption",
+      "visualProps": [
+        { "id": "shield", "label": "ROADMAP COMPLETE", "sub": "₹600 saved debt-free!", "animation": "shieldLockIn", "variant": "safe" }
+      ],
+      "caption": "A clear roadmap turns big wishes into simple, achievable monthly steps."
+    }
+  ],
+  "playground": {
+    "mode": "passbook-audit",
+    "heading": "Telescope Roadmap Recovery",
+    "instruction": "Solve all 3 milestone and recovery calculations.",
+    "items": [
+      {
+        "prompt": "₹600 telescope in 6 months → Monthly target?",
+        "options": ["₹60", "₹100", "₹120"],
+        "correctIndex": 1,
+        "explain": "₹600 ÷ 6 = ₹100/month.",
+        "wrongHint": "Divide 600 by 6 months!"
+      },
+      {
+        "prompt": "Saved ₹300 of ₹600 after 3 months → Percent done?",
+        "options": ["25%", "50%", "75%"],
+        "correctIndex": 1,
+        "explain": "₹300 is half of ₹600, which is 50%.",
+        "wrongHint": "What fraction is 300 out of 600?"
+      },
+      {
+        "prompt": "Saved only ₹60 in Mo 4 (short by ₹40). Split across Mo 5 & Mo 6:",
+        "options": ["₹100 each", "₹120 each", "₹140 each"],
+        "correctIndex": 1,
+        "explain": "Add ₹20 extra to each ₹100 month → ₹120 each.",
+        "wrongHint": "Split the ₹40 shortfall equally between 2 months!"
+      }
+    ]
+  }
+}
