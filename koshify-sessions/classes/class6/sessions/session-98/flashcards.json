@@ -1,0 +1,55 @@
+{
+  "heading": "Quick Check · Review Block C (Units 7–9)",
+  "questions": [
+    {
+      "q": "What does Two-Factor Authentication (2FA) add to a login?",
+      "options": [
+        "A second proof of identity",
+        "Free mobile data packages",
+        "Automatic password sharing"
+      ],
+      "correct": "A",
+      "explain": "2FA adds a second lock beyond your password."
+    },
+    {
+      "q": "Do you ever need to enter your secret PIN to RECEIVE money?",
+      "options": [
+        "No, only when sending money",
+        "Yes, for every refund received",
+        "Yes, if under ₹500 total"
+      ],
+      "correct": "A",
+      "explain": "Secret PINs authorize outgoing payments only."
+    },
+    {
+      "q": "A digital payment reads 'PENDING'. Smart first action?",
+      "options": [
+        "Wait and check app status",
+        "Pay a second time right away",
+        "Share your OTP via text"
+      ],
+      "correct": "A",
+      "explain": "Check status calmly to avoid paying twice."
+    },
+    {
+      "q": "What is the exact formula for business Profit?",
+      "options": [
+        "Revenue minus Costs",
+        "Revenue plus Costs",
+        "Costs minus Revenue"
+      ],
+      "correct": "A",
+      "explain": "Always subtract all supply costs from total revenue."
+    },
+    {
+      "q": "Revenue is ₹300 and supply Costs are ₹160. Profit?",
+      "options": [
+        "₹140",
+        "₹160",
+        "₹460"
+      ],
+      "correct": "A",
+      "explain": "₹300 minus ₹160 equals ₹140 profit."
+    }
+  ]
+}

@@ -69,6 +69,7 @@
   const btnSessionsCompleteAll = document.getElementById('btn-sessions-complete-all');
   const btnSessionsResetAll = document.getElementById('btn-sessions-reset-all');
   const sessionsGrid = document.getElementById('dev-sessions-grid');
+  const unitsGrid = document.getElementById('dev-units-grid');
   const timeButtons = [btnReset, btn10s, btnLock, btnFreeze, btnSessionLimitReset, btnSessionLimitLock, btnSessionLimitFreeze, btnSessionsCompleteAll, btnSessionsResetAll];
 
   const DEV_SESSIONS = [
@@ -166,7 +167,12 @@
     { id: 92, title: 'Smart Charity Checks' },
     { id: 93, title: 'Sharing vs. Lending' },
     { id: 94, title: 'Public Goods & Taxes' },
-    { id: 95, title: 'Community Budget' }
+    { id: 95, title: 'Community Budget' },
+    { id: 96, title: 'Review A (Units 1–3)' },
+    { id: 97, title: 'Review B (Units 4–6)' },
+    { id: 98, title: 'Review C (Units 7–9)' },
+    { id: 99, title: 'Money Playbook' },
+    { id: 100, title: 'Grand Capstone' }
   ];
 
   function showToast(msg, tone = 'emerald') {
@@ -246,6 +252,30 @@
       return;
     }
     const sessionsMap = selectedStudent.progress?.sessions || {};
+    if (unitsGrid) {
+      const units = Array.from({ length: 10 }, (_, i) => i + 1);
+      unitsGrid.innerHTML = units.map((u) => {
+        const start = (u - 1) * 10 + 1;
+        const end = u * 10;
+        const unitSessions = DEV_SESSIONS.filter((s) => s.id >= start && s.id <= end);
+        const allDone = unitSessions.length > 0 && unitSessions.every((s) => Boolean(sessionsMap[String(s.id)]?.completed));
+        return `<button type="button" class="dev-unit-btn ${allDone ? 'is-done' : ''}" data-dev-unit-done="${u}">${allDone ? `Unit ${u} ✓` : `Complete Unit ${u} (3★)`}</button>`;
+      }).join('');
+
+      unitsGrid.querySelectorAll('[data-dev-unit-done]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const u = Number(btn.dataset.devUnitDone);
+          const start = (u - 1) * 10 + 1;
+          const end = u * 10;
+          const curSessions = { ...(selectedStudent.progress?.sessions || {}) };
+          const now = Date.now();
+          DEV_SESSIONS.filter((s) => s.id >= start && s.id <= end).forEach((s) => {
+            curSessions[String(s.id)] = { completed: true, stars: 3, score: 3, completedAt: now };
+          });
+          saveProgressUpdate({ sessions: curSessions }, `Unit ${u} (Sessions ${start}–${end}) marked complete (3★).`, 'emerald');
+        });
+      });
+    }
     sessionsGrid.innerHTML = DEV_SESSIONS.map((s) => {
       const rec = sessionsMap[String(s.id)] || {};
       const done = Boolean(rec.completed);

@@ -1,0 +1,55 @@
+{
+  "heading": "Quick Check · Class 6 Grand Capstone",
+  "questions": [
+    {
+      "q": "Save ₹1,000 at 5% simple interest for 2 years. Total (P + I)?",
+      "options": [
+        "₹1,050",
+        "₹1,100",
+        "₹1,200"
+      ],
+      "correct": "B",
+      "explain": "₹1,000 principal + ₹100 interest = ₹1,100 total."
+    },
+    {
+      "q": "On a ₹200 allowance under 50/40/10, how much goes to Save?",
+      "options": [
+        "₹40",
+        "₹80",
+        "₹100"
+      ],
+      "correct": "B",
+      "explain": "40% of ₹200 equals ₹80 for your Save jar."
+    },
+    {
+      "q": "A craft stand earns ₹400 Revenue with ₹150 Costs. Profit?",
+      "options": [
+        "₹150",
+        "₹250",
+        "₹550"
+      ],
+      "correct": "B",
+      "explain": "₹400 − ₹150 leaves ₹250 in net profit."
+    },
+    {
+      "q": "Unknown caller asks for your OTP to send a cash prize:",
+      "options": [
+        "Hang up and tell a parent",
+        "Share the OTP right away",
+        "Give them your card PIN"
+      ],
+      "correct": "A",
+      "explain": "Never share secret OTPs or PINs with callers."
+    },
+    {
+      "q": "Which core mindset ties all 100 Class 6 sessions together?",
+      "options": [
+        "Plan, verify, save, and share",
+        "Spend fast and skip tracking",
+        "Borrow weekly for all wants"
+      ],
+      "correct": "A",
+      "explain": "Planning, verifying, saving, and sharing thoughtfully build lifelong financial confidence."
+    }
+  ]
+}

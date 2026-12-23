@@ -1,0 +1,55 @@
+{
+  "heading": "Quick Check · Review Block B (Units 4–6)",
+  "questions": [
+    {
+      "q": "Setting aside savings the moment money arrives is called:",
+      "options": [
+        "Pay Yourself First",
+        "Impulse spending",
+        "Chronic borrowing"
+      ],
+      "correct": "A",
+      "explain": "Saving first guarantees goals get funded before spending starts."
+    },
+    {
+      "q": "What gradual rise in prices reduces idle cash's buying power?",
+      "options": [
+        "Inflation",
+        "Discount sale",
+        "Sinking fund"
+      ],
+      "correct": "A",
+      "explain": "Inflation reduces how much a fixed amount of cash can buy."
+    },
+    {
+      "q": "In the 50/40/10 Three-Jar System, 40% goes into:",
+      "options": [
+        "Save jar for bigger goals",
+        "Immediate daily candy jar",
+        "Random arcade token jar"
+      ],
+      "correct": "A",
+      "explain": "Allocating 40% to Save steadily builds future goals."
+    },
+    {
+      "q": "Which formula finds the true unit price of a product?",
+      "options": [
+        "Total price divided by quantity",
+        "Box height times logo width",
+        "Total price plus tax rate"
+      ],
+      "correct": "A",
+      "explain": "Dividing price by weight or count reveals the true cost per unit."
+    },
+    {
+      "q": "Why pause 48 hours before buying a non-essential want?",
+      "options": [
+        "Lets impulse excitement fade",
+        "Doubles the store's prices",
+        "Empties your bank account"
+      ],
+      "correct": "A",
+      "explain": "Cooling off helps separate real desires from short-term hype."
+    }
+  ]
+}

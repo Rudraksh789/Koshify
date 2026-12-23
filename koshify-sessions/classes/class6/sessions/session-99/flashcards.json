@@ -1,0 +1,55 @@
+{
+  "heading": "Quick Check · Your Money Playbook",
+  "questions": [
+    {
+      "q": "Which habit belongs to the 'Track' pillar?",
+      "options": [
+        "Logging Money In and Money Out",
+        "Spending cash without receipts",
+        "Hiding bank SMS notifications"
+      ],
+      "correct": "A",
+      "explain": "Tracking means recording every rupee you receive and spend."
+    },
+    {
+      "q": "Which habit belongs to the 'Save First' pillar?",
+      "options": [
+        "Moving goal savings on Day 1",
+        "Saving leftovers on Day 30",
+        "Borrowing for weekend wants"
+      ],
+      "correct": "A",
+      "explain": "Pay Yourself First prioritizes saving as soon as money arrives."
+    },
+    {
+      "q": "Which habit belongs to the 'Spend Smart' pillar?",
+      "options": [
+        "Checking unit prices & waiting",
+        "Buying every trending school fad",
+        "Picking the tallest snack box"
+      ],
+      "correct": "A",
+      "explain": "Unit pricing and the 48-hour pause stretch your budget further."
+    },
+    {
+      "q": "Which habit belongs to the 'Stay Safe' pillar?",
+      "options": [
+        "Strong passphrases and 2FA",
+        "Sharing OTPs with close friends",
+        "Banking on open café Wi-Fi"
+      ],
+      "correct": "A",
+      "explain": "Strong logins and 2FA protect your family's digital accounts."
+    },
+    {
+      "q": "Why review your money playbook once a month?",
+      "options": [
+        "Keeps habits steady and clear",
+        "Adds extra bank penalty fees",
+        "Replaces math homework daily"
+      ],
+      "correct": "A",
+      "explain": "A quick monthly check-in keeps goals and habits on track."
+    }
+  ]
+}

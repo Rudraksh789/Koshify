@@ -1,0 +1,102 @@
+{
+  "sessionId": 99,
+  "classLevel": 6,
+  "unit": 10,
+  "title": "Building Your Personal Class 6 Money Playbook",
+  "subtitle": "Four Simple Weekly Habits",
+  "durationMinutes": 15,
+  "scenes": [
+    {
+      "sceneId": 1,
+      "title": "Four Playbook Pillars",
+      "background": "home",
+      "cameraPreset": "kenBurnsSlow",
+      "characters": [
+        { "id": "aarav", "position": "left", "emotion": "happy" },
+        { "id": "diya", "position": "right", "emotion": "happy" }
+      ],
+      "speaker": "Diya",
+      "visualProps": [
+        { "id": "passbook", "label": "Track • Save First • Spend Smart", "sub": "• Stay Safe (Every Single Week)", "animation": "popBubble", "variant": "safe" }
+      ],
+      "caption": "Your Class 6 Money Playbook boils down to four simple habits you can use every week."
+    },
+    {
+      "sceneId": 2,
+      "title": "Daily Tracking & Jars",
+      "background": "home",
+      "cameraPreset": "kenBurnsSlow",
+      "characters": [
+        { "id": "aarav", "position": "left", "emotion": "explaining" }
+      ],
+      "speaker": "Aarav",
+      "visualProps": [
+        { "id": "piggy-bank", "label": "5-Col Tracker • 50/40/10 Jars", "sub": "+ 48-Hour Rule on wants", "animation": "popBubble", "variant": "safe" }
+      ],
+      "caption": "Track every rupee, split allowances 50/40/10, and pause 48 hours on tempting wants."
+    },
+    {
+      "sceneId": 3,
+      "title": "Always-On Safety",
+      "background": "phone-screen",
+      "cameraPreset": "kenBurnsSlow",
+      "characters": [],
+      "speaker": "Diya",
+      "visualProps": [
+        { "id": "shield", "label": "Passphrase • 2FA • Alerts ON", "sub": "Verify every payment detail", "animation": "popBubble", "variant": "safe" }
+      ],
+      "caption": "Keep strong passphrases, 2FA, and alerts turned on—and always verify details before paying."
+    },
+    {
+      "sceneId": 4,
+      "title": "Ready for Session 100!",
+      "background": "classroom",
+      "cameraPreset": "irisZoomOut",
+      "fxPreset": ["sparkleBurst"],
+      "characters": [
+        { "id": "aarav", "position": "left", "emotion": "confident" },
+        { "id": "diya", "position": "right", "emotion": "happy" }
+      ],
+      "speaker": "Caption",
+      "visualProps": [
+        { "id": "shield", "label": "Playbook Complete!", "sub": "Ready for Session 100 Capstone", "animation": "shieldLockIn", "variant": "safe" }
+      ],
+      "caption": "Review your four playbook habits in the check below!"
+    }
+  ],
+  "playground": {
+    "mode": "card-builder",
+    "heading": "Playbook Habit Builder",
+    "instruction": "Match each weekly habit to the right Playbook Pillar.",
+    "items": [
+      {
+        "prompt": "Update Balance Left after each buy:",
+        "options": ["Track", "Save First", "Spend Smart", "Stay Safe"],
+        "correctIndex": 0,
+        "explain": "Logging every inflow and outflow belongs to the Track pillar.",
+        "wrongHint": "Which pillar focuses on recording where every rupee goes?"
+      },
+      {
+        "prompt": "Move 40% to Save on Day 1:",
+        "options": ["Save First", "Track", "Spend Smart", "Stay Safe"],
+        "correctIndex": 0,
+        "explain": "Moving savings immediately is the heart of Save First.",
+        "wrongHint": "Which pillar funds your goals before spending?"
+      },
+      {
+        "prompt": "Wait 48 hours on impulse wants:",
+        "options": ["Spend Smart", "Track", "Save First", "Stay Safe"],
+        "correctIndex": 0,
+        "explain": "Pausing 48 hours stops hype-driven spending.",
+        "wrongHint": "Which pillar guides thoughtful buying decisions?"
+      },
+      {
+        "prompt": "Turn on 2FA and never share OTPs:",
+        "options": ["Stay Safe", "Track", "Save First", "Spend Smart"],
+        "correctIndex": 0,
+        "explain": "2FA and private OTPs protect your accounts under Stay Safe.",
+        "wrongHint": "Which pillar guards your digital keys and money?"
+      }
+    ]
+  }
+}

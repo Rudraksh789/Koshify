@@ -1,0 +1,55 @@
+{
+  "heading": "Quick Check · Review Block A (Units 1–3)",
+  "questions": [
+    {
+      "q": "Which feature stops spending on a misplaced bank card right away?",
+      "options": [
+        "Instant Card Lock / Freeze",
+        "Turning off phone Wi-Fi",
+        "Changing the app wallpaper"
+      ],
+      "correct": "A",
+      "explain": "Card Lock blocks new transactions until the card is found or replaced."
+    },
+    {
+      "q": "What happens to a Zero-Balance Student Account that hits ₹0?",
+      "options": [
+        "₹0 minimum balance penalty",
+        "₹100 monthly penalty fine",
+        "Immediate account closure"
+      ],
+      "correct": "A",
+      "explain": "Zero-balance accounts charge no penalty when the balance reaches ₹0."
+    },
+    {
+      "q": "Which order traces money from oldest to newest?",
+      "options": [
+        "Barter → Coins → Notes → Digital",
+        "Digital → Notes → Coins → Barter",
+        "Notes → Barter → Digital → Coins"
+      ],
+      "correct": "A",
+      "explain": "Money evolved from direct swaps to coins, paper notes, and digital payments."
+    },
+    {
+      "q": "In I = P × r × t, what does 'P' represent?",
+      "options": [
+        "Principal (starting amount)",
+        "Percentage rate per year",
+        "Pocket change left over"
+      ],
+      "correct": "A",
+      "explain": "P is the starting amount of money saved or borrowed."
+    },
+    {
+      "q": "Simple interest on ₹1,000 at 5% per year for 2 years:",
+      "options": [
+        "₹50",
+        "₹100",
+        "₹500"
+      ],
+      "correct": "B",
+      "explain": "₹1,000 × 0.05 × 2 = ₹100 in simple interest."
+    }
+  ]
+}

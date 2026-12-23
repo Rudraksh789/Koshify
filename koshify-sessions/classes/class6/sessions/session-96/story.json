@@ -1,0 +1,99 @@
+{
+  "sessionId": 96,
+  "classLevel": 6,
+  "unit": 10,
+  "title": "Review Block A: Banking, Currency & Interest (Units 1–3)",
+  "subtitle": "Refreshing Core Foundations",
+  "durationMinutes": 15,
+  "scenes": [
+    {
+      "sceneId": 1,
+      "title": "Review Block A",
+      "background": "classroom",
+      "cameraPreset": "kenBurnsSlow",
+      "characters": [
+        { "id": "aarav", "position": "left", "emotion": "confident" },
+        { "id": "diya", "position": "right", "emotion": "happy" }
+      ],
+      "speaker": "Caption",
+      "visualProps": [
+        { "id": "bank-vault", "label": "UNITS 1–3 REVIEW", "sub": "Banking • Currency • Interest", "animation": "popBubble", "variant": "safe" }
+      ],
+      "caption": "Review Block A: Let's refresh the core ideas from Units 1 through 3!"
+    },
+    {
+      "sceneId": 2,
+      "title": "Banking & Money Evolution",
+      "background": "classroom",
+      "cameraPreset": "kenBurnsSlow",
+      "characters": [
+        { "id": "diya", "position": "left", "emotion": "explaining" }
+      ],
+      "speaker": "Diya",
+      "overlay": {
+        "type": "split-screen",
+        "left": { "title": "Zero-Balance Account", "subtitle": "₹0 minimum penalty" },
+        "right": { "title": "Evolution of Money", "subtitle": "Barter → Coins → Notes → Digital" }
+      },
+      "caption": "Banks keep savings safe under parent supervision, and money evolved from barter to digital transfers."
+    },
+    {
+      "sceneId": 3,
+      "title": "Simple Interest Refresher",
+      "background": "classroom",
+      "cameraPreset": "kenBurnsSlow",
+      "characters": [
+        { "id": "aarav", "position": "right", "emotion": "explaining" }
+      ],
+      "speaker": "Aarav",
+      "visualProps": [
+        { "id": "rupee", "label": "I = P × r × t", "sub": "₹1,000 × 0.05 × 2 = ₹100", "animation": "popBubble", "variant": "safe" }
+      ],
+      "caption": "Simple interest rewards savers: ₹1,000 at 5% for 2 years earns ₹100!"
+    },
+    {
+      "sceneId": 4,
+      "title": "Block A Ready",
+      "background": "home",
+      "cameraPreset": "irisZoomOut",
+      "fxPreset": ["sparkleBurst"],
+      "characters": [
+        { "id": "aarav", "position": "left", "emotion": "happy" },
+        { "id": "diya", "position": "right", "emotion": "happy" }
+      ],
+      "speaker": "Caption",
+      "visualProps": [
+        { "id": "shield", "label": "Block A Ready", "sub": "Test your Units 1–3 recall!", "animation": "shieldLockIn", "variant": "safe" }
+      ],
+      "caption": "Test your Units 1–3 recall in the review below!"
+    }
+  ],
+  "playground": {
+    "mode": "passbook-audit",
+    "heading": "Units 1–3 Recall Sprint",
+    "instruction": "Refresh banking, currency, and simple interest basics.",
+    "items": [
+      {
+        "prompt": "Which app feature stops spending on a misplaced card?",
+        "options": ["Instant Card Lock", "Airplane Mode", "Screen Brightness"],
+        "correctIndex": 0,
+        "explain": "Instant Card Lock freezes card transactions immediately from the app.",
+        "wrongHint": "Which bank-app toggle stops purchases right away?"
+      },
+      {
+        "prompt": "Trading goods directly without money is called:",
+        "options": ["Barter System", "Digital Transfer", "Unit Pricing"],
+        "correctIndex": 0,
+        "explain": "The Barter System swaps goods directly for goods.",
+        "wrongHint": "What came before coins and paper notes?"
+      },
+      {
+        "prompt": "Simple interest on ₹1,000 at 5% for 2 years:",
+        "options": ["₹100", "₹50", "₹500"],
+        "correctIndex": 0,
+        "explain": "I = 1,000 × 0.05 × 2 = ₹100.",
+        "wrongHint": "Use I = P × r × t with r = 0.05."
+      }
+    ]
+  }
+}

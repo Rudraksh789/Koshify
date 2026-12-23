@@ -1,0 +1,99 @@
+{
+  "sessionId": 97,
+  "classLevel": 6,
+  "unit": 10,
+  "title": "Review Block B: Goals, Budgets & Smart Shopping (Units 4–6)",
+  "subtitle": "Save First, Budget & Shop Smart",
+  "durationMinutes": 15,
+  "scenes": [
+    {
+      "sceneId": 1,
+      "title": "Review Block B",
+      "background": "classroom",
+      "cameraPreset": "kenBurnsSlow",
+      "characters": [
+        { "id": "aarav", "position": "left", "emotion": "confident" },
+        { "id": "diya", "position": "right", "emotion": "happy" }
+      ],
+      "speaker": "Caption",
+      "visualProps": [
+        { "id": "piggy-bank", "label": "UNITS 4–6 REVIEW", "sub": "Goals • Budgets • Shopping", "animation": "popBubble", "variant": "safe" }
+      ],
+      "caption": "Review Block B: Smart goals, 50/40/10 budgets, and informed shopping habits!"
+    },
+    {
+      "sceneId": 2,
+      "title": "Pay Yourself First & 50/40/10",
+      "background": "home",
+      "cameraPreset": "kenBurnsSlow",
+      "characters": [
+        { "id": "diya", "position": "left", "emotion": "explaining" }
+      ],
+      "speaker": "Diya",
+      "overlay": {
+        "type": "split-screen",
+        "left": { "title": "Pay Yourself First", "subtitle": "Save on Day 1" },
+        "right": { "title": "50 / 40 / 10 Jars", "subtitle": "Spend • Save • Give" }
+      },
+      "caption": "Pay yourself first the day money arrives, and split it cleanly into Spend, Save, and Give."
+    },
+    {
+      "sceneId": 3,
+      "title": "48-Hour Rule & Unit Price",
+      "background": "market",
+      "cameraPreset": "kenBurnsSlow",
+      "characters": [
+        { "id": "aarav", "position": "right", "emotion": "explaining" }
+      ],
+      "speaker": "Aarav",
+      "visualProps": [
+        { "id": "passbook", "label": "48-Hour Rule • Unit Price", "sub": "Unit Price = Price ÷ Quantity", "animation": "popBubble", "variant": "safe" }
+      ],
+      "caption": "Wait 48 hours on non-essential wants—and use unit pricing to spot the true bargain."
+    },
+    {
+      "sceneId": 4,
+      "title": "Block B Ready",
+      "background": "classroom",
+      "cameraPreset": "irisZoomOut",
+      "fxPreset": ["sparkleBurst"],
+      "characters": [
+        { "id": "aarav", "position": "left", "emotion": "happy" },
+        { "id": "diya", "position": "right", "emotion": "happy" }
+      ],
+      "speaker": "Caption",
+      "visualProps": [
+        { "id": "shield", "label": "Block B Ready", "sub": "Check your Units 4–6 mastery!", "animation": "shieldLockIn", "variant": "safe" }
+      ],
+      "caption": "Check your Units 4–6 mastery in the review below!"
+    }
+  ],
+  "playground": {
+    "mode": "passbook-audit",
+    "heading": "Units 4–6 Recall Sprint",
+    "instruction": "Refresh goals, budgets, and smart consumer skills.",
+    "items": [
+      {
+        "prompt": "Gradual rise in store prices reducing buying power:",
+        "options": ["Inflation", "Discount", "Deposit"],
+        "correctIndex": 0,
+        "explain": "Inflation slowly raises prices and reduces what each rupee buys.",
+        "wrongHint": "Which term describes prices climbing over time?"
+      },
+      {
+        "prompt": "In the 50/40/10 system, 40% goes to:",
+        "options": ["Save jar", "Candy jar", "Arcade jar"],
+        "correctIndex": 0,
+        "explain": "50% Spend, 40% Save, and 10% Give keeps goals funded first.",
+        "wrongHint": "Remember the middle number of Spend / Save / Give."
+      },
+      {
+        "prompt": "Waiting two full days before buying a want:",
+        "options": ["48-Hour Rule", "Instant Buy", "Slack Fill"],
+        "correctIndex": 0,
+        "explain": "Two full days equals 48 hours to cool off impulse urges.",
+        "wrongHint": "24 hours × 2 days = how many hours?"
+      }
+    ]
+  }
+}

@@ -372,7 +372,12 @@
     { id: 92, unit: 10, title: 'Smart Charity Checks: Giving Safely', subtitle: 'Kind Heart + Quick Verification', duration: '15 min', icon: 'shield' },
     { id: 93, unit: 10, title: 'Sharing vs. Lending Money to Friends', subtitle: 'Clear Boundaries Protect Friendships', duration: '15 min', icon: 'transfer' },
     { id: 94, unit: 10, title: 'Public Goods & Taxes: How Communities Share Costs', subtitle: 'Roads, Parks, Lights & Schools', duration: '15 min', icon: 'passbook' },
-    { id: 95, unit: 10, title: 'Mid-Unit Consolidation: The Community Budget Challenge', subtitle: 'Allocating a ₹1,000 Shared Grant', duration: '15 min', icon: 'card' }
+    { id: 95, unit: 10, title: 'Mid-Unit Consolidation: The Community Budget Challenge', subtitle: 'Allocating a ₹1,000 Shared Grant', duration: '15 min', icon: 'card' },
+    { id: 96, unit: 10, title: 'Review Block A: Banking, Currency & Interest (Units 1–3)', subtitle: 'Refreshing Core Foundations', duration: '15 min', icon: 'bank' },
+    { id: 97, unit: 10, title: 'Review Block B: Goals, Budgets & Smart Shopping (Units 4–6)', subtitle: 'Save First, Budget & Shop Smart', duration: '15 min', icon: 'passbook' },
+    { id: 98, unit: 10, title: 'Review Block C: Cyber Safety, Payments & Enterprise (Units 7–9)', subtitle: 'Stay Safe & Build Value', duration: '15 min', icon: 'shield' },
+    { id: 99, unit: 10, title: 'Building Your Personal Class 6 Money Playbook', subtitle: 'Four Simple Weekly Habits', duration: '15 min', icon: 'transfer' },
+    { id: 100, unit: 10, title: 'Class 6 Grand Capstone: Koshify Financial Literacy Master', subtitle: 'Session 100 · Final Mission', duration: '15 min', icon: 'card' }
   ];
   const SESSION_IDS = SESSION_CATALOG.map((c) => c.id);
   const loadedScriptPromises = {};

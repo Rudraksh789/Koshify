@@ -1,0 +1,97 @@
+{
+  "sessionId": 98,
+  "classLevel": 6,
+  "unit": 10,
+  "title": "Review Block C: Cyber Safety, Payments & Enterprise (Units 7–9)",
+  "subtitle": "Stay Safe & Build Value",
+  "durationMinutes": 15,
+  "scenes": [
+    {
+      "sceneId": 1,
+      "title": "Review Block C",
+      "background": "classroom",
+      "cameraPreset": "kenBurnsSlow",
+      "characters": [
+        { "id": "aarav", "position": "left", "emotion": "confident" },
+        { "id": "diya", "position": "right", "emotion": "happy" }
+      ],
+      "speaker": "Caption",
+      "visualProps": [
+        { "id": "shield", "label": "UNITS 7–9 REVIEW", "sub": "Cyber • Payments • Profit", "animation": "popBubble", "variant": "safe" }
+      ],
+      "caption": "Review Block C: Cyber defense, safe digital payments, and mini-business math!"
+    },
+    {
+      "sceneId": 2,
+      "title": "Cyber & Payment Rules",
+      "background": "phone-screen",
+      "cameraPreset": "kenBurnsSlow",
+      "characters": [],
+      "speaker": "Diya",
+      "overlay": {
+        "type": "split-screen",
+        "left": { "title": "Passphrase + 2FA", "subtitle": "Lock down accounts" },
+        "right": { "title": "Never PIN to Receive", "subtitle": "PIN sends money only" }
+      },
+      "caption": "Protect accounts with strong passphrases and 2FA—and never enter a PIN to receive money."
+    },
+    {
+      "sceneId": 3,
+      "title": "Mini-Business Profit",
+      "background": "market",
+      "cameraPreset": "kenBurnsSlow",
+      "characters": [
+        { "id": "aarav", "position": "right", "emotion": "explaining" }
+      ],
+      "speaker": "Aarav",
+      "visualProps": [
+        { "id": "rupee", "label": "Profit = Revenue − Costs", "sub": "Track supplies before spending", "animation": "popBubble", "variant": "safe" }
+      ],
+      "caption": "In any mini-project, subtract supply costs from total revenue to find your real profit."
+    },
+    {
+      "sceneId": 4,
+      "title": "Block C Ready",
+      "background": "classroom",
+      "cameraPreset": "irisZoomOut",
+      "fxPreset": ["sparkleBurst"],
+      "characters": [
+        { "id": "aarav", "position": "left", "emotion": "happy" },
+        { "id": "diya", "position": "right", "emotion": "happy" }
+      ],
+      "speaker": "Caption",
+      "visualProps": [
+        { "id": "shield", "label": "Block C Ready", "sub": "Test your Units 7–9 skills!", "animation": "shieldLockIn", "variant": "safe" }
+      ],
+      "caption": "Test your Units 7–9 skills below!"
+    }
+  ],
+  "playground": {
+    "mode": "threat-test",
+    "heading": "Units 7–9 Recall Sprint",
+    "instruction": "Refresh cyber safety, payments, and profit skills.",
+    "items": [
+      {
+        "prompt": "Second proof beyond your password (phone code or biometric):",
+        "options": ["2FA", "OTP Scam", "Slack Fill"],
+        "correctIndex": 0,
+        "explain": "Two-Factor Authentication requires two separate proofs of identity.",
+        "wrongHint": "Which acronym stands for Two-Factor Authentication?"
+      },
+      {
+        "prompt": "Payment screen shows PENDING while Wi-Fi is slow:",
+        "options": ["Wait & check status", "Pay twice right away", "Delete the app"],
+        "correctIndex": 0,
+        "explain": "Waiting prevents accidental duplicate payments.",
+        "wrongHint": "Never rush a second payment while the first is pending."
+      },
+      {
+        "prompt": "Revenue ₹300, Costs ₹160 → Real Profit?",
+        "options": ["₹140", "₹160", "₹460"],
+        "correctIndex": 0,
+        "explain": "₹300 − ₹160 = ₹140 net profit.",
+        "wrongHint": "Subtract supply costs from revenue."
+      }
+    ]
+  }
+}

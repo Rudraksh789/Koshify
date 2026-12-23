@@ -1,0 +1,104 @@
+{
+  "sessionId": 100,
+  "classLevel": 6,
+  "unit": 10,
+  "title": "Class 6 Grand Capstone: Koshify Financial Literacy Master",
+  "subtitle": "Session 100 · Final Mission",
+  "durationMinutes": 15,
+  "scenes": [
+    {
+      "sceneId": 1,
+      "title": "Grand Capstone Briefing",
+      "background": "classroom",
+      "cameraPreset": "kenBurnsSlow",
+      "characters": [
+        { "id": "aarav", "position": "left", "emotion": "confident" },
+        { "id": "diya", "position": "right", "emotion": "happy" }
+      ],
+      "speaker": "Caption",
+      "visualProps": [
+        { "id": "shield", "label": "SESSION 100: GRAND CAPSTONE", "sub": "Put every Class 6 skill together!", "animation": "popBubble", "variant": "safe" }
+      ],
+      "caption": "One hundred sessions later—put every single Class 6 skill together in the final mission!"
+    },
+    {
+      "sceneId": 2,
+      "title": "Interest & Allowance Math",
+      "background": "phone-screen",
+      "cameraPreset": "kenBurnsSlow",
+      "characters": [],
+      "speaker": "Aarav",
+      "overlay": {
+        "type": "split-screen",
+        "left": { "title": "₹1,000 @ 5% × 2 yrs", "subtitle": "Total = ₹1,100" },
+        "right": { "title": "50/40/10 on ₹200", "subtitle": "Save = ₹80" }
+      },
+      "caption": "Calculate simple interest growth, split allowances cleanly, and pick the best unit price."
+    },
+    {
+      "sceneId": 3,
+      "title": "Safety, Profit & Generosity",
+      "background": "market",
+      "cameraPreset": "kenBurnsSlow",
+      "characters": [
+        { "id": "diya", "position": "right", "emotion": "happy" }
+      ],
+      "speaker": "Diya",
+      "visualProps": [
+        { "id": "rupee-transfer", "label": "Verify QR • No PIN to Receive", "sub": "Profit = Rev − Cost • Give Safely", "animation": "popBubble", "variant": "safe" }
+      ],
+      "caption": "Spot scams instantly, verify every payment, calculate honest profit, and give with a smart check."
+    },
+    {
+      "sceneId": 4,
+      "title": "Koshify Class 6 Master",
+      "background": "classroom",
+      "cameraPreset": "irisZoomOut",
+      "fxPreset": ["sparkleBurst"],
+      "characters": [
+        { "id": "aarav", "position": "left", "emotion": "happy" },
+        { "id": "diya", "position": "right", "emotion": "happy" }
+      ],
+      "speaker": "Caption",
+      "visualProps": [
+        { "id": "shield", "label": "KOSHIFY CLASS 6 MASTER", "sub": "100 / 100 Grand Capstone", "animation": "shieldLockIn", "variant": "safe" }
+      ],
+      "caption": "Complete the Grand Capstone check below!"
+    }
+  ],
+  "playground": {
+    "mode": "passbook-audit",
+    "heading": "Grand Capstone 4-Skill Challenge",
+    "instruction": "Complete all four final challenges across Class 6.",
+    "items": [
+      {
+        "prompt": "Save ₹1,000 at 5% for 2 years → Total (P + I)?",
+        "options": ["₹1,100", "₹1,050", "₹1,200"],
+        "correctIndex": 0,
+        "explain": "Interest is ₹1,000 × 0.05 × 2 = ₹100; total = ₹1,000 + ₹100 = ₹1,100.",
+        "wrongHint": "Add the 2-year simple interest back to ₹1,000."
+      },
+      {
+        "prompt": "₹200 allowance under 50/40/10 → Save jar (40%)?",
+        "options": ["₹80", "₹40", "₹100"],
+        "correctIndex": 0,
+        "explain": "40% of ₹200 is ₹80 set aside in the Save jar.",
+        "wrongHint": "Calculate 0.40 × ₹200."
+      },
+      {
+        "prompt": "Craft stand: Revenue ₹400, Costs ₹150 → Profit?",
+        "options": ["₹250", "₹150", "₹550"],
+        "correctIndex": 0,
+        "explain": "Profit = Revenue − Costs = ₹400 − ₹150 = ₹250.",
+        "wrongHint": "Subtract supply costs from revenue."
+      },
+      {
+        "prompt": "Unknown caller asks for your 6-digit OTP to 'send a prize':",
+        "options": ["Hang up & tell parent", "Read OTP quickly", "Text PIN back"],
+        "correctIndex": 0,
+        "explain": "Real prizes and banks never ask for your secret OTP.",
+        "wrongHint": "Never share one-time verification codes with callers."
+      }
+    ]
+  }
+}
