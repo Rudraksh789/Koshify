@@ -87,10 +87,10 @@
       if (submitText) submitText.textContent = 'Verifying...';
 
       try {
-        const res = await fetch('/api/admin-login', {
+        const res = await fetch('/api/admin', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ schoolId, password })
+          body: JSON.stringify({ action: 'login', schoolId, password })
         });
         const data = await res.json().catch(() => ({}));
 

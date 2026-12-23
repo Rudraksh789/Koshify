@@ -85,7 +85,7 @@
     if (!user || !sid) return;
     try {
       const token = await user.getIdToken();
-      await fetch('/api/student-save-progress', {
+      await fetch('/api/student', {
         method: 'POST',
         keepalive: isOffline,
         headers: {
@@ -505,7 +505,7 @@
         if (!user || !studentId) return;
         try {
           const token = await user.getIdToken();
-          await fetch('/api/student-save-progress', {
+          await fetch('/api/student', {
             method: 'POST',
             headers: {
               'Content-Type': 'application/json',
@@ -708,7 +708,7 @@
       if (!user || !studentId || !activeSession) return;
       try {
         const token = await user.getIdToken();
-        await fetch('/api/student-save-progress', {
+        await fetch('/api/student', {
           method: 'POST',
           headers: {
             'Content-Type': 'application/json',
@@ -737,7 +737,7 @@
     if (!user || !studentId) return;
     try {
       const token = await user.getIdToken();
-      await fetch('/api/student-save-progress', {
+      await fetch('/api/student', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -775,7 +775,7 @@
     if (!user || !sid) return;
     try {
       const token = await user.getIdToken();
-      await fetch('/api/student-save-progress', {
+      await fetch('/api/student', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',

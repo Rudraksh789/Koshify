@@ -163,10 +163,10 @@
     if (unlockText) unlockText.textContent = 'Verifying...';
 
     try {
-      const response = await fetch('/api/master-login', {
+      const response = await fetch('/api/master', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ password })
+        body: JSON.stringify({ action: 'login', password })
       });
       const data = await response.json();
 
@@ -222,13 +222,13 @@
     if (createBtn) createBtn.disabled = true;
     try {
       const idToken = await getIdToken();
-      const res = await fetch('/api/master-create-school', {
+      const res = await fetch('/api/master', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
           Authorization: `Bearer ${idToken}`
         },
-        body: JSON.stringify({ schoolId, schoolName, password })
+        body: JSON.stringify({ action: 'create-school', schoolId, schoolName, password })
       });
       const data = await res.json();
       if (!res.ok) {
@@ -287,13 +287,13 @@
     const sid = pendingSchoolId;
     try {
       const idToken = await getIdToken();
-      const res = await fetch('/api/master-reset-school-password', {
+      const res = await fetch('/api/master', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
           Authorization: `Bearer ${idToken}`
         },
-        body: JSON.stringify({ schoolId: sid, newPassword })
+        body: JSON.stringify({ action: 'reset-school-password', schoolId: sid, newPassword })
       });
       const data = await res.json();
       if (!res.ok) {
@@ -323,13 +323,13 @@
 
     try {
       const idToken = await getIdToken();
-      const res = await fetch('/api/master-delete-school', {
+      const res = await fetch('/api/master', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
           Authorization: `Bearer ${idToken}`
         },
-        body: JSON.stringify({ schoolId: sid })
+        body: JSON.stringify({ action: 'delete-school', schoolId: sid })
       });
       const data = await res.json();
       if (!res.ok) {

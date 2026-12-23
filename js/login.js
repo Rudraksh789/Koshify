@@ -128,10 +128,10 @@
       if (submitText) submitText.textContent = 'Verifying...';
 
       try {
-        const res = await fetch('/api/student-login', {
+        const res = await fetch('/api/student', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ studentId: idVal, pin: pinVal, role: selectedRole })
+          body: JSON.stringify({ action: 'login', studentId: idVal, pin: pinVal, role: selectedRole })
         });
         const data = await res.json().catch(() => ({}));
 

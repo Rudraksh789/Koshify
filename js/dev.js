@@ -371,7 +371,7 @@
   async function loadStudents() {
     try {
       const token = await getIdToken();
-      const res = await fetch('/api/dev-update-progress?action=list', {
+      const res = await fetch('/api/student?action=dev-update-progress&mode=list', {
         headers: { Authorization: `Bearer ${token}` }
       });
       const data = await res.json().catch(() => ({}));
@@ -402,13 +402,14 @@
 
     try {
       const token = await getIdToken();
-      const res = await fetch('/api/dev-update-progress', {
+      const res = await fetch('/api/student', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
           Authorization: `Bearer ${token}`
         },
         body: JSON.stringify({
+          action: 'dev-update-progress',
           studentId: selectedStudent.studentId,
           progress: nextProgress
         })
@@ -454,10 +455,10 @@
     if (unlockBtn) unlockBtn.disabled = true;
 
     try {
-      const res = await fetch('/api/master-login', {
+      const res = await fetch('/api/master', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ password })
+        body: JSON.stringify({ action: 'login', password })
       });
       const data = await res.json().catch(() => ({}));
 

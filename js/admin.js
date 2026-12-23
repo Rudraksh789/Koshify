@@ -297,13 +297,13 @@
 
     try {
       const idToken = await getIdToken();
-      const endpoint = mode === 'add' ? '/api/admin-create-student' : '/api/admin-update-student';
+      const action = mode === 'add' ? 'create-student' : 'update-student';
       const payload =
         mode === 'add'
-          ? { studentName, gender, studentClass, section, rollNumber, parentName, parentMobile }
-          : { studentId: mode, studentName, gender, studentClass, section, rollNumber, parentName, parentMobile };
+          ? { action, studentName, gender, studentClass, section, rollNumber, parentName, parentMobile }
+          : { action, studentId: mode, studentName, gender, studentClass, section, rollNumber, parentName, parentMobile };
 
-      const res = await fetch(endpoint, {
+      const res = await fetch('/api/admin', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${idToken}` },
         body: JSON.stringify(payload)
@@ -398,10 +398,10 @@
     if (!activeCredId) return;
     try {
       const idToken = await getIdToken();
-      const res = await fetch('/api/admin-reset-pin', {
+      const res = await fetch('/api/admin', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${idToken}` },
-        body: JSON.stringify({ studentId: activeCredId, target: 'both' })
+        body: JSON.stringify({ action: 'reset-pin', studentId: activeCredId, target: 'both' })
       });
       const data = await res.json().catch(() => ({}));
       if (!res.ok) {
@@ -429,10 +429,10 @@
 
     try {
       const idToken = await getIdToken();
-      const res = await fetch('/api/admin-delete-student', {
+      const res = await fetch('/api/admin', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${idToken}` },
-        body: JSON.stringify({ studentId: sid })
+        body: JSON.stringify({ action: 'delete-student', studentId: sid })
       });
       const data = await res.json().catch(() => ({}));
       if (!res.ok) {
