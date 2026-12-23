@@ -281,7 +281,7 @@ function sleep(ms) {
   return new Promise((resolve) => setTimeout(resolve, ms));
 }
 
-async function fetchWithRetry(url, options, timeoutMs, maxRetries = 2) {
+async function fetchWithRetry(url, options, timeoutMs, maxRetries = 2, { retryOn429 = true } = {}) {
   let lastErr = null;
   for (let attempt = 0; attempt <= maxRetries; attempt++) {
     const controller = new AbortController();
@@ -296,7 +296,7 @@ async function fetchWithRetry(url, options, timeoutMs, maxRetries = 2) {
       const bodyText = await response.text().catch(() => "");
       console.error("[Kosh AI Error]", status, bodyText.slice(0, 320));
 
-      const retryable = status === 429 || status === 500 || status === 503;
+      const retryable = (status === 429 && retryOn429) || status === 500 || status === 503;
       if (retryable && attempt < maxRetries) {
         await sleep(RETRY_DELAYS_MS[attempt] || 1500);
         continue;
@@ -339,7 +339,8 @@ async function generateIllustrationDataUrl(prompt, apiKey) {
       })
     },
     IMAGE_TIMEOUT_MS,
-    1
+    0,
+    { retryOn429: false }
   );
 
   if (imagenRes.response) {
@@ -377,7 +378,8 @@ async function generateIllustrationDataUrl(prompt, apiKey) {
         })
       },
       IMAGE_TIMEOUT_MS,
-      1
+      0,
+      { retryOn429: false }
     );
 
     if (result.response) {
@@ -582,7 +584,14 @@ module.exports = async (req, res) => {
           // Honest error reply — never pretend an image is attached
           parsed.visual = null;
           if (explicitlyAsked || /^here is\b/i.test(parsed.reply.trim())) {
-            parsed.reply = `I tried generating that image, but the image generation API returned a temporary error${imgRes.status ? ` (HTTP ${imgRes.status})` : ""}. Please try again in a moment!`;
+            const errLower = String(imgRes.error || "").toLowerCase();
+            if (imgRes.status === 429 && (errLower.includes("limit: 0") || errLower.includes("free_tier") || errLower.includes("quota"))) {
+              parsed.reply = "Image generation is currently out of quota on the server's Google AI Studio key (HTTP 429). Please ask an admin to check quota/billing for Gemini/Imagen image models in Google AI Studio!";
+            } else if (imgRes.status === 429) {
+              parsed.reply = "Too many image requests right now (HTTP 429). Please wait a few seconds and try again!";
+            } else {
+              parsed.reply = `I tried generating that image, but the image generation API returned a temporary error${imgRes.status ? ` (HTTP ${imgRes.status})` : ""}. Please try again in a moment!`;
+            }
           }
         }
       } catch (err) {
