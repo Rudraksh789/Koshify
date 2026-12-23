@@ -1,0 +1,856 @@
+/* ================= KOSH AI WORKSPACE ================= */
+:root {
+  --kai-emerald: #147B68;
+  --kai-emerald-bright: #10B981;
+  --kai-dark: #0A1D19;
+  --kai-ink: #1A2536;
+  --kai-muted: #64748B;
+  --kai-surface: #FFFFFF;
+  --kai-bg: #F8F7F4;
+  --kai-border: rgba(20, 123, 104, 0.14);
+  --kai-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --kai-spring: cubic-bezier(0.34, 1.38, 0.64, 1);
+}
+
+.koshai-workspace {
+  display: grid;
+  grid-template-columns: minmax(280px, 42%) minmax(340px, 58%);
+  gap: 24px;
+  align-items: stretch;
+  min-height: calc(100vh - 118px);
+  max-height: calc(100vh - 102px);
+  margin-top: 8px;
+}
+
+/* ================= LEFT COLUMN: PAST CONVERSATIONS STACK ================= */
+.kai-stack-col {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  min-height: 0;
+}
+
+.kai-stack-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 16px 20px;
+  border-radius: 20px;
+  background: var(--kai-surface);
+  border: 1.5px solid rgba(26, 37, 54, 0.08);
+  box-shadow: 0 10px 28px rgba(10, 22, 19, 0.06);
+}
+
+.kai-stack-title-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.kai-stack-heading {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 1.02rem;
+  font-weight: 800;
+  color: var(--kai-ink);
+  letter-spacing: -0.015em;
+}
+
+.kai-stack-sub {
+  font-family: 'DM Mono', monospace;
+  font-size: 11px;
+  color: var(--kai-muted);
+}
+
+.kai-stack-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.kai-btn-ghost {
+  padding: 8px 13px;
+  border-radius: 12px;
+  border: 1.5px solid rgba(26, 37, 54, 0.12);
+  background: transparent;
+  color: var(--kai-ink);
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 12.5px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.2s var(--kai-ease);
+}
+
+.kai-btn-ghost:hover {
+  background: rgba(20, 123, 104, 0.06);
+  border-color: rgba(20, 123, 104, 0.28);
+  transform: translate3d(0, -1px, 0);
+}
+
+.kai-btn-new {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 9px 14px;
+  border-radius: 12px;
+  border: none;
+  background: linear-gradient(135deg, #147B68 0%, #10B981 100%);
+  color: #FFFFFF;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 12.5px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 8px 20px rgba(20, 123, 104, 0.26);
+  transition: transform 0.22s var(--kai-spring), box-shadow 0.22s ease;
+}
+
+.kai-btn-new:hover {
+  transform: translate3d(0, -2px, 0) scale(1.02);
+  box-shadow: 0 12px 24px rgba(20, 123, 104, 0.34);
+}
+
+.kai-btn-new:active {
+  transform: translate3d(0, 0, 0) scale(0.98);
+}
+
+/* Physical Tilted Card Stack Container */
+.kai-stack-stage {
+  position: relative;
+  flex: 1;
+  min-height: 360px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px 18px 28px;
+  cursor: pointer;
+}
+
+.kai-stack-deck {
+  position: relative;
+  width: 100%;
+  max-width: 390px;
+  height: 320px;
+  perspective: 1200px;
+}
+
+.kai-chat-card {
+  position: relative;
+  width: 100%;
+  min-height: 152px;
+  padding: 18px 20px 16px;
+  border-radius: 20px;
+  background: var(--kai-surface);
+  border: 1.5px solid rgba(26, 37, 54, 0.09);
+  box-shadow:
+    0 14px 30px rgba(10, 22, 19, 0.09),
+    0 2px 6px rgba(10, 22, 19, 0.05);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  user-select: none;
+  cursor: pointer;
+  transform-origin: center center;
+  will-change: transform, opacity;
+  transition:
+    transform 0.45s var(--kai-ease),
+    box-shadow 0.3s ease,
+    border-color 0.25s ease,
+    opacity 0.35s ease;
+}
+
+/* Subtle paperclip / index tab accent */
+.kai-chat-card::before {
+  content: '';
+  position: absolute;
+  top: -7px;
+  left: 24px;
+  width: 44px;
+  height: 10px;
+  border-radius: 6px 6px 0 0;
+  background: linear-gradient(90deg, #147B68, #10B981);
+  opacity: 0.85;
+}
+
+.kai-stack-deck .kai-chat-card {
+  position: absolute;
+  left: 0;
+  right: 0;
+  margin: 0 auto;
+  top: 50%;
+  opacity: 0;
+  transform: translate3d(0, -140%, 0) rotate(-10deg) scale(0.92);
+}
+
+.kai-stack-deck .kai-chat-card.is-landed {
+  opacity: 1;
+  transform: translate3d(var(--stack-x, 0px), calc(-50% + var(--stack-y, 0px)), 0) rotate(var(--stack-rot, 0deg)) scale(var(--stack-scale, 1));
+  transition:
+    transform 0.56s var(--kai-spring),
+    opacity 0.36s var(--kai-ease),
+    box-shadow 0.25s ease,
+    border-color 0.25s ease;
+}
+
+.kai-stack-stage:hover .kai-stack-deck .kai-chat-card.is-landed {
+  border-color: rgba(20, 123, 104, 0.24);
+  box-shadow: 0 18px 36px rgba(10, 22, 19, 0.13);
+}
+
+.kai-stack-stage:hover .kai-stack-deck .kai-chat-card.is-landed:first-child {
+  transform: translate3d(0, calc(-50% - 10px), 0) rotate(0deg) scale(1.02);
+}
+
+.kai-card-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.kai-card-title {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 0.96rem;
+  font-weight: 800;
+  color: var(--kai-ink);
+  line-height: 1.25;
+  display: -webkit-box;
+  -webkit-line-clamp: 1;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.kai-card-date {
+  font-family: 'DM Mono', monospace;
+  font-size: 10.5px;
+  color: var(--kai-muted);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.kai-card-preview {
+  font-size: 0.84rem;
+  line-height: 1.48;
+  color: #475569;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  min-height: 2.5em;
+}
+
+.kai-card-foot {
+  margin-top: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding-top: 6px;
+  border-top: 1px dashed rgba(26, 37, 54, 0.08);
+  font-family: 'DM Mono', monospace;
+  font-size: 10.5px;
+  color: var(--kai-emerald);
+}
+
+.kai-card-delete {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  border: none;
+  background: rgba(220, 38, 38, 0.08);
+  color: #B91C1C;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  line-height: 1;
+  cursor: pointer;
+  opacity: 0;
+  transform: scale(0.85);
+  transition: opacity 0.18s ease, transform 0.2s var(--kai-ease), background-color 0.18s ease;
+}
+
+.kai-grid-cards .kai-chat-card:hover .kai-card-delete,
+.kai-grid-cards .kai-chat-card:focus-within .kai-card-delete {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.kai-card-delete:hover {
+  background: rgba(220, 38, 38, 0.16);
+}
+
+.kai-stack-empty {
+  width: 100%;
+  max-width: 360px;
+  padding: 28px 24px;
+  border-radius: 22px;
+  border: 2px dashed rgba(20, 123, 104, 0.24);
+  background: rgba(255, 255, 255, 0.72);
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  color: var(--kai-muted);
+}
+
+.kai-stack-empty strong {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 0.98rem;
+  color: var(--kai-ink);
+}
+
+.kai-stack-empty span {
+  font-size: 0.84rem;
+  line-height: 1.45;
+}
+
+.kai-stack-hint {
+  position: absolute;
+  bottom: 4px;
+  left: 50%;
+  transform: translate3d(-50%, 0, 0);
+  font-family: 'DM Mono', monospace;
+  font-size: 11px;
+  color: var(--kai-muted);
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0.8;
+}
+
+/* ================= RIGHT COLUMN: KOSH AI CHAT WINDOW ================= */
+.kai-chat-panel {
+  display: flex;
+  flex-direction: column;
+  min-height: 520px;
+  height: 100%;
+  border-radius: 24px;
+  background: var(--kai-surface);
+  border: 1.5px solid rgba(26, 37, 54, 0.09);
+  box-shadow: 0 18px 44px rgba(10, 22, 19, 0.09);
+  overflow: hidden;
+  opacity: 0;
+  transform: translate3d(0, 18px, 0) scale(0.98);
+  transition:
+    transform 0.54s var(--kai-ease),
+    opacity 0.44s var(--kai-ease);
+  will-change: transform, opacity;
+}
+
+.kai-chat-panel.is-entered {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+}
+
+.kai-chat-panel.is-swapping .kai-messages {
+  opacity: 0;
+  transform: translate3d(0, 8px, 0);
+}
+
+.kai-chat-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 15px 20px;
+  background:
+    radial-gradient(circle at 88% 20%, rgba(16, 185, 129, 0.28) 0%, transparent 55%),
+    linear-gradient(135deg, #0A1D19 0%, #10322B 58%, #147B68 100%);
+  color: #FFFFFF;
+  flex-shrink: 0;
+}
+
+.kai-header-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.kai-avatar-ring {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  padding: 2px;
+  background: linear-gradient(135deg, #10B981, #E5A93B);
+  flex-shrink: 0;
+  overflow: hidden;
+}
+
+.kai-avatar-video {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+  display: block;
+  background: #0A1D19;
+}
+
+.kai-header-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.kai-header-name {
+  font-family: 'Fredoka', sans-serif;
+  font-size: 1.15rem;
+  font-weight: 700;
+  line-height: 1.1;
+  color: #FFFFFF;
+}
+
+.kai-header-sub {
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.78);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.kai-online-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #10B981;
+  box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.28);
+  flex-shrink: 0;
+}
+
+.kai-chat-title-chip {
+  font-family: 'DM Mono', monospace;
+  font-size: 10.5px;
+  color: rgba(255, 255, 255, 0.85);
+  max-width: 190px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Message Stream */
+.kai-messages {
+  flex: 1;
+  overflow-y: auto;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  background:
+    radial-gradient(circle at 12% 18%, rgba(20, 123, 104, 0.035) 0%, transparent 45%),
+    radial-gradient(circle at 90% 82%, rgba(229, 169, 59, 0.04) 0%, transparent 45%),
+    #F9FAF9;
+  transition: opacity 0.26s ease, transform 0.26s var(--kai-ease);
+}
+
+.kai-msg-row {
+  display: flex;
+  align-items: flex-end;
+  gap: 10px;
+  max-width: 88%;
+  opacity: 0;
+  transform: translate3d(0, 10px, 0);
+  animation: kaiMsgIn 0.36s var(--kai-ease) forwards;
+}
+
+@keyframes kaiMsgIn {
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.kai-msg-row.is-user {
+  align-self: flex-end;
+  flex-direction: row-reverse;
+}
+
+.kai-msg-row.is-ai {
+  align-self: flex-start;
+}
+
+.kai-msg-avatar {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  overflow: hidden;
+  flex-shrink: 0;
+  border: 1.5px solid rgba(16, 185, 129, 0.38);
+  background: #0A1D19;
+}
+
+.kai-msg-bubble {
+  padding: 12px 15px;
+  border-radius: 18px;
+  font-size: 0.91rem;
+  line-height: 1.55;
+  white-space: pre-wrap;
+  word-wrap: break-word;
+}
+
+.kai-msg-row.is-user .kai-msg-bubble {
+  background: rgba(20, 123, 104, 0.12);
+  border: 1px solid rgba(20, 123, 104, 0.20);
+  color: #0E3B32;
+  border-bottom-right-radius: 5px;
+}
+
+.kai-msg-row.is-ai .kai-msg-bubble {
+  background: #FFFFFF;
+  border: 1px solid rgba(26, 37, 54, 0.08);
+  box-shadow: 0 6px 18px rgba(10, 22, 19, 0.05);
+  color: var(--kai-ink);
+  border-bottom-left-radius: 5px;
+}
+
+/* Typing Dots */
+.kai-typing {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 12px 16px;
+}
+
+.kai-typing span {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--kai-emerald);
+  opacity: 0.35;
+  animation: kaiDotPulse 1.15s infinite ease-in-out;
+}
+
+.kai-typing span:nth-child(2) { animation-delay: 0.16s; }
+.kai-typing span:nth-child(3) { animation-delay: 0.32s; }
+
+@keyframes kaiDotPulse {
+  0%, 80%, 100% { transform: scale(0.8); opacity: 0.3; }
+  40% { transform: scale(1.18); opacity: 1; }
+}
+
+/* Visual Aid Cards Inside AI Messages */
+.kai-visual-card {
+  margin-top: 10px;
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: #F1FAF7;
+  border: 1px solid rgba(20, 123, 104, 0.20);
+}
+
+.kai-visual-title {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 0.8rem;
+  font-weight: 800;
+  color: var(--kai-emerald);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  margin-bottom: 10px;
+}
+
+/* Flowchart */
+.kai-flow-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.kai-flow-node {
+  flex: 1 1 92px;
+  padding: 8px 10px;
+  border-radius: 10px;
+  background: #FFFFFF;
+  border: 1px solid rgba(20, 123, 104, 0.22);
+  text-align: center;
+}
+
+.kai-flow-label {
+  font-weight: 700;
+  font-size: 0.8rem;
+  color: var(--kai-ink);
+}
+
+.kai-flow-sub {
+  font-size: 0.72rem;
+  color: var(--kai-muted);
+  margin-top: 2px;
+}
+
+.kai-flow-arrow {
+  color: var(--kai-emerald-bright);
+  font-weight: 800;
+  font-size: 1rem;
+  flex-shrink: 0;
+}
+
+/* Worked Math Card */
+.kai-math-formula {
+  display: inline-block;
+  padding: 5px 10px;
+  border-radius: 8px;
+  background: #0A1D19;
+  color: #6EE7B7;
+  font-family: 'DM Mono', monospace;
+  font-size: 0.86rem;
+  font-weight: 500;
+  margin-bottom: 8px;
+}
+
+.kai-math-steps {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-family: 'DM Mono', monospace;
+  font-size: 0.8rem;
+  color: var(--kai-ink);
+}
+
+.kai-math-result {
+  margin-top: 8px;
+  padding-top: 6px;
+  border-top: 1px dashed rgba(20, 123, 104, 0.28);
+  font-weight: 800;
+  font-size: 0.86rem;
+  color: var(--kai-emerald);
+}
+
+/* Repo Asset Cards */
+.kai-asset-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(96px, 1fr));
+  gap: 10px;
+}
+
+.kai-asset-item {
+  background: #FFFFFF;
+  border: 1px solid rgba(20, 123, 104, 0.16);
+  border-radius: 10px;
+  padding: 8px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  text-align: center;
+}
+
+.kai-asset-item img {
+  max-width: 100%;
+  height: 54px;
+  object-fit: contain;
+  border-radius: 6px;
+}
+
+.kai-asset-label {
+  font-weight: 700;
+  font-size: 0.76rem;
+  color: var(--kai-ink);
+}
+
+.kai-asset-cap {
+  font-size: 0.68rem;
+  color: var(--kai-muted);
+  line-height: 1.3;
+}
+
+/* Input Bar */
+.kai-input-bar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 16px;
+  background: #FFFFFF;
+  border-top: 1px solid rgba(26, 37, 54, 0.08);
+  flex-shrink: 0;
+}
+
+.kai-input {
+  flex: 1;
+  min-width: 0;
+  padding: 12px 16px;
+  border-radius: 14px;
+  border: 1.5px solid rgba(26, 37, 54, 0.12);
+  background: #F8F7F4;
+  color: var(--kai-ink);
+  font-family: 'Inter', sans-serif;
+  font-size: 0.91rem;
+  outline: none;
+  transition: border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.kai-input:focus {
+  border-color: var(--kai-emerald);
+  background: #FFFFFF;
+  box-shadow: 0 0 0 3px rgba(20, 123, 104, 0.14);
+}
+
+.kai-send-btn {
+  width: 44px;
+  height: 44px;
+  border-radius: 14px;
+  border: none;
+  background: linear-gradient(135deg, #147B68 0%, #10B981 100%);
+  color: #FFFFFF;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
+  box-shadow: 0 8px 18px rgba(20, 123, 104, 0.26);
+  transition: transform 0.22s var(--kai-spring), opacity 0.2s ease;
+}
+
+.kai-send-btn:hover:not(:disabled) {
+  transform: translate3d(0, -1px, 0) scale(1.05);
+}
+
+.kai-send-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* ================= FULL-SCREEN EXPANDED 2-COLUMN GRID OVERLAY ================= */
+.kai-grid-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 120;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  padding: 64px 24px 36px;
+  background: rgba(8, 22, 19, 0.62);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.34s var(--kai-ease);
+}
+
+.kai-grid-overlay.is-open {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.kai-grid-head {
+  width: min(820px, 100%);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 18px;
+  color: #FFFFFF;
+  transform: translate3d(0, -10px, 0);
+  opacity: 0;
+  transition: transform 0.36s var(--kai-ease), opacity 0.3s ease;
+}
+
+.kai-grid-overlay.is-open .kai-grid-head {
+  transform: translate3d(0, 0, 0);
+  opacity: 1;
+}
+
+.kai-grid-head h2 {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 1.25rem;
+  font-weight: 800;
+}
+
+.kai-grid-close {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(255, 255, 255, 0.25);
+  background: rgba(255, 255, 255, 0.12);
+  color: #FFFFFF;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.2s var(--kai-ease);
+}
+
+.kai-grid-close:hover {
+  background: rgba(255, 255, 255, 0.24);
+  transform: scale(1.06);
+}
+
+.kai-grid-scroll {
+  width: min(820px, 100%);
+  max-height: calc(100vh - 150px);
+  overflow-y: auto;
+  padding: 6px 4px 20px;
+}
+
+.kai-grid-cards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.kai-grid-cards .kai-chat-card:hover {
+  transform: translate3d(0, -3px, 0);
+  border-color: rgba(16, 185, 129, 0.45);
+  box-shadow: 0 20px 42px rgba(0, 0, 0, 0.24);
+}
+
+/* Floating FLIP clone used during expand/collapse/select choreography */
+.kai-flip-clone {
+  position: fixed;
+  z-index: 140;
+  margin: 0 !important;
+  pointer-events: none;
+  will-change: transform, opacity;
+  box-shadow: 0 24px 52px rgba(8, 22, 19, 0.34);
+}
+
+/* ================= RESPONSIVE ================= */
+@media (max-width: 960px) {
+  .koshai-workspace {
+    grid-template-columns: 1fr;
+    max-height: none;
+  }
+
+  .kai-stack-stage {
+    min-height: 290px;
+  }
+
+  .kai-chat-panel {
+    min-height: 480px;
+    height: 68vh;
+  }
+}
+
+@media (max-width: 640px) {
+  .kai-grid-cards {
+    grid-template-columns: 1fr;
+  }
+
+  .kai-grid-overlay {
+    padding: 52px 14px 24px;
+  }
+
+  .kai-msg-row {
+    max-width: 95%;
+  }
+
+  .kai-chat-title-chip {
+    display: none;
+  }
+}
+
+/* ================= ACCESSIBILITY: REDUCED MOTION ================= */
+@media (prefers-reduced-motion: reduce) {
+  .kai-stack-deck .kai-chat-card,
+  .kai-stack-deck .kai-chat-card.is-landed,
+  .kai-chat-panel,
+  .kai-chat-panel.is-entered,
+  .kai-grid-overlay,
+  .kai-grid-head,
+  .kai-msg-row,
+  .kai-chat-card {
+    transition-duration: 0.14s !important;
+    transition-delay: 0s !important;
+    animation-duration: 0.14s !important;
+  }
+}

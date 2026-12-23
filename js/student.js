@@ -182,6 +182,7 @@
       };
 
       sessionProgress = loadLocalSessions();
+      window.KoshifyKoshAI?.onAuthReady(claims.studentId);
       document.body.classList.remove('is-verifying');
       setActiveTab('dashboard');
       const cur = navItems.find((b) => b.classList.contains('is-active')) || navItems[0];
@@ -273,6 +274,7 @@
     });
 
     if (tab === 'curriculum') renderCurriculum();
+    if (tab === 'koshai') window.KoshifyKoshAI?.onTabOpen();
     saveLastScreenState(tab, activeSession ? activeSession.id : null, activePhase);
   }
 

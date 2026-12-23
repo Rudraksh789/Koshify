@@ -19,6 +19,7 @@
     rel="stylesheet"
   />
   <link rel="stylesheet" href="css/student.css" />
+  <link rel="stylesheet" href="css/kosh-ai.css" />
 </head>
 <body class="is-verifying">
   <div class="student-layout" id="student-layout">
@@ -473,9 +474,66 @@
         </div>
       </section>
 
-      <div class="tab-panel" id="tab-koshai" hidden>
-        <h1 class="page-heading">Kosh AI</h1>
-      </div>
+      <section class="tab-panel" id="tab-koshai" aria-label="Kosh AI" hidden>
+        <div class="koshai-workspace">
+          <!-- LEFT COLUMN: PAST CONVERSATIONS STACK -->
+          <div class="kai-stack-col">
+            <div class="kai-stack-header">
+              <div class="kai-stack-title-wrap">
+                <h1 class="kai-stack-heading" id="kai-stack-count">Past Conversations (0)</h1>
+                <span class="kai-stack-sub">Class 6 Kosh AI history</span>
+              </div>
+              <div class="kai-stack-actions">
+                <button type="button" class="kai-btn-ghost" id="kai-view-all-btn" hidden>View All</button>
+                <button type="button" class="kai-btn-new" id="kai-new-chat-btn">+ New Chat</button>
+              </div>
+            </div>
+
+            <div class="kai-stack-stage" id="kai-stack-stage" aria-label="Past conversations stack">
+              <div class="kai-stack-deck" id="kai-stack-deck"></div>
+              <span class="kai-stack-hint" id="kai-stack-hint" hidden>Click stack to view all chats</span>
+            </div>
+          </div>
+
+          <!-- RIGHT COLUMN: KOSH AI CHAT WINDOW -->
+          <div class="kai-chat-panel" id="kai-chat-panel">
+            <header class="kai-chat-header">
+              <div class="kai-header-left">
+                <div class="kai-avatar-ring">
+                  <video class="kai-avatar-video" src="/Assets/KoshAI/avatar.mp4" poster="/Assets/KoshAI/avatar.png" autoplay loop muted playsinline aria-hidden="true"></video>
+                </div>
+                <div class="kai-header-meta">
+                  <div class="kai-header-name">Kosh AI</div>
+                  <div class="kai-header-sub">
+                    <span class="kai-online-dot" aria-hidden="true"></span>
+                    <span>Financial Mentor &bull; Class 6</span>
+                  </div>
+                </div>
+              </div>
+              <span class="kai-chat-title-chip" id="kai-chat-title-chip">New Chat</span>
+            </header>
+
+            <div class="kai-messages" id="kai-messages" role="log" aria-live="polite"></div>
+
+            <div class="kai-input-bar">
+              <input
+                type="text"
+                id="kai-input"
+                class="kai-input"
+                placeholder="Ask Kosh AI anything about Class 6 sessions..."
+                autocomplete="off"
+                maxlength="800"
+              />
+              <button type="button" id="kai-send-btn" class="kai-send-btn" aria-label="Send message">
+                <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <line x1="22" y1="2" x2="11" y2="13"></line>
+                  <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+                </svg>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
 
       <div class="tab-panel" id="tab-profile" hidden>
         <h1 class="page-heading">Your Profile</h1>
@@ -546,10 +604,24 @@
     </div>
   </div>
 
+  <!-- ================= KOSH AI EXPANDED 2-COLUMN GRID OVERLAY ================= -->
+  <div id="kai-grid-overlay" class="kai-grid-overlay" hidden>
+    <div class="kai-grid-head">
+      <h2>Past Conversations</h2>
+      <button type="button" class="kai-grid-close" id="kai-grid-close" aria-label="Close all conversations">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </div>
+    <div class="kai-grid-scroll">
+      <div class="kai-grid-cards" id="kai-grid-cards"></div>
+    </div>
+  </div>
+
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
   <script src="js/firebase-config.js"></script>
+  <script src="js/kosh-ai.js"></script>
   <script src="js/student.js"></script>
 </body>
 </html>
