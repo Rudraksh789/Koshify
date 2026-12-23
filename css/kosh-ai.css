@@ -1473,6 +1473,9 @@ body.is-koshai-active #tab-koshai {
   overflow-x: auto;
   overflow-y: hidden;
   scroll-snap-type: x proximity;
+  scroll-padding-left: 40px;
+  scroll-padding-right: 40px;
+  scroll-padding-inline: 40px;
   -webkit-overflow-scrolling: touch;
   scrollbar-width: thin;
   scrollbar-color: rgba(16, 185, 129, 0.65) rgba(255, 255, 255, 0.1);
@@ -1651,6 +1654,12 @@ body.is-koshai-active #tab-koshai {
 @media (max-width: 640px) {
   .kai-grid-head {
     padding: 0 18px;
+  }
+
+  .kai-grid-scroll {
+    scroll-padding-left: 18px;
+    scroll-padding-right: 18px;
+    scroll-padding-inline: 18px;
   }
 
   .kai-grid-cards {
