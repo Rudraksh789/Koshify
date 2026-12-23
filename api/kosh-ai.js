@@ -135,12 +135,39 @@ Return a single valid JSON object:
     3) { "type": "math", "title": "Short Title", "formula": "I = P × r × t", "steps": ["P = ₹500", "r = 4% = 0.04", "t = 2 years", "500 × 0.04 × 2 = ₹40"], "result": "Total = ₹540" }
     4) { "type": "asset", "title": "Short Title", "items": [ { "src": "/Assets/Notes/100.webp", "label": "₹100 Note", "caption": "Short caption" } ] }
 }
-Use { "type": "image", ... } whenever the student asks to "draw", "show a picture", "illustrate", or "generate an image" for a COMPLETED topic, or when a colorful illustration truly helps explain a completed concept. Never return "image" for locked/upcoming or off-topic queries.`;
+STRICT IMAGE GENERATION RULE:
+- DEFAULT to clear, concise text (or a lightweight math/flowchart card). Set "visual": null whenever text alone explains it clearly.
+- Return { "type": "image", ... } ONLY in TWO cases:
+  1. The student EXPLICITLY asks for an image, picture, drawing, or illustration (e.g., "draw...", "show me a picture of...", "generate an image...").
+  2. The concept genuinely REQUIRES a visual illustration to make sense to a Class 6 student AND belongs to a COMPLETED session.
+- NEVER generate images for casual greetings ("hi", "hello", "thanks"), keyboard tests, short factual replies, simple arithmetic answers, locked-session teasers, or off-topic refusals.
+- If the student attaches a photo/image (receipt, currency note, homework problem, price tag, packaging label), inspect it carefully and explain it using ONLY their completed Class 6 concepts (or give a teaser if it belongs to a locked session).`;
 }
 
 function userExplicitlyAskedForImage(text) {
-  return /\b(draw|picture|image|illustrate|illustration|sketch|cartoon|poster|diagram of)\b/i.test(
+  return /\b(draw|picture|image|illustrate|illustration|sketch|cartoon|poster|generate an image|show me a)\b/i.test(
     String(text || "")
+  );
+}
+
+function isCasualOrTestMessage(text) {
+  const clean = String(text || "").trim().toLowerCase();
+  if (!clean) return true;
+  if (/^(hi+|hey+|hello+|yo+|sup|ok+|okay|thanks?|thank you|thx|bye+|good\s*(morning|afternoon|evening)|who are you|what can you do|test(ing)?|asdf+|qwerty|h+m+)[\s!.?]*$/i.test(clean)) {
+    return true;
+  }
+  return clean.length < 4;
+}
+
+function looksLikeTeaserOrRefusal(replyText) {
+  const r = String(replyText || "").toLowerCase();
+  return (
+    /you(?:'ll| will) learn (?:all )?about that in session\s*\d+/i.test(r) ||
+    /unlock (?:it|that|this) by finishing/i.test(r) ||
+    /upcoming session/i.test(r) ||
+    /outside (?:our|the) class 6/i.test(r) ||
+    /i can only help with class 6/i.test(r) ||
+    /only (?:answer|help with).*koshify/i.test(r)
   );
 }
 
@@ -396,8 +423,19 @@ module.exports = async (req, res) => {
     const studentName = String(body.studentName || decoded.name || "Explorer").slice(0, 40);
     const completedSessions = Array.isArray(body.completedSessions) ? body.completedSessions : [];
 
-    if (!message) {
-      return res.status(400).json({ error: "Message is required." });
+    // Optional student-uploaded multimodal image
+    let uploadedImage = null;
+    if (body.image && typeof body.image === "object") {
+      const mimeType = String(body.image.mimeType || "").trim().toLowerCase();
+      const rawData = String(body.image.data || "").trim();
+      const allowedMimes = new Set(["image/png", "image/jpeg", "image/webp"]);
+      if (allowedMimes.has(mimeType) && rawData.length > 0 && rawData.length < 2_500_000) {
+        uploadedImage = { mimeType, data: rawData };
+      }
+    }
+
+    if (!message && !uploadedImage) {
+      return res.status(400).json({ error: "Message or image is required." });
     }
 
     const contents = [];
@@ -408,7 +446,24 @@ module.exports = async (req, res) => {
         parts: [{ text: String(h.text).slice(0, 800) }]
       });
     }
-    contents.push({ role: "user", parts: [{ text: message }] });
+
+    const currentParts = [];
+    if (message) {
+      currentParts.push({ text: message });
+    } else if (uploadedImage) {
+      currentParts.push({
+        text: "Please inspect this image and explain what you see using our completed Class 6 Koshify financial literacy concepts."
+      });
+    }
+    if (uploadedImage) {
+      currentParts.push({
+        inline_data: {
+          mime_type: uploadedImage.mimeType,
+          data: uploadedImage.data
+        }
+      });
+    }
+    contents.push({ role: "user", parts: currentParts });
 
     const systemInstruction = buildSystemInstruction(studentName, completedSessions);
     let rawReplyText = "";
@@ -478,12 +533,19 @@ module.exports = async (req, res) => {
 
     const parsed = parseModelResponse(rawReplyText);
 
-    // Real image generation (zero-crash fallback — never fails the text reply)
+    // Restricted image generation (ONLY when explicitly requested or truly needed for a completed concept)
+    const blockedForImage =
+      isCasualOrTestMessage(message) ||
+      looksLikeTeaserOrRefusal(parsed.reply);
+    const explicitlyAsked = userExplicitlyAskedForImage(message);
+    const modelRequestedImage = parsed.visual?.type === "image" && Boolean(parsed.visual.prompt);
     const shouldGenerateImage =
-      parsed.visual?.type === "image" && parsed.visual.prompt && !parsed.visual.url;
-    if (shouldGenerateImage || (userExplicitlyAskedForImage(message) && !parsed.visual)) {
+      !blockedForImage &&
+      (explicitlyAsked || (modelRequestedImage && parsed.reply.length >= 45));
+
+    if (shouldGenerateImage && !(parsed.visual?.type === "image" && parsed.visual.url)) {
       const imgPrompt =
-        parsed.visual?.type === "image"
+        modelRequestedImage
           ? parsed.visual.prompt
           : `Educational illustration showing: ${message.slice(0, 180)}`;
       try {
@@ -502,6 +564,9 @@ module.exports = async (req, res) => {
         console.error("[Kosh AI Error]", "IMG_GEN_FALLBACK", err?.message || err);
         if (parsed.visual?.type === "image") parsed.visual = null;
       }
+    } else if (!shouldGenerateImage && parsed.visual?.type === "image" && !parsed.visual.url) {
+      // Drop unnecessary ungenerated image stub so we return clean text
+      parsed.visual = null;
     }
 
     return res.status(200).json({

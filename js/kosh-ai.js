@@ -4,8 +4,10 @@
   const AVATAR_VIDEO = '/Assets/KoshAI/avatar.mp4';
   const AVATAR_POSTER = '/Assets/KoshAI/avatar.png';
   const MAX_SAVED_CHATS = 10;
+  const MAX_UPLOAD_BYTES = 4 * 1024 * 1024;
   const HOLD_DELETE_MS = 1200;
   const LIMIT_REACHED_MSG = 'Storage limit reached (10/10 chats). Hold to delete an old conversation to start a new one.';
+  const PAPERCLIP_SVG = `<svg class="kai-paperclip" viewBox="0 0 24 36" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 9v15a5 5 0 0 1-10 0V8a3.5 3.5 0 0 1 7 0v14a2 2 0 0 1-4 0V10"/></svg>`;
   const STACK_ROTATIONS = [-2.5, 3.2, -4.5, 4.8, -1.8];
   const STACK_OFFSETS_Y = [0, 8, -7, 14, -12];
   const STACK_OFFSETS_X = [0, 6, -7, 10, -4];
@@ -65,6 +67,13 @@
   let messagesEl;
   let inputEl;
   let sendBtnEl;
+  let fileInputEl;
+  let attachBtnEl;
+  let attachPreviewEl;
+  let attachImgEl;
+  let attachRemoveBtnEl;
+  let attachMetaEl;
+  let pendingAttachment = null; // { dataUrl, mimeType, base64 }
   let viewAllBtnEl;
   let newChatBtnEl;
   let gridOverlayEl;
@@ -136,13 +145,16 @@
     try {
       localStorage.setItem(key, JSON.stringify(list));
     } catch (_) {
-      // Quota exceeded (likely large base64 images) — strip image URLs in localStorage cache only
+      // Quota exceeded (likely base64 images) — strip image URLs in localStorage cache only
       try {
         const slim = list.map((c) => ({
           ...c,
-          messages: (c.messages || []).map((m) =>
-            m?.visual?.type === 'image' ? { ...m, visual: { ...m.visual, url: '' } } : m
-          )
+          messages: (c.messages || []).map((m) => {
+            const copy = { ...m };
+            if (copy.imageDataUrl) copy.imageDataUrl = '';
+            if (copy?.visual?.type === 'image') copy.visual = { ...copy.visual, url: '' };
+            return copy;
+          })
         }));
         localStorage.setItem(key, JSON.stringify(slim));
       } catch (err) {
@@ -351,7 +363,44 @@
     btn.addEventListener('click', (e) => e.stopPropagation());
   }
 
-  function buildCardElement(chat, index, { allowDelete = false, isStack = false } = {}) {
+  function formatMiniTime(ts) {
+    try {
+      const d = ts && typeof ts.toDate === 'function' ? ts.toDate() : new Date(ts || Date.now());
+      return new Intl.DateTimeFormat('en-IN', { hour: 'numeric', minute: '2-digit' }).format(d);
+    } catch (_) {
+      return '';
+    }
+  }
+
+  function renderMiniThreadHtml(chat, maxItems = 2) {
+    const msgs = (Array.isArray(chat?.messages) ? chat.messages : [])
+      .filter((m) => m && (String(m.text || '').trim() || m.imageDataUrl));
+    const slice = msgs.length > 0 ? msgs.slice(-maxItems) : [WELCOME_MESSAGE];
+    return `
+      <div class="kai-mini-thread">
+        ${slice
+          .map((m) => {
+            const isUser = m.role === 'user';
+            const sender = isUser
+              ? '<span class="kai-mini-sender">You</span>'
+              : `<span class="kai-mini-sender"><img class="kai-mini-avatar" src="${AVATAR_POSTER}" alt="" />Kosh AI</span>`;
+            const text = String(m.text || (m.imageDataUrl ? 'Sent an image' : '')).replace(/\s+/g, ' ').trim();
+            return `
+              <div class="kai-mini-bubble ${isUser ? 'is-user' : 'is-ai'}">
+                <div class="kai-mini-meta">
+                  ${sender}
+                  <span class="kai-mini-time">${escapeHtml(formatMiniTime(m.timestamp || chat.updatedAt))}</span>
+                </div>
+                <div class="kai-mini-text">${escapeHtml(text)}</div>
+              </div>
+            `;
+          })
+          .join('')}
+      </div>
+    `;
+  }
+
+  function buildCardElement(chat, index, { allowDelete = false, isStack = false, slot = null, showPaperclip = false } = {}) {
     const card = document.createElement('article');
     card.className = 'kai-chat-card';
     card.dataset.chatId = chat.id;
@@ -360,26 +409,21 @@
     card.setAttribute('aria-label', `Open Kosh AI chat: ${chat.title || 'Untitled Chat'}`);
 
     if (isStack) {
-      const rot = STACK_ROTATIONS[index % STACK_ROTATIONS.length];
-      const offY = STACK_OFFSETS_Y[index % STACK_OFFSETS_Y.length];
-      const offX = STACK_OFFSETS_X[index % STACK_OFFSETS_X.length];
-      const scale = Math.max(0.9, 1 - index * 0.025);
-      card.style.setProperty('--stack-rot', `${rot}deg`);
-      card.style.setProperty('--stack-y', `${offY}px`);
-      card.style.setProperty('--stack-x', `${offX}px`);
-      card.style.setProperty('--stack-scale', String(scale));
-      card.style.zIndex = String(20 - index);
+      const assignedSlot = slot !== null ? slot : index % 4;
+      card.dataset.slot = String(assignedSlot);
+      if (assignedSlot === 3) card.classList.add('is-front');
     }
 
     const msgCount = Array.isArray(chat.messages) ? chat.messages.length : 0;
-    const preview = getLastPreviewText(chat);
+    const miniCount = isStack ? 2 : 3;
 
     card.innerHTML = `
+      ${showPaperclip ? PAPERCLIP_SVG : ''}
       <div class="kai-card-top">
         <div class="kai-card-title">${escapeHtml(chat.title || 'Untitled Chat')}</div>
         <span class="kai-card-date">${escapeHtml(formatShortDate(chat.updatedAt || chat.createdAt))}</span>
       </div>
-      <div class="kai-card-preview">${escapeHtml(preview)}</div>
+      ${renderMiniThreadHtml(chat, miniCount)}
       <div class="kai-card-foot">
         <span>${msgCount} ${msgCount === 1 ? 'message' : 'messages'}</span>
         ${allowDelete ? `
@@ -423,9 +467,26 @@
       return;
     }
 
-    const visible = chats.slice(0, 5);
-    const cards = visible.map((chat, i) => buildCardElement(chat, i, { isStack: true }));
-    cards.slice().reverse().forEach((c) => stackDeckEl.appendChild(c));
+    // Subtle muted blank filler sheets tucked behind the cluster for desk-paper depth
+    stackDeckEl.insertAdjacentHTML(
+      'beforeend',
+      '<div class="kai-filler-sheet is-a" aria-hidden="true"></div><div class="kai-filler-sheet is-b" aria-hidden="true"></div>'
+    );
+
+    // Up to 4 visible foreground sheets arranged in scattered 2x2 overlapping collage
+    // Map newest chat (index 0) to frontmost slot (3), next to slot 2, then 1 (paperclip!), then 0
+    const visible = chats.slice(0, 4);
+    const slotOrder = visible.length === 1 ? [3] : visible.length === 2 ? [3, 1] : visible.length === 3 ? [3, 2, 1] : [3, 2, 1, 0];
+    const cards = visible.map((chat, i) => {
+      const slot = slotOrder[i];
+      return buildCardElement(chat, i, {
+        isStack: true,
+        slot,
+        showPaperclip: slot === 1
+      });
+    });
+
+    cards.forEach((c) => stackDeckEl.appendChild(c));
 
     if (prefersReducedMotion() || (!animateDrop && !animateTopOnly)) {
       cards.forEach((c) => c.classList.add('is-landed'));
@@ -440,12 +501,12 @@
       return;
     }
 
-    // Staggered spring drop (72ms apart)
-    cards.forEach((card, i) => {
-      const dropOrder = cards.length - 1 - i;
+    // Staggered spring drop into scattered positions (back to front, 72ms apart)
+    const backToFront = cards.slice().reverse();
+    backToFront.forEach((card, i) => {
       setTimeout(() => {
         card.classList.add('is-landed');
-      }, 60 + dropOrder * 72);
+      }, 60 + i * 72);
     });
   }
 
@@ -465,6 +526,10 @@
         row.style.animationDelay = `${Math.min(idx * 55, 340)}ms`;
       }
 
+      const userImgHtml =
+        msg.role === 'user' && msg.imageDataUrl && String(msg.imageDataUrl).startsWith('data:image/')
+          ? `<button type="button" class="kai-user-image-btn" data-zoom-img="${escapeHtml(msg.imageDataUrl)}" data-zoom-cap="Uploaded image" aria-label="Zoom uploaded image"><img src="${escapeHtml(msg.imageDataUrl)}" alt="Uploaded image" loading="lazy" /></button>`
+          : '';
       const visualHtml = msg.role === 'assistant' ? renderVisualHtml(msg.visual) : '';
       const avatarHtml =
         msg.role === 'assistant' ? `<div class="kai-msg-avatar">${avatarVideoHtml()}</div>` : '';
@@ -475,7 +540,7 @@
 
       row.innerHTML = `
         ${avatarHtml}
-        <div class="kai-msg-bubble">${escapeHtml(msg.text || '')}${visualHtml}${retryHtml}</div>
+        <div class="kai-msg-bubble">${userImgHtml}${escapeHtml(msg.text || '')}${visualHtml}${retryHtml}</div>
       `;
       messagesEl.appendChild(row);
     });
@@ -750,6 +815,7 @@
       cleaned.push({
         role: m.role === 'user' ? 'user' : 'assistant',
         text: String(m.text || ''),
+        ...(m.imageDataUrl ? { imageDataUrl: await compressImageDataUrl(m.imageDataUrl, 900, 0.78) } : {}),
         visual,
         timestamp: Number(m.timestamp || Date.now())
       });
@@ -889,11 +955,70 @@
     }
   }
 
+  function clearPendingAttachment() {
+    pendingAttachment = null;
+    if (fileInputEl) fileInputEl.value = '';
+    if (attachPreviewEl) attachPreviewEl.hidden = true;
+    if (attachImgEl) attachImgEl.src = '';
+  }
+
+  function resizeImageFile(file) {
+    return new Promise((resolve, reject) => {
+      if (!file || !/^image\/(png|jpeg|webp)$/i.test(file.type)) {
+        return reject(new Error('Please choose a PNG, JPEG, or WebP image.'));
+      }
+      if (file.size > MAX_UPLOAD_BYTES) {
+        return reject(new Error('Image is too large (max 4 MB).'));
+      }
+      const reader = new FileReader();
+      reader.onerror = () => reject(new Error('Could not read the image file.'));
+      reader.onload = () => {
+        const img = new Image();
+        img.onerror = () => reject(new Error('Could not decode the image.'));
+        img.onload = () => {
+          try {
+            const maxDim = 1024;
+            const scale = Math.min(1, maxDim / Math.max(1, img.width, img.height));
+            const canvas = document.createElement('canvas');
+            canvas.width = Math.max(1, Math.round(img.width * scale));
+            canvas.height = Math.max(1, Math.round(img.height * scale));
+            const ctx = canvas.getContext('2d');
+            ctx.fillStyle = '#FFFFFF';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+            ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+            const mimeType = 'image/jpeg';
+            const dataUrl = canvas.toDataURL(mimeType, 0.8);
+            const base64 = dataUrl.split(',')[1] || '';
+            resolve({ dataUrl, mimeType, base64, name: file.name || 'Pasted image' });
+          } catch (err) {
+            reject(err);
+          }
+        };
+        img.src = reader.result;
+      };
+      reader.readAsDataURL(file);
+    });
+  }
+
+  async function handleImageSelected(file) {
+    if (!file) return;
+    try {
+      const processed = await resizeImageFile(file);
+      pendingAttachment = processed;
+      if (attachImgEl) attachImgEl.src = processed.dataUrl;
+      if (attachMetaEl) attachMetaEl.textContent = processed.name;
+      if (attachPreviewEl) attachPreviewEl.hidden = false;
+      inputEl?.focus();
+    } catch (err) {
+      showToast(err?.message || 'Could not attach image.', 'error');
+    }
+  }
+
   // ================= SEND MESSAGE TO /api/kosh-ai =================
-  async function sendPromptToApi(promptText, { appendUserMsg = true } = {}) {
+  async function sendPromptToApi(promptText, { appendUserMsg = true, attachment = null } = {}) {
     if (isSending) return;
     const text = String(promptText || '').trim();
-    if (!text) return;
+    if (!text && !attachment) return;
 
     isSending = true;
     if (sendBtnEl) sendBtnEl.disabled = true;
@@ -907,9 +1032,15 @@
         if (sendBtnEl) sendBtnEl.disabled = false;
         return;
       }
-      activeMessages.push({ role: 'user', text, visual: null, timestamp: Date.now() });
+      activeMessages.push({
+        role: 'user',
+        text,
+        ...(attachment ? { imageDataUrl: attachment.dataUrl } : {}),
+        visual: null,
+        timestamp: Date.now()
+      });
       renderMessages({ stagger: false });
-      await persistActiveChat(text);
+      await persistActiveChat(text || 'Image Question');
     }
 
     showTypingIndicator();
@@ -934,6 +1065,7 @@
         body: JSON.stringify({
           action: 'chat',
           message: text,
+          ...(attachment ? { image: { mimeType: attachment.mimeType, data: attachment.base64 } } : {}),
           history: historyForApi,
           studentName,
           studentClass: 6,
@@ -986,9 +1118,11 @@
   function handleSendClick() {
     if (!inputEl || isSending) return;
     const text = inputEl.value.trim();
-    if (!text) return;
+    const attachment = pendingAttachment;
+    if (!text && !attachment) return;
     inputEl.value = '';
-    sendPromptToApi(text, { appendUserMsg: true });
+    clearPendingAttachment();
+    sendPromptToApi(text, { appendUserMsg: true, attachment });
   }
 
   // ================= MOUNT & ENTRANCE CHOREOGRAPHY =================
@@ -1007,6 +1141,12 @@
     messagesEl = document.getElementById('kai-messages');
     inputEl = document.getElementById('kai-input');
     sendBtnEl = document.getElementById('kai-send-btn');
+    fileInputEl = document.getElementById('kai-file-input');
+    attachBtnEl = document.getElementById('kai-attach-btn');
+    attachPreviewEl = document.getElementById('kai-attach-preview');
+    attachImgEl = document.getElementById('kai-attach-img');
+    attachRemoveBtnEl = document.getElementById('kai-attach-remove');
+    attachMetaEl = document.getElementById('kai-attach-meta');
     viewAllBtnEl = document.getElementById('kai-view-all-btn');
     newChatBtnEl = document.getElementById('kai-new-chat-btn');
     gridOverlayEl = document.getElementById('kai-grid-overlay');
@@ -1030,6 +1170,26 @@
     });
 
     sendBtnEl?.addEventListener('click', handleSendClick);
+    attachBtnEl?.addEventListener('click', () => fileInputEl?.click());
+    fileInputEl?.addEventListener('change', () => {
+      const file = fileInputEl.files?.[0];
+      if (file) handleImageSelected(file);
+    });
+    attachRemoveBtnEl?.addEventListener('click', clearPendingAttachment);
+    inputEl?.addEventListener('paste', (e) => {
+      const items = e.clipboardData?.items;
+      if (!items) return;
+      for (const item of items) {
+        if (item.type && item.type.startsWith('image/')) {
+          const file = item.getAsFile();
+          if (file) {
+            e.preventDefault();
+            handleImageSelected(file);
+            return;
+          }
+        }
+      }
+    });
     inputEl?.addEventListener('keydown', (e) => {
       if (e.key === 'Enter' && !e.shiftKey) {
         e.preventDefault();
