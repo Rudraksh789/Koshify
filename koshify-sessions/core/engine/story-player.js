@@ -612,11 +612,6 @@
           isPlaying = true;
           controls.setPlaying(true);
           playScene(sceneIdx, false);
-        },
-        onToggleSpeed: () => {
-          speed = speed === 1 ? 1.25 : 1;
-          controls.setSpeed(speed);
-          if (isPlaying) playScene(sceneIdx, true);
         }
       });
       stage.appendChild(controls.el);

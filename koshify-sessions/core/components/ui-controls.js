@@ -120,7 +120,6 @@
         </div>
         <div class="k-vc-group">
           <span class="k-vc-time" data-role="time">00:00 / 00:00</span>
-          <button type="button" class="k-vc-btn" data-role="speed" title="Playback speed">1x</button>
         </div>
       </div>
     `;
@@ -129,14 +128,12 @@
     const playBtn = bar.querySelector('[data-role="play"]');
     const nextBtn = bar.querySelector('[data-role="next"]');
     const timeEl = bar.querySelector('[data-role="time"]');
-    const speedBtn = bar.querySelector('[data-role="speed"]');
     const segFills = Array.from(bar.querySelectorAll('.k-scrub-seg-fill'));
 
     prevBtn.addEventListener('click', (e) => { e.stopPropagation(); onPrevScene && onPrevScene(); });
     playBtn.addEventListener('click', (e) => { e.stopPropagation(); onTogglePlay && onTogglePlay(); });
     nextBtn.addEventListener('click', (e) => { e.stopPropagation(); onNextScene && onNextScene(); });
     bar.querySelector('[data-role="restart"]').addEventListener('click', (e) => { e.stopPropagation(); onRestart && onRestart(); });
-    speedBtn.addEventListener('click', (e) => { e.stopPropagation(); onToggleSpeed && onToggleSpeed(); });
 
     bar.querySelectorAll('.k-scrub-seg').forEach((seg) => {
       seg.addEventListener('click', (e) => {
@@ -152,9 +149,6 @@
       setPlaying(playing) {
         playBtn.textContent = playing ? '⏸ Pause' : '▶ Play';
         playBtn.classList.toggle('is-active', playing);
-      },
-      setSpeed(rate) {
-        speedBtn.textContent = `${rate}x`;
       },
       setNavState({ isFirst, isLast, nextDisabled, unlockedMax = 0 }) {
         prevBtn.disabled = Boolean(isFirst);
