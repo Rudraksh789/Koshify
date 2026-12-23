@@ -6,7 +6,7 @@
   const MAX_SAVED_CHATS = 10;
   const MAX_UPLOAD_BYTES = 4 * 1024 * 1024;
   const HOLD_DELETE_MS = 1200;
-  const LIMIT_REACHED_MSG = 'Storage limit reached (10/10 chats). Hold to delete an old conversation to start a new one.';
+  const LIMIT_REACHED_MSG = 'Storage limit reached (10/10 chats). Delete past conversations to start a new one.';
   const PAPERCLIP_SVG = `<svg class="kai-paperclip" viewBox="0 0 14 40" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.5 11v19.5a3.5 3.5 0 0 1-7 0V7a2.5 2.5 0 0 1 5 0v19a1.5 1.5 0 0 1-3 0V12"/></svg>`;
   const STACK_ROTATIONS = [-2.5, 3.2, -4.5, 4.8, -1.8];
   const STAGE_BASE_WIDTH = 420;
@@ -119,6 +119,7 @@
   let activeMessages = [WELCOME_MESSAGE];
   let stackOffset = 0;
   let isCycling = false;
+  let isEntrancePlaying = false;
   let isSending = false;
   let isGridOpen = false;
   let isAnimating = false;
@@ -698,6 +699,13 @@
       existingSlots.set(Number(el.dataset.stackSlot), el);
     });
 
+    if (isEntrancePlaying && !animateDrop) {
+      stackCountEl.textContent = `Past Conversations (${totalChats} / ${MAX_SAVED_CHATS})`;
+      if (viewAllBtnEl) viewAllBtnEl.hidden = totalChats === 0;
+      if (stackNavEl) stackNavEl.hidden = totalChats < 2;
+      return;
+    }
+
     const useInPlace = !animateDrop && existingSlots.size === 10;
     const allSheets = [];
 
@@ -805,11 +813,20 @@
     if (prefersReducedMotion() || useInPlace) return;
 
     if (animateDrop) {
+      isEntrancePlaying = true;
       const backToFront = allSheets.slice().reverse();
       backToFront.forEach((el, idx) => {
-        el.style.animationDelay = `${idx * 35}ms`;
-        el.classList.add('is-entering');
+        el.style.animationDelay = `${idx * 65}ms`;
+        el.classList.add('is-stack-dropping');
       });
+      const totalMs = (backToFront.length - 1) * 65 + 620;
+      setTimeout(() => {
+        isEntrancePlaying = false;
+        backToFront.forEach((el) => {
+          el.classList.remove('is-stack-dropping');
+          el.style.animationDelay = '';
+        });
+      }, totalMs);
     } else if (animateTopOnly && allSheets[0]) {
       allSheets[0].classList.add('is-entering');
     }

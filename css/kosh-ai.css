@@ -292,6 +292,28 @@ body.is-koshai-active #tab-koshai {
   }
 }
 
+/* Dramatic staggered stacking drop when opening Kosh AI section */
+@keyframes kaiStackDropIn {
+  0% {
+    opacity: 0;
+    transform: rotate(calc(var(--rot, 0deg) - 10deg)) translate3d(0, -110px, 0) scale(0.9);
+  }
+  70% {
+    opacity: 1;
+    transform: rotate(calc(var(--rot, 0deg) + 1deg)) translate3d(0, 4px, 0) scale(1.01);
+  }
+  100% {
+    opacity: 1;
+    transform: rotate(var(--rot, 0deg)) translate3d(0, 0, 0) scale(1);
+  }
+}
+
+.kai-stack-deck .kai-chat-card.is-stack-dropping,
+.kai-stack-deck .kai-filler-card.is-stack-dropping {
+  opacity: 0;
+  animation: kaiStackDropIn 600ms var(--kai-ease) forwards;
+}
+
 .kai-stack-deck .kai-chat-card.is-entering,
 .kai-stack-deck .kai-filler-card.is-entering {
   animation: kaiCardSoftDrop 380ms var(--kai-ease) both;
