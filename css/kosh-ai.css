@@ -890,6 +890,13 @@ body.is-koshai-active #tab-koshai {
   transform: translate3d(0, -1px, 0);
 }
 
+.kai-lightbox[hidden],
+.kai-grid-overlay[hidden],
+.kai-btn-ghost[hidden],
+.kai-stack-hint[hidden] {
+  display: none !important;
+}
+
 .kai-lightbox {
   position: fixed;
   inset: 0;
