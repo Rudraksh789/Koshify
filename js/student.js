@@ -235,6 +235,7 @@
               }
               renderTimerUI();
               renderCurriculum();
+              renderDashboard(false);
               startTimerLoops();
             },
             () => {}
@@ -276,10 +277,198 @@
     });
 
     document.body.classList.toggle('is-koshai-active', tab === 'koshai');
+    if (tab === 'dashboard') renderDashboard(true);
     if (tab === 'curriculum') renderCurriculum();
     if (tab === 'koshai') window.KoshifyKoshAI?.onTabOpen();
     saveLastScreenState(tab, activeSession ? activeSession.id : null, activePhase);
   }
+
+  // ================= STUDENT DASHBOARD RENDERER =================
+  const DASH_UNIT_TITLES = {
+    1: 'Everyday Banking',
+    2: 'Evolution of Money & Currency',
+    3: 'Percentages & Simple Interest',
+    4: 'Smart Goal Planning & Saving Habits',
+    5: 'Personal Budgeting & Money Tracking',
+    6: 'Smart Consumerism & Ad Psychology',
+    7: 'Digital Safety & Cybersecurity',
+    8: 'Digital Payments & UPI Safety',
+    9: 'Earning, Value & Mini-Businesses',
+    10: 'Giving, Community & Citizenship'
+  };
+
+  function getDashboardStudentName() {
+    const d = window.CURRENT_STUDENT || {};
+    const raw = d.fullName || d.studentName || '';
+    return String(raw).trim() || 'Explorer';
+  }
+
+  function renderDashboard(animate = false) {
+    const panel = document.getElementById('tab-dashboard');
+    if (!panel) return;
+
+    const studentName = getDashboardStudentName();
+    const initial = studentName.charAt(0).toUpperCase() || 'E';
+
+    const avatarEl = document.getElementById('dash-avatar-initial');
+    const nameEl = document.getElementById('dash-student-name');
+    const heroNameEl = document.getElementById('dash-hero-name');
+    if (avatarEl) avatarEl.textContent = initial;
+    if (nameEl) nameEl.textContent = studentName;
+    if (heroNameEl) heroNameEl.textContent = studentName;
+
+    const totalSessions = SESSION_CATALOG.length || 100;
+    let completedCount = 0;
+    let starsEarned = 0;
+    let quizzesDone = 0;
+    let scorePctSum = 0;
+    let nextSession = null;
+
+    const unitTotals = {};
+    const unitDone = {};
+
+    for (const s of SESSION_CATALOG) {
+      const u = Number(s.unit);
+      unitTotals[u] = (unitTotals[u] || 0) + 1;
+      const prog = sessionProgress[String(s.id)] || {};
+      const isDone = Boolean(prog.completed);
+      if (isDone) {
+        completedCount++;
+        unitDone[u] = (unitDone[u] || 0) + 1;
+        const st = Number(prog.stars || 0);
+        starsEarned += st;
+        quizzesDone++;
+        if (prog.score !== undefined && prog.total) {
+          scorePctSum += Math.round((Number(prog.score) / Math.max(1, Number(prog.total))) * 100);
+        } else {
+          // Derive realistic mastery % from saved star tier when raw score isn't stored
+          scorePctSum += st >= 3 ? 100 : st === 2 ? 67 : st === 1 ? 33 : 0;
+        }
+      } else if (!nextSession) {
+        nextSession = s;
+      }
+    }
+
+    const overallPct = Math.round((completedCount / totalSessions) * 100);
+    const avgScore = quizzesDone > 0 ? Math.round(scorePctSum / quizzesDone) : 0;
+
+    // Hero CTA & Status Bar
+    const ctaBtn = document.getElementById('dash-cta-btn');
+    const ctaLabel = document.getElementById('dash-cta-label');
+    const targetSession = nextSession || SESSION_CATALOG[SESSION_CATALOG.length - 1];
+    if (ctaLabel && targetSession) {
+      const shortTitle = targetSession.title.length > 26
+        ? `${targetSession.title.slice(0, 24).trim()}...`
+        : targetSession.title;
+      ctaLabel.textContent = nextSession
+        ? `Start Session ${targetSession.id}: ${shortTitle}`
+        : `Review Session ${targetSession.id}: ${shortTitle}`;
+    }
+    if (ctaBtn && targetSession) {
+      ctaBtn.onclick = () => openSessionPlayer(targetSession.id, true);
+    }
+
+    const doneToday = getNewSessionsCompletedToday();
+    const limitReached = !isDailySessionLimitFrozen() && doneToday >= DAILY_NEW_SESSION_LIMIT;
+    const limitStatusEl = document.getElementById('dash-limit-status');
+    const limitBarEl = document.getElementById('dash-limit-bar');
+    if (limitStatusEl) {
+      limitStatusEl.textContent = isDailySessionLimitFrozen()
+        ? 'Unlimited'
+        : limitReached
+          ? 'Completed'
+          : 'Not Completed';
+    }
+    if (limitBarEl) {
+      limitBarEl.style.width = isDailySessionLimitFrozen()
+        ? '0%'
+        : `${Math.min(100, Math.round((doneToday / DAILY_NEW_SESSION_LIMIT) * 100))}%`;
+    }
+
+    const nextMilestoneEl = document.getElementById('dash-next-milestone');
+    if (nextMilestoneEl) {
+      nextMilestoneEl.textContent = nextSession ? `Unit ${nextSession.unit}` : 'All Complete!';
+    }
+
+    // KPI Cards
+    const starsEl = document.getElementById('dash-stars-val');
+    const avgEl = document.getElementById('dash-avg-score');
+    const quizSubEl = document.getElementById('dash-quiz-sub');
+    if (starsEl) starsEl.textContent = `${starsEarned.toLocaleString('en-IN')} Stars`;
+    if (avgEl) avgEl.textContent = `${avgScore}%`;
+    if (quizSubEl) quizSubEl.textContent = `Mastery Rate • ${quizzesDone} ${quizzesDone === 1 ? 'Quiz' : 'Quizzes'}`;
+
+    // Unit-Wise Progress Rows
+    const unitsListEl = document.getElementById('dash-units-list');
+    let unitsCompletedCount = 0;
+    const unitNums = Object.keys(DASH_UNIT_TITLES).map(Number).sort((a, b) => a - b);
+
+    if (unitsListEl) {
+      unitsListEl.innerHTML = unitNums
+        .map((u) => {
+          const total = unitTotals[u] || 10;
+          const done = unitDone[u] || 0;
+          const pct = Math.round((done / total) * 100);
+          if (pct === 100) unitsCompletedCount++;
+          const badgeCls = pct === 100 ? 'is-done' : pct > 0 ? 'is-progress' : 'is-upcoming';
+          const badgeText = pct === 100 ? '✓ Completed' : pct > 0 ? 'In Progress' : 'Upcoming';
+          const fillWidth = animate ? 0 : pct;
+          return `
+            <div class="dash-unit-row">
+              <span class="dash-unit-label" title="Unit ${u}: ${DASH_UNIT_TITLES[u]}">Unit ${u}: ${DASH_UNIT_TITLES[u]}</span>
+              <div class="dash-unit-track" aria-hidden="true">
+                <div class="dash-unit-fill" data-target-pct="${pct}" style="width: ${fillWidth}%;"></div>
+              </div>
+              <span class="dash-unit-pct">${pct}%</span>
+              <span class="dash-unit-badge ${badgeCls}">${badgeText}</span>
+            </div>
+          `;
+        })
+        .join('');
+    } else {
+      unitNums.forEach((u) => {
+        if ((unitDone[u] || 0) >= (unitTotals[u] || 10)) unitsCompletedCount++;
+      });
+    }
+
+    // Overall Progress Donut Ring
+    const arcEl = document.getElementById('dash-donut-arc');
+    const circumference = 2 * Math.PI * 58; // ~364.42
+    const targetOffset = circumference * (1 - overallPct / 100);
+    const pctEl = document.getElementById('dash-overall-pct');
+    const capEl = document.getElementById('dash-sessions-caption');
+    const sumBarEl = document.getElementById('dash-sum-bar');
+    const sumSessionsEl = document.getElementById('dash-sum-sessions');
+    const sumRateEl = document.getElementById('dash-sum-rate');
+    const sumUnitsEl = document.getElementById('dash-sum-units');
+    const sumQuizzesEl = document.getElementById('dash-sum-quizzes');
+
+    if (pctEl) pctEl.textContent = `${overallPct}%`;
+    if (capEl) capEl.textContent = `${completedCount} / ${totalSessions} Sessions Completed`;
+    if (sumSessionsEl) sumSessionsEl.textContent = `${completedCount} / ${totalSessions}`;
+    if (sumRateEl) sumRateEl.textContent = `${overallPct}%`;
+    if (sumUnitsEl) sumUnitsEl.textContent = `${unitsCompletedCount} of ${unitNums.length}`;
+    if (sumQuizzesEl) sumQuizzesEl.textContent = `${quizzesDone}`;
+
+    if (animate) {
+      if (arcEl) arcEl.style.strokeDashoffset = `${circumference}`;
+      if (sumBarEl) sumBarEl.style.width = '0%';
+      requestAnimationFrame(() => {
+        requestAnimationFrame(() => {
+          if (arcEl) arcEl.style.strokeDashoffset = `${targetOffset}`;
+          if (sumBarEl) sumBarEl.style.width = `${overallPct}%`;
+          unitsListEl?.querySelectorAll('.dash-unit-fill').forEach((bar) => {
+            bar.style.width = `${bar.dataset.targetPct || 0}%`;
+          });
+        });
+      });
+    } else {
+      if (arcEl) arcEl.style.strokeDashoffset = `${targetOffset}`;
+      if (sumBarEl) sumBarEl.style.width = `${overallPct}%`;
+    }
+  }
+
+  // Initial Dashboard paint happens after catalog & progress load (via snapshot / tab init)
 
   // ================= CURRICULUM & MODULAR /koshify-sessions PLAYER =================
   const SESSION_CATALOG = [
@@ -1917,9 +2106,10 @@
     if (!document.hidden) advanceFromWallClock();
   });
 
-  // Position sliding pill cleanly on initial load & resize
+  // Position sliding pill & paint initial Dashboard cleanly on load
   const initialActive = navItems.find((b) => b.classList.contains('is-active')) || navItems[0];
   moveActivePill(initialActive);
+  renderDashboard(true);
   window.addEventListener('resize', () => {
     const cur = navItems.find((b) => b.classList.contains('is-active'));
     if (cur) moveActivePill(cur);
