@@ -161,7 +161,12 @@
     { id: 87, title: 'Reinvesting Profits' },
     { id: 88, title: 'Teamwork & Splits' },
     { id: 89, title: 'Unit 9 Revision' },
-    { id: 90, title: 'Unit 9 Mastery' }
+    { id: 90, title: 'Unit 9 Mastery' },
+    { id: 91, title: 'Give Jar & Generosity' },
+    { id: 92, title: 'Smart Charity Checks' },
+    { id: 93, title: 'Sharing vs. Lending' },
+    { id: 94, title: 'Public Goods & Taxes' },
+    { id: 95, title: 'Community Budget' }
   ];
 
   function showToast(msg, tone = 'emerald') {

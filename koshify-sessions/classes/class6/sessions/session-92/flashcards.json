@@ -1,0 +1,55 @@
+{
+  "heading": "Quick Check · Smart Charity Checks",
+  "questions": [
+    {
+      "q": "Why verify a charity before sending money from your Give jar?",
+      "options": [
+        "Ensure money helps a real cause",
+        "Double the bank interest earned",
+        "Skip tracking your allowance"
+      ],
+      "correct": "A",
+      "explain": "Verification protects your generosity from reaching scammers."
+    },
+    {
+      "q": "An urgent text asks for ₹500 for charity in 5 minutes. Action?",
+      "options": [
+        "Pause and verify with a parent",
+        "Send the money right away",
+        "Share your bank PIN politely"
+      ],
+      "correct": "A",
+      "explain": "Always pause and verify urgent donation requests with a parent."
+    },
+    {
+      "q": "Which donation option is easiest for a student to verify safely?",
+      "options": [
+        "Official school or local drives",
+        "Random anonymous chat links",
+        "Urgent unknown SMS numbers"
+      ],
+      "correct": "A",
+      "explain": "Local and school-organized drives are transparent and easy to check."
+    },
+    {
+      "q": "What is a warning sign of a fake online charity page?",
+      "options": [
+        "Misspelled names and urgency",
+        "Clear official contact details",
+        "Transparent yearly updates"
+      ],
+      "correct": "A",
+      "explain": "Typos and high-pressure timers often indicate fake charity pages."
+    },
+    {
+      "q": "What makes giving both kind and responsible?",
+      "options": [
+        "Checking facts before donating",
+        "Clicking fast on viral links",
+        "Sending PINs for fast receipts"
+      ],
+      "correct": "A",
+      "explain": "Smart verification ensures your kindness creates real impact."
+    }
+  ]
+}

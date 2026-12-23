@@ -1,0 +1,106 @@
+{
+  "sessionId": 94,
+  "classLevel": 6,
+  "unit": 10,
+  "title": "Public Goods & Taxes: How Communities Share Costs",
+  "subtitle": "Roads, Parks, Lights & Schools",
+  "durationMinutes": 15,
+  "scenes": [
+    {
+      "sceneId": 1,
+      "title": "Who Pays for Shared Spaces?",
+      "background": "market",
+      "cameraPreset": "kenBurnsSlow",
+      "characters": [
+        { "id": "aarav", "position": "left", "emotion": "curious" },
+        { "id": "diya", "position": "right", "emotion": "calm" }
+      ],
+      "speaker": "Aarav",
+      "visualProps": [
+        { "id": "bank-vault", "label": "Roads • Lights • Parks • Schools", "sub": "Spaces everyone shares", "animation": "popBubble", "variant": "safe" }
+      ],
+      "caption": "Who pays to build roads, streetlights, public parks, and schools that everyone uses?"
+    },
+    {
+      "sceneId": 2,
+      "title": "How Taxes Fund Public Goods",
+      "background": "classroom",
+      "cameraPreset": "kenBurnsSlow",
+      "characters": [
+        { "id": "diya", "position": "left", "emotion": "explaining" }
+      ],
+      "speaker": "Diya",
+      "visualProps": [
+        { "id": "rupee-transfer", "label": "TAXES → PUBLIC GOODS", "sub": "Shared funds for everyone", "animation": "popBubble", "variant": "safe" }
+      ],
+      "caption": "Communities pool money through taxes—shared contributions used to fund public goods for everyone."
+    },
+    {
+      "sceneId": 3,
+      "title": "Private Good vs. Public Good",
+      "background": "market",
+      "cameraPreset": "kenBurnsSlow",
+      "characters": [
+        { "id": "diya", "position": "right", "emotion": "explaining" }
+      ],
+      "speaker": "Diya",
+      "overlay": {
+        "type": "split-screen",
+        "left": { "title": "Private Good", "subtitle": "Your own pencil" },
+        "right": { "title": "Public Good", "subtitle": "Neighborhood park" }
+      },
+      "caption": "Your pencil is a private good for you; a neighborhood park is a public good shared by everyone."
+    },
+    {
+      "sceneId": 4,
+      "title": "Respect Shared Spaces",
+      "background": "classroom",
+      "cameraPreset": "irisZoomOut",
+      "fxPreset": ["sparkleBurst"],
+      "characters": [
+        { "id": "aarav", "position": "left", "emotion": "happy" },
+        { "id": "diya", "position": "right", "emotion": "happy" }
+      ],
+      "speaker": "Caption",
+      "visualProps": [
+        { "id": "shield", "label": "Care for Shared Spaces", "sub": "= Respecting shared money", "animation": "shieldLockIn", "variant": "safe" }
+      ],
+      "caption": "Keeping parks and classrooms clean protects the shared money that built them."
+    }
+  ],
+  "playground": {
+    "mode": "card-builder",
+    "heading": "Private vs. Public Good Sorter",
+    "instruction": "Sort each item as a Public Good or a Private Good.",
+    "items": [
+      {
+        "prompt": "Neighborhood streetlamp:",
+        "options": ["Public Good", "Private Good"],
+        "correctIndex": 0,
+        "explain": "Streetlights illuminate roads for the entire community.",
+        "wrongHint": "Does only one person use a streetlamp, or everyone?"
+      },
+      {
+        "prompt": "Your personal water bottle:",
+        "options": ["Private Good", "Public Good"],
+        "correctIndex": 0,
+        "explain": "Your water bottle belongs to you alone.",
+        "wrongHint": "Is this owned privately or shared by the whole town?"
+      },
+      {
+        "prompt": "City public library:",
+        "options": ["Public Good", "Private Good"],
+        "correctIndex": 0,
+        "explain": "Public libraries serve everyone in the neighborhood.",
+        "wrongHint": "Who is allowed to borrow books from a public library?"
+      },
+      {
+        "prompt": "Your own pair of sneakers:",
+        "options": ["Private Good", "Public Good"],
+        "correctIndex": 0,
+        "explain": "Personal shoes are bought and worn privately.",
+        "wrongHint": "Are sneakers owned by one person or the whole city?"
+      }
+    ]
+  }
+}

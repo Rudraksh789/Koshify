@@ -1,0 +1,55 @@
+{
+  "heading": "Quick Check · Community Budget Challenge",
+  "questions": [
+    {
+      "q": "Budget is ₹1,000. Spend ₹400 on benches and ₹350 on books. Left?",
+      "options": [
+        "₹150",
+        "₹250",
+        "₹350"
+      ],
+      "correct": "B",
+      "explain": "₹1,000 − ₹750 leaves exactly ₹250."
+    },
+    {
+      "q": "Spending ₹1,150 out of a ₹1,000 grant creates a:",
+      "options": [
+        "₹150 deficit (shortage)",
+        "₹150 surplus (extra)",
+        "Balanced zero budget"
+      ],
+      "correct": "A",
+      "explain": "Overspending a budget by ₹150 causes a ₹150 deficit."
+    },
+    {
+      "q": "Which project benefits the largest group of neighbors?",
+      "options": [
+        "Shared public library books",
+        "One private video game",
+        "Personal snack boxes"
+      ],
+      "correct": "A",
+      "explain": "Shared books help everyone in the community."
+    },
+    {
+      "q": "Why keep receipts for a community clean-up project?",
+      "options": [
+        "Shows honest, clear spending",
+        "Hides leftover grant cash",
+        "Raises supply prices later"
+      ],
+      "correct": "A",
+      "explain": "Receipts prove shared funds were spent transparently."
+    },
+    {
+      "q": "What skill ties together personal budgets and community budgets?",
+      "options": [
+        "Balancing needs with limits",
+        "Spending before checking cost",
+        "Skipping all receipt records"
+      ],
+      "correct": "A",
+      "explain": "Both require prioritizing needs while staying within available funds."
+    }
+  ]
+}

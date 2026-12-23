@@ -1,0 +1,55 @@
+{
+  "heading": "Quick Check · Public Goods & Taxes",
+  "questions": [
+    {
+      "q": "What are 'taxes' in simple everyday terms?",
+      "options": [
+        "Shared funds for public services",
+        "Fines for saving money early",
+        "Fees paid to play board games"
+      ],
+      "correct": "A",
+      "explain": "Taxes pool community contributions to fund shared infrastructure."
+    },
+    {
+      "q": "Which is an example of a 'public good' shared by a community?",
+      "options": [
+        "Streetlights and public parks",
+        "Your own personal lunchbox",
+        "A private bedroom video game"
+      ],
+      "correct": "A",
+      "explain": "Public goods like parks and lights serve everyone."
+    },
+    {
+      "q": "Which is an example of a 'private good'?",
+      "options": [
+        "Your own pair of sneakers",
+        "The town's main highway",
+        "A public fire station"
+      ],
+      "correct": "A",
+      "explain": "Private goods are owned and used by individuals."
+    },
+    {
+      "q": "How do communities afford big projects like bridges and hospitals?",
+      "options": [
+        "Pooling tax contributions together",
+        "Asking one student to pay all",
+        "Printing unlimited play notes"
+      ],
+      "correct": "A",
+      "explain": "Pooling funds makes large public services possible."
+    },
+    {
+      "q": "Why is caring for parks and school desks important?",
+      "options": [
+        "Protects shared community money",
+        "Doubles store snack prices",
+        "Raises bank card limits fast"
+      ],
+      "correct": "A",
+      "explain": "Taking care of shared spaces reduces costly repairs."
+    }
+  ]
+}

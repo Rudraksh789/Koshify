@@ -1,0 +1,99 @@
+{
+  "sessionId": 93,
+  "classLevel": 6,
+  "unit": 10,
+  "title": "Sharing vs. Lending Money to Friends",
+  "subtitle": "Clear Boundaries Protect Friendships",
+  "durationMinutes": 15,
+  "scenes": [
+    {
+      "sceneId": 1,
+      "title": "Gift vs. Loan",
+      "background": "classroom",
+      "cameraPreset": "kenBurnsSlow",
+      "characters": [
+        { "id": "aarav", "position": "left", "emotion": "confused" },
+        { "id": "diya", "position": "right", "emotion": "calm" }
+      ],
+      "speaker": "Diya",
+      "overlay": {
+        "type": "split-screen",
+        "left": { "title": "GIFT", "subtitle": "No payback expected" },
+        "right": { "title": "LOAN", "subtitle": "Repay on agreed date" }
+      },
+      "caption": "Before handing money to a friend, decide clearly: is it a small gift, or a loan to be repaid?"
+    },
+    {
+      "sceneId": 2,
+      "title": "Only Lend What You Can Spare",
+      "background": "home",
+      "cameraPreset": "kenBurnsSlow",
+      "characters": [
+        { "id": "aarav", "position": "left", "emotion": "thinking" }
+      ],
+      "speaker": "Aarav",
+      "visualProps": [
+        { "id": "shield", "label": "Golden Lending Rule", "sub": "Only lend what you can afford to lose", "animation": "popBubble", "variant": "safe" }
+      ],
+      "caption": "Never lend your goal savings or lunch money—only lend a small amount if it won't hurt your budget."
+    },
+    {
+      "sceneId": 3,
+      "title": "Notes & Polite Boundaries",
+      "background": "home",
+      "cameraPreset": "kenBurnsSlow",
+      "characters": [
+        { "id": "diya", "position": "right", "emotion": "explaining" }
+      ],
+      "speaker": "Diya",
+      "visualProps": [
+        { "id": "passbook", "label": "Write Amount + Date", "sub": "A polite \"No\" protects friendship", "animation": "popBubble", "variant": "safe" }
+      ],
+      "caption": "Saying 'Sorry, I'm saving for my own goal' politely is okay—it protects both your budget and your friendship."
+    },
+    {
+      "sceneId": 4,
+      "title": "Stress-Free Friendships",
+      "background": "classroom",
+      "cameraPreset": "irisZoomOut",
+      "fxPreset": ["sparkleBurst"],
+      "characters": [
+        { "id": "aarav", "position": "left", "emotion": "happy" },
+        { "id": "diya", "position": "right", "emotion": "happy" }
+      ],
+      "speaker": "Caption",
+      "visualProps": [
+        { "id": "shield", "label": "Clear Boundaries", "sub": "= Stronger Friendships", "animation": "shieldLockIn", "variant": "safe" }
+      ],
+      "caption": "Honest boundaries around lending keep friendships relaxed and stress-free."
+    }
+  ],
+  "playground": {
+    "mode": "threat-test",
+    "heading": "Friend Boundary Picker",
+    "instruction": "Pick the respectful, clear money boundary in each case.",
+    "items": [
+      {
+        "prompt": "Friend asks to borrow your entire ₹200 school trip savings:",
+        "options": ["Say no politely", "Lend all of it", "Borrow from another friend"],
+        "correctIndex": 0,
+        "explain": "Never lend money reserved for your own needs or goals.",
+        "wrongHint": "Protect your goal savings first."
+      },
+      {
+        "prompt": "You agree to lend ₹30 until Friday. Best step?",
+        "options": ["Note amount & Friday date", "Hope you both remember", "Double the amount"],
+        "correctIndex": 0,
+        "explain": "A quick written note keeps both friends on the same page.",
+        "wrongHint": "Clear expectations prevent mix-ups."
+      },
+      {
+        "prompt": "Difference between a gift and a loan?",
+        "options": ["Repayment expected or not", "Both must be repaid twice", "Neither uses real money"],
+        "correctIndex": 0,
+        "explain": "A loan is expected back; a gift has no payback expectation.",
+        "wrongHint": "Think about whether you expect the money returned."
+      }
+    ]
+  }
+}

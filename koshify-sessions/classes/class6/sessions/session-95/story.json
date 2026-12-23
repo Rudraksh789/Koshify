@@ -1,0 +1,97 @@
+{
+  "sessionId": 95,
+  "classLevel": 6,
+  "unit": 10,
+  "title": "Mid-Unit Consolidation: The Community Budget Challenge",
+  "subtitle": "Allocating a ₹1,000 Shared Grant",
+  "durationMinutes": 15,
+  "scenes": [
+    {
+      "sceneId": 1,
+      "title": "₹1,000 Community Grant",
+      "background": "classroom",
+      "cameraPreset": "kenBurnsSlow",
+      "characters": [
+        { "id": "aarav", "position": "left", "emotion": "confident" },
+        { "id": "diya", "position": "right", "emotion": "happy" }
+      ],
+      "speaker": "Caption",
+      "visualProps": [
+        { "id": "bank-vault", "label": "COMMUNITY BUDGET: ₹1,000", "sub": "Fund shared neighborhood needs", "animation": "popBubble", "variant": "safe" }
+      ],
+      "caption": "Your neighborhood has a ₹1,000 mini-grant—allocate it across shared community needs!"
+    },
+    {
+      "sceneId": 2,
+      "title": "Balanced Allocation Plan",
+      "background": "classroom",
+      "cameraPreset": "kenBurnsSlow",
+      "characters": [
+        { "id": "diya", "position": "left", "emotion": "explaining" }
+      ],
+      "speaker": "Diya",
+      "visualProps": [
+        { "id": "passbook", "label": "Benches ₹400 • Books ₹350", "sub": "Clean-Up Kit: ₹250 (Total ₹1,000)", "animation": "popBubble", "variant": "safe" }
+      ],
+      "caption": "₹400 for park benches, ₹350 for library books, and ₹250 for clean-up supplies equals exactly ₹1,000!"
+    },
+    {
+      "sceneId": 3,
+      "title": "Zero Overspending",
+      "background": "market",
+      "cameraPreset": "kenBurnsSlow",
+      "characters": [
+        { "id": "aarav", "position": "left", "emotion": "happy" }
+      ],
+      "speaker": "Aarav",
+      "visualProps": [
+        { "id": "rupee", "label": "Total = ₹1,000", "sub": "₹0 overspent — helps everyone fairly!", "animation": "popBubble", "variant": "safe" }
+      ],
+      "caption": "Staying inside the ₹1,000 budget means every rupee helps the whole neighborhood fairly."
+    },
+    {
+      "sceneId": 4,
+      "title": "Community Planner Ready",
+      "background": "classroom",
+      "cameraPreset": "irisZoomOut",
+      "fxPreset": ["sparkleBurst"],
+      "characters": [
+        { "id": "aarav", "position": "left", "emotion": "happy" },
+        { "id": "diya", "position": "right", "emotion": "happy" }
+      ],
+      "speaker": "Caption",
+      "visualProps": [
+        { "id": "shield", "label": "COMMUNITY PLANNER READY", "sub": "Complete the budget check below!", "animation": "shieldLockIn", "variant": "safe" }
+      ],
+      "caption": "Complete the community budget check below!"
+    }
+  ],
+  "playground": {
+    "mode": "passbook-audit",
+    "heading": "₹1,000 Grant Allocator",
+    "instruction": "Balance the neighborhood grant without overspending.",
+    "items": [
+      {
+        "prompt": "Budget ₹1,000: benches ₹400 + books ₹350. Left for clean-up kit?",
+        "options": ["₹250", "₹150", "₹350"],
+        "correctIndex": 0,
+        "explain": "₹1,000 − (₹400 + ₹350) = ₹250 remaining for the clean-up kit.",
+        "wrongHint": "Add ₹400 and ₹350, then subtract from ₹1,000."
+      },
+      {
+        "prompt": "A community grant must stay at or below ₹1,000. Spending ₹1,150 creates a:",
+        "options": ["₹150 deficit", "₹150 surplus", "Zero change"],
+        "correctIndex": 0,
+        "explain": "Spending more than the grant leaves a ₹150 deficit (shortage).",
+        "wrongHint": "Is ₹1,150 over or under the ₹1,000 limit?"
+      },
+      {
+        "prompt": "Which item benefits the MOST people in the neighborhood?",
+        "options": ["Shared library books", "One person's candy", "Private toy car"],
+        "correctIndex": 0,
+        "explain": "Shared library books can be read by dozens of neighbors.",
+        "wrongHint": "Pick the choice that serves the whole community."
+      }
+    ]
+  }
+}

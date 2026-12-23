@@ -1,0 +1,97 @@
+{
+  "sessionId": 92,
+  "classLevel": 6,
+  "unit": 10,
+  "title": "Smart Charity Checks: Giving Safely",
+  "subtitle": "Kind Heart + Quick Verification",
+  "durationMinutes": 15,
+  "scenes": [
+    {
+      "sceneId": 1,
+      "title": "Spotting Fake Charity Texts",
+      "background": "phone-screen",
+      "cameraPreset": "kenBurnsSlow",
+      "characters": [],
+      "speaker": "Diya",
+      "visualProps": [
+        { "id": "scam-alert", "label": "URGENT! Send ₹500 NOW", "sub": "Unknown number — WARNING", "animation": "popBubble", "variant": "alert" }
+      ],
+      "caption": "Kind people can still get tricked by fake charity messages—check before giving any money!"
+    },
+    {
+      "sceneId": 2,
+      "title": "Three Charity Checks",
+      "background": "classroom",
+      "cameraPreset": "kenBurnsSlow",
+      "characters": [
+        { "id": "diya", "position": "left", "emotion": "explaining" },
+        { "id": "aarav", "position": "right", "emotion": "thinking" }
+      ],
+      "speaker": "Diya",
+      "visualProps": [
+        { "id": "shield", "label": "Real Name • Parent • Receipt", "sub": "Verify using official sources", "animation": "popBubble", "variant": "safe" }
+      ],
+      "caption": "Verify the organization's real name, check official sources with a parent, and ask for a receipt."
+    },
+    {
+      "sceneId": 3,
+      "title": "Trusted Local Drives",
+      "background": "market",
+      "cameraPreset": "kenBurnsSlow",
+      "characters": [
+        { "id": "aarav", "position": "left", "emotion": "happy" }
+      ],
+      "speaker": "Aarav",
+      "overlay": {
+        "type": "split-screen",
+        "left": { "title": "School / Local Shelter", "subtitle": "Verified & trusted" },
+        "right": { "title": "Random Chat Link", "subtitle": "Unverified risk" }
+      },
+      "caption": "School drives, local shelters, or causes my parents know are much easier to verify and trust."
+    },
+    {
+      "sceneId": 4,
+      "title": "Kind Heart, Smart Check",
+      "background": "home",
+      "cameraPreset": "irisZoomOut",
+      "fxPreset": ["sparkleBurst"],
+      "characters": [
+        { "id": "aarav", "position": "left", "emotion": "happy" },
+        { "id": "diya", "position": "right", "emotion": "happy" }
+      ],
+      "speaker": "Caption",
+      "visualProps": [
+        { "id": "shield", "label": "Kind Heart + Smart Check", "sub": "= Safe, Real Impact", "animation": "shieldLockIn", "variant": "safe" }
+      ],
+      "caption": "Pairing a kind heart with a quick verification makes sure your help reaches the right place."
+    }
+  ],
+  "playground": {
+    "mode": "threat-test",
+    "heading": "Charity Verification Check",
+    "instruction": "Verify each donation request before helping.",
+    "items": [
+      {
+        "prompt": "Unknown text demands 'Send ₹500 charity money in 5 minutes!'",
+        "options": ["Verify with parent first", "Send cash immediately", "Forward to group chat"],
+        "correctIndex": 0,
+        "explain": "Fake charity scams use urgency to rush people into sending money.",
+        "wrongHint": "Never send money to an unverified urgent text."
+      },
+      {
+        "prompt": "Best way to make sure a donation goes to a real cause?",
+        "options": ["Use verified official source", "Trust urgent pop-up ads", "Pay random street links"],
+        "correctIndex": 0,
+        "explain": "Official websites, school drives, and known shelters are verifiable.",
+        "wrongHint": "How can you confirm an organization is genuine?"
+      },
+      {
+        "prompt": "What should you do if a charity page looks misspelled?",
+        "options": ["Stop and ask a parent", "Enter bank card details", "Share your OTP code"],
+        "correctIndex": 0,
+        "explain": "Misspellings and sloppy design are classic signs of fake lookalike pages.",
+        "wrongHint": "Trust red flags and double-check with a parent."
+      }
+    ]
+  }
+}

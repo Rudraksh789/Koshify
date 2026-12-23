@@ -1,0 +1,97 @@
+{
+  "sessionId": 91,
+  "classLevel": 6,
+  "unit": 10,
+  "title": "Generosity & the Give Jar: Helping Thoughtfully",
+  "subtitle": "Planned Giving Without Draining Goals",
+  "durationMinutes": 15,
+  "scenes": [
+    {
+      "sceneId": 1,
+      "title": "The Give Jar (10%)",
+      "background": "home",
+      "cameraPreset": "kenBurnsSlow",
+      "characters": [
+        { "id": "diya", "position": "left", "emotion": "happy" },
+        { "id": "aarav", "position": "right", "emotion": "curious" }
+      ],
+      "speaker": "Diya",
+      "visualProps": [
+        { "id": "piggy-bank", "label": "GIVE (10%)", "sub": "Support people, pets & causes you care about", "animation": "popBubble", "variant": "safe" }
+      ],
+      "caption": "Money isn't only for spending or saving—the Give jar helps you support people, pets, and causes you care about."
+    },
+    {
+      "sceneId": 2,
+      "title": "Small Slices Add Up",
+      "background": "home",
+      "cameraPreset": "kenBurnsSlow",
+      "characters": [
+        { "id": "aarav", "position": "left", "emotion": "thinking" }
+      ],
+      "speaker": "Aarav",
+      "visualProps": [
+        { "id": "rupee", "label": "₹100 → ₹10/mo Give Jar", "sub": "5 months = ₹50 for good causes!", "animation": "popBubble", "variant": "safe" }
+      ],
+      "caption": "Setting aside just ₹10 from a ₹100 allowance builds ₹50 in five months—enough for school supplies or pet food!"
+    },
+    {
+      "sceneId": 3,
+      "title": "Non-Cash Ways to Give",
+      "background": "market",
+      "cameraPreset": "kenBurnsSlow",
+      "characters": [
+        { "id": "diya", "position": "right", "emotion": "explaining" }
+      ],
+      "speaker": "Diya",
+      "visualProps": [
+        { "id": "passbook", "label": "Donate Books • Help • Volunteer", "sub": "Generosity isn't only about cash", "animation": "popBubble", "variant": "safe" }
+      ],
+      "caption": "Generosity isn't just money—donating old books, sharing time, or helping neighbors counts too."
+    },
+    {
+      "sceneId": 4,
+      "title": "Planned Giving",
+      "background": "home",
+      "cameraPreset": "irisZoomOut",
+      "fxPreset": ["sparkleBurst"],
+      "characters": [
+        { "id": "aarav", "position": "left", "emotion": "happy" },
+        { "id": "diya", "position": "right", "emotion": "happy" }
+      ],
+      "speaker": "Caption",
+      "visualProps": [
+        { "id": "shield", "label": "Planned Giving", "sub": "Zero strain on your own goals", "animation": "shieldLockIn", "variant": "safe" }
+      ],
+      "caption": "Planning your Give jar lets you help others cheerfully without draining your savings goals."
+    }
+  ],
+  "playground": {
+    "mode": "passbook-audit",
+    "heading": "Give Jar Impact Calculator",
+    "instruction": "Calculate how steady giving adds up over time.",
+    "items": [
+      {
+        "prompt": "Set aside 10% of ₹200 allowance → Give jar amount?",
+        "options": ["₹20", "₹10", "₹50"],
+        "correctIndex": 0,
+        "explain": "10% of ₹200 is ₹200 ÷ 10 = ₹20.",
+        "wrongHint": "Divide ₹200 by 10 to find 10%."
+      },
+      {
+        "prompt": "Save ₹20/month in Give jar for 5 months → Total?",
+        "options": ["₹100", "₹40", "₹200"],
+        "correctIndex": 0,
+        "explain": "₹20 × 5 months = ₹100 ready to help a cause.",
+        "wrongHint": "Multiply the monthly amount by 5 months."
+      },
+      {
+        "prompt": "Which is a helpful non-money way to give?",
+        "options": ["Donating old books", "Hiding lost pencils", "Buying impulse candy"],
+        "correctIndex": 0,
+        "explain": "Donating useful books helps other readers at zero extra cost.",
+        "wrongHint": "Pick the action that genuinely helps someone else."
+      }
+    ]
+  }
+}

@@ -1,0 +1,55 @@
+{
+  "heading": "Quick Check · Sharing vs. Lending",
+  "questions": [
+    {
+      "q": "What is the main difference between a gift and a loan?",
+      "options": [
+        "Loans expect payback; gifts don't",
+        "Gifts cost double next week",
+        "Loans never involve real money"
+      ],
+      "correct": "A",
+      "explain": "Deciding clearly upfront prevents awkward misunderstandings."
+    },
+    {
+      "q": "Friend asks to borrow your school trip savings. Best response?",
+      "options": [
+        "Decline politely and explain",
+        "Hand over all your savings",
+        "Borrow extra cash elsewhere"
+      ],
+      "correct": "A",
+      "explain": "A polite refusal protects your own goals responsibly."
+    },
+    {
+      "q": "What is the golden rule for lending small amounts to friends?",
+      "options": [
+        "Lend only what you can spare",
+        "Lend your entire lunch budget",
+        "Never talk about payback dates"
+      ],
+      "correct": "A",
+      "explain": "Only lend money that won't harm your budget if delayed."
+    },
+    {
+      "q": "If you agree to lend ₹30 until Friday, what helps avoid mix-ups?",
+      "options": [
+        "Write down amount and date",
+        "Guess the number next month",
+        "Keep it completely secret"
+      ],
+      "correct": "A",
+      "explain": "Writing down the details makes expectations crystal clear."
+    },
+    {
+      "q": "Why do clear money boundaries actually help friendships?",
+      "options": [
+        "Prevents stress and arguments",
+        "Stops friends from talking",
+        "Doubles your bank fees yearly"
+      ],
+      "correct": "A",
+      "explain": "Clarity and respect keep friendships comfortable and strong."
+    }
+  ]
+}

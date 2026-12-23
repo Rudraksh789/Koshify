@@ -1,0 +1,55 @@
+{
+  "heading": "Quick Check · Generosity & the Give Jar",
+  "questions": [
+    {
+      "q": "What is the purpose of the 'Give' jar in a student budget?",
+      "options": [
+        "Supporting people, pets, or causes",
+        "Buying extra daily arcade tokens",
+        "Paying monthly bank loan interest"
+      ],
+      "correct": "A",
+      "explain": "The Give jar sets aside money thoughtfully to help others."
+    },
+    {
+      "q": "Save 10% of a ₹200 allowance in the Give jar. Amount?",
+      "options": [
+        "₹10",
+        "₹20",
+        "₹50"
+      ],
+      "correct": "B",
+      "explain": "10% of ₹200 equals ₹20."
+    },
+    {
+      "q": "At ₹20/month, how much builds in the Give jar in 5 months?",
+      "options": [
+        "₹40",
+        "₹100",
+        "₹200"
+      ],
+      "correct": "B",
+      "explain": "₹20 × 5 months builds ₹100."
+    },
+    {
+      "q": "Which is a meaningful non-money way to practice generosity?",
+      "options": [
+        "Donating books or helping others",
+        "Skipping your weekly math quiz",
+        "Throwing unused supplies away"
+      ],
+      "correct": "A",
+      "explain": "Time, kindness, and donated items create real positive impact."
+    },
+    {
+      "q": "Why plan a fixed percentage for giving in advance?",
+      "options": [
+        "Helps others without hurting goals",
+        "Empties your entire savings jar",
+        "Stops you from earning interest"
+      ],
+      "correct": "A",
+      "explain": "Planning ahead keeps generosity balanced with personal goals."
+    }
+  ]
+}

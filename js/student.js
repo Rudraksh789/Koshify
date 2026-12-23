@@ -367,7 +367,12 @@
     { id: 87, unit: 9, title: 'Reinvesting Profits to Grow Smarter', subtitle: 'Better Tools & Bigger Batches', duration: '15 min', icon: 'bank' },
     { id: 88, unit: 9, title: 'Teamwork, Roles & Fair Profit-Sharing', subtitle: 'Repay Costs First, Split Fairly', duration: '15 min', icon: 'transfer' },
     { id: 89, unit: 9, title: 'Unit 9 Comprehensive Revision', subtitle: 'Earning, Value & Mini-Businesses', duration: '15 min', icon: 'passbook' },
-    { id: 90, unit: 9, title: 'Unit 9 Mastery Challenge: Young Entrepreneur', subtitle: 'Saturday Craft Stand Audit', duration: '15 min', icon: 'card' }
+    { id: 90, unit: 9, title: 'Unit 9 Mastery Challenge: Young Entrepreneur', subtitle: 'Saturday Craft Stand Audit', duration: '15 min', icon: 'card' },
+    { id: 91, unit: 10, title: 'Generosity & the Give Jar: Helping Thoughtfully', subtitle: 'Planned Giving Without Draining Goals', duration: '15 min', icon: 'bank' },
+    { id: 92, unit: 10, title: 'Smart Charity Checks: Giving Safely', subtitle: 'Kind Heart + Quick Verification', duration: '15 min', icon: 'shield' },
+    { id: 93, unit: 10, title: 'Sharing vs. Lending Money to Friends', subtitle: 'Clear Boundaries Protect Friendships', duration: '15 min', icon: 'transfer' },
+    { id: 94, unit: 10, title: 'Public Goods & Taxes: How Communities Share Costs', subtitle: 'Roads, Parks, Lights & Schools', duration: '15 min', icon: 'passbook' },
+    { id: 95, unit: 10, title: 'Mid-Unit Consolidation: The Community Budget Challenge', subtitle: 'Allocating a ₹1,000 Shared Grant', duration: '15 min', icon: 'card' }
   ];
   const SESSION_IDS = SESSION_CATALOG.map((c) => c.id);
   const loadedScriptPromises = {};
@@ -880,6 +885,8 @@
     const unit8ProgressFill = document.getElementById('unit8-progress-fill');
     const unit9SessionGrid = document.getElementById('unit9-session-grid');
     const unit9ProgressFill = document.getElementById('unit9-progress-fill');
+    const unit10SessionGrid = document.getElementById('unit10-session-grid');
+    const unit10ProgressFill = document.getElementById('unit10-progress-fill');
     if (unit2SessionGrid) {
       unit2SessionGrid.innerHTML = SESSION_CATALOG.filter((s) => s.unit === 2).map((s) => renderSessionCard(s)).join('');
     }
@@ -904,6 +911,9 @@
     if (unit9SessionGrid) {
       unit9SessionGrid.innerHTML = SESSION_CATALOG.filter((s) => s.unit === 9).map((s) => renderSessionCard(s)).join('');
     }
+    if (unit10SessionGrid) {
+      unit10SessionGrid.innerHTML = SESSION_CATALOG.filter((s) => s.unit === 10).map((s) => renderSessionCard(s)).join('');
+    }
     const unit1List = SESSION_CATALOG.filter((s) => (s.unit || 1) === 1);
     const unit2List = SESSION_CATALOG.filter((s) => s.unit === 2);
     const unit3List = SESSION_CATALOG.filter((s) => s.unit === 3);
@@ -913,6 +923,7 @@
     const unit7List = SESSION_CATALOG.filter((s) => s.unit === 7);
     const unit8List = SESSION_CATALOG.filter((s) => s.unit === 8);
     const unit9List = SESSION_CATALOG.filter((s) => s.unit === 9);
+    const unit10List = SESSION_CATALOG.filter((s) => s.unit === 10);
     const unit1Done = unit1List.filter((s) => Boolean(sessionProgress[String(s.id)]?.completed)).length;
     const unit2Done = unit2List.filter((s) => Boolean(sessionProgress[String(s.id)]?.completed)).length;
     const unit3Done = unit3List.filter((s) => Boolean(sessionProgress[String(s.id)]?.completed)).length;
@@ -922,6 +933,7 @@
     const unit7Done = unit7List.filter((s) => Boolean(sessionProgress[String(s.id)]?.completed)).length;
     const unit8Done = unit8List.filter((s) => Boolean(sessionProgress[String(s.id)]?.completed)).length;
     const unit9Done = unit9List.filter((s) => Boolean(sessionProgress[String(s.id)]?.completed)).length;
+    const unit10Done = unit10List.filter((s) => Boolean(sessionProgress[String(s.id)]?.completed)).length;
     const unit1Cleared = unit1List.length > 0 && unit1List.every((s) => {
       const p = sessionProgress[String(s.id)];
       return Boolean(p?.completed) && Number(p?.stars || 0) >= MIN_STARS_TO_UNLOCK;
@@ -958,6 +970,10 @@
       const p = sessionProgress[String(s.id)];
       return Boolean(p?.completed) && Number(p?.stars || 0) >= MIN_STARS_TO_UNLOCK;
     });
+    const unit10Cleared = unit10List.length > 0 && unit10List.every((s) => {
+      const p = sessionProgress[String(s.id)];
+      return Boolean(p?.completed) && Number(p?.stars || 0) >= MIN_STARS_TO_UNLOCK;
+    });
     if (unit1ProgressFill) unit1ProgressFill.style.width = `${Math.round((unit1Done / Math.max(1, unit1List.length)) * 100)}%`;
     if (unit2ProgressFill) unit2ProgressFill.style.width = `${Math.round((unit2Done / Math.max(1, unit2List.length)) * 100)}%`;
     if (unit3ProgressFill) unit3ProgressFill.style.width = `${Math.round((unit3Done / Math.max(1, unit3List.length)) * 100)}%`;
@@ -967,6 +983,7 @@
     if (unit7ProgressFill) unit7ProgressFill.style.width = `${Math.round((unit7Done / Math.max(1, unit7List.length)) * 100)}%`;
     if (unit8ProgressFill) unit8ProgressFill.style.width = `${Math.round((unit8Done / Math.max(1, unit8List.length)) * 100)}%`;
     if (unit9ProgressFill) unit9ProgressFill.style.width = `${Math.round((unit9Done / Math.max(1, unit9List.length)) * 100)}%`;
+    if (unit10ProgressFill) unit10ProgressFill.style.width = `${Math.round((unit10Done / Math.max(1, unit10List.length)) * 100)}%`;
 
     // Sync unit card states: completed = green & minimized, current = open, locked = greyed out & non-expandable
     const unitStates = [
@@ -978,7 +995,8 @@
       { num: 6, done: unit6Cleared, locked: !unit5Cleared },
       { num: 7, done: unit7Cleared, locked: !unit6Cleared },
       { num: 8, done: unit8Cleared, locked: !unit7Cleared },
-      { num: 9, done: unit9Cleared, locked: !unit8Cleared }
+      { num: 9, done: unit9Cleared, locked: !unit8Cleared },
+      { num: 10, done: unit10Cleared, locked: !unit9Cleared }
     ];
     unitStates.forEach(({ num, done, locked }) => {
       const card = document.querySelector(`.unit-card[data-unit="${num}"]`);
@@ -1032,7 +1050,7 @@
       currHeroCta.dataset.openSession = String(nextId);
     }
 
-    [unit1SessionGrid, unit2SessionGrid, unit3SessionGrid, unit4SessionGrid, unit5SessionGrid, unit6SessionGrid, unit7SessionGrid, unit8SessionGrid, unit9SessionGrid].filter(Boolean).forEach((grid) => {
+    [unit1SessionGrid, unit2SessionGrid, unit3SessionGrid, unit4SessionGrid, unit5SessionGrid, unit6SessionGrid, unit7SessionGrid, unit8SessionGrid, unit9SessionGrid, unit10SessionGrid].filter(Boolean).forEach((grid) => {
       grid.querySelectorAll('[data-open-session]').forEach((btn) => {
         btn.addEventListener('click', (e) => {
           e.stopPropagation();
