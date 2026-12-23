@@ -131,6 +131,8 @@
   let chats = [];
   let activeChatId = null;
   let activeMessages = [WELCOME_MESSAGE];
+  let stackOffset = 0;
+  let isCycling = false;
   let isSending = false;
   let isGridOpen = false;
   let isAnimating = false;
@@ -143,7 +145,9 @@
   let stackCountEl;
   let stackStageEl;
   let stackDeckEl;
-  let stackHintEl;
+  let stackNavEl;
+  let stackPrevBtnEl;
+  let stackNextBtnEl;
   let chatPanelEl;
   let chatTitleChipEl;
   let messagesEl;
@@ -566,12 +570,104 @@
     return card;
   }
 
+  function getRotatedVisibleChats() {
+    const base = chats.slice(0, MAX_SAVED_CHATS);
+    const len = base.length;
+    if (len <= 1) {
+      stackOffset = 0;
+      return base;
+    }
+    const norm = ((stackOffset % len) + len) % len;
+    stackOffset = norm;
+    return base.slice(norm).concat(base.slice(0, norm));
+  }
+
+  function cycleStack(dir) {
+    if (isCycling || !stackDeckEl) return;
+    const base = chats.slice(0, MAX_SAVED_CHATS);
+    const filledCount = base.length;
+    if (filledCount <= 1) return;
+
+    if (prefersReducedMotion()) {
+      stackOffset = (stackOffset + dir + filledCount) % filledCount;
+      renderStack({ animateDrop: false });
+      return;
+    }
+
+    isCycling = true;
+    if (stackPrevBtnEl) stackPrevBtnEl.disabled = true;
+    if (stackNextBtnEl) stackNextBtnEl.disabled = true;
+
+    const cardEls = [];
+    for (let slot = 1; slot <= filledCount; slot++) {
+      const el = stackDeckEl.querySelector(`.kai-chat-card[data-stack-slot="${slot}"]`);
+      if (el) cardEls.push({ slot, el });
+    }
+
+    const geoms = {};
+    for (let slot = 1; slot <= filledCount; slot++) {
+      geoms[slot] = computeSlotGeometry(slot, true, filledCount);
+    }
+
+    if (dir > 0) {
+      // Forward: slot 1 lifts up/right & tucks to back; slots 2..N glide one slot forward (to slot - 1)
+      cardEls.forEach(({ slot, el }) => {
+        if (slot === 1) {
+          const cur = geoms[1];
+          const dest = geoms[filledCount];
+          el.style.setProperty('--target-dx', `${dest.left - cur.left}px`);
+          el.style.setProperty('--target-dy', `${dest.top - cur.top}px`);
+          el.style.setProperty('--target-rot', `${dest.rot}deg`);
+          el.classList.add('is-lifting-back');
+        } else {
+          const dest = geoms[slot - 1];
+          el.classList.add('is-shifting');
+          el.style.left = `${dest.left}px`;
+          el.style.top = `${dest.top}px`;
+          el.style.width = `${dest.width}px`;
+          el.style.height = `${dest.height}px`;
+          el.style.zIndex = String(dest.zIndex);
+          el.style.setProperty('--rot', `${dest.rot}deg`);
+        }
+      });
+    } else {
+      // Back: last filled slot lifts up/left & pulls onto slot 1; slots 1..N-1 glide one slot back (to slot + 1)
+      cardEls.forEach(({ slot, el }) => {
+        if (slot === filledCount) {
+          const cur = geoms[filledCount];
+          const dest = geoms[1];
+          el.style.setProperty('--target-dx', `${dest.left - cur.left}px`);
+          el.style.setProperty('--target-dy', `${dest.top - cur.top}px`);
+          el.style.setProperty('--target-rot', `${dest.rot}deg`);
+          el.classList.add('is-pulling-front');
+        } else {
+          const dest = geoms[slot + 1];
+          el.classList.add('is-shifting');
+          el.style.left = `${dest.left}px`;
+          el.style.top = `${dest.top}px`;
+          el.style.width = `${dest.width}px`;
+          el.style.height = `${dest.height}px`;
+          el.style.zIndex = String(dest.zIndex);
+          el.style.setProperty('--rot', `${dest.rot}deg`);
+        }
+      });
+    }
+
+    setTimeout(() => {
+      stackOffset = (stackOffset + dir + filledCount) % filledCount;
+      renderStack({ animateDrop: false });
+      isCycling = false;
+      if (stackPrevBtnEl) stackPrevBtnEl.disabled = false;
+      if (stackNextBtnEl) stackNextBtnEl.disabled = false;
+    }, 550);
+  }
+
   function renderStack({ animateDrop = false, animateTopOnly = false } = {}) {
     if (!stackDeckEl || !stackCountEl) return;
     const totalChats = chats.length;
     stackCountEl.textContent = `Past Conversations (${totalChats} / ${MAX_SAVED_CHATS})`;
     if (viewAllBtnEl) viewAllBtnEl.hidden = totalChats === 0;
-    if (stackHintEl) stackHintEl.hidden = true;
+    if (stackNavEl) stackNavEl.hidden = totalChats < 2;
 
     // Ensure scaler wrapper exists around deck
     let scaler = stackDeckEl.parentElement;
@@ -588,8 +684,8 @@
 
     stackDeckEl.innerHTML = '';
 
-    // Always render EXACTLY 10 cards: slot 1 = newest, lowest slots filled first
-    const visibleChats = chats.slice(0, MAX_SAVED_CHATS);
+    // Always render EXACTLY 10 cards: slot 1 = frontmost, lowest slots filled first
+    const visibleChats = getRotatedVisibleChats();
     const filledCount = visibleChats.length;
     const extraRows = Math.max(0, filledCount - 4);
     const stageHeight = STAGE_BASE_HEIGHT + extraRows * 45;
@@ -1380,7 +1476,9 @@
     stackCountEl = document.getElementById('kai-stack-count');
     stackStageEl = document.getElementById('kai-stack-stage');
     stackDeckEl = document.getElementById('kai-stack-deck');
-    stackHintEl = document.getElementById('kai-stack-hint');
+    stackNavEl = document.getElementById('kai-stack-nav');
+    stackPrevBtnEl = document.getElementById('kai-stack-prev');
+    stackNextBtnEl = document.getElementById('kai-stack-next');
     chatPanelEl = document.getElementById('kai-chat-panel');
     chatTitleChipEl = document.getElementById('kai-chat-title-chip');
     messagesEl = document.getElementById('kai-messages');
@@ -1403,13 +1501,22 @@
     lightboxCapEl = document.getElementById('kai-lightbox-cap');
     lightboxCloseBtnEl = document.getElementById('kai-lightbox-close');
 
+    stackPrevBtnEl?.addEventListener('click', (e) => {
+      e.stopPropagation();
+      cycleStack(-1);
+    });
+    stackNextBtnEl?.addEventListener('click', (e) => {
+      e.stopPropagation();
+      cycleStack(1);
+    });
+
     window.addEventListener('resize', () => {
       const extraRows = Math.max(0, Math.min(chats.length, MAX_SAVED_CHATS) - 4);
       updateStageScale(STAGE_BASE_HEIGHT + extraRows * 45);
     });
 
     stackStageEl?.addEventListener('click', (e) => {
-      if (e.target.closest('.kai-chat-card')) return;
+      if (e.target.closest('.kai-chat-card, .kai-stack-nav')) return;
       if (chats.length > 0) openExpandedGrid();
     });
     viewAllBtnEl?.addEventListener('click', (e) => {

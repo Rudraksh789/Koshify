@@ -491,7 +491,21 @@
 
             <div class="kai-stack-stage" id="kai-stack-stage" aria-label="Past conversations stack">
               <div class="kai-stack-deck" id="kai-stack-deck"></div>
-              <span class="kai-stack-hint" id="kai-stack-hint" hidden>Click stack to view all chats</span>
+              <div class="kai-stack-nav" id="kai-stack-nav" hidden aria-label="Cycle conversations">
+                <button type="button" class="kai-stack-nav-btn" id="kai-stack-prev" aria-label="Previous conversation" title="Back">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <polyline points="15 18 9 12 15 6"></polyline>
+                  </svg>
+                  <span>Back</span>
+                </button>
+                <span class="kai-stack-nav-divider" aria-hidden="true"></span>
+                <button type="button" class="kai-stack-nav-btn" id="kai-stack-next" aria-label="Next conversation" title="Forward">
+                  <span>Forward</span>
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <polyline points="9 18 15 12 9 6"></polyline>
+                  </svg>
+                </button>
+              </div>
             </div>
           </div>
 

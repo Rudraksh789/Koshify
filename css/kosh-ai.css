@@ -317,6 +317,134 @@ body.is-koshai-active #tab-koshai {
   transform: translateY(-1px);
 }
 
+/* Rounded-rectangle Back / Forward pill beneath the card stack */
+.kai-stack-nav[hidden] {
+  display: none !important;
+}
+
+.kai-stack-nav {
+  margin-top: 14px;
+  display: inline-flex;
+  align-items: center;
+  gap: 0;
+  background: #FFFFFF;
+  border: 1px solid #DDE2EA;
+  border-radius: 14px;
+  padding: 4px;
+  box-shadow: 0 6px 18px rgba(15, 23, 42, 0.08), 0 1px 3px rgba(15, 23, 42, 0.05);
+  z-index: 22;
+}
+
+.kai-stack-nav-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 16px;
+  border: none;
+  border-radius: 10px;
+  background: transparent;
+  color: #1A1F2B;
+  font-family: 'Inter', 'Plus Jakarta Sans', sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 180ms ease, color 180ms ease, transform 160ms var(--kai-ease);
+}
+
+.kai-stack-nav-btn:hover {
+  background: rgba(20, 123, 104, 0.09);
+  color: var(--kai-emerald);
+}
+
+.kai-stack-nav-btn:active {
+  transform: scale(0.95);
+}
+
+.kai-stack-nav-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.kai-stack-nav-divider {
+  width: 1px;
+  height: 20px;
+  background: #E2E8F0;
+  margin: 0 2px;
+  flex-shrink: 0;
+}
+
+/* Smooth glide when stack cards shift slots during cycle */
+.kai-stack-deck .kai-chat-card.is-shifting {
+  transition:
+    left 440ms var(--kai-ease),
+    top 440ms var(--kai-ease),
+    width 440ms var(--kai-ease),
+    height 440ms var(--kai-ease),
+    transform 440ms var(--kai-ease),
+    box-shadow 440ms ease,
+    opacity 320ms ease;
+}
+
+/* Forward: front card lifts up/right, then arcs behind the pile */
+@keyframes kaiLiftToBack {
+  0% {
+    transform: rotate(var(--rot, 3deg)) translate3d(0, 0, 0) scale(1);
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.14);
+    z-index: 30;
+    opacity: 1;
+  }
+  42% {
+    transform: rotate(12deg) translate3d(78px, -84px, 0) scale(1.06);
+    box-shadow: 0 22px 42px rgba(0, 0, 0, 0.22);
+    z-index: 30;
+    opacity: 1;
+  }
+  58% {
+    transform: rotate(7deg) translate3d(54px, -58px, 0) scale(0.98);
+    box-shadow: 0 14px 28px rgba(0, 0, 0, 0.16);
+    z-index: 0;
+    opacity: 0.94;
+  }
+  100% {
+    transform: rotate(var(--target-rot, 0deg)) translate3d(var(--target-dx, 0px), var(--target-dy, 0px), 0) scale(0.96);
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.14);
+    z-index: 0;
+    opacity: 1;
+  }
+}
+
+/* Back: rear filled card pulls out up/left, then lands cleanly on top (slot 1) */
+@keyframes kaiPullToFront {
+  0% {
+    transform: rotate(var(--rot, 0deg)) translate3d(0, 0, 0) scale(0.96);
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.14);
+    z-index: 0;
+    opacity: 0.92;
+  }
+  42% {
+    transform: rotate(-10deg) translate3d(-72px, -74px, 0) scale(1.05);
+    box-shadow: 0 20px 38px rgba(0, 0, 0, 0.22);
+    z-index: 30;
+    opacity: 1;
+  }
+  100% {
+    transform: rotate(var(--target-rot, 3deg)) translate3d(var(--target-dx, 0px), var(--target-dy, 0px), 0) scale(1);
+    box-shadow: 0 8px 18px rgba(0, 0, 0, 0.16);
+    z-index: 30;
+    opacity: 1;
+  }
+}
+
+.kai-stack-deck .kai-chat-card.is-lifting-back {
+  animation: kaiLiftToBack 540ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  pointer-events: none;
+}
+
+.kai-stack-deck .kai-chat-card.is-pulling-front {
+  animation: kaiPullToFront 540ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  pointer-events: none;
+}
+
 .kai-card-top {
   display: flex;
   align-items: center;
