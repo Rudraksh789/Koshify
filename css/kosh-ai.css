@@ -156,6 +156,7 @@ body.is-koshai-active #tab-koshai {
   overflow-y: auto;
   background: #F7F6F2;
   border-radius: 18px;
+  cursor: pointer;
 }
 
 .kai-stack-scaler {

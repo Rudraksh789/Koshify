@@ -549,15 +549,12 @@
     `;
 
     if (isStack) {
-      card.addEventListener('click', (e) => {
-        e.stopPropagation();
-        openChatDirectly(chat.id);
-      });
+      card.setAttribute('aria-label', `Expand past conversations (includes: ${titleText})`);
       card.addEventListener('keydown', (e) => {
         if (e.key === 'Enter' || e.key === ' ') {
           e.preventDefault();
           e.stopPropagation();
-          openChatDirectly(chat.id);
+          if (chats.length > 0) openExpandedGrid();
         }
       });
     }
@@ -1516,7 +1513,7 @@
     });
 
     stackStageEl?.addEventListener('click', (e) => {
-      if (e.target.closest('.kai-chat-card, .kai-stack-nav')) return;
+      if (e.target.closest('.kai-stack-nav, .kai-view-all-below')) return;
       if (chats.length > 0) openExpandedGrid();
     });
     viewAllBtnEl?.addEventListener('click', (e) => {
