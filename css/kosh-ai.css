@@ -142,48 +142,57 @@ body.is-koshai-active #tab-koshai {
   transform: translate3d(0, 0, 0) scale(0.98);
 }
 
-/* Physical 10-Sheet Dynamic Desk-Paper Collage Container */
+/* Physical 10-Sheet Overlapping Paper Pile (420 × 390 px stage) */
 .kai-stack-stage {
   position: relative;
   flex: 1;
-  min-height: 460px;
+  min-height: 390px;
   display: flex;
+  flex-direction: column;
   align-items: center;
+  justify-content: flex-start;
+  padding: 18px 8px 20px;
+  overflow-x: hidden;
+  overflow-y: auto;
+  background: #F7F6F2;
+  border-radius: 18px;
+}
+
+.kai-stack-scaler {
+  position: relative;
+  width: 420px;
+  height: 390px;
+  flex-shrink: 0;
+  display: flex;
   justify-content: center;
-  padding: 20px 16px 32px;
-  cursor: pointer;
 }
 
 .kai-stack-deck {
   position: relative;
-  width: 100%;
-  min-height: 460px;
-  perspective: 1200px;
+  width: 420px;
+  height: 390px;
+  transform-origin: top center;
+  flex-shrink: 0;
 }
 
+/* Base card styling shared by expanded gallery */
 .kai-chat-card,
 .kai-filler-card {
   position: relative;
   width: 100%;
   min-height: 236px;
-  padding: 18px 18px 16px;
-  border-radius: 14px;
+  padding: 12px;
+  border-radius: 6px;
   background: #FFFFFF;
-  border: 1px solid #CBD5E1;
-  box-shadow:
-    0 10px 26px rgba(15, 23, 42, 0.11),
-    0 2px 6px rgba(15, 23, 42, 0.06);
+  border: 1px solid #E3E3E3;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.14);
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 6px;
+  font-family: 'Inter', 'Plus Jakarta Sans', sans-serif;
   user-select: none;
+  box-sizing: border-box;
   transform-origin: center center;
-  will-change: transform, opacity;
-  transition:
-    transform 0.7s var(--kai-ease),
-    box-shadow 0.35s ease,
-    border-color 0.28s ease,
-    opacity 0.5s ease;
 }
 
 .kai-chat-card {
@@ -194,208 +203,164 @@ body.is-koshai-active #tab-koshai {
   pointer-events: none;
 }
 
-/* Soft paper tints for dynamic filler sheets */
-.kai-filler-card.tint-0 {
-  background: #EEF2F5;
-  border: 1px solid #CBD5E1;
-}
-
-.kai-filler-card.tint-1 {
-  background: #F8F1E1;
-  border: 1px solid #E5D9BE;
-}
-
-.kai-filler-card.tint-2 {
-  background: #F1F5F9;
-  border: 1px solid #CBD5E1;
-}
-
-.kai-filler-card.tint-3 {
-  background: #F6EFE2;
-  border: 1px solid #E2D5BC;
-}
-
-/* Crisp dog-ear folded top-right corner (#E2E8F0 folded over #F8FAFC) */
+/* Exact folded light-grey top-right triangle (16px) */
 .kai-chat-card::before,
 .kai-filler-card::before {
   content: '';
   position: absolute;
   top: -1px;
   right: -1px;
-  width: 26px;
-  height: 26px;
-  border-top-right-radius: 14px;
-  background: linear-gradient(225deg, #F8FAFC 47%, #CBD5E1 49%, #E2E8F0 53%, #F1F5F9 100%);
-  border-bottom-left-radius: 7px;
-  box-shadow: -2px 2px 6px rgba(15, 23, 42, 0.10);
+  width: 16px;
+  height: 16px;
+  border-top-right-radius: 6px;
+  background: linear-gradient(225deg, #F7F6F2 46%, #D2D6DC 49%, #E3E6EB 53%, #F0F2F5 100%);
+  box-shadow: -1px 1px 3px rgba(0, 0, 0, 0.10);
   pointer-events: none;
+  z-index: 2;
+}
+
+.kai-grid-cards .kai-chat-card {
+  border-radius: 14px;
+  padding: 18px 18px 16px;
+  gap: 10px;
 }
 
 .kai-grid-cards .kai-chat-card::before {
+  width: 24px;
+  height: 24px;
+  border-top-right-radius: 14px;
   background: linear-gradient(225deg, rgba(14, 34, 29, 0.68) 47%, #CBD5E1 49%, #E2E8F0 53%, #F8FAFC 100%);
 }
 
-/* Metallic silver/gray paperclip accent clipped onto upper-right foreground sheet */
+/* One silver-grey metal paperclip (~14 × 40 px, rotate(10deg)) pinned to slot 3 */
 .kai-paperclip {
   position: absolute;
-  top: -15px;
-  right: 30px;
-  width: 26px;
-  height: 38px;
-  color: #64748B;
-  filter: drop-shadow(0 3px 4px rgba(15, 23, 42, 0.24));
+  top: -20px;
+  right: 18px;
+  width: 14px;
+  height: 40px;
+  color: #8A909C;
+  filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.22));
   transform: rotate(10deg);
   pointer-events: none;
-  z-index: 6;
+  z-index: 4;
 }
 
-/* 10-card layered pile anchored at stage center */
+/* Exact positioned cards inside the 420 × 390 stage */
 .kai-stack-deck .kai-chat-card,
 .kai-stack-deck .kai-filler-card {
   position: absolute;
-  left: 50%;
-  top: 50%;
-  width: clamp(230px, 60%, 304px);
-  min-height: 234px;
-  max-height: 256px;
+  min-height: 0;
+  margin: 0;
+  padding: 12px;
   overflow: visible;
   opacity: 0;
-  transform: translate3d(-50%, -140%, 0) rotate(-14deg) scale(0.88);
-}
-
-/* Top 4 foreground slots (z-index: 7–10) */
-.kai-stack-deck [data-stack-slot="1"] {
-  z-index: 7;
-  --tx: -84%;
-  --ty: -76%;
-  --rot: -5.5deg;
-}
-
-.kai-stack-deck [data-stack-slot="2"] {
-  z-index: 8;
-  --tx: -28%;
-  --ty: -68%;
-  --rot: 4deg;
-}
-
-.kai-stack-deck [data-stack-slot="3"] {
-  z-index: 9;
-  --tx: -74%;
-  --ty: -28%;
-  --rot: -3.5deg;
-}
-
-.kai-stack-deck [data-stack-slot="4"] {
-  z-index: 10;
-  --tx: -26%;
-  --ty: -24%;
-  --rot: 3deg;
-}
-
-/* Back / filler layers (z-index: 1–6, slots 5–10) */
-.kai-stack-deck [data-stack-slot="5"] {
-  z-index: 6;
-  --tx: -56%;
-  --ty: -56%;
-  --rot: -10deg;
-}
-
-.kai-stack-deck [data-stack-slot="6"] {
-  z-index: 5;
-  --tx: -42%;
-  --ty: -48%;
-  --rot: 8.5deg;
-}
-
-.kai-stack-deck [data-stack-slot="7"] {
-  z-index: 4;
-  --tx: -64%;
-  --ty: -42%;
-  --rot: -7deg;
-}
-
-.kai-stack-deck [data-stack-slot="8"] {
-  z-index: 3;
-  --tx: -38%;
-  --ty: -58%;
-  --rot: 6.5deg;
-}
-
-.kai-stack-deck [data-stack-slot="9"] {
-  z-index: 2;
-  --tx: -68%;
-  --ty: -62%;
-  --rot: -11deg;
-}
-
-.kai-stack-deck [data-stack-slot="10"] {
-  z-index: 1;
-  --tx: -34%;
-  --ty: -36%;
-  --rot: 5.5deg;
+  transform: rotate(var(--rot, 0deg)) translateY(0);
+  transition:
+    transform 200ms ease,
+    opacity 320ms ease,
+    box-shadow 200ms ease;
 }
 
 .kai-stack-deck .kai-chat-card.is-landed,
 .kai-stack-deck .kai-filler-card.is-landed {
   opacity: 1;
-  transform: translate3d(var(--tx, -50%), var(--ty, -50%), 0) rotate(var(--rot, 0deg)) scale(1);
-  transition:
-    transform 0.7s var(--kai-ease),
-    opacity 0.5s var(--kai-ease),
-    box-shadow 0.3s ease,
-    border-color 0.25s ease;
 }
 
-.kai-stack-stage:hover .kai-stack-deck .kai-chat-card.is-landed {
-  border-color: #94A3B8;
-  box-shadow: 0 18px 36px rgba(15, 23, 42, 0.14);
+/* Hover / focus lift on filled pile cards */
+.kai-stack-deck .kai-chat-card:hover,
+.kai-stack-deck .kai-chat-card:focus-visible {
+  z-index: 20 !important;
+  transform: rotate(var(--rot, 0deg)) translateY(-6px);
+  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.18);
+  outline: none;
 }
 
-.kai-stack-stage:hover .kai-stack-deck .kai-chat-card.is-landed[data-stack-slot="4"] {
-  transform: translate3d(var(--tx, -26%), calc(var(--ty, -24%) - 8px), 0) rotate(1deg) scale(1.03);
+/* Empty state label at centre above all 10 blank sheets */
+.kai-empty-label {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 25;
+  background: #FFFFFF;
+  color: #1A1F2B;
+  border: 1px solid #E3E3E3;
+  border-radius: 6px;
+  padding: 8px 16px;
+  font-family: 'Inter', 'Plus Jakarta Sans', sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.12);
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+/* View all (N) button below pile when N > 10 */
+.kai-view-all-below {
+  margin-top: 10px;
+  padding: 7px 16px;
+  border-radius: 8px;
+  border: 1px solid #DDE2EA;
+  background: #FFFFFF;
+  color: #1A1F2B;
+  font-family: 'Inter', 'Plus Jakarta Sans', sans-serif;
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
+  transition: background-color 180ms ease, transform 180ms ease;
+}
+
+.kai-view-all-below:hover {
+  background: #F4F6F9;
+  transform: translateY(-1px);
 }
 
 .kai-card-top {
   display: flex;
   align-items: center;
   justify-content: flex-start;
-  padding-right: 22px;
+  padding-right: 16px;
+  flex-shrink: 0;
 }
 
 .kai-card-title {
-  font-family: 'Plus Jakarta Sans', sans-serif;
-  font-size: 16.5px;
+  font-family: 'Inter', 'Plus Jakarta Sans', sans-serif;
+  font-size: 14px;
   font-weight: 700;
-  color: #0F172A;
-  line-height: 1.24;
+  color: #1A1F2B;
+  line-height: 1.25;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
   width: 100%;
 }
 
-/* Miniature Message Preview Bubbles Inside Every Paper Sheet (#EEF2F6 cool slate) */
+/* Message boxes inside filled pile cards */
 .kai-mini-thread {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 6px;
   flex: 1;
+  min-height: 0;
   overflow: hidden;
 }
 
 .kai-mini-bubble {
-  padding: 9px 11px;
-  border-radius: 10px;
-  background: #EEF2F6;
-  border: 1px solid #E2E8F0;
+  padding: 6px 8px;
+  border-radius: 6px;
+  background: #F4F6F9;
+  border: 1px solid #DDE2EA;
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: 2px;
+  flex-shrink: 0;
 }
 
 .kai-mini-bubble.is-user {
-  background: #EEF2F6;
-  border-color: #E2E8F0;
+  background: #F4F6F9;
+  border-color: #DDE2EA;
 }
 
 .kai-mini-meta {
@@ -403,64 +368,69 @@ body.is-koshai-active #tab-koshai {
   align-items: center;
   justify-content: space-between;
   gap: 6px;
-  font-size: 11.5px;
-  line-height: 1;
+  font-size: 11px;
+  line-height: 1.2;
 }
 
 .kai-mini-sender {
   display: inline-flex;
   align-items: center;
-  gap: 5px;
+  gap: 4px;
   font-weight: 700;
-  font-size: 11.5px;
-  color: #0F172A;
-}
-
-.kai-mini-bubble.is-user .kai-mini-sender {
-  color: #0F172A;
-}
-
-.kai-mini-initial {
-  width: 16px;
-  height: 16px;
-  border-radius: 50%;
-  background: #CBD5E1;
-  color: #0F172A;
-  font-size: 9px;
-  font-weight: 800;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
-}
-
-.kai-mini-avatar {
-  width: 16px;
-  height: 16px;
-  border-radius: 50%;
-  object-fit: cover;
-  border: 1px solid #CBD5E1;
-  flex-shrink: 0;
-}
-
-.kai-mini-time {
-  font-family: 'DM Mono', monospace;
-  font-size: 10.5px;
-  color: #64748B;
+  font-size: 11px;
+  color: #1A1F2B;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
   white-space: nowrap;
 }
 
+.kai-mini-emoji {
+  display: inline-block;
+  width: 15px;
+  font-size: 11px;
+  line-height: 1;
+  flex-shrink: 0;
+}
+
+.kai-mini-text.is-indented {
+  padding-left: 19px;
+}
+
+.kai-mini-time {
+  font-family: 'Inter', 'Plus Jakarta Sans', sans-serif;
+  font-size: 9px;
+  color: #8A909C;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
 .kai-mini-text {
-  font-size: 12px;
-  line-height: 1.4;
-  color: #334155;
+  font-size: 11px;
+  line-height: 1.32;
+  color: #333A45;
   display: -webkit-box;
-  -webkit-line-clamp: 1;
+  -webkit-line-clamp: 2;
   -webkit-box-orient: vertical;
   overflow: hidden;
+  word-break: break-word;
+}
+
+.kai-mini-text.clamp-1 {
+  -webkit-line-clamp: 1;
+}
+
+.kai-mini-text.clamp-2 {
+  -webkit-line-clamp: 2;
+}
+
+.kai-grid-cards .kai-mini-bubble {
+  padding: 9px 11px;
+  border-radius: 10px;
 }
 
 .kai-grid-cards .kai-mini-text {
+  font-size: 12px;
   -webkit-line-clamp: 2;
 }
 

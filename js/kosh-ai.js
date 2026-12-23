@@ -7,10 +7,92 @@
   const MAX_UPLOAD_BYTES = 4 * 1024 * 1024;
   const HOLD_DELETE_MS = 1200;
   const LIMIT_REACHED_MSG = 'Storage limit reached (10/10 chats). Hold to delete an old conversation to start a new one.';
-  const PAPERCLIP_SVG = `<svg class="kai-paperclip" viewBox="0 0 24 36" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 9v15a5 5 0 0 1-10 0V8a3.5 3.5 0 0 1 7 0v14a2 2 0 0 1-4 0V10"/></svg>`;
+  const PAPERCLIP_SVG = `<svg class="kai-paperclip" viewBox="0 0 14 40" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.5 11v19.5a3.5 3.5 0 0 1-7 0V7a2.5 2.5 0 0 1 5 0v19a1.5 1.5 0 0 1-3 0V12"/></svg>`;
   const STACK_ROTATIONS = [-2.5, 3.2, -4.5, 4.8, -1.8];
-  const STACK_OFFSETS_Y = [0, 8, -7, 14, -12];
-  const STACK_OFFSETS_X = [0, 6, -7, 10, -4];
+  const STAGE_BASE_WIDTH = 420;
+  const STAGE_BASE_HEIGHT = 390;
+
+  // Exact slot table (1-indexed: slot 1 = newest, frontmost; z-index = 11 - slot)
+  const SLOT_LAYOUT = {
+    1: { left: 150, top: 180, width: 235, height: 195, rot: 3 },
+    2: { left: 12, top: 135, width: 215, height: 195, rot: -5 },
+    3: { left: 165, top: 45, width: 230, height: 160, rot: 3 },
+    4: { left: 25, top: 15, width: 210, height: 170, rot: -4 },
+    5: { left: 215, top: 25, width: 185, height: 210, rot: 4 },
+    6: { left: 8, top: 45, width: 200, height: 230, rot: -2 },
+    7: { left: 205, top: 95, width: 205, height: 230, rot: -3 },
+    8: { left: 18, top: 100, width: 200, height: 240, rot: 3 },
+    9: { left: 120, top: 8, width: 200, height: 220, rot: -1 },
+    10: { left: 130, top: 120, width: 250, height: 235, rot: 1 }
+  };
+
+  // Exact blank card colours by slot
+  const BLANK_COLORS = {
+    1: '#F5ECD3',
+    2: '#E6EAF0',
+    3: '#F3F1EC',
+    4: '#EFE6D2',
+    5: '#F5ECD3',
+    6: '#E5EFE6',
+    7: '#EFE6D2',
+    8: '#E6EAF0',
+    9: '#F6E6DA',
+    10: '#F3F1EC'
+  };
+
+  function getUserDisplayName() {
+    const s = window.CURRENT_STUDENT;
+    const raw = s && (s.fullName || s.studentName || s.name);
+    return raw ? String(raw).trim() : 'You';
+  }
+
+  function getCardTitleText(chat) {
+    if (chat?.title && String(chat.title).trim()) return String(chat.title).trim();
+    const msgs = Array.isArray(chat?.messages) ? chat.messages : [];
+    const firstUser = msgs.find((m) => m && m.role === 'user' && String(m.text || '').trim());
+    if (firstUser) return String(firstUser.text).replace(/\s+/g, ' ').trim();
+    return 'Untitled';
+  }
+
+  function computeSlotGeometry(slot, isFilled, filledCount) {
+    const extraRows = Math.max(0, filledCount - 4);
+    const shiftY = extraRows * 45;
+    let base;
+    if (isFilled && slot >= 5 && slot <= 10) {
+      const isOdd = slot % 2 === 1;
+      base = {
+        left: isOdd ? 170 : 20,
+        top: 15 - (slot - 4) * 45,
+        width: 220,
+        height: 200,
+        rot: isOdd ? 3 : -3
+      };
+    } else {
+      base = SLOT_LAYOUT[slot];
+    }
+    return {
+      left: base.left,
+      top: base.top + shiftY,
+      width: base.width,
+      height: base.height,
+      rot: base.rot,
+      zIndex: 11 - slot
+    };
+  }
+
+  function updateStageScale(stageHeight = STAGE_BASE_HEIGHT) {
+    if (!stackStageEl || !stackDeckEl) return;
+    const scaler = stackDeckEl.parentElement;
+    const availW = Math.max(240, stackStageEl.clientWidth - 16);
+    const scale = Math.min(1, availW / STAGE_BASE_WIDTH);
+    stackDeckEl.style.width = `${STAGE_BASE_WIDTH}px`;
+    stackDeckEl.style.height = `${stageHeight}px`;
+    stackDeckEl.style.transform = `scale(${scale})`;
+    if (scaler && scaler.classList.contains('kai-stack-scaler')) {
+      scaler.style.width = `${Math.round(STAGE_BASE_WIDTH * scale)}px`;
+      scaler.style.height = `${Math.round(stageHeight * scale)}px`;
+    }
+  }
 
   const ALLOWED_ASSETS = new Set([
     '/Assets/Notes/10.avif',
@@ -365,34 +447,46 @@
   }
 
   function formatMiniTime(ts) {
+    if (!ts) return '';
     try {
-      const d = ts && typeof ts.toDate === 'function' ? ts.toDate() : new Date(ts || Date.now());
+      const d = typeof ts.toDate === 'function' ? ts.toDate() : new Date(ts);
+      if (Number.isNaN(d.getTime())) return '';
       return new Intl.DateTimeFormat('en-IN', { hour: 'numeric', minute: '2-digit' }).format(d);
     } catch (_) {
       return '';
     }
   }
 
-  function renderMiniThreadHtml(chat, maxItems = 3) {
-    const msgs = (Array.isArray(chat?.messages) ? chat.messages : [])
+  function renderMiniThreadHtml(chat, { isStack = false, slot = null } = {}) {
+    const rawMsgs = (Array.isArray(chat?.messages) ? chat.messages : [])
       .filter((m) => m && (String(m.text || '').trim() || m.imageDataUrl));
-    const slice = msgs.length > 0 ? msgs.slice(-maxItems) : [WELCOME_MESSAGE];
+    const maxItems = isStack ? (slot === 1 || slot === 2 ? 3 : 2) : 3;
+    const slice = rawMsgs.slice(-maxItems);
+    if (slice.length === 0) return '<div class="kai-mini-thread"></div>';
+
+    const userName = getUserDisplayName();
+    const showEmoji = isStack && slot === 1;
+
     return `
       <div class="kai-mini-thread">
         ${slice
-          .map((m) => {
+          .map((m, idx) => {
             const isUser = m.role === 'user';
-            const sender = isUser
-              ? '<span class="kai-mini-sender"><span class="kai-mini-initial" aria-hidden="true">Y</span>You</span>'
-              : `<span class="kai-mini-sender"><img class="kai-mini-avatar" src="${AVATAR_POSTER}" alt="" />Kosh AI</span>`;
-            const text = String(m.text || (m.imageDataUrl ? 'Sent an image' : '')).replace(/\s+/g, ' ').trim();
+            const emoji = showEmoji
+              ? `<span class="kai-mini-emoji" aria-hidden="true">${isUser ? '👤' : '🤖'}</span>`
+              : '';
+            const senderName = isUser ? userName : 'Kosh AI';
+            const timeStr = formatMiniTime(m.timestamp);
+            const text = String(m.text || (m.imageDataUrl ? '[Image]' : '')).replace(/\s+/g, ' ').trim();
+            const isOneLine = isStack && (slot === 1 || slot === 2) && idx < 2;
+            const textCls = `kai-mini-text ${isOneLine ? 'clamp-1' : 'clamp-2'}${showEmoji ? ' is-indented' : ''}`;
             return `
               <div class="kai-mini-bubble ${isUser ? 'is-user' : 'is-ai'}">
                 <div class="kai-mini-meta">
-                  ${sender}
-                  <span class="kai-mini-time">${escapeHtml(formatMiniTime(m.timestamp || chat.updatedAt))}</span>
+                  <span class="kai-mini-sender">${emoji}${escapeHtml(senderName)}</span>
+                  ${timeStr ? `<span class="kai-mini-time">${escapeHtml(timeStr)}</span>` : ''}
                 </div>
-                <div class="kai-mini-text">${escapeHtml(text)}</div>
+                <div class="${textCls}">${escapeHtml(text)}</div>
               </div>
             `;
           })
@@ -401,13 +495,24 @@
     `;
   }
 
+  function openChatDirectly(chatId) {
+    const chat = chats.find((c) => c.id === chatId);
+    if (!chat) return;
+    activeChatId = chat.id;
+    activeMessages = Array.isArray(chat.messages) && chat.messages.length ? [...chat.messages] : [WELCOME_MESSAGE];
+    updateChatHeaderTitle();
+    renderMessages({ stagger: true });
+    inputEl?.focus();
+  }
+
   function buildCardElement(chat, index, { allowDelete = false, isStack = false, slot = null, showPaperclip = false } = {}) {
     const card = document.createElement('article');
     card.className = 'kai-chat-card';
     card.dataset.chatId = chat.id;
     card.setAttribute('role', 'button');
     card.setAttribute('tabindex', '0');
-    card.setAttribute('aria-label', `Open Kosh AI chat: ${chat.title || 'Untitled Chat'}`);
+    const titleText = getCardTitleText(chat);
+    card.setAttribute('aria-label', `Open Kosh AI chat: ${titleText}`);
 
     if (isStack) {
       const assignedSlot = slot !== null ? slot : (index + 1);
@@ -419,9 +524,9 @@
     card.innerHTML = `
       ${showPaperclip ? PAPERCLIP_SVG : ''}
       <div class="kai-card-top">
-        <div class="kai-card-title">${escapeHtml(chat.title || 'Untitled Chat')}</div>
+        <div class="kai-card-title">${escapeHtml(titleText)}</div>
       </div>
-      ${renderMiniThreadHtml(chat, 3)}
+      ${renderMiniThreadHtml(chat, { isStack, slot })}
       <div class="kai-card-foot">
         <span>${msgCount} ${msgCount === 1 ? 'message' : 'messages'}</span>
         ${allowDelete ? `
@@ -439,6 +544,20 @@
       </div>
     `;
 
+    if (isStack) {
+      card.addEventListener('click', (e) => {
+        e.stopPropagation();
+        openChatDirectly(chat.id);
+      });
+      card.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          e.stopPropagation();
+          openChatDirectly(chat.id);
+        }
+      });
+    }
+
     if (allowDelete) {
       const delBtn = card.querySelector('[data-del-chat]');
       if (delBtn) attachHoldToDelete(delBtn, chat.id, card);
@@ -449,41 +568,90 @@
 
   function renderStack({ animateDrop = false, animateTopOnly = false } = {}) {
     if (!stackDeckEl || !stackCountEl) return;
-    stackCountEl.textContent = `Past Conversations (${chats.length} / ${MAX_SAVED_CHATS})`;
-    if (viewAllBtnEl) viewAllBtnEl.hidden = chats.length === 0;
-    if (stackHintEl) stackHintEl.hidden = chats.length === 0;
+    const totalChats = chats.length;
+    stackCountEl.textContent = `Past Conversations (${totalChats} / ${MAX_SAVED_CHATS})`;
+    if (viewAllBtnEl) viewAllBtnEl.hidden = totalChats === 0;
+    if (stackHintEl) stackHintEl.hidden = true;
+
+    // Ensure scaler wrapper exists around deck
+    let scaler = stackDeckEl.parentElement;
+    if (stackStageEl && (!scaler || !scaler.classList.contains('kai-stack-scaler'))) {
+      scaler = document.createElement('div');
+      scaler.className = 'kai-stack-scaler';
+      stackStageEl.insertBefore(scaler, stackDeckEl);
+      scaler.appendChild(stackDeckEl);
+    }
+
+    // Remove previous dynamic below-pile button
+    const prevBelowBtn = stackStageEl?.querySelector('.kai-view-all-below');
+    if (prevBelowBtn) prevBelowBtn.remove();
 
     stackDeckEl.innerHTML = '';
 
-    // Always render EXACTLY 10 layered sheets:
-    // Top N sheets (foreground) = real saved chats; remaining (10 - N) sheets = soft tinted filler pages
-    const realChats = chats.slice(0, MAX_SAVED_CHATS);
+    // Always render EXACTLY 10 cards: slot 1 = newest, lowest slots filled first
+    const visibleChats = chats.slice(0, MAX_SAVED_CHATS);
+    const filledCount = visibleChats.length;
+    const extraRows = Math.max(0, filledCount - 4);
+    const stageHeight = STAGE_BASE_HEIGHT + extraRows * 45;
+
     const allSheets = [];
+    for (let slot = 1; slot <= 10; slot++) {
+      const isFilled = slot <= filledCount;
+      const geom = computeSlotGeometry(slot, isFilled, filledCount);
+      const showPaperclip = slot === 3;
 
-    // Foreground slots 1..4 receive newest real chats first (slot 4 = frontmost lower-right, slot 2 = upper-right + paperclip)
-    const fgSlotOrder = [4, 3, 2, 1];
-    const allSlots = [4, 3, 2, 1, 5, 6, 7, 8, 9, 10];
-
-    for (let i = 0; i < MAX_SAVED_CHATS; i++) {
-      const slotNum = allSlots[i];
-      if (i < realChats.length) {
-        const card = buildCardElement(realChats[i], i, {
+      let el;
+      if (isFilled) {
+        el = buildCardElement(visibleChats[slot - 1], slot - 1, {
           isStack: true,
-          slot: slotNum,
-          showPaperclip: slotNum === 2
+          slot,
+          showPaperclip
         });
-        allSheets.push(card);
       } else {
-        const filler = document.createElement('div');
-        filler.className = `kai-filler-card tint-${(i - realChats.length) % 4}`;
-        filler.dataset.stackSlot = String(slotNum);
-        filler.setAttribute('aria-hidden', 'true');
-        allSheets.push(filler);
+        el = document.createElement('div');
+        el.className = 'kai-filler-card';
+        el.dataset.stackSlot = String(slot);
+        el.setAttribute('aria-hidden', 'true');
+        el.style.backgroundColor = BLANK_COLORS[slot];
+        if (showPaperclip) el.innerHTML = PAPERCLIP_SVG;
       }
+
+      el.style.left = `${geom.left}px`;
+      el.style.top = `${geom.top}px`;
+      el.style.width = `${geom.width}px`;
+      el.style.height = `${geom.height}px`;
+      el.style.zIndex = String(geom.zIndex);
+      el.style.setProperty('--rot', `${geom.rot}deg`);
+      allSheets.push(el);
     }
 
-    // Append back-to-front so DOM order matches stacking naturally
-    allSheets.slice().reverse().forEach((el) => stackDeckEl.appendChild(el));
+    // Append back-to-front (slot 10 -> slot 1)
+    for (let i = allSheets.length - 1; i >= 0; i--) {
+      stackDeckEl.appendChild(allSheets[i]);
+    }
+
+    // N = 0: small white label reading "No conversations" at centre above all cards
+    if (totalChats === 0) {
+      const emptyLabel = document.createElement('div');
+      emptyLabel.className = 'kai-empty-label';
+      emptyLabel.textContent = 'No conversations';
+      stackDeckEl.appendChild(emptyLabel);
+    }
+
+    // N > 10: "View all (N)" button below the pile
+    if (totalChats > MAX_SAVED_CHATS && stackStageEl) {
+      const belowBtn = document.createElement('button');
+      belowBtn.type = 'button';
+      belowBtn.className = 'kai-view-all-below';
+      belowBtn.textContent = `View all (${totalChats})`;
+      belowBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        openExpandedGrid();
+      });
+      stackStageEl.appendChild(belowBtn);
+    }
+
+    updateStageScale(stageHeight);
 
     if (prefersReducedMotion() || (!animateDrop && !animateTopOnly)) {
       allSheets.forEach((el) => el.classList.add('is-landed'));
@@ -498,12 +666,11 @@
       return;
     }
 
-    // Staggered slow drop: all 10 sheets land back-to-front (90ms stagger, 700ms duration)
     const backToFront = allSheets.slice().reverse();
     backToFront.forEach((el, idx) => {
       setTimeout(() => {
         el.classList.add('is-landed');
-      }, 60 + idx * 90);
+      }, 40 + idx * 55);
     });
   }
 
@@ -1236,7 +1403,13 @@
     lightboxCapEl = document.getElementById('kai-lightbox-cap');
     lightboxCloseBtnEl = document.getElementById('kai-lightbox-close');
 
-    stackStageEl?.addEventListener('click', () => {
+    window.addEventListener('resize', () => {
+      const extraRows = Math.max(0, Math.min(chats.length, MAX_SAVED_CHATS) - 4);
+      updateStageScale(STAGE_BASE_HEIGHT + extraRows * 45);
+    });
+
+    stackStageEl?.addEventListener('click', (e) => {
+      if (e.target.closest('.kai-chat-card')) return;
       if (chats.length > 0) openExpandedGrid();
     });
     viewAllBtnEl?.addEventListener('click', (e) => {
