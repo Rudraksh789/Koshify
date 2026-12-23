@@ -221,38 +221,46 @@
           <div class="dash-hero-left">
             <h2 class="dash-hero-title">Welcome back, <span id="dash-hero-name">Explorer</span>! <span class="dash-wave" aria-hidden="true">&#128075;</span></h2>
             <p class="dash-hero-sub">Ready to build your financial superpowers today?</p>
-            <span class="dash-class-badge">Class 6 &#8226; Financial Literacy</span>
           </div>
 
           <div class="dash-hero-right">
-            <button type="button" class="dash-cta-btn" id="dash-cta-btn">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4" /></svg>
-              <span id="dash-cta-label">Start Session 1: What Is a Bank?</span>
-            </button>
+            <div class="dash-hero-active-wrap" id="dash-hero-active-wrap">
+              <button type="button" class="dash-cta-btn" id="dash-cta-btn">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4" /></svg>
+                <span id="dash-cta-label">Start Session 1: What Is a Bank?</span>
+              </button>
 
-            <div class="dash-hero-status">
-              <div class="dash-status-item">
-                <svg class="dash-status-ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <rect x="3" y="4" width="18" height="18" rx="2" ry="2" />
-                  <line x1="16" y1="2" x2="16" y2="6" />
-                  <line x1="8" y1="2" x2="8" y2="6" />
-                  <line x1="3" y1="10" x2="21" y2="10" />
-                </svg>
-                <div class="dash-status-copy">
-                  <span class="dash-status-label">Session Limit: <strong id="dash-limit-status">Not Completed</strong></span>
-                  <span class="dash-limit-track" aria-hidden="true"><span class="dash-limit-fill" id="dash-limit-bar" style="width: 0%;"></span></span>
+              <div class="dash-hero-status" id="dash-hero-status">
+                <div class="dash-status-item">
+                  <svg class="dash-status-ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect x="3" y="4" width="18" height="18" rx="2" ry="2" />
+                    <line x1="16" y1="2" x2="16" y2="6" />
+                    <line x1="8" y1="2" x2="8" y2="6" />
+                    <line x1="3" y1="10" x2="21" y2="10" />
+                  </svg>
+                  <div class="dash-status-copy">
+                    <span class="dash-status-label">Session Limit: <strong id="dash-limit-status">Not Completed</strong></span>
+                    <span class="dash-limit-track" aria-hidden="true"><span class="dash-limit-fill" id="dash-limit-bar" style="width: 0%;"></span></span>
+                  </div>
+                </div>
+                <span class="dash-status-divider" aria-hidden="true"></span>
+                <div class="dash-status-item">
+                  <svg class="dash-status-star" width="17" height="17" viewBox="0 0 24 24" fill="#FBBF24" stroke="#F59E0B" stroke-width="1" aria-hidden="true">
+                    <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
+                  </svg>
+                  <div class="dash-status-copy">
+                    <span class="dash-status-label">Next Milestone:</span>
+                    <strong class="dash-status-val" id="dash-next-milestone">Unit 1</strong>
+                  </div>
                 </div>
               </div>
-              <span class="dash-status-divider" aria-hidden="true"></span>
-              <div class="dash-status-item">
-                <svg class="dash-status-star" width="17" height="17" viewBox="0 0 24 24" fill="#FBBF24" stroke="#F59E0B" stroke-width="1" aria-hidden="true">
-                  <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
-                </svg>
-                <div class="dash-status-copy">
-                  <span class="dash-status-label">Next Milestone:</span>
-                  <strong class="dash-status-val" id="dash-next-milestone">Unit 1</strong>
-                </div>
-              </div>
+            </div>
+
+            <div class="dash-hero-complete-wrap" id="dash-hero-complete-wrap" hidden>
+              <div class="dash-complete-text">&#127881; Course Fully Completed!</div>
+              <button type="button" class="dash-cta-btn" id="dash-replay-btn">
+                <span>Replay Sessions Now &#8594;</span>
+              </button>
             </div>
           </div>
         </section>

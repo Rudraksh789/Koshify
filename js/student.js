@@ -352,19 +352,25 @@
     const overallPct = Math.round((completedCount / totalSessions) * 100);
     const avgScore = quizzesDone > 0 ? Math.round(scorePctSum / quizzesDone) : 0;
 
-    // Hero CTA & Status Bar
+    // Hero CTA & Status Bar (or celebratory Course Fully Completed state when 100%)
+    const isCourseFullyDone = completedCount >= totalSessions && totalSessions > 0;
+    const activeWrap = document.getElementById('dash-hero-active-wrap');
+    const completeWrap = document.getElementById('dash-hero-complete-wrap');
+    const replayBtn = document.getElementById('dash-replay-btn');
+    if (activeWrap) activeWrap.hidden = isCourseFullyDone;
+    if (completeWrap) completeWrap.hidden = !isCourseFullyDone;
+    if (replayBtn) replayBtn.onclick = () => setActiveTab('curriculum');
+
     const ctaBtn = document.getElementById('dash-cta-btn');
     const ctaLabel = document.getElementById('dash-cta-label');
     const targetSession = nextSession || SESSION_CATALOG[SESSION_CATALOG.length - 1];
-    if (ctaLabel && targetSession) {
+    if (ctaLabel && targetSession && !isCourseFullyDone) {
       const shortTitle = targetSession.title.length > 26
         ? `${targetSession.title.slice(0, 24).trim()}...`
         : targetSession.title;
-      ctaLabel.textContent = nextSession
-        ? `Start Session ${targetSession.id}: ${shortTitle}`
-        : `Review Session ${targetSession.id}: ${shortTitle}`;
+      ctaLabel.textContent = `Start Session ${targetSession.id}: ${shortTitle}`;
     }
-    if (ctaBtn && targetSession) {
+    if (ctaBtn && targetSession && !isCourseFullyDone) {
       ctaBtn.onclick = () => openSessionPlayer(targetSession.id, true);
     }
 
@@ -641,8 +647,13 @@
       baseSecondsAtAnchor = 0;
       anchorWallMs = Date.now();
       isLockedOut = false;
+      if (dailySessionOverride !== 'frozen') {
+        dailySessionOverride = null;
+        dailySessionOverrideDate = '';
+      }
       if (typeof renderTimerUI === 'function') renderTimerUI();
       if (typeof renderCurriculum === 'function') renderCurriculum();
+      if (typeof renderDashboard === 'function') renderDashboard(false);
     }
   }, 30000);
 
@@ -961,6 +972,7 @@
     saveLocalSessions();
     clearMidProgress(sessionId);
     renderCurriculum();
+    renderDashboard(false);
 
     const user = window.auth?.currentUser;
     const sid = window.CURRENT_AUTH?.studentId;
