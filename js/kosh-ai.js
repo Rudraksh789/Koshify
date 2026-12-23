@@ -3,6 +3,9 @@
 
   const AVATAR_VIDEO = '/Assets/KoshAI/avatar.mp4';
   const AVATAR_POSTER = '/Assets/KoshAI/avatar.png';
+  const MAX_SAVED_CHATS = 10;
+  const HOLD_DELETE_MS = 1200;
+  const LIMIT_REACHED_MSG = 'Storage limit reached (10/10 chats). Hold to delete an old conversation to start a new one.';
   const STACK_ROTATIONS = [-2.5, 3.2, -4.5, 4.8, -1.8];
   const STACK_OFFSETS_Y = [0, 8, -7, 14, -12];
   const STACK_OFFSETS_X = [0, 6, -7, 10, -4];
@@ -278,6 +281,76 @@
     return String(last.text).replace(/\s+/g, ' ').trim();
   }
 
+  let toastTimer = null;
+
+  function showToast(message, tone = 'success') {
+    let el = document.getElementById('kai-toast');
+    if (!el) {
+      el = document.createElement('div');
+      el.id = 'kai-toast';
+      el.className = 'kai-toast';
+      el.setAttribute('role', 'status');
+      el.setAttribute('aria-live', 'polite');
+      document.body.appendChild(el);
+    }
+    el.textContent = message;
+    el.className = `kai-toast is-${tone} is-visible`;
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => {
+      el.classList.remove('is-visible');
+    }, tone === 'error' ? 4200 : 2600);
+  }
+
+  function pulseStackForLimit() {
+    stackStageEl?.classList.remove('is-limit-pulse');
+    viewAllBtnEl?.classList.remove('is-limit-pulse');
+    void stackStageEl?.offsetWidth;
+    stackStageEl?.classList.add('is-limit-pulse');
+    viewAllBtnEl?.classList.add('is-limit-pulse');
+    setTimeout(() => {
+      stackStageEl?.classList.remove('is-limit-pulse');
+      viewAllBtnEl?.classList.remove('is-limit-pulse');
+    }, 1250);
+  }
+
+  function attachHoldToDelete(btn, chatId, cardEl) {
+    let holdTimer = null;
+    let nearTimer = null;
+    const labelEl = btn.querySelector('.kai-card-delete-label');
+
+    const cancelHold = () => {
+      if (holdTimer) { clearTimeout(holdTimer); holdTimer = null; }
+      if (nearTimer) { clearTimeout(nearTimer); nearTimer = null; }
+      btn.classList.remove('is-holding', 'is-near-done');
+      if (labelEl) labelEl.textContent = 'Delete';
+    };
+
+    const startHold = (e) => {
+      e.stopPropagation();
+      if (e.button !== undefined && e.button !== 0) return;
+      e.preventDefault();
+      cancelHold();
+      btn.classList.add('is-holding');
+      if (labelEl) labelEl.textContent = 'Hold...';
+
+      nearTimer = setTimeout(() => {
+        btn.classList.add('is-near-done');
+      }, HOLD_DELETE_MS - 320);
+
+      holdTimer = setTimeout(() => {
+        cancelHold();
+        deleteChat(chatId, cardEl);
+      }, HOLD_DELETE_MS);
+    };
+
+    btn.addEventListener('pointerdown', startHold);
+    btn.addEventListener('pointerup', (e) => { e.stopPropagation(); cancelHold(); });
+    btn.addEventListener('pointerleave', cancelHold);
+    btn.addEventListener('pointercancel', cancelHold);
+    btn.addEventListener('contextmenu', (e) => e.preventDefault());
+    btn.addEventListener('click', (e) => e.stopPropagation());
+  }
+
   function buildCardElement(chat, index, { allowDelete = false, isStack = false } = {}) {
     const card = document.createElement('article');
     card.className = 'kai-chat-card';
@@ -309,15 +382,32 @@
       <div class="kai-card-preview">${escapeHtml(preview)}</div>
       <div class="kai-card-foot">
         <span>${msgCount} ${msgCount === 1 ? 'message' : 'messages'}</span>
-        ${allowDelete ? `<button type="button" class="kai-card-delete" data-del-chat="${escapeHtml(chat.id)}" title="Delete chat" aria-label="Delete chat">×</button>` : '<span>Tap to view</span>'}
+        ${allowDelete ? `
+          <button type="button" class="kai-card-delete" data-del-chat="${escapeHtml(chat.id)}" title="Hold to delete" aria-label="Hold to delete conversation">
+            <span class="kai-card-delete-fill" aria-hidden="true"></span>
+            <span class="kai-card-delete-content">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="3 6 5 6 21 6"></polyline>
+                <path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"></path>
+                <path d="M10 11v6M14 11v6"></path>
+              </svg>
+              <span class="kai-card-delete-label">Delete</span>
+            </span>
+          </button>` : '<span>Tap to view</span>'}
       </div>
     `;
+
+    if (allowDelete) {
+      const delBtn = card.querySelector('[data-del-chat]');
+      if (delBtn) attachHoldToDelete(delBtn, chat.id, card);
+    }
+
     return card;
   }
 
   function renderStack({ animateDrop = false, animateTopOnly = false } = {}) {
     if (!stackDeckEl || !stackCountEl) return;
-    stackCountEl.textContent = `Past Conversations (${chats.length})`;
+    stackCountEl.textContent = `Past Conversations (${chats.length} / ${MAX_SAVED_CHATS})`;
     if (viewAllBtnEl) viewAllBtnEl.hidden = chats.length === 0;
     if (stackHintEl) stackHintEl.hidden = chats.length === 0;
 
@@ -448,12 +538,7 @@
     const renderedCards = chats.map((chat, i) => {
       const card = buildCardElement(chat, i, { allowDelete: true, isStack: false });
       card.addEventListener('click', (e) => {
-        const delBtn = e.target.closest('[data-del-chat]');
-        if (delBtn) {
-          e.stopPropagation();
-          deleteChat(delBtn.dataset.delChat);
-          return;
-        }
+        if (e.target.closest('[data-del-chat]')) return;
         selectChatFromGrid(chat.id, card);
       });
       card.addEventListener('keydown', (e) => {
@@ -681,6 +766,12 @@
     const existingIdx = activeChatId ? chats.findIndex((c) => c.id === activeChatId) : -1;
     const isNew = !activeChatId || existingIdx === -1;
 
+    if (isNew && chats.length >= MAX_SAVED_CHATS) {
+      showToast(LIMIT_REACHED_MSG, 'error');
+      pulseStackForLimit();
+      return false;
+    }
+
     if (!activeChatId) {
       activeChatId = `chat_${nowMs}_${Math.random().toString(36).slice(2, 7)}`;
     }
@@ -724,9 +815,29 @@
     if (isGridOpen) closeExpandedGrid();
 
     const hasUserMsg = activeMessages.some((m) => m.role === 'user' && String(m.text || '').trim());
+    if (!hasUserMsg && !activeChatId && chats.length >= MAX_SAVED_CHATS) {
+      showToast(LIMIT_REACHED_MSG, 'error');
+      pulseStackForLimit();
+      return;
+    }
+
     if (hasUserMsg) {
+      const existingIdx = activeChatId ? chats.findIndex((c) => c.id === activeChatId) : -1;
+      const wouldExceed = existingIdx === -1 && chats.length >= MAX_SAVED_CHATS;
+      if (wouldExceed) {
+        showToast(LIMIT_REACHED_MSG, 'error');
+        pulseStackForLimit();
+        return;
+      }
       // Save current chat immediately and land it on top of the stack BEFORE clearing
       await persistActiveChat(null, { animateTop: true });
+    }
+
+    if (chats.length >= MAX_SAVED_CHATS && activeChatId) {
+      // Allow starting blank only after user frees a slot if they are already at 10/10
+      showToast(LIMIT_REACHED_MSG, 'error');
+      pulseStackForLimit();
+      return;
     }
 
     chatPanelEl?.classList.add('is-swapping');
@@ -740,34 +851,41 @@
     }, prefersReducedMotion() ? 80 : 200);
   }
 
-  async function deleteChat(chatId) {
-    chats = chats.filter((c) => c.id !== chatId);
-    writeLocalChats(chats);
+  async function deleteChat(chatId, cardEl = null) {
+    const finishDelete = async () => {
+      chats = chats.filter((c) => c.id !== chatId);
+      writeLocalChats(chats);
 
-    if (activeChatId === chatId) {
-      activeChatId = null;
-      activeMessages = [{ ...WELCOME_MESSAGE, timestamp: Date.now() }];
-      updateChatHeaderTitle();
-      renderMessages({ stagger: false });
-    }
-    renderStack({ animateDrop: false });
-
-    if (isGridOpen) {
-      if (chats.length === 0) {
-        closeExpandedGrid();
-      } else {
-        const cardEl = gridCardsEl.querySelector(`[data-chat-id="${CSS.escape(chatId)}"]`);
-        if (cardEl) cardEl.remove();
+      if (activeChatId === chatId) {
+        activeChatId = null;
+        activeMessages = [{ ...WELCOME_MESSAGE, timestamp: Date.now() }];
+        updateChatHeaderTitle();
+        renderMessages({ stagger: false });
       }
-    }
+      renderStack({ animateDrop: false });
 
-    const col = getChatsCollectionRef();
-    if (col) {
-      try {
-        await col.doc(chatId).delete();
-      } catch (err) {
-        console.error('[Kosh AI Save]', 'Firestore delete error:', err);
+      if (isGridOpen) {
+        if (cardEl && cardEl.parentNode) cardEl.remove();
+        if (chats.length === 0) closeExpandedGrid();
       }
+
+      const col = getChatsCollectionRef();
+      if (col) {
+        try {
+          await col.doc(chatId).delete();
+        } catch (err) {
+          console.error('[Kosh AI Save]', 'Firestore delete error:', err);
+        }
+      }
+
+      showToast('Conversation deleted', 'success');
+    };
+
+    if (cardEl && !prefersReducedMotion()) {
+      cardEl.classList.add('is-deleting');
+      setTimeout(finishDelete, 320);
+    } else {
+      await finishDelete();
     }
   }
 
@@ -781,6 +899,14 @@
     if (sendBtnEl) sendBtnEl.disabled = true;
 
     if (appendUserMsg) {
+      const isNewChat = !activeChatId || !chats.some((c) => c.id === activeChatId);
+      if (isNewChat && chats.length >= MAX_SAVED_CHATS) {
+        showToast(LIMIT_REACHED_MSG, 'error');
+        pulseStackForLimit();
+        isSending = false;
+        if (sendBtnEl) sendBtnEl.disabled = false;
+        return;
+      }
       activeMessages.push({ role: 'user', text, visual: null, timestamp: Date.now() });
       renderMessages({ stagger: false });
       await persistActiveChat(text);
