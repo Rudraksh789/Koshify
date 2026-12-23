@@ -150,8 +150,8 @@ body.is-koshai-active #tab-koshai {
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: flex-start;
-  padding: 18px 8px 20px;
+  justify-content: center;
+  padding: 20px 8px 24px;
   overflow-x: hidden;
   overflow-y: auto;
   background: #F7F6F2;
@@ -164,8 +164,14 @@ body.is-koshai-active #tab-koshai {
   width: 420px;
   height: 390px;
   flex-shrink: 0;
+  margin: auto auto 0;
   display: flex;
+  align-items: center;
   justify-content: center;
+}
+
+.kai-stack-stage:not(:has(.kai-stack-nav:not([hidden]))) .kai-stack-scaler {
+  margin: auto;
 }
 
 .kai-stack-deck {
@@ -324,7 +330,7 @@ body.is-koshai-active #tab-koshai {
 }
 
 .kai-stack-nav {
-  margin-top: 14px;
+  margin: 14px auto auto;
   display: inline-flex;
   align-items: center;
   gap: 0;
