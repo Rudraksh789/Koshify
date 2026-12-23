@@ -142,11 +142,11 @@ body.is-koshai-active #tab-koshai {
   transform: translate3d(0, 0, 0) scale(0.98);
 }
 
-/* Physical Scattered Desk-Paper Collage Container */
+/* Physical 10-Sheet Dynamic Desk-Paper Collage Container */
 .kai-stack-stage {
   position: relative;
   flex: 1;
-  min-height: 360px;
+  min-height: 460px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -157,38 +157,67 @@ body.is-koshai-active #tab-koshai {
 .kai-stack-deck {
   position: relative;
   width: 100%;
-  max-width: 520px;
-  height: 490px;
+  min-height: 460px;
   perspective: 1200px;
 }
 
-.kai-chat-card {
+.kai-chat-card,
+.kai-filler-card {
   position: relative;
   width: 100%;
-  min-height: 255px;
-  padding: 20px 20px 18px;
+  min-height: 236px;
+  padding: 18px 18px 16px;
   border-radius: 14px;
   background: #FFFFFF;
   border: 1px solid #CBD5E1;
   box-shadow:
-    0 12px 28px rgba(15, 23, 42, 0.10),
-    0 3px 8px rgba(15, 23, 42, 0.06);
+    0 10px 26px rgba(15, 23, 42, 0.11),
+    0 2px 6px rgba(15, 23, 42, 0.06);
   display: flex;
   flex-direction: column;
   gap: 10px;
   user-select: none;
-  cursor: pointer;
   transform-origin: center center;
   will-change: transform, opacity;
   transition:
-    transform 0.65s var(--kai-ease),
+    transform 0.7s var(--kai-ease),
     box-shadow 0.35s ease,
     border-color 0.28s ease,
-    opacity 0.48s ease;
+    opacity 0.5s ease;
+}
+
+.kai-chat-card {
+  cursor: pointer;
+}
+
+.kai-filler-card {
+  pointer-events: none;
+}
+
+/* Soft paper tints for dynamic filler sheets */
+.kai-filler-card.tint-0 {
+  background: #EEF2F5;
+  border: 1px solid #CBD5E1;
+}
+
+.kai-filler-card.tint-1 {
+  background: #F8F1E1;
+  border: 1px solid #E5D9BE;
+}
+
+.kai-filler-card.tint-2 {
+  background: #F1F5F9;
+  border: 1px solid #CBD5E1;
+}
+
+.kai-filler-card.tint-3 {
+  background: #F6EFE2;
+  border: 1px solid #E2D5BC;
 }
 
 /* Crisp dog-ear folded top-right corner (#E2E8F0 folded over #F8FAFC) */
-.kai-chat-card::before {
+.kai-chat-card::before,
+.kai-filler-card::before {
   content: '';
   position: absolute;
   top: -1px;
@@ -206,7 +235,7 @@ body.is-koshai-active #tab-koshai {
   background: linear-gradient(225deg, rgba(14, 34, 29, 0.68) 47%, #CBD5E1 49%, #E2E8F0 53%, #F8FAFC 100%);
 }
 
-/* Metallic silver/gray paperclip accent clipped onto top-right sheet */
+/* Metallic silver/gray paperclip accent clipped onto upper-right foreground sheet */
 .kai-paperclip {
   position: absolute;
   top: -15px;
@@ -220,64 +249,99 @@ body.is-koshai-active #tab-koshai {
   z-index: 6;
 }
 
-/* Large crisp white overlapping sheets matching reference collage */
-.kai-stack-deck .kai-chat-card {
+/* 10-card layered pile anchored at stage center */
+.kai-stack-deck .kai-chat-card,
+.kai-stack-deck .kai-filler-card {
   position: absolute;
-  width: clamp(250px, 70%, 332px);
-  max-width: 88%;
-  min-height: 258px;
-  max-height: 282px;
+  left: 50%;
+  top: 50%;
+  width: clamp(230px, 60%, 304px);
+  min-height: 234px;
+  max-height: 256px;
   overflow: visible;
   opacity: 0;
-  transform: translate3d(0, -80%, 0) rotate(-12deg) scale(0.9);
+  transform: translate3d(-50%, -140%, 0) rotate(-14deg) scale(0.88);
 }
 
-.kai-stack-deck .kai-chat-card[data-slot="0"] {
-  top: 2%;
-  left: 1%;
-  z-index: 2;
-  --stack-rot: -5deg;
-  --stack-x: -2%;
-  --stack-y: -2%;
-  background: #FFFFFF;
+/* Top 4 foreground slots (z-index: 7–10) */
+.kai-stack-deck [data-stack-slot="1"] {
+  z-index: 7;
+  --tx: -84%;
+  --ty: -76%;
+  --rot: -5.5deg;
 }
 
-.kai-stack-deck .kai-chat-card[data-slot="1"] {
-  top: 6%;
-  right: 1%;
-  z-index: 3;
-  --stack-rot: 4deg;
-  --stack-x: 2%;
-  --stack-y: 0%;
-  background: #FFFFFF;
+.kai-stack-deck [data-stack-slot="2"] {
+  z-index: 8;
+  --tx: -28%;
+  --ty: -68%;
+  --rot: 4deg;
 }
 
-.kai-stack-deck .kai-chat-card[data-slot="2"] {
-  bottom: 6%;
-  left: 2%;
-  z-index: 4;
-  --stack-rot: -3.5deg;
-  --stack-x: -1%;
-  --stack-y: 2%;
-  background: #FFFFFF;
+.kai-stack-deck [data-stack-slot="3"] {
+  z-index: 9;
+  --tx: -74%;
+  --ty: -28%;
+  --rot: -3.5deg;
 }
 
-.kai-stack-deck .kai-chat-card[data-slot="3"] {
-  bottom: 3%;
-  right: 2%;
+.kai-stack-deck [data-stack-slot="4"] {
+  z-index: 10;
+  --tx: -26%;
+  --ty: -24%;
+  --rot: 3deg;
+}
+
+/* Back / filler layers (z-index: 1–6, slots 5–10) */
+.kai-stack-deck [data-stack-slot="5"] {
+  z-index: 6;
+  --tx: -56%;
+  --ty: -56%;
+  --rot: -10deg;
+}
+
+.kai-stack-deck [data-stack-slot="6"] {
   z-index: 5;
-  --stack-rot: 3deg;
-  --stack-x: 1%;
-  --stack-y: 2%;
-  background: #FFFFFF;
+  --tx: -42%;
+  --ty: -48%;
+  --rot: 8.5deg;
 }
 
-.kai-stack-deck .kai-chat-card.is-landed {
+.kai-stack-deck [data-stack-slot="7"] {
+  z-index: 4;
+  --tx: -64%;
+  --ty: -42%;
+  --rot: -7deg;
+}
+
+.kai-stack-deck [data-stack-slot="8"] {
+  z-index: 3;
+  --tx: -38%;
+  --ty: -58%;
+  --rot: 6.5deg;
+}
+
+.kai-stack-deck [data-stack-slot="9"] {
+  z-index: 2;
+  --tx: -68%;
+  --ty: -62%;
+  --rot: -11deg;
+}
+
+.kai-stack-deck [data-stack-slot="10"] {
+  z-index: 1;
+  --tx: -34%;
+  --ty: -36%;
+  --rot: 5.5deg;
+}
+
+.kai-stack-deck .kai-chat-card.is-landed,
+.kai-stack-deck .kai-filler-card.is-landed {
   opacity: 1;
-  transform: translate3d(var(--stack-x, 0px), var(--stack-y, 0px), 0) rotate(var(--stack-rot, 0deg)) scale(1);
+  transform: translate3d(var(--tx, -50%), var(--ty, -50%), 0) rotate(var(--rot, 0deg)) scale(1);
   transition:
-    transform 0.75s var(--kai-ease),
-    opacity 0.55s var(--kai-ease),
+    transform 0.7s var(--kai-ease),
+    opacity 0.5s var(--kai-ease),
     box-shadow 0.3s ease,
     border-color 0.25s ease;
 }
@@ -287,9 +351,8 @@ body.is-koshai-active #tab-koshai {
   box-shadow: 0 18px 36px rgba(15, 23, 42, 0.14);
 }
 
-.kai-stack-stage:hover .kai-stack-deck .kai-chat-card.is-landed[data-slot="3"],
-.kai-stack-stage:hover .kai-stack-deck .kai-chat-card.is-landed.is-front {
-  transform: translate3d(var(--stack-x, 0px), calc(var(--stack-y, 0px) - 10px), 0) rotate(1deg) scale(1.03);
+.kai-stack-stage:hover .kai-stack-deck .kai-chat-card.is-landed[data-stack-slot="4"] {
+  transform: translate3d(var(--tx, -26%), calc(var(--ty, -24%) - 8px), 0) rotate(1deg) scale(1.03);
 }
 
 .kai-card-top {
@@ -514,7 +577,7 @@ body.is-koshai-active #tab-koshai {
 }
 
 /* Limit-reached pulse highlight on Past Conversations stack & View All */
-.kai-stack-stage.is-limit-pulse .kai-chat-card.is-landed:first-child,
+.kai-stack-stage.is-limit-pulse .kai-chat-card.is-landed[data-stack-slot="4"],
 .kai-btn-ghost.is-limit-pulse {
   animation: kaiLimitPulse 0.55s ease-in-out 2;
 }
@@ -621,7 +684,7 @@ body.is-koshai-active #tab-koshai {
   opacity: 0;
   transform: translate3d(0, 22px, 0) scale(0.98);
   transition:
-    transform 0.65s var(--kai-ease),
+    transform 0.6s var(--kai-ease),
     opacity 0.6s var(--kai-ease);
   will-change: transform, opacity;
 }

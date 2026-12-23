@@ -410,9 +410,8 @@
     card.setAttribute('aria-label', `Open Kosh AI chat: ${chat.title || 'Untitled Chat'}`);
 
     if (isStack) {
-      const assignedSlot = slot !== null ? slot : index % 4;
-      card.dataset.slot = String(assignedSlot);
-      if (assignedSlot === 3) card.classList.add('is-front');
+      const assignedSlot = slot !== null ? slot : (index + 1);
+      card.dataset.stackSlot = String(assignedSlot);
     }
 
     const msgCount = Array.isArray(chat.messages) ? chat.messages.length : 0;
@@ -456,49 +455,55 @@
 
     stackDeckEl.innerHTML = '';
 
-    if (chats.length === 0) {
-      stackDeckEl.innerHTML = `
-        <div class="kai-stack-empty">
-          <strong>No past chats yet</strong>
-          <span>Ask Kosh AI your first Class 6 money question on the right — your conversations will stack right here.</span>
-        </div>
-      `;
-      return;
+    // Always render EXACTLY 10 layered sheets:
+    // Top N sheets (foreground) = real saved chats; remaining (10 - N) sheets = soft tinted filler pages
+    const realChats = chats.slice(0, MAX_SAVED_CHATS);
+    const allSheets = [];
+
+    // Foreground slots 1..4 receive newest real chats first (slot 4 = frontmost lower-right, slot 2 = upper-right + paperclip)
+    const fgSlotOrder = [4, 3, 2, 1];
+    const allSlots = [4, 3, 2, 1, 5, 6, 7, 8, 9, 10];
+
+    for (let i = 0; i < MAX_SAVED_CHATS; i++) {
+      const slotNum = allSlots[i];
+      if (i < realChats.length) {
+        const card = buildCardElement(realChats[i], i, {
+          isStack: true,
+          slot: slotNum,
+          showPaperclip: slotNum === 2
+        });
+        allSheets.push(card);
+      } else {
+        const filler = document.createElement('div');
+        filler.className = `kai-filler-card tint-${(i - realChats.length) % 4}`;
+        filler.dataset.stackSlot = String(slotNum);
+        filler.setAttribute('aria-hidden', 'true');
+        allSheets.push(filler);
+      }
     }
 
-    // Up to 4 visible foreground conversation sheets only (no blank backing sheets)
-    const visible = chats.slice(0, 4);
-    const slotOrder = visible.length === 1 ? [3] : visible.length === 2 ? [3, 1] : visible.length === 3 ? [3, 2, 1] : [3, 2, 1, 0];
-    const cards = visible.map((chat, i) => {
-      const slot = slotOrder[i];
-      return buildCardElement(chat, i, {
-        isStack: true,
-        slot,
-        showPaperclip: slot === 1
-      });
-    });
-
-    cards.forEach((c) => stackDeckEl.appendChild(c));
+    // Append back-to-front so DOM order matches stacking naturally
+    allSheets.slice().reverse().forEach((el) => stackDeckEl.appendChild(el));
 
     if (prefersReducedMotion() || (!animateDrop && !animateTopOnly)) {
-      cards.forEach((c) => c.classList.add('is-landed'));
+      allSheets.forEach((el) => el.classList.add('is-landed'));
       return;
     }
 
     if (animateTopOnly) {
-      cards.slice(1).forEach((c) => c.classList.add('is-landed'));
+      allSheets.slice(1).forEach((el) => el.classList.add('is-landed'));
       requestAnimationFrame(() => {
-        setTimeout(() => cards[0]?.classList.add('is-landed'), 30);
+        setTimeout(() => allSheets[0]?.classList.add('is-landed'), 30);
       });
       return;
     }
 
-    // Staggered slow cinematic drop into scattered positions (back to front, 140ms apart)
-    const backToFront = cards.slice().reverse();
-    backToFront.forEach((card, i) => {
+    // Staggered slow drop: all 10 sheets land back-to-front (90ms stagger, 700ms duration)
+    const backToFront = allSheets.slice().reverse();
+    backToFront.forEach((el, idx) => {
       setTimeout(() => {
-        card.classList.add('is-landed');
-      }, 80 + i * 140);
+        el.classList.add('is-landed');
+      }, 60 + idx * 90);
     });
   }
 
@@ -1326,8 +1331,7 @@
     chatPanelEl.classList.remove('is-entered');
     renderStack({ animateDrop: true });
 
-    const visibleCount = Math.min(chats.length, 4);
-    const settleDelay = visibleCount > 0 ? 540 + Math.max(0, visibleCount - 1) * 140 : 180;
+    const settleDelay = 60 + (MAX_SAVED_CHATS - 1) * 90 + 180;
     setTimeout(() => {
       chatPanelEl.classList.add('is-entered');
     }, settleDelay);
