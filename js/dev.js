@@ -151,7 +151,12 @@
     { id: 77, title: 'Limits & Alerts' },
     { id: 78, title: 'Refund & Collect Scams' },
     { id: 79, title: 'Unit 8 Revision' },
-    { id: 80, title: 'Unit 8 Mastery' }
+    { id: 80, title: 'Unit 8 Mastery' },
+    { id: 81, title: 'Creating Value' },
+    { id: 82, title: 'Revenue & Profit' },
+    { id: 83, title: 'Pricing Smartly' },
+    { id: 84, title: 'Sales & Inventory' },
+    { id: 85, title: 'Lemonade Profit Lab' }
   ];
 
   function showToast(msg, tone = 'emerald') {

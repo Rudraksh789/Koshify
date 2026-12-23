@@ -1,0 +1,95 @@
+{
+  "sessionId": 84,
+  "classLevel": 6,
+  "unit": 9,
+  "title": "Simple Sales Log & Keeping Track of Inventory",
+  "subtitle": "Less Waste, Better Profit",
+  "durationMinutes": 15,
+  "scenes": [
+    {
+      "sceneId": 1,
+      "title": "Mini Sales Log",
+      "background": "phone-screen",
+      "cameraPreset": "kenBurnsSlow",
+      "characters": [],
+      "speaker": "Diya",
+      "visualProps": [
+        { "id": "passbook", "label": "Made: 20 • Sold: 16", "sub": "Leftover: 4 cups", "animation": "popBubble", "variant": "safe" }
+      ],
+      "caption": "A tiny sales log shows how many items you made, sold, and had left over."
+    },
+    {
+      "sceneId": 2,
+      "title": "What Is Inventory?",
+      "background": "classroom",
+      "cameraPreset": "kenBurnsSlow",
+      "characters": [
+        { "id": "aarav", "position": "left", "emotion": "thinking" },
+        { "id": "diya", "position": "right", "emotion": "explaining" }
+      ],
+      "speaker": "Aarav",
+      "visualProps": [
+        { "id": "passbook", "label": "INVENTORY", "sub": "Items & supplies ready to sell", "animation": "popBubble", "variant": "safe" }
+      ],
+      "caption": "Tracking leftover inventory helps me avoid making too much and wasting lemons or paper!"
+    },
+    {
+      "sceneId": 3,
+      "title": "Plan Tomorrow Smarter",
+      "background": "phone-screen",
+      "cameraPreset": "kenBurnsSlow",
+      "characters": [],
+      "speaker": "Diya",
+      "overlay": {
+        "type": "split-screen",
+        "left": { "title": "Day 1: 16 Sold", "subtitle": "4 wasted / leftover" },
+        "right": { "title": "Day 2 Goal: ~18", "subtitle": "Smarter batch size" }
+      },
+      "caption": "Use yesterday's numbers to plan a smarter batch tomorrow—less waste, better profit."
+    },
+    {
+      "sceneId": 4,
+      "title": "Track to Reduce Waste",
+      "background": "home",
+      "cameraPreset": "irisZoomOut",
+      "fxPreset": ["sparkleBurst"],
+      "characters": [
+        { "id": "aarav", "position": "left", "emotion": "happy" },
+        { "id": "diya", "position": "right", "emotion": "happy" }
+      ],
+      "speaker": "Caption",
+      "visualProps": [
+        { "id": "shield", "label": "Track Sales → Reduce Waste", "sub": "Organized mini-project habits", "animation": "shieldLockIn", "variant": "safe" }
+      ],
+      "caption": "Simple tracking turns a fun weekend stand into a smart, organized mini-project."
+    }
+  ],
+  "playground": {
+    "mode": "passbook-audit",
+    "heading": "Inventory Counter Check",
+    "instruction": "Use the sales log numbers to plan smartly.",
+    "items": [
+      {
+        "prompt": "Made 20 cups, sold 16 cups → Leftover inventory?",
+        "options": ["4 cups", "16 cups", "36 cups"],
+        "correctIndex": 0,
+        "explain": "20 made − 16 sold = 4 cups left over.",
+        "wrongHint": "Subtract cups sold from cups made."
+      },
+      {
+        "prompt": "Why track leftover items after a weekend stand?",
+        "options": ["Avoid wasting supplies next time", "Make items cost more", "Hide sales from parents"],
+        "correctIndex": 0,
+        "explain": "Knowing leftovers helps match future batch sizes to real demand.",
+        "wrongHint": "How does counting leftovers help tomorrow's batch?"
+      },
+      {
+        "prompt": "Which day's sales log helps plan tomorrow's batch size?",
+        "options": ["Previous similar day", "Random guess", "Empty notebook"],
+        "correctIndex": 0,
+        "explain": "Real numbers from a similar day give the best estimate.",
+        "wrongHint": "Use real past data instead of guessing."
+      }
+    ]
+  }
+}

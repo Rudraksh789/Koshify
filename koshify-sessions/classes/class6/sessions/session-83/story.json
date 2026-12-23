@@ -1,0 +1,99 @@
+{
+  "sessionId": 83,
+  "classLevel": 6,
+  "unit": 9,
+  "title": "Pricing Smartly: Covering Costs & Fair Value",
+  "subtitle": "Finding the Fair Price Sweet Spot",
+  "durationMinutes": 15,
+  "scenes": [
+    {
+      "sceneId": 1,
+      "title": "Selling Below Cost",
+      "background": "market",
+      "cameraPreset": "kenBurnsSlow",
+      "characters": [
+        { "id": "aarav", "position": "left", "emotion": "confused" },
+        { "id": "diya", "position": "right", "emotion": "calm" }
+      ],
+      "speaker": "Aarav",
+      "visualProps": [
+        { "id": "scam-alert", "label": "Cost: ₹8 • Price: ₹5", "sub": "RED LOSS: −₹3 per cup!", "animation": "popBubble", "variant": "alert" }
+      ],
+      "caption": "If each cup of lemonade costs ₹8 to make and I sell it for ₹5, I lose ₹3 per cup!"
+    },
+    {
+      "sceneId": 2,
+      "title": "Three Price Zones",
+      "background": "classroom",
+      "cameraPreset": "kenBurnsSlow",
+      "characters": [
+        { "id": "diya", "position": "left", "emotion": "explaining" }
+      ],
+      "speaker": "Diya",
+      "overlay": {
+        "type": "split-screen",
+        "left": { "title": "Too Low / Too High", "subtitle": "Loss or no buyers" },
+        "right": { "title": "Just Right", "subtitle": "Fair profit & happy buyers" }
+      },
+      "caption": "Good pricing sits in the sweet spot: above your cost per item, yet fair for customers."
+    },
+    {
+      "sceneId": 3,
+      "title": "The Fair ₹15 Cup",
+      "background": "market",
+      "cameraPreset": "kenBurnsSlow",
+      "characters": [
+        { "id": "aarav", "position": "left", "emotion": "happy" }
+      ],
+      "speaker": "Aarav",
+      "visualProps": [
+        { "id": "rupee", "label": "₹8 Cost + ₹7 Profit", "sub": "= ₹15 fair selling price", "animation": "popBubble", "variant": "safe" }
+      ],
+      "caption": "At ₹15 per cup, I cover the ₹8 cost and keep ₹7 profit—while staying affordable!"
+    },
+    {
+      "sceneId": 4,
+      "title": "Know Unit Cost First",
+      "background": "home",
+      "cameraPreset": "irisZoomOut",
+      "fxPreset": ["sparkleBurst"],
+      "characters": [
+        { "id": "aarav", "position": "left", "emotion": "happy" },
+        { "id": "diya", "position": "right", "emotion": "happy" }
+      ],
+      "speaker": "Caption",
+      "visualProps": [
+        { "id": "shield", "label": "Check Unit Cost First", "sub": "Then pick your fair price", "animation": "shieldLockIn", "variant": "safe" }
+      ],
+      "caption": "Always calculate cost per item first so every sale moves you forward."
+    }
+  ],
+  "playground": {
+    "mode": "passbook-audit",
+    "heading": "Sweet-Spot Price Picker",
+    "instruction": "Calculate the result of each pricing decision.",
+    "items": [
+      {
+        "prompt": "Lemonade costs ₹8 per cup. Selling at ₹5 gives:",
+        "options": ["₹3 loss/cup", "₹3 profit/cup", "₹13 profit/cup"],
+        "correctIndex": 0,
+        "explain": "₹5 − ₹8 = −₹3, meaning you lose ₹3 on every cup sold.",
+        "wrongHint": "Compare the selling price with the cost to make one cup."
+      },
+      {
+        "prompt": "Cost is ₹8, sell at ₹15 → Profit per cup?",
+        "options": ["₹7", "₹8", "₹23"],
+        "correctIndex": 0,
+        "explain": "₹15 − ₹8 = ₹7 profit earned per cup.",
+        "wrongHint": "Subtract the ₹8 cost from the ₹15 selling price."
+      },
+      {
+        "prompt": "What happens if you price a ₹15 cup of lemonade at ₹150?",
+        "options": ["Most buyers walk away", "Sales triple instantly", "Costs drop to zero"],
+        "correctIndex": 0,
+        "explain": "Overpriced items scare away customers who won't see fair value.",
+        "wrongHint": "Would you pay ₹150 for one small cup of lemonade?"
+      }
+    ]
+  }
+}

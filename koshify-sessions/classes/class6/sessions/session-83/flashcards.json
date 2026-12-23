@@ -1,0 +1,55 @@
+{
+  "heading": "Quick Check · Pricing Smartly",
+  "questions": [
+    {
+      "q": "A cup costs ₹8 to make and sells for ₹5. Result per cup?",
+      "options": [
+        "A ₹3 loss per cup",
+        "A ₹3 profit per cup",
+        "A ₹13 profit per cup"
+      ],
+      "correct": "A",
+      "explain": "Selling below your cost creates a ₹3 loss on each cup."
+    },
+    {
+      "q": "Cost is ₹8 per cup and selling price is ₹15. Profit per cup?",
+      "options": [
+        "₹7",
+        "₹8",
+        "₹23"
+      ],
+      "correct": "A",
+      "explain": "₹15 minus ₹8 cost leaves ₹7 profit per cup."
+    },
+    {
+      "q": "What usually happens if a simple product is priced far too high?",
+      "options": [
+        "Most customers will not buy",
+        "Everyone buys two at once",
+        "Costs disappear completely"
+      ],
+      "correct": "A",
+      "explain": "High prices without extra value drive customers away."
+    },
+    {
+      "q": "What is the 'sweet spot' for setting a selling price?",
+      "options": [
+        "Above cost, yet fair to buyers",
+        "Lower than every supply cost",
+        "As high as possible always"
+      ],
+      "correct": "A",
+      "explain": "The right price covers costs, earns profit, and feels fair."
+    },
+    {
+      "q": "What should you calculate BEFORE choosing a selling price?",
+      "options": [
+        "Cost to make one single item",
+        "The color of the cash box",
+        "Next month's school holidays"
+      ],
+      "correct": "A",
+      "explain": "Knowing unit cost guarantees you don't accidentally price at a loss."
+    }
+  ]
+}

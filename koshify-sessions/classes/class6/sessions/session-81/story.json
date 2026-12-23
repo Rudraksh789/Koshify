@@ -1,0 +1,99 @@
+{
+  "sessionId": 81,
+  "classLevel": 6,
+  "unit": 9,
+  "title": "How People Earn: Solving Problems & Creating Value",
+  "subtitle": "Useful Ideas Turn Into Earnings",
+  "durationMinutes": 15,
+  "scenes": [
+    {
+      "sceneId": 1,
+      "title": "Businesses Solve Problems",
+      "background": "market",
+      "cameraPreset": "kenBurnsSlow",
+      "characters": [
+        { "id": "aarav", "position": "left", "emotion": "curious" },
+        { "id": "diya", "position": "right", "emotion": "calm" }
+      ],
+      "speaker": "Diya",
+      "visualProps": [
+        { "id": "rupee", "label": "Baker • Tutor • Craft Maker", "sub": "Each solves a real everyday need", "animation": "popBubble", "variant": "safe" }
+      ],
+      "caption": "Every business earns money by solving a real problem or making someone's day better."
+    },
+    {
+      "sceneId": 2,
+      "title": "Useful Beats Unwanted",
+      "background": "home",
+      "cameraPreset": "kenBurnsSlow",
+      "characters": [
+        { "id": "aarav", "position": "left", "emotion": "thinking" }
+      ],
+      "speaker": "Aarav",
+      "overlay": {
+        "type": "split-screen",
+        "left": { "title": "Good Idea", "subtitle": "Solves a real need" },
+        "right": { "title": "Unwanted Item", "subtitle": "Very hard to sell" }
+      },
+      "caption": "So people don't pay just for hard work—they pay when something is useful or enjoyable to them!"
+    },
+    {
+      "sceneId": 3,
+      "title": "Student-Friendly Value",
+      "background": "market",
+      "cameraPreset": "kenBurnsSlow",
+      "characters": [
+        { "id": "diya", "position": "right", "emotion": "explaining" }
+      ],
+      "speaker": "Diya",
+      "visualProps": [
+        { "id": "science-kit", "label": "Crafts • Lemonade • Chores", "sub": "Small ways students create value", "animation": "popBubble", "variant": "safe" }
+      ],
+      "caption": "Even students can create small value—like handmade bookmarks, lemonade, or helping younger kids."
+    },
+    {
+      "sceneId": 4,
+      "title": "Happy Customers",
+      "background": "home",
+      "cameraPreset": "irisZoomOut",
+      "fxPreset": ["sparkleBurst"],
+      "characters": [
+        { "id": "aarav", "position": "left", "emotion": "happy" },
+        { "id": "diya", "position": "right", "emotion": "happy" }
+      ],
+      "speaker": "Caption",
+      "visualProps": [
+        { "id": "shield", "label": "Problem Solved", "sub": "= Happy Customer & Honest Earnings", "animation": "shieldLockIn", "variant": "safe" }
+      ],
+      "caption": "Spot a small need around you, solve it well, and value turns into honest earnings."
+    }
+  ],
+  "playground": {
+    "mode": "card-builder",
+    "heading": "Problem-to-Value Matcher",
+    "instruction": "Match each customer problem to the most useful solution.",
+    "items": [
+      {
+        "prompt": "Hot afternoon shoppers in the park:",
+        "options": ["Cold lemonade stand", "Winter wool scarves", "Heavy raincoats"],
+        "correctIndex": 0,
+        "explain": "Cold lemonade solves the immediate need to cool down in the heat.",
+        "wrongHint": "What would hot shoppers actually want right away?"
+      },
+      {
+        "prompt": "Classmates losing their textbook pages:",
+        "options": ["Handmade sturdy bookmarks", "Extra paper clips only", "Singing birthday cards"],
+        "correctIndex": 0,
+        "explain": "Sturdy bookmarks directly help students keep their place.",
+        "wrongHint": "Which item solves the exact page-tracking problem?"
+      },
+      {
+        "prompt": "Messy dusty family car on Sunday:",
+        "options": ["Weekend car-wash chore", "Painting the front door", "Sorting old toy boxes"],
+        "correctIndex": 0,
+        "explain": "Washing the car solves the dusty car problem for the family.",
+        "wrongHint": "Pick the chore that fixes the car problem."
+      }
+    ]
+  }
+}

@@ -1,0 +1,55 @@
+{
+  "heading": "Quick Check · Revenue, Costs & Profit",
+  "questions": [
+    {
+      "q": "What is the basic formula for business Profit?",
+      "options": [
+        "Revenue minus Costs",
+        "Revenue plus Costs",
+        "Costs minus Revenue"
+      ],
+      "correct": "A",
+      "explain": "Subtract all costs from total revenue to find profit."
+    },
+    {
+      "q": "Sell 10 bookmarks at ₹20 each. What is your Revenue?",
+      "options": [
+        "₹80",
+        "₹120",
+        "₹200"
+      ],
+      "correct": "C",
+      "explain": "10 bookmarks × ₹20 each = ₹200 in total revenue."
+    },
+    {
+      "q": "Revenue is ₹200 and supply Costs are ₹80. Profit?",
+      "options": [
+        "₹80",
+        "₹120",
+        "₹280"
+      ],
+      "correct": "B",
+      "explain": "₹200 − ₹80 = ₹120 in actual profit."
+    },
+    {
+      "q": "What happens when Costs are greater than Revenue?",
+      "options": [
+        "The business makes a loss",
+        "Profit doubles automatically",
+        "Revenue turns into savings"
+      ],
+      "correct": "A",
+      "explain": "If you spend more than you collect, the result is a loss."
+    },
+    {
+      "q": "Is total cash collected in sales the same as profit?",
+      "options": [
+        "No, subtract supply costs first",
+        "Yes, sales equal exact profit",
+        "Yes, if sold on a weekend"
+      ],
+      "correct": "A",
+      "explain": "You must subtract costs before knowing what you actually kept."
+    }
+  ]
+}

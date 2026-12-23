@@ -1,0 +1,55 @@
+{
+  "heading": "Quick Check · Sales Log & Inventory",
+  "questions": [
+    {
+      "q": "In a mini-business, what is 'inventory'?",
+      "options": [
+        "Items and supplies ready to sell",
+        "Money saved inside a bank vault",
+        "The store's phone contact list"
+      ],
+      "correct": "A",
+      "explain": "Inventory tracks the goods and supplies you have on hand to sell."
+    },
+    {
+      "q": "You made 20 cups and sold 16. How many remain?",
+      "options": [
+        "4 cups",
+        "16 cups",
+        "36 cups"
+      ],
+      "correct": "A",
+      "explain": "20 minus 16 equals 4 cups remaining."
+    },
+    {
+      "q": "Why keep a simple sales log for a weekend stand?",
+      "options": [
+        "Plan batches and reduce waste",
+        "Increase supply costs weekly",
+        "Skip calculating total profit"
+      ],
+      "correct": "A",
+      "explain": "Sales logs help you make the right amount and avoid waste."
+    },
+    {
+      "q": "If 16 cups sell on Saturday, what is a smart Sunday batch?",
+      "options": [
+        "Around 16 to 18 cups",
+        "Exactly 200 cups at once",
+        "Zero cups with no notice"
+      ],
+      "correct": "A",
+      "explain": "Basing batch size on recent demand keeps waste low."
+    },
+    {
+      "q": "Reducing wasted ingredients usually helps a stand:",
+      "options": [
+        "Keep more of its profit",
+        "Lose more cash every day",
+        "Raise prices by ten times"
+      ],
+      "correct": "A",
+      "explain": "Less waste means lower unnecessary costs and higher profit."
+    }
+  ]
+}

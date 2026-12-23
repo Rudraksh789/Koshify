@@ -1,0 +1,55 @@
+{
+  "heading": "Quick Check · Lemonade Stand Profit Lab",
+  "questions": [
+    {
+      "q": "Sell 20 cups of lemonade at ₹15 each. Total Revenue?",
+      "options": [
+        "₹160",
+        "₹200",
+        "₹300"
+      ],
+      "correct": "C",
+      "explain": "20 × ₹15 = ₹300 collected in total sales."
+    },
+    {
+      "q": "Revenue is ₹300 and supply Costs are ₹160. Profit?",
+      "options": [
+        "₹140",
+        "₹160",
+        "₹460"
+      ],
+      "correct": "A",
+      "explain": "₹300 minus ₹160 leaves ₹140 in net profit."
+    },
+    {
+      "q": "If you save 50% of a ₹140 profit, how much goes to savings?",
+      "options": [
+        "₹50",
+        "₹70",
+        "₹140"
+      ],
+      "correct": "B",
+      "explain": "Half of ₹140 equals ₹70 saved."
+    },
+    {
+      "q": "Which item counts as a 'Cost' for a lemonade stand?",
+      "options": [
+        "Lemons, sugar, and paper cups",
+        "Total cash paid by customers",
+        "The profit kept in your jar"
+      ],
+      "correct": "A",
+      "explain": "Ingredients and supplies used to make the drink are costs."
+    },
+    {
+      "q": "Why split business profit into Save, Spend, and Give?",
+      "options": [
+        "Builds discipline and goals",
+        "Hides supply costs from view",
+        "Stops customers from buying"
+      ],
+      "correct": "A",
+      "explain": "Giving every rupee of profit a job builds lifelong smart habits."
+    }
+  ]
+}

@@ -357,7 +357,12 @@
     { id: 77, unit: 8, title: 'Daily Spending Limits & Transaction Alerts', subtitle: 'Your Everyday Safety Net', duration: '15 min', icon: 'shield' },
     { id: 78, unit: 8, title: 'Spotting Fake Refund, Cashback & Collect-Request Scams', subtitle: 'Never Tap Accept for Surprises', duration: '15 min', icon: 'bank' },
     { id: 79, unit: 8, title: 'Unit 8 Comprehensive Revision', subtitle: 'Digital Payments & UPI Safety', duration: '15 min', icon: 'transfer' },
-    { id: 80, unit: 8, title: 'Unit 8 Mastery Challenge: Smart Digital Payer', subtitle: 'Final Checkout Mastery', duration: '15 min', icon: 'card' }
+    { id: 80, unit: 8, title: 'Unit 8 Mastery Challenge: Smart Digital Payer', subtitle: 'Final Checkout Mastery', duration: '15 min', icon: 'card' },
+    { id: 81, unit: 9, title: 'How People Earn: Solving Problems & Creating Value', subtitle: 'Useful Ideas Turn Into Earnings', duration: '15 min', icon: 'bank' },
+    { id: 82, unit: 9, title: 'Revenue, Costs & Profit: The Golden Equation', subtitle: 'Profit = Revenue − Costs', duration: '15 min', icon: 'passbook' },
+    { id: 83, unit: 9, title: 'Pricing Smartly: Covering Costs & Fair Value', subtitle: 'Finding the Fair Price Sweet Spot', duration: '15 min', icon: 'transfer' },
+    { id: 84, unit: 9, title: 'Simple Sales Log & Keeping Track of Inventory', subtitle: 'Less Waste, Better Profit', duration: '15 min', icon: 'shield' },
+    { id: 85, unit: 9, title: 'Mid-Unit Consolidation: The Lemonade Stand Profit Lab', subtitle: 'Audit Sales From Supplies to Profit', duration: '15 min', icon: 'card' }
   ];
   const SESSION_IDS = SESSION_CATALOG.map((c) => c.id);
   const loadedScriptPromises = {};
@@ -868,6 +873,8 @@
     const unit7ProgressFill = document.getElementById('unit7-progress-fill');
     const unit8SessionGrid = document.getElementById('unit8-session-grid');
     const unit8ProgressFill = document.getElementById('unit8-progress-fill');
+    const unit9SessionGrid = document.getElementById('unit9-session-grid');
+    const unit9ProgressFill = document.getElementById('unit9-progress-fill');
     if (unit2SessionGrid) {
       unit2SessionGrid.innerHTML = SESSION_CATALOG.filter((s) => s.unit === 2).map((s) => renderSessionCard(s)).join('');
     }
@@ -889,6 +896,9 @@
     if (unit8SessionGrid) {
       unit8SessionGrid.innerHTML = SESSION_CATALOG.filter((s) => s.unit === 8).map((s) => renderSessionCard(s)).join('');
     }
+    if (unit9SessionGrid) {
+      unit9SessionGrid.innerHTML = SESSION_CATALOG.filter((s) => s.unit === 9).map((s) => renderSessionCard(s)).join('');
+    }
     const unit1List = SESSION_CATALOG.filter((s) => (s.unit || 1) === 1);
     const unit2List = SESSION_CATALOG.filter((s) => s.unit === 2);
     const unit3List = SESSION_CATALOG.filter((s) => s.unit === 3);
@@ -897,6 +907,7 @@
     const unit6List = SESSION_CATALOG.filter((s) => s.unit === 6);
     const unit7List = SESSION_CATALOG.filter((s) => s.unit === 7);
     const unit8List = SESSION_CATALOG.filter((s) => s.unit === 8);
+    const unit9List = SESSION_CATALOG.filter((s) => s.unit === 9);
     const unit1Done = unit1List.filter((s) => Boolean(sessionProgress[String(s.id)]?.completed)).length;
     const unit2Done = unit2List.filter((s) => Boolean(sessionProgress[String(s.id)]?.completed)).length;
     const unit3Done = unit3List.filter((s) => Boolean(sessionProgress[String(s.id)]?.completed)).length;
@@ -905,6 +916,7 @@
     const unit6Done = unit6List.filter((s) => Boolean(sessionProgress[String(s.id)]?.completed)).length;
     const unit7Done = unit7List.filter((s) => Boolean(sessionProgress[String(s.id)]?.completed)).length;
     const unit8Done = unit8List.filter((s) => Boolean(sessionProgress[String(s.id)]?.completed)).length;
+    const unit9Done = unit9List.filter((s) => Boolean(sessionProgress[String(s.id)]?.completed)).length;
     const unit1Cleared = unit1List.length > 0 && unit1List.every((s) => {
       const p = sessionProgress[String(s.id)];
       return Boolean(p?.completed) && Number(p?.stars || 0) >= MIN_STARS_TO_UNLOCK;
@@ -937,6 +949,10 @@
       const p = sessionProgress[String(s.id)];
       return Boolean(p?.completed) && Number(p?.stars || 0) >= MIN_STARS_TO_UNLOCK;
     });
+    const unit9Cleared = unit9List.length > 0 && unit9List.every((s) => {
+      const p = sessionProgress[String(s.id)];
+      return Boolean(p?.completed) && Number(p?.stars || 0) >= MIN_STARS_TO_UNLOCK;
+    });
     if (unit1ProgressFill) unit1ProgressFill.style.width = `${Math.round((unit1Done / Math.max(1, unit1List.length)) * 100)}%`;
     if (unit2ProgressFill) unit2ProgressFill.style.width = `${Math.round((unit2Done / Math.max(1, unit2List.length)) * 100)}%`;
     if (unit3ProgressFill) unit3ProgressFill.style.width = `${Math.round((unit3Done / Math.max(1, unit3List.length)) * 100)}%`;
@@ -945,6 +961,7 @@
     if (unit6ProgressFill) unit6ProgressFill.style.width = `${Math.round((unit6Done / Math.max(1, unit6List.length)) * 100)}%`;
     if (unit7ProgressFill) unit7ProgressFill.style.width = `${Math.round((unit7Done / Math.max(1, unit7List.length)) * 100)}%`;
     if (unit8ProgressFill) unit8ProgressFill.style.width = `${Math.round((unit8Done / Math.max(1, unit8List.length)) * 100)}%`;
+    if (unit9ProgressFill) unit9ProgressFill.style.width = `${Math.round((unit9Done / Math.max(1, unit9List.length)) * 100)}%`;
 
     // Sync unit card states: completed = green & minimized, current = open, locked = greyed out & non-expandable
     const unitStates = [
@@ -955,7 +972,8 @@
       { num: 5, done: unit5Cleared, locked: !unit4Cleared },
       { num: 6, done: unit6Cleared, locked: !unit5Cleared },
       { num: 7, done: unit7Cleared, locked: !unit6Cleared },
-      { num: 8, done: unit8Cleared, locked: !unit7Cleared }
+      { num: 8, done: unit8Cleared, locked: !unit7Cleared },
+      { num: 9, done: unit9Cleared, locked: !unit8Cleared }
     ];
     unitStates.forEach(({ num, done, locked }) => {
       const card = document.querySelector(`.unit-card[data-unit="${num}"]`);
@@ -1009,7 +1027,7 @@
       currHeroCta.dataset.openSession = String(nextId);
     }
 
-    [unit1SessionGrid, unit2SessionGrid, unit3SessionGrid, unit4SessionGrid, unit5SessionGrid, unit6SessionGrid, unit7SessionGrid, unit8SessionGrid].filter(Boolean).forEach((grid) => {
+    [unit1SessionGrid, unit2SessionGrid, unit3SessionGrid, unit4SessionGrid, unit5SessionGrid, unit6SessionGrid, unit7SessionGrid, unit8SessionGrid, unit9SessionGrid].filter(Boolean).forEach((grid) => {
       grid.querySelectorAll('[data-open-session]').forEach((btn) => {
         btn.addEventListener('click', (e) => {
           e.stopPropagation();

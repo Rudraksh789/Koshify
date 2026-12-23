@@ -1,0 +1,97 @@
+{
+  "sessionId": 85,
+  "classLevel": 6,
+  "unit": 9,
+  "title": "Mid-Unit Consolidation: The Lemonade Stand Profit Lab",
+  "subtitle": "Audit Sales From Supplies to Profit",
+  "durationMinutes": 15,
+  "scenes": [
+    {
+      "sceneId": 1,
+      "title": "Saturday Stand Briefing",
+      "background": "market",
+      "cameraPreset": "kenBurnsSlow",
+      "characters": [
+        { "id": "aarav", "position": "left", "emotion": "confident" },
+        { "id": "diya", "position": "right", "emotion": "happy" }
+      ],
+      "speaker": "Caption",
+      "visualProps": [
+        { "id": "rupee", "label": "LEMONADE STAND PROFIT LAB", "sub": "Audit revenue, costs & profit", "animation": "popBubble", "variant": "safe" }
+      ],
+      "caption": "Put it all together! Audit Aarav's Saturday lemonade stand from supplies to final profit."
+    },
+    {
+      "sceneId": 2,
+      "title": "Revenue vs. Costs",
+      "background": "phone-screen",
+      "cameraPreset": "kenBurnsSlow",
+      "characters": [],
+      "speaker": "Aarav",
+      "overlay": {
+        "type": "split-screen",
+        "left": { "title": "Revenue: ₹300", "subtitle": "20 cups × ₹15" },
+        "right": { "title": "Costs: ₹160", "subtitle": "Lemons, sugar & cups" }
+      },
+      "caption": "20 cups sold at ₹15 each gives ₹300 Revenue, and lemons, sugar, and cups cost ₹160."
+    },
+    {
+      "sceneId": 3,
+      "title": "Calculate Net Profit",
+      "background": "classroom",
+      "cameraPreset": "kenBurnsSlow",
+      "characters": [
+        { "id": "diya", "position": "left", "emotion": "happy" }
+      ],
+      "speaker": "Diya",
+      "visualProps": [
+        { "id": "piggy-bank", "label": "₹300 − ₹160 = ₹140", "sub": "Net Profit for Spend / Save / Give", "animation": "popBubble", "variant": "safe" }
+      ],
+      "caption": "Subtract ₹160 from ₹300—that's ₹140 real profit ready to split across Spend, Save, and Give!"
+    },
+    {
+      "sceneId": 4,
+      "title": "Run the Profit Audit",
+      "background": "home",
+      "cameraPreset": "irisZoomOut",
+      "fxPreset": ["sparkleBurst"],
+      "characters": [
+        { "id": "aarav", "position": "left", "emotion": "happy" },
+        { "id": "diya", "position": "right", "emotion": "happy" }
+      ],
+      "speaker": "Caption",
+      "visualProps": [
+        { "id": "shield", "label": "UNIT 9 MID-LAB COMPLETE", "sub": "Ready to audit the stand!", "animation": "shieldLockIn", "variant": "safe" }
+      ],
+      "caption": "Run the final profit audit in the lab below!"
+    }
+  ],
+  "playground": {
+    "mode": "passbook-audit",
+    "heading": "Saturday Stand Profit Audit",
+    "instruction": "Verify the three key numbers for Aarav's stand.",
+    "items": [
+      {
+        "prompt": "Sold 20 cups at ₹15 each → Total Revenue?",
+        "options": ["₹300", "₹160", "₹200"],
+        "correctIndex": 0,
+        "explain": "20 cups × ₹15 = ₹300 total revenue.",
+        "wrongHint": "Multiply 20 cups by the ₹15 selling price."
+      },
+      {
+        "prompt": "Revenue ₹300, Costs ₹160 → Real Profit?",
+        "options": ["₹140", "₹160", "₹460"],
+        "correctIndex": 0,
+        "explain": "₹300 − ₹160 = ₹140 net profit.",
+        "wrongHint": "Subtract supply costs from total revenue."
+      },
+      {
+        "prompt": "Save 50% of ₹140 profit → Amount saved?",
+        "options": ["₹70", "₹50", "₹140"],
+        "correctIndex": 0,
+        "explain": "Half (50%) of ₹140 is ₹70 set aside for savings.",
+        "wrongHint": "50% means exactly half of ₹140."
+      }
+    ]
+  }
+}

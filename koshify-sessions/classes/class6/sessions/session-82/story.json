@@ -1,0 +1,99 @@
+{
+  "sessionId": 82,
+  "classLevel": 6,
+  "unit": 9,
+  "title": "Revenue, Costs & Profit: The Golden Equation",
+  "subtitle": "Profit = Revenue − Costs",
+  "durationMinutes": 15,
+  "scenes": [
+    {
+      "sceneId": 1,
+      "title": "The Golden Profit Equation",
+      "background": "classroom",
+      "cameraPreset": "kenBurnsSlow",
+      "characters": [
+        { "id": "diya", "position": "left", "emotion": "explaining" },
+        { "id": "aarav", "position": "right", "emotion": "curious" }
+      ],
+      "speaker": "Diya",
+      "visualProps": [
+        { "id": "passbook", "label": "Profit = Revenue − Costs", "sub": "Total sales isn't what you keep!", "animation": "popBubble", "variant": "safe" }
+      ],
+      "caption": "Total sales isn't what you keep! Remember: Profit equals Revenue minus Costs."
+    },
+    {
+      "sceneId": 2,
+      "title": "Bookmark Stand Math",
+      "background": "market",
+      "cameraPreset": "kenBurnsSlow",
+      "characters": [
+        { "id": "aarav", "position": "left", "emotion": "thinking" }
+      ],
+      "speaker": "Aarav",
+      "overlay": {
+        "type": "split-screen",
+        "left": { "title": "Revenue: ₹200", "subtitle": "10 bookmarks × ₹20" },
+        "right": { "title": "Costs: ₹80", "subtitle": "Paper & tape supplies" }
+      },
+      "caption": "I sold 10 bookmarks for ₹20 each—that's ₹200 Revenue. Supplies cost ₹80."
+    },
+    {
+      "sceneId": 3,
+      "title": "Real Take-Home Profit",
+      "background": "classroom",
+      "cameraPreset": "kenBurnsSlow",
+      "characters": [
+        { "id": "diya", "position": "left", "emotion": "happy" },
+        { "id": "aarav", "position": "right", "emotion": "happy" }
+      ],
+      "speaker": "Diya",
+      "visualProps": [
+        { "id": "rupee", "label": "₹200 − ₹80 = ₹120", "sub": "Real take-home Profit!", "animation": "popBubble", "variant": "safe" }
+      ],
+      "caption": "Subtract ₹80 from ₹200, and your real take-home Profit is ₹120!"
+    },
+    {
+      "sceneId": 4,
+      "title": "When Costs Exceed Sales",
+      "background": "home",
+      "cameraPreset": "irisZoomOut",
+      "fxPreset": ["sparkleBurst"],
+      "characters": [
+        { "id": "diya", "position": "right", "emotion": "warning" }
+      ],
+      "speaker": "Caption",
+      "visualProps": [
+        { "id": "scam-alert", "label": "Costs > Revenue = Loss", "sub": "Track every supply rupee", "animation": "shieldLockIn", "variant": "alert" }
+      ],
+      "caption": "If supplies cost more than total sales, the project makes a loss instead of a profit."
+    }
+  ],
+  "playground": {
+    "mode": "passbook-audit",
+    "heading": "Profit Equation Builder",
+    "instruction": "Solve each revenue, cost, and profit calculation.",
+    "items": [
+      {
+        "prompt": "Sell 10 bookmarks at ₹20 each → Revenue?",
+        "options": ["₹200", "₹80", "₹120"],
+        "correctIndex": 0,
+        "explain": "Revenue is total sales: 10 × ₹20 = ₹200.",
+        "wrongHint": "Multiply quantity sold by price per item."
+      },
+      {
+        "prompt": "Revenue is ₹200, supplies cost ₹80 → Profit?",
+        "options": ["₹120", "₹80", "₹280"],
+        "correctIndex": 0,
+        "explain": "Profit = Revenue − Costs = ₹200 − ₹80 = ₹120.",
+        "wrongHint": "Subtract supply costs from total revenue."
+      },
+      {
+        "prompt": "If Costs are higher than Revenue, the result is a:",
+        "options": ["Loss", "Bonus", "Surplus"],
+        "correctIndex": 0,
+        "explain": "Spending more on supplies than you earn in sales results in a loss.",
+        "wrongHint": "What is the opposite of earning a profit?"
+      }
+    ]
+  }
+}

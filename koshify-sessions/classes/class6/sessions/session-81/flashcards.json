@@ -1,0 +1,55 @@
+{
+  "heading": "Quick Check · Creating Value",
+  "questions": [
+    {
+      "q": "How does a small business earn money honestly?",
+      "options": [
+        "By solving a useful need",
+        "By guessing winning numbers",
+        "By hiding items in boxes"
+      ],
+      "correct": "A",
+      "explain": "Customers willingly pay when a product or service helps them."
+    },
+    {
+      "q": "Why do customers choose to buy handmade bookmarks?",
+      "options": [
+        "They solve a real page problem",
+        "They double bank interest rates",
+        "They replace school textbooks"
+      ],
+      "correct": "A",
+      "explain": "Bookmarks provide practical everyday value to readers."
+    },
+    {
+      "q": "Which is an age-appropriate value idea for a Class 6 student?",
+      "options": [
+        "Weekend crafts or lemonade stand",
+        "Running an overnight city bank",
+        "Signing commercial store leases"
+      ],
+      "correct": "A",
+      "explain": "Small supervised projects like crafts or lemonade fit student life safely."
+    },
+    {
+      "q": "What happens when a product doesn't help anyone?",
+      "options": [
+        "It is very hard to sell",
+        "Customers buy ten right away",
+        "Profits double automatically"
+      ],
+      "correct": "A",
+      "explain": "Without real usefulness or demand, buyers pass it by."
+    },
+    {
+      "q": "First step before starting any mini-project or stand?",
+      "options": [
+        "Spot a small real need",
+        "Spend all your savings first",
+        "Skip asking your parents"
+      ],
+      "correct": "A",
+      "explain": "Great projects start by identifying a genuine need you can solve."
+    }
+  ]
+}
