@@ -372,7 +372,7 @@
     }
   }
 
-  function renderMiniThreadHtml(chat, maxItems = 2) {
+  function renderMiniThreadHtml(chat, maxItems = 3) {
     const msgs = (Array.isArray(chat?.messages) ? chat.messages : [])
       .filter((m) => m && (String(m.text || '').trim() || m.imageDataUrl));
     const slice = msgs.length > 0 ? msgs.slice(-maxItems) : [WELCOME_MESSAGE];
@@ -382,7 +382,7 @@
           .map((m) => {
             const isUser = m.role === 'user';
             const sender = isUser
-              ? '<span class="kai-mini-sender">You</span>'
+              ? '<span class="kai-mini-sender"><span class="kai-mini-initial" aria-hidden="true">Y</span>You</span>'
               : `<span class="kai-mini-sender"><img class="kai-mini-avatar" src="${AVATAR_POSTER}" alt="" />Kosh AI</span>`;
             const text = String(m.text || (m.imageDataUrl ? 'Sent an image' : '')).replace(/\s+/g, ' ').trim();
             return `
@@ -415,15 +415,13 @@
     }
 
     const msgCount = Array.isArray(chat.messages) ? chat.messages.length : 0;
-    const miniCount = isStack ? 2 : 3;
 
     card.innerHTML = `
       ${showPaperclip ? PAPERCLIP_SVG : ''}
       <div class="kai-card-top">
         <div class="kai-card-title">${escapeHtml(chat.title || 'Untitled Chat')}</div>
-        <span class="kai-card-date">${escapeHtml(formatShortDate(chat.updatedAt || chat.createdAt))}</span>
       </div>
-      ${renderMiniThreadHtml(chat, miniCount)}
+      ${renderMiniThreadHtml(chat, 3)}
       <div class="kai-card-foot">
         <span>${msgCount} ${msgCount === 1 ? 'message' : 'messages'}</span>
         ${allowDelete ? `
@@ -501,12 +499,12 @@
       return;
     }
 
-    // Staggered spring drop into scattered positions (back to front, 72ms apart)
+    // Staggered slow cinematic drop into scattered positions (back to front, 140ms apart)
     const backToFront = cards.slice().reverse();
     backToFront.forEach((card, i) => {
       setTimeout(() => {
         card.classList.add('is-landed');
-      }, 60 + i * 72);
+      }, 80 + i * 140);
     });
   }
 
@@ -598,6 +596,8 @@
     isGridOpen = true;
 
     const originRect = getStackDeckCenterRect();
+    const gridCountEl = document.getElementById('kai-grid-count');
+    if (gridCountEl) gridCountEl.textContent = `Past Conversations (${chats.length} / ${MAX_SAVED_CHATS})`;
     gridCardsEl.innerHTML = '';
 
     const renderedCards = chats.map((chat, i) => {
@@ -640,8 +640,8 @@
 
     requestAnimationFrame(() => {
       renderedCards.forEach((card, i) => {
-        const delay = Math.min(i * 38, 220);
-        card.style.transition = `transform 0.52s var(--kai-ease) ${delay}ms, opacity 0.36s ease ${delay}ms`;
+        const delay = Math.min(i * 80, 560);
+        card.style.transition = `transform 0.78s var(--kai-ease) ${delay}ms, opacity 0.55s ease ${delay}ms`;
         card.style.opacity = '1';
         card.style.transform = 'translate3d(0, 0, 0) rotate(0deg) scale(1)';
       });
@@ -653,7 +653,7 @@
         card.style.transform = '';
       });
       isAnimating = false;
-    }, 640);
+    }, 1150);
   }
 
   function closeExpandedGrid() {
@@ -678,8 +678,8 @@
       const dx = originRect.left + originRect.width / 2 - (target.left + target.width / 2);
       const dy = originRect.top + originRect.height / 2 - (target.top + target.height / 2);
       const rot = STACK_ROTATIONS[i % STACK_ROTATIONS.length];
-      const delay = Math.min(i * 22, 120);
-      card.style.transition = `transform 0.38s var(--kai-ease) ${delay}ms, opacity 0.3s ease ${delay}ms`;
+      const delay = Math.min(i * 42, 220);
+      card.style.transition = `transform 0.65s var(--kai-ease) ${delay}ms, opacity 0.48s ease ${delay}ms`;
       card.style.transform = `translate3d(${dx}px, ${dy}px, 0) rotate(${rot}deg) scale(0.88)`;
       card.style.opacity = '0';
     });
@@ -689,7 +689,7 @@
       gridOverlayEl.hidden = true;
       isGridOpen = false;
       isAnimating = false;
-    }, 420);
+    }, 700);
   }
 
   function selectChatFromGrid(chatId, selectedCardEl) {
@@ -722,7 +722,7 @@
         const dx = stackRect.left + stackRect.width / 2 - (r.left + r.width / 2);
         const dy = stackRect.top + stackRect.height / 2 - (r.top + r.height / 2);
         const rot = STACK_ROTATIONS[i % STACK_ROTATIONS.length];
-        card.style.transition = 'transform 0.36s var(--kai-ease), opacity 0.28s ease';
+        card.style.transition = 'transform 0.65s var(--kai-ease), opacity 0.5s ease';
         card.style.transform = `translate3d(${dx}px, ${dy}px, 0) rotate(${rot}deg) scale(0.88)`;
         card.style.opacity = '0';
       });
@@ -730,7 +730,7 @@
       requestAnimationFrame(() => {
         const tx = chatRect.left + chatRect.width / 2 - (selRect.left + selRect.width / 2);
         const ty = chatRect.top + 120 - (selRect.top + selRect.height / 2);
-        clone.style.transition = 'transform 0.48s var(--kai-ease), opacity 0.42s ease 0.14s';
+        clone.style.transition = 'transform 0.75s var(--kai-ease), opacity 0.52s ease 0.25s';
         clone.style.transform = `translate3d(${tx}px, ${ty}px, 0) scale(1.04)`;
         clone.style.opacity = '0';
       });
@@ -750,7 +750,7 @@
       renderMessages({ stagger: true });
       chatPanelEl.classList.remove('is-swapping');
       isAnimating = false;
-    }, prefersReducedMotion() ? 140 : 440);
+    }, prefersReducedMotion() ? 140 : 720);
   }
 
   // ================= DUAL-LAYER PERSISTENCE (FIRESTORE + LOCALSTORAGE) =================
@@ -932,6 +932,8 @@
 
       if (isGridOpen) {
         if (cardEl && cardEl.parentNode) cardEl.remove();
+        const gridCountEl = document.getElementById('kai-grid-count');
+        if (gridCountEl) gridCountEl.textContent = `Past Conversations (${chats.length} / ${MAX_SAVED_CHATS})`;
         if (chats.length === 0) closeExpandedGrid();
       }
 
@@ -1251,8 +1253,8 @@
     chatPanelEl.classList.remove('is-entered');
     renderStack({ animateDrop: true });
 
-    const visibleCount = Math.min(chats.length, 5);
-    const settleDelay = visibleCount > 0 ? 460 + Math.max(0, visibleCount - 1) * 55 : 140;
+    const visibleCount = Math.min(chats.length, 4);
+    const settleDelay = visibleCount > 0 ? 540 + Math.max(0, visibleCount - 1) * 140 : 180;
     setTimeout(() => {
       chatPanelEl.classList.add('is-entered');
     }, settleDelay);
