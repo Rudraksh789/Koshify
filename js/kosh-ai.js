@@ -79,6 +79,7 @@
   let gridOverlayEl;
   let gridCardsEl;
   let gridCloseBtnEl;
+  let deleteAllBtnEl;
   let lightboxEl;
   let lightboxImgEl;
   let lightboxCapEl;
@@ -1016,6 +1017,83 @@
     }
   }
 
+  async function deleteAllChats() {
+    if (chats.length === 0) return;
+    const toDelete = [...chats];
+    const cards = Array.from(gridCardsEl?.querySelectorAll('.kai-chat-card') || []);
+
+    const finishDeleteAll = async () => {
+      chats = [];
+      activeChatId = null;
+      activeMessages = [{ ...WELCOME_MESSAGE, timestamp: Date.now() }];
+      writeLocalChats([]);
+      updateChatHeaderTitle();
+      renderMessages({ stagger: false });
+      renderStack({ animateDrop: false });
+
+      const gridCountEl = document.getElementById('kai-grid-count');
+      if (gridCountEl) gridCountEl.textContent = `Past Conversations (0 / ${MAX_SAVED_CHATS})`;
+      if (isGridOpen) closeExpandedGrid();
+
+      const col = getChatsCollectionRef();
+      if (col) {
+        try {
+          await Promise.all(toDelete.map((c) => col.doc(c.id).delete()));
+        } catch (err) {
+          console.error('[Kosh AI Save]', 'Firestore delete-all error:', err);
+        }
+      }
+
+      showToast('All conversations deleted', 'success');
+    };
+
+    if (cards.length > 0 && !prefersReducedMotion()) {
+      cards.forEach((c) => c.classList.add('is-deleting'));
+      setTimeout(finishDeleteAll, 320);
+    } else {
+      await finishDeleteAll();
+    }
+  }
+
+  function attachHoldToDeleteAll(btn) {
+    let holdTimer = null;
+    let nearTimer = null;
+    const labelEl = btn.querySelector('.kai-delete-all-label');
+
+    const cancelHold = () => {
+      if (holdTimer) { clearTimeout(holdTimer); holdTimer = null; }
+      if (nearTimer) { clearTimeout(nearTimer); nearTimer = null; }
+      btn.classList.remove('is-holding', 'is-near-done');
+      if (labelEl) labelEl.textContent = 'Delete All';
+    };
+
+    const startHold = (e) => {
+      if (chats.length === 0) return;
+      e.stopPropagation();
+      if (e.button !== undefined && e.button !== 0) return;
+      e.preventDefault();
+      cancelHold();
+      btn.classList.add('is-holding');
+      if (labelEl) labelEl.textContent = 'Hold...';
+
+      nearTimer = setTimeout(() => {
+        btn.classList.add('is-near-done');
+      }, HOLD_DELETE_MS - 320);
+
+      holdTimer = setTimeout(() => {
+        cancelHold();
+        deleteAllChats();
+      }, HOLD_DELETE_MS);
+    };
+
+    btn.addEventListener('pointerdown', startHold);
+    btn.addEventListener('pointerup', (e) => { e.stopPropagation(); cancelHold(); });
+    btn.addEventListener('pointerleave', cancelHold);
+    btn.addEventListener('pointercancel', cancelHold);
+    btn.addEventListener('contextmenu', (e) => e.preventDefault());
+    btn.addEventListener('click', (e) => e.stopPropagation());
+  }
+
   // ================= SEND MESSAGE TO /api/kosh-ai =================
   async function sendPromptToApi(promptText, { appendUserMsg = true, attachment = null } = {}) {
     if (isSending) return;
@@ -1154,6 +1232,7 @@
     gridOverlayEl = document.getElementById('kai-grid-overlay');
     gridCardsEl = document.getElementById('kai-grid-cards');
     gridCloseBtnEl = document.getElementById('kai-grid-close');
+    deleteAllBtnEl = document.getElementById('kai-delete-all-btn');
     lightboxEl = document.getElementById('kai-lightbox');
     lightboxImgEl = document.getElementById('kai-lightbox-img');
     lightboxCapEl = document.getElementById('kai-lightbox-cap');
@@ -1216,6 +1295,7 @@
     });
 
     gridCloseBtnEl?.addEventListener('click', closeExpandedGrid);
+    if (deleteAllBtnEl) attachHoldToDeleteAll(deleteAllBtnEl);
     gridOverlayEl?.addEventListener('click', (e) => {
       if (e.target === gridOverlayEl) closeExpandedGrid();
     });
