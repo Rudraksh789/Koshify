@@ -83,8 +83,8 @@
   function updateStageScale(stageHeight = STAGE_BASE_HEIGHT) {
     if (!stackStageEl || !stackDeckEl) return;
     const scaler = stackDeckEl.parentElement;
-    const availW = Math.max(240, stackStageEl.clientWidth - 16);
-    const scale = Math.min(1, availW / STAGE_BASE_WIDTH);
+    const availW = Math.max(240, stackStageEl.clientWidth - 20);
+    const scale = Math.min(1.16, availW / STAGE_BASE_WIDTH);
     stackDeckEl.style.width = `${STAGE_BASE_WIDTH}px`;
     stackDeckEl.style.height = `${stageHeight}px`;
     stackDeckEl.style.transform = `scale(${scale})`;
