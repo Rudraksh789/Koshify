@@ -182,7 +182,9 @@
       };
 
       sessionProgress = loadLocalSessions();
-      window.KoshifyKoshAI?.onAuthReady(claims.studentId);
+      window.KoshifyKoshAI?.onAuthReady(claims.studentId, () =>
+        SESSION_IDS.filter((id) => Boolean(sessionProgress[String(id)]?.completed))
+      );
       document.body.classList.remove('is-verifying');
       setActiveTab('dashboard');
       const cur = navItems.find((b) => b.classList.contains('is-active')) || navItems[0];
@@ -273,6 +275,7 @@
       }
     });
 
+    document.body.classList.toggle('is-koshai-active', tab === 'koshai');
     if (tab === 'curriculum') renderCurriculum();
     if (tab === 'koshai') window.KoshifyKoshAI?.onTabOpen();
     saveLastScreenState(tab, activeSession ? activeSession.id : null, activePhase);

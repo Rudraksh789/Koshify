@@ -34,24 +34,25 @@
 
   const WELCOME_MESSAGE = {
     role: 'assistant',
-    text: "Hi! I'm Kosh AI, your Class 6 financial literacy mentor. Ask me anything from your Koshify sessions — banking, simple interest, budgeting, smart shopping, UPI & cyber safety, or mini-businesses!",
+    text: "Hi! I'm Kosh AI, your Class 6 financial literacy mentor. Ask me anything about your completed Koshify sessions — banking, simple interest, budgeting, smart shopping, UPI & cyber safety, or mini-businesses!",
+    visual: null,
     timestamp: Date.now()
   };
 
   let studentId = null;
-  let chats = []; // sorted by updatedAt desc
+  let getCompletedSessionsFn = () => [];
+  let chats = [];
   let activeChatId = null;
   let activeMessages = [WELCOME_MESSAGE];
   let isSending = false;
   let isGridOpen = false;
   let isAnimating = false;
-  let hasPlayedEntrance = false;
   let mounted = false;
 
   const prefersReducedMotion = () =>
     Boolean(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
 
-  // DOM refs (filled on mount)
+  // DOM refs
   let stackCountEl;
   let stackStageEl;
   let stackDeckEl;
@@ -66,6 +67,10 @@
   let gridOverlayEl;
   let gridCardsEl;
   let gridCloseBtnEl;
+  let lightboxEl;
+  let lightboxImgEl;
+  let lightboxCapEl;
+  let lightboxCloseBtnEl;
 
   function escapeHtml(str) {
     return String(str ?? '')
@@ -90,15 +95,101 @@
     }
   }
 
+  function toMillis(ts) {
+    if (!ts) return 0;
+    if (typeof ts.toMillis === 'function') return ts.toMillis();
+    if (typeof ts === 'number') return ts;
+    const parsed = Date.parse(ts);
+    return Number.isFinite(parsed) ? parsed : 0;
+  }
+
   function makeChatTitle(text) {
     const clean = String(text || '').replace(/\s+/g, ' ').trim();
     if (!clean) return 'New Chat';
-    const words = clean.split(' ').slice(0, 5).join(' ');
-    return words.length > 34 ? `${words.slice(0, 31)}...` : words;
+    const words = clean.split(' ').slice(0, 6).join(' ');
+    return words.length > 38 ? `${words.slice(0, 35)}...` : words;
+  }
+
+  function getLocalCacheKey() {
+    return studentId ? `koshChats_${studentId}` : null;
+  }
+
+  function readLocalChats() {
+    const key = getLocalCacheKey();
+    if (!key) return [];
+    try {
+      const raw = localStorage.getItem(key);
+      const parsed = raw ? JSON.parse(raw) : [];
+      return Array.isArray(parsed) ? parsed : [];
+    } catch (err) {
+      console.error('[Kosh AI Save]', 'localStorage read error:', err);
+      return [];
+    }
+  }
+
+  function writeLocalChats(list) {
+    const key = getLocalCacheKey();
+    if (!key) return;
+    try {
+      localStorage.setItem(key, JSON.stringify(list));
+    } catch (_) {
+      // Quota exceeded (likely large base64 images) — strip image URLs in localStorage cache only
+      try {
+        const slim = list.map((c) => ({
+          ...c,
+          messages: (c.messages || []).map((m) =>
+            m?.visual?.type === 'image' ? { ...m, visual: { ...m.visual, url: '' } } : m
+          )
+        }));
+        localStorage.setItem(key, JSON.stringify(slim));
+      } catch (err) {
+        console.error('[Kosh AI Save]', 'localStorage quota error:', err);
+      }
+    }
+  }
+
+  function compressImageDataUrl(dataUrl, maxWidth = 760, quality = 0.78) {
+    return new Promise((resolve) => {
+      if (!dataUrl || typeof dataUrl !== 'string' || !dataUrl.startsWith('data:image/')) {
+        return resolve(dataUrl || '');
+      }
+      if (dataUrl.length < 180000) return resolve(dataUrl);
+      const img = new Image();
+      img.onload = () => {
+        try {
+          const scale = Math.min(1, maxWidth / Math.max(1, img.width));
+          const canvas = document.createElement('canvas');
+          canvas.width = Math.round(img.width * scale);
+          canvas.height = Math.round(img.height * scale);
+          const ctx = canvas.getContext('2d');
+          ctx.fillStyle = '#FFFFFF';
+          ctx.fillRect(0, 0, canvas.width, canvas.height);
+          ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+          resolve(canvas.toDataURL('image/jpeg', quality));
+        } catch (_) {
+          resolve(dataUrl);
+        }
+      };
+      img.onerror = () => resolve(dataUrl);
+      img.src = dataUrl;
+    });
   }
 
   function avatarVideoHtml(cls = 'kai-avatar-video') {
     return `<video class="${cls}" src="${AVATAR_VIDEO}" poster="${AVATAR_POSTER}" autoplay loop muted playsinline aria-hidden="true"></video>`;
+  }
+
+  function openLightbox(src, caption) {
+    if (!lightboxEl || !lightboxImgEl || !src) return;
+    lightboxImgEl.src = src;
+    if (lightboxCapEl) lightboxCapEl.textContent = caption || '';
+    lightboxEl.hidden = false;
+  }
+
+  function closeLightbox() {
+    if (!lightboxEl) return;
+    lightboxEl.hidden = true;
+    if (lightboxImgEl) lightboxImgEl.src = '';
   }
 
   function renderVisualHtml(visual) {
@@ -107,10 +198,26 @@
       ? `<div class="kai-visual-title">${escapeHtml(visual.title)}</div>`
       : '';
 
-    if (visual.type === 'flowchart' && Array.isArray(visual.steps) && visual.steps.length > 0) {
-      const nodes = visual.steps
+    // 1. Generated Image Card (with click-to-zoom lightbox)
+    if (visual.type === 'image' && visual.url && String(visual.url).startsWith('data:image/')) {
+      const cap = visual.caption || 'Illustration by Kosh AI';
+      return `
+        <div class="kai-visual-card">
+          ${titleHtml}
+          <button type="button" class="kai-gen-image-btn" data-zoom-img="${escapeHtml(visual.url)}" data-zoom-cap="${escapeHtml(cap)}" aria-label="Zoom illustration">
+            <img src="${escapeHtml(visual.url)}" alt="${escapeHtml(cap)}" loading="lazy" />
+          </button>
+          <div class="kai-visual-caption">${escapeHtml(cap)}</div>
+        </div>
+      `;
+    }
+
+    // 2. Flowchart Card (supports both `nodes` and `steps`)
+    const flowNodes = Array.isArray(visual.nodes) ? visual.nodes : (Array.isArray(visual.steps) ? visual.steps : []);
+    if (visual.type === 'flowchart' && flowNodes.length > 0) {
+      const nodesHtml = flowNodes
         .map((step, idx) => {
-          const arrow = idx < visual.steps.length - 1 ? '<span class="kai-flow-arrow" aria-hidden="true">→</span>' : '';
+          const arrow = idx < flowNodes.length - 1 ? '<span class="kai-flow-arrow" aria-hidden="true">→</span>' : '';
           return `
             <div class="kai-flow-node">
               <div class="kai-flow-label">${escapeHtml(step.label)}</div>
@@ -120,9 +227,11 @@
           `;
         })
         .join('');
-      return `<div class="kai-visual-card">${titleHtml}<div class="kai-flow-row">${nodes}</div></div>`;
+      const capHtml = visual.caption ? `<div class="kai-visual-caption">${escapeHtml(visual.caption)}</div>` : '';
+      return `<div class="kai-visual-card">${titleHtml}<div class="kai-flow-row">${nodesHtml}</div>${capHtml}</div>`;
     }
 
+    // 3. Worked Math Card
     if (visual.type === 'math') {
       const formulaHtml = visual.formula
         ? `<div class="kai-math-formula">${escapeHtml(visual.formula)}</div>`
@@ -136,8 +245,14 @@
       return `<div class="kai-visual-card">${titleHtml}${formulaHtml}${stepsHtml}${resultHtml}</div>`;
     }
 
-    if (visual.type === 'asset' && Array.isArray(visual.items) && visual.items.length > 0) {
-      const valid = visual.items.filter((it) => it && ALLOWED_ASSETS.has(String(it.src || '')));
+    // 4. Repo Asset Card (supports `items` array or single `src`)
+    if (visual.type === 'asset') {
+      const rawItems = Array.isArray(visual.items) && visual.items.length > 0
+        ? visual.items
+        : visual.src
+          ? [{ src: visual.src, label: visual.label || '', caption: visual.caption || '' }]
+          : [];
+      const valid = rawItems.filter((it) => it && ALLOWED_ASSETS.has(String(it.src || '')));
       if (!valid.length) return '';
       const cards = valid
         .map(
@@ -159,7 +274,7 @@
   function getLastPreviewText(chat) {
     const msgs = Array.isArray(chat?.messages) ? chat.messages : [];
     const last = msgs[msgs.length - 1];
-    if (!last || !last.text) return 'Tap to continue this conversation.';
+    if (!last || !last.text) return 'Tap to continue this Kosh AI chat.';
     return String(last.text).replace(/\s+/g, ' ').trim();
   }
 
@@ -169,7 +284,7 @@
     card.dataset.chatId = chat.id;
     card.setAttribute('role', 'button');
     card.setAttribute('tabindex', '0');
-    card.setAttribute('aria-label', `Open chat: ${chat.title || 'Untitled Chat'}`);
+    card.setAttribute('aria-label', `Open Kosh AI chat: ${chat.title || 'Untitled Chat'}`);
 
     if (isStack) {
       const rot = STACK_ROTATIONS[index % STACK_ROTATIONS.length];
@@ -197,11 +312,10 @@
         ${allowDelete ? `<button type="button" class="kai-card-delete" data-del-chat="${escapeHtml(chat.id)}" title="Delete chat" aria-label="Delete chat">×</button>` : '<span>Tap to view</span>'}
       </div>
     `;
-
     return card;
   }
 
-  function renderStack({ animateDrop = false } = {}) {
+  function renderStack({ animateDrop = false, animateTopOnly = false } = {}) {
     if (!stackDeckEl || !stackCountEl) return;
     stackCountEl.textContent = `Past Conversations (${chats.length})`;
     if (viewAllBtnEl) viewAllBtnEl.hidden = chats.length === 0;
@@ -220,22 +334,34 @@
     }
 
     const visible = chats.slice(0, 5);
-    // Append in reverse order so index 0 sits cleanly on top
     const cards = visible.map((chat, i) => buildCardElement(chat, i, { isStack: true }));
     cards.slice().reverse().forEach((c) => stackDeckEl.appendChild(c));
 
-    if (!animateDrop || prefersReducedMotion()) {
+    if (prefersReducedMotion() || (!animateDrop && !animateTopOnly)) {
       cards.forEach((c) => c.classList.add('is-landed'));
       return;
     }
 
-    // Staggered spring drop (70ms apart)
+    if (animateTopOnly) {
+      cards.slice(1).forEach((c) => c.classList.add('is-landed'));
+      requestAnimationFrame(() => {
+        setTimeout(() => cards[0]?.classList.add('is-landed'), 30);
+      });
+      return;
+    }
+
+    // Staggered spring drop (72ms apart)
     cards.forEach((card, i) => {
       const dropOrder = cards.length - 1 - i;
       setTimeout(() => {
         card.classList.add('is-landed');
       }, 60 + dropOrder * 72);
     });
+  }
+
+  function scrollMessagesToBottom() {
+    if (!messagesEl) return;
+    messagesEl.scrollTop = messagesEl.scrollHeight;
   }
 
   function renderMessages({ stagger = false } = {}) {
@@ -252,19 +378,28 @@
       const visualHtml = msg.role === 'assistant' ? renderVisualHtml(msg.visual) : '';
       const avatarHtml =
         msg.role === 'assistant' ? `<div class="kai-msg-avatar">${avatarVideoHtml()}</div>` : '';
+      const retryHtml =
+        msg.role === 'assistant' && msg.retryPrompt
+          ? `<button type="button" class="kai-retry-btn" data-retry-prompt="${escapeHtml(msg.retryPrompt)}">↻ Retry</button>`
+          : '';
 
       row.innerHTML = `
         ${avatarHtml}
-        <div class="kai-msg-bubble">${escapeHtml(msg.text || '')}${visualHtml}</div>
+        <div class="kai-msg-bubble">${escapeHtml(msg.text || '')}${visualHtml}${retryHtml}</div>
       `;
       messagesEl.appendChild(row);
     });
 
-    messagesEl.scrollTop = messagesEl.scrollHeight;
+    scrollMessagesToBottom();
+    // Re-scroll cleanly after any inline image finishes decoding
+    messagesEl.querySelectorAll('img').forEach((img) => {
+      if (!img.complete) img.addEventListener('load', scrollMessagesToBottom, { once: true });
+    });
   }
 
   function showTypingIndicator() {
     if (!messagesEl) return null;
+    removeTypingIndicator();
     const row = document.createElement('div');
     row.className = 'kai-msg-row is-ai';
     row.id = 'kai-typing-row';
@@ -275,7 +410,7 @@
       </div>
     `;
     messagesEl.appendChild(row);
-    messagesEl.scrollTop = messagesEl.scrollHeight;
+    scrollMessagesToBottom();
     return row;
   }
 
@@ -339,7 +474,6 @@
       return;
     }
 
-    // FLIP: measure final grid positions, start from tilted stack origin
     const finalRects = renderedCards.map((c) => c.getBoundingClientRect());
     renderedCards.forEach((card, i) => {
       const target = finalRects[i];
@@ -419,7 +553,6 @@
     const selRect = selectedCardEl.getBoundingClientRect();
     const cards = Array.from(gridCardsEl.querySelectorAll('.kai-chat-card'));
 
-    // Create floating clone of selected card that glides into Kosh AI Chat Window
     let clone = null;
     if (!prefersReducedMotion()) {
       clone = selectedCardEl.cloneNode(true);
@@ -433,7 +566,6 @@
       document.body.appendChild(clone);
       selectedCardEl.style.opacity = '0';
 
-      // All other cards animate back into tilted stack
       cards.forEach((card, i) => {
         if (card === selectedCardEl) return;
         const r = card.getBoundingClientRect();
@@ -445,7 +577,6 @@
         card.style.opacity = '0';
       });
 
-      // Lift & glide selected clone into the Chat Window
       requestAnimationFrame(() => {
         const tx = chatRect.left + chatRect.width / 2 - (selRect.left + selRect.width / 2);
         const ty = chatRect.top + 120 - (selRect.top + selRect.height / 2);
@@ -472,103 +603,150 @@
     }, prefersReducedMotion() ? 140 : 440);
   }
 
-  function startNewChat() {
-    if (isGridOpen) closeExpandedGrid();
-    chatPanelEl?.classList.add('is-swapping');
-    setTimeout(() => {
-      activeChatId = null;
-      activeMessages = [WELCOME_MESSAGE];
-      updateChatHeaderTitle();
-      renderMessages({ stagger: true });
-      chatPanelEl?.classList.remove('is-swapping');
-      inputEl?.focus();
-    }, prefersReducedMotion() ? 80 : 180);
-  }
-
-  // ================= FIRESTORE PERSISTENCE =================
+  // ================= DUAL-LAYER PERSISTENCE (FIRESTORE + LOCALSTORAGE) =================
   function getChatsCollectionRef() {
     if (!window.db || !studentId) return null;
     return window.db.collection('students').doc(studentId).collection('koshChats');
   }
 
-  async function loadChatsFromFirestore() {
+  function mergeChats(remoteList, localList) {
+    const map = new Map();
+    for (const c of localList) {
+      if (c && c.id) map.set(c.id, c);
+    }
+    for (const c of remoteList) {
+      if (!c || !c.id) continue;
+      const existing = map.get(c.id);
+      if (!existing || toMillis(c.updatedAt) >= toMillis(existing.updatedAt)) {
+        map.set(c.id, c);
+      }
+    }
+    return Array.from(map.values()).sort((a, b) => toMillis(b.updatedAt) - toMillis(a.updatedAt));
+  }
+
+  async function loadChats() {
+    const localList = readLocalChats();
+    if (localList.length > 0 && chats.length === 0) {
+      chats = localList.sort((a, b) => toMillis(b.updatedAt) - toMillis(a.updatedAt));
+      renderStack({ animateDrop: false });
+    }
+
     const col = getChatsCollectionRef();
     if (!col) return;
     try {
-      const snap = await col.orderBy('updatedAt', 'desc').limit(30).get();
-      chats = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
+      const snap = await col.orderBy('updatedAt', 'desc').limit(40).get();
+      const remoteList = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
+      chats = mergeChats(remoteList, localList);
+      writeLocalChats(chats);
       renderStack({ animateDrop: false });
-    } catch (_) {
-      // If index/order isn't ready yet, fall back to plain fetch and sort client-side
+    } catch (err) {
+      console.error('[Kosh AI Save]', 'Firestore read error (falling back to localStorage):', err);
       try {
-        const snap = await col.limit(30).get();
-        chats = snap.docs
-          .map((d) => ({ id: d.id, ...d.data() }))
-          .sort((a, b) => {
-            const ta = a.updatedAt?.toMillis ? a.updatedAt.toMillis() : Number(a.updatedAt || 0);
-            const tb = b.updatedAt?.toMillis ? b.updatedAt.toMillis() : Number(b.updatedAt || 0);
-            return tb - ta;
-          });
+        const snap = await col.limit(40).get();
+        const remoteList = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
+        chats = mergeChats(remoteList, localList);
+        writeLocalChats(chats);
         renderStack({ animateDrop: false });
-      } catch (__) {}
+      } catch (innerErr) {
+        console.error('[Kosh AI Save]', 'Firestore fallback read error:', innerErr);
+      }
     }
   }
 
-  async function persistActiveChat(titleHint) {
-    const col = getChatsCollectionRef();
-    if (!col) return;
-    const nowTs = typeof firebase !== 'undefined' && firebase.firestore?.FieldValue?.serverTimestamp
-      ? firebase.firestore.FieldValue.serverTimestamp()
-      : Date.now();
-
-    const cleanMessages = activeMessages.map((m) => ({
-      role: m.role === 'user' ? 'user' : 'assistant',
-      text: String(m.text || ''),
-      ...(m.visual ? { visual: m.visual } : {}),
-      timestamp: Number(m.timestamp || Date.now())
-    }));
-
-    try {
-      if (!activeChatId) {
-        const docRef = col.doc();
-        activeChatId = docRef.id;
-        const newTitle = makeChatTitle(titleHint || cleanMessages.find((m) => m.role === 'user')?.text);
-        await docRef.set({
-          title: newTitle,
-          createdAt: nowTs,
-          updatedAt: nowTs,
-          messages: cleanMessages
-        });
-        chats.unshift({
-          id: activeChatId,
-          title: newTitle,
-          createdAt: Date.now(),
-          updatedAt: Date.now(),
-          messages: cleanMessages
-        });
-        updateChatHeaderTitle();
-      } else {
-        await col.doc(activeChatId).update({
-          updatedAt: nowTs,
-          messages: cleanMessages
-        });
-        const idx = chats.findIndex((c) => c.id === activeChatId);
-        if (idx >= 0) {
-          chats[idx] = { ...chats[idx], updatedAt: Date.now(), messages: cleanMessages };
-          const [moved] = chats.splice(idx, 1);
-          chats.unshift(moved);
-        }
+  async function prepareMessagesForStorage(messages) {
+    const cleaned = [];
+    for (const m of messages) {
+      if (!m || m.retryPrompt) continue;
+      let visual = m.visual || null;
+      if (visual && visual.type === 'image' && visual.url) {
+        const compressed = await compressImageDataUrl(visual.url);
+        visual = { ...visual, url: compressed };
       }
-      renderStack({ animateDrop: false });
-    } catch (_) {}
+      cleaned.push({
+        role: m.role === 'user' ? 'user' : 'assistant',
+        text: String(m.text || ''),
+        visual,
+        timestamp: Number(m.timestamp || Date.now())
+      });
+    }
+    return cleaned;
+  }
+
+  async function persistActiveChat(titleHint, { animateTop = false } = {}) {
+    const hasUserMsg = activeMessages.some((m) => m.role === 'user' && String(m.text || '').trim());
+    if (!hasUserMsg) return false;
+
+    const cleanMessages = await prepareMessagesForStorage(activeMessages);
+    const nowMs = Date.now();
+    const existingIdx = activeChatId ? chats.findIndex((c) => c.id === activeChatId) : -1;
+    const isNew = !activeChatId || existingIdx === -1;
+
+    if (!activeChatId) {
+      activeChatId = `chat_${nowMs}_${Math.random().toString(36).slice(2, 7)}`;
+    }
+
+    const firstUserText = cleanMessages.find((m) => m.role === 'user')?.text || '';
+    const title =
+      existingIdx >= 0 && chats[existingIdx].title
+        ? chats[existingIdx].title
+        : makeChatTitle(titleHint || firstUserText);
+
+    const record = {
+      id: activeChatId,
+      title,
+      createdAt: existingIdx >= 0 ? (chats[existingIdx].createdAt || nowMs) : nowMs,
+      updatedAt: nowMs,
+      messages: cleanMessages
+    };
+
+    // Update in-memory list & localStorage immediately so "+ New Chat" never loses anything
+    if (existingIdx >= 0) {
+      chats.splice(existingIdx, 1);
+    }
+    chats.unshift(record);
+    writeLocalChats(chats);
+    updateChatHeaderTitle();
+    renderStack({ animateTopOnly: animateTop && isNew });
+
+    // Persist to Firestore
+    const col = getChatsCollectionRef();
+    if (col) {
+      try {
+        await col.doc(activeChatId).set(record, { merge: true });
+      } catch (err) {
+        console.error('[Kosh AI Save]', 'Firestore write error:', err);
+      }
+    }
+    return true;
+  }
+
+  async function startNewChat() {
+    if (isGridOpen) closeExpandedGrid();
+
+    const hasUserMsg = activeMessages.some((m) => m.role === 'user' && String(m.text || '').trim());
+    if (hasUserMsg) {
+      // Save current chat immediately and land it on top of the stack BEFORE clearing
+      await persistActiveChat(null, { animateTop: true });
+    }
+
+    chatPanelEl?.classList.add('is-swapping');
+    setTimeout(() => {
+      activeChatId = null;
+      activeMessages = [{ ...WELCOME_MESSAGE, timestamp: Date.now() }];
+      updateChatHeaderTitle();
+      renderMessages({ stagger: true });
+      chatPanelEl?.classList.remove('is-swapping');
+      inputEl?.focus();
+    }, prefersReducedMotion() ? 80 : 200);
   }
 
   async function deleteChat(chatId) {
-    const col = getChatsCollectionRef();
     chats = chats.filter((c) => c.id !== chatId);
+    writeLocalChats(chats);
+
     if (activeChatId === chatId) {
       activeChatId = null;
-      activeMessages = [WELCOME_MESSAGE];
+      activeMessages = [{ ...WELCOME_MESSAGE, timestamp: Date.now() }];
       updateChatHeaderTitle();
       renderMessages({ stagger: false });
     }
@@ -583,27 +761,30 @@
       }
     }
 
+    const col = getChatsCollectionRef();
     if (col) {
       try {
         await col.doc(chatId).delete();
-      } catch (_) {}
+      } catch (err) {
+        console.error('[Kosh AI Save]', 'Firestore delete error:', err);
+      }
     }
   }
 
   // ================= SEND MESSAGE TO /api/kosh-ai =================
-  async function handleSend() {
-    if (isSending || !inputEl) return;
-    const text = inputEl.value.trim();
+  async function sendPromptToApi(promptText, { appendUserMsg = true } = {}) {
+    if (isSending) return;
+    const text = String(promptText || '').trim();
     if (!text) return;
 
-    inputEl.value = '';
     isSending = true;
     if (sendBtnEl) sendBtnEl.disabled = true;
 
-    const userMsg = { role: 'user', text, timestamp: Date.now() };
-    activeMessages.push(userMsg);
-    renderMessages({ stagger: false });
-    await persistActiveChat(text);
+    if (appendUserMsg) {
+      activeMessages.push({ role: 'user', text, visual: null, timestamp: Date.now() });
+      renderMessages({ stagger: false });
+      await persistActiveChat(text);
+    }
 
     showTypingIndicator();
 
@@ -611,9 +792,10 @@
       const user = window.auth?.currentUser;
       const token = user ? await user.getIdToken() : '';
       const studentName = window.CURRENT_STUDENT?.fullName || window.CURRENT_STUDENT?.studentName || 'Explorer';
+      const completedSessions = getCompletedSessionsFn();
       const historyForApi = activeMessages
-        .slice(0, -1)
-        .filter((m) => m.text && m !== WELCOME_MESSAGE)
+        .slice(0, appendUserMsg ? -1 : undefined)
+        .filter((m) => m.text && !m.retryPrompt && m.text !== WELCOME_MESSAGE.text)
         .slice(-10)
         .map((m) => ({ role: m.role, text: m.text }));
 
@@ -624,38 +806,63 @@
           ...(token ? { Authorization: `Bearer ${token}` } : {})
         },
         body: JSON.stringify({
+          action: 'chat',
           message: text,
           history: historyForApi,
-          studentName
+          studentName,
+          studentClass: 6,
+          completedSessions
         })
       });
 
       const data = await res.json().catch(() => ({}));
       removeTypingIndicator();
 
-      const aiReply = {
-        role: 'assistant',
-        text: data.reply || "I had a quick hiccup — please ask your Class 6 money question again!",
-        visual: data.visual || null,
-        timestamp: Date.now()
-      };
-      activeMessages.push(aiReply);
-      renderMessages({ stagger: false });
-      await persistActiveChat();
-    } catch (_) {
-      removeTypingIndicator();
+      if (!res.ok) {
+        console.error('[Kosh AI Client]', res.status, data);
+        activeMessages.push({
+          role: 'assistant',
+          text: data.reply || 'Kosh AI could not answer right now. Tap Retry to try your question again!',
+          visual: null,
+          retryPrompt: text,
+          timestamp: Date.now()
+        });
+        renderMessages({ stagger: false });
+        return;
+      }
+
       activeMessages.push({
         role: 'assistant',
-        text: "Looks like the network blinked! Please check your connection and try asking again.",
+        text: data.reply || 'Ask me anything about your completed Class 6 Koshify sessions!',
+        visual: data.visual || null,
         timestamp: Date.now()
       });
       renderMessages({ stagger: false });
       await persistActiveChat();
+    } catch (err) {
+      removeTypingIndicator();
+      console.error('[Kosh AI Client]', 'Network error:', err);
+      activeMessages.push({
+        role: 'assistant',
+        text: 'Could not reach Kosh AI right now. Check your internet and tap Retry to resend your question!',
+        visual: null,
+        retryPrompt: text,
+        timestamp: Date.now()
+      });
+      renderMessages({ stagger: false });
     } finally {
       isSending = false;
       if (sendBtnEl) sendBtnEl.disabled = false;
       inputEl?.focus();
     }
+  }
+
+  function handleSendClick() {
+    if (!inputEl || isSending) return;
+    const text = inputEl.value.trim();
+    if (!text) return;
+    inputEl.value = '';
+    sendPromptToApi(text, { appendUserMsg: true });
   }
 
   // ================= MOUNT & ENTRANCE CHOREOGRAPHY =================
@@ -679,6 +886,10 @@
     gridOverlayEl = document.getElementById('kai-grid-overlay');
     gridCardsEl = document.getElementById('kai-grid-cards');
     gridCloseBtnEl = document.getElementById('kai-grid-close');
+    lightboxEl = document.getElementById('kai-lightbox');
+    lightboxImgEl = document.getElementById('kai-lightbox-img');
+    lightboxCapEl = document.getElementById('kai-lightbox-cap');
+    lightboxCloseBtnEl = document.getElementById('kai-lightbox-close');
 
     stackStageEl?.addEventListener('click', () => {
       if (chats.length > 0) openExpandedGrid();
@@ -692,11 +903,27 @@
       startNewChat();
     });
 
-    sendBtnEl?.addEventListener('click', handleSend);
+    sendBtnEl?.addEventListener('click', handleSendClick);
     inputEl?.addEventListener('keydown', (e) => {
       if (e.key === 'Enter' && !e.shiftKey) {
         e.preventDefault();
-        handleSend();
+        handleSendClick();
+      }
+    });
+
+    messagesEl?.addEventListener('click', (e) => {
+      const zoomBtn = e.target.closest('[data-zoom-img]');
+      if (zoomBtn) {
+        openLightbox(zoomBtn.dataset.zoomImg, zoomBtn.dataset.zoomCap);
+        return;
+      }
+      const retryBtn = e.target.closest('[data-retry-prompt]');
+      if (retryBtn && !isSending) {
+        const prompt = retryBtn.dataset.retryPrompt;
+        const row = retryBtn.closest('.kai-msg-row');
+        if (row) row.remove();
+        activeMessages = activeMessages.filter((m) => m.retryPrompt !== prompt);
+        sendPromptToApi(prompt, { appendUserMsg: false });
       }
     });
 
@@ -704,8 +931,20 @@
     gridOverlayEl?.addEventListener('click', (e) => {
       if (e.target === gridOverlayEl) closeExpandedGrid();
     });
+
+    lightboxCloseBtnEl?.addEventListener('click', closeLightbox);
+    lightboxEl?.addEventListener('click', (e) => {
+      if (e.target === lightboxEl) closeLightbox();
+    });
+
     document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && isGridOpen) closeExpandedGrid();
+      if (e.key === 'Escape') {
+        if (lightboxEl && !lightboxEl.hidden) {
+          closeLightbox();
+        } else if (isGridOpen) {
+          closeExpandedGrid();
+        }
+      }
     });
 
     renderStack({ animateDrop: false });
@@ -723,11 +962,9 @@
       return;
     }
 
-    // Step 1: Reset chat window & drop stack pages one by one
     chatPanelEl.classList.remove('is-entered');
     renderStack({ animateDrop: true });
 
-    // Step 2: ONLY AFTER stack finishes settling (~520ms), reveal chat window
     const visibleCount = Math.min(chats.length, 5);
     const settleDelay = visibleCount > 0 ? 460 + Math.max(0, visibleCount - 1) * 55 : 140;
     setTimeout(() => {
@@ -736,23 +973,22 @@
   }
 
   window.KoshifyKoshAI = {
-    onAuthReady(sid) {
+    onAuthReady(sid, completedProvider) {
       if (!sid) return;
+      if (typeof completedProvider === 'function') {
+        getCompletedSessionsFn = completedProvider;
+      }
       const changed = sid !== studentId;
       studentId = sid;
       mountDom();
       if (changed) {
-        loadChatsFromFirestore();
+        loadChats();
       }
     },
     onTabOpen() {
       mountDom();
-      if (!hasPlayedEntrance) {
-        hasPlayedEntrance = true;
-        playEntranceChoreography();
-      } else {
-        playEntranceChoreography();
-      }
+      loadChats();
+      playEntranceChoreography();
     }
   };
 })();
