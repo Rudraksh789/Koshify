@@ -54,25 +54,11 @@
     return 'Untitled';
   }
 
-  function computeSlotGeometry(slot, isFilled, filledCount) {
-    const extraRows = Math.max(0, filledCount - 4);
-    const shiftY = extraRows * 45;
-    let base;
-    if (isFilled && slot >= 5 && slot <= 10) {
-      const isOdd = slot % 2 === 1;
-      base = {
-        left: isOdd ? 170 : 20,
-        top: 15 - (slot - 4) * 45,
-        width: 220,
-        height: 200,
-        rot: isOdd ? 3 : -3
-      };
-    } else {
-      base = SLOT_LAYOUT[slot];
-    }
+  function computeSlotGeometry(slot) {
+    const base = SLOT_LAYOUT[slot];
     return {
       left: base.left,
-      top: base.top + shiftY,
+      top: base.top,
       width: base.width,
       height: base.height,
       rot: base.rot,
@@ -603,7 +589,7 @@
 
     const geoms = {};
     for (let slot = 1; slot <= filledCount; slot++) {
-      geoms[slot] = computeSlotGeometry(slot, true, filledCount);
+      geoms[slot] = computeSlotGeometry(slot);
     }
 
     if (dir > 0) {
@@ -681,16 +667,15 @@
 
     stackDeckEl.innerHTML = '';
 
-    // Always render EXACTLY 10 cards: slot 1 = frontmost, lowest slots filled first
+    // Always render EXACTLY 10 cards in a fixed 420 x 390 pile (no vertical growth)
     const visibleChats = getRotatedVisibleChats();
     const filledCount = visibleChats.length;
-    const extraRows = Math.max(0, filledCount - 4);
-    const stageHeight = STAGE_BASE_HEIGHT + extraRows * 45;
+    const stageHeight = STAGE_BASE_HEIGHT;
 
     const allSheets = [];
     for (let slot = 1; slot <= 10; slot++) {
       const isFilled = slot <= filledCount;
-      const geom = computeSlotGeometry(slot, isFilled, filledCount);
+      const geom = computeSlotGeometry(slot);
       const showPaperclip = slot === 3;
 
       let el;
@@ -1508,8 +1493,7 @@
     });
 
     window.addEventListener('resize', () => {
-      const extraRows = Math.max(0, Math.min(chats.length, MAX_SAVED_CHATS) - 4);
-      updateStageScale(STAGE_BASE_HEIGHT + extraRows * 45);
+      updateStageScale(STAGE_BASE_HEIGHT);
     });
 
     stackStageEl?.addEventListener('click', (e) => {
