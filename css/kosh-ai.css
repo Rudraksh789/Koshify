@@ -305,7 +305,7 @@ body.is-koshai-active #tab-koshai {
 
 /* View all (N) button below pile when N > 10 */
 .kai-view-all-below {
-  margin-top: 10px;
+  margin-top: 44px;
   padding: 7px 16px;
   border-radius: 8px;
   border: 1px solid #DDE2EA;
@@ -330,7 +330,8 @@ body.is-koshai-active #tab-koshai {
 }
 
 .kai-stack-nav {
-  margin: 14px auto auto;
+  position: relative;
+  margin: 52px auto auto;
   display: inline-flex;
   align-items: center;
   gap: 0;
