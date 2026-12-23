@@ -168,6 +168,12 @@ body.is-koshai-active #tab-koshai {
   display: flex;
   align-items: center;
   justify-content: center;
+  transition: transform 240ms var(--kai-ease);
+  will-change: transform;
+}
+
+.kai-stack-scaler:hover {
+  transform: scale(1.03);
 }
 
 .kai-stack-stage:not(:has(.kai-stack-nav:not([hidden]))) .kai-stack-scaler {
@@ -274,13 +280,9 @@ body.is-koshai-active #tab-koshai {
   opacity: 1;
 }
 
-/* Hover / focus lift on filled pile cards */
-.kai-stack-deck .kai-chat-card:hover,
 .kai-stack-deck .kai-chat-card:focus-visible {
-  z-index: 20 !important;
-  transform: rotate(var(--rot, 0deg)) translateY(-6px);
-  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.18);
-  outline: none;
+  outline: 2px solid var(--kai-emerald);
+  outline-offset: 2px;
 }
 
 /* Empty state label at centre above all 10 blank sheets */
