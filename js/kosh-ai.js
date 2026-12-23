@@ -815,11 +815,13 @@
     if (animateDrop) {
       isEntrancePlaying = true;
       const backToFront = allSheets.slice().reverse();
+      const staggerMs = 190;
+      const dropMs = 230;
       backToFront.forEach((el, idx) => {
-        el.style.animationDelay = `${idx * 65}ms`;
+        el.style.animationDelay = `${idx * staggerMs}ms`;
         el.classList.add('is-stack-dropping');
       });
-      const totalMs = (backToFront.length - 1) * 65 + 620;
+      const totalMs = (backToFront.length - 1) * staggerMs + dropMs + 40;
       setTimeout(() => {
         isEntrancePlaying = false;
         backToFront.forEach((el) => {
@@ -1682,7 +1684,7 @@
     chatPanelEl.classList.remove('is-entered');
     renderStack({ animateDrop: true });
 
-    const settleDelay = 60 + (MAX_SAVED_CHATS - 1) * 90 + 180;
+    const settleDelay = (MAX_SAVED_CHATS - 1) * 190 + 230;
     setTimeout(() => {
       chatPanelEl.classList.add('is-entered');
     }, settleDelay);

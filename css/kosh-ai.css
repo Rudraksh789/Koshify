@@ -311,7 +311,7 @@ body.is-koshai-active #tab-koshai {
 .kai-stack-deck .kai-chat-card.is-stack-dropping,
 .kai-stack-deck .kai-filler-card.is-stack-dropping {
   opacity: 0;
-  animation: kaiStackDropIn 600ms var(--kai-ease) forwards;
+  animation: kaiStackDropIn 230ms var(--kai-ease) forwards;
 }
 
 .kai-stack-deck .kai-chat-card.is-entering,
