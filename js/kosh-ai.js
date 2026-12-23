@@ -456,25 +456,21 @@
     if (slice.length === 0) return '<div class="kai-mini-thread"></div>';
 
     const userName = getUserDisplayName();
-    const showEmoji = isStack && slot === 1;
 
     return `
       <div class="kai-mini-thread">
         ${slice
           .map((m, idx) => {
             const isUser = m.role === 'user';
-            const emoji = showEmoji
-              ? `<span class="kai-mini-emoji" aria-hidden="true">${isUser ? '👤' : '🤖'}</span>`
-              : '';
             const senderName = isUser ? userName : 'Kosh AI';
             const timeStr = formatMiniTime(m.timestamp);
             const text = String(m.text || (m.imageDataUrl ? '[Image]' : '')).replace(/\s+/g, ' ').trim();
             const isOneLine = isStack && (slot === 1 || slot === 2) && idx < 2;
-            const textCls = `kai-mini-text ${isOneLine ? 'clamp-1' : 'clamp-2'}${showEmoji ? ' is-indented' : ''}`;
+            const textCls = `kai-mini-text ${isOneLine ? 'clamp-1' : 'clamp-2'}`;
             return `
               <div class="kai-mini-bubble ${isUser ? 'is-user' : 'is-ai'}">
                 <div class="kai-mini-meta">
-                  <span class="kai-mini-sender">${emoji}${escapeHtml(senderName)}</span>
+                  <span class="kai-mini-sender">${escapeHtml(senderName)}</span>
                   ${timeStr ? `<span class="kai-mini-time">${escapeHtml(timeStr)}</span>` : ''}
                 </div>
                 <div class="${textCls}">${escapeHtml(text)}</div>

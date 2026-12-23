@@ -578,18 +578,6 @@ body.is-koshai-active #tab-koshai {
   white-space: nowrap;
 }
 
-.kai-mini-emoji {
-  display: inline-block;
-  width: 15px;
-  font-size: 11px;
-  line-height: 1;
-  flex-shrink: 0;
-}
-
-.kai-mini-text.is-indented {
-  padding-left: 19px;
-}
-
 .kai-mini-time {
   font-family: 'Inter', 'Plus Jakarta Sans', sans-serif;
   font-size: 9px;
