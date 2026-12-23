@@ -268,17 +268,150 @@
     return `<video class="${cls}" src="${AVATAR_VIDEO}" poster="${AVATAR_POSTER}" autoplay loop muted playsinline aria-hidden="true"></video>`;
   }
 
-  function openLightbox(src, caption) {
-    if (!lightboxEl || !lightboxImgEl || !src) return;
-    lightboxImgEl.src = src;
-    if (lightboxCapEl) lightboxCapEl.textContent = caption || '';
-    lightboxEl.hidden = false;
+  const ZOOM_BADGE_HTML = `<span class="kai-zoom-badge" aria-hidden="true"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line><line x1="11" y1="8" x2="11" y2="14"></line><line x1="8" y1="11" x2="14" y2="11"></line></svg></span>`;
+
+  let activeDynamicLightbox = null;
+  let activeThumbEl = null;
+  let lightboxClosing = false;
+  let prevBodyOverflow = '';
+
+  function openLightbox(src, caption, sourceEl = null) {
+    if (!src) return;
+    if (activeDynamicLightbox) {
+      activeDynamicLightbox.remove();
+      activeDynamicLightbox = null;
+    }
+    lightboxClosing = false;
+    const imgThumb = sourceEl ? (sourceEl.querySelector?.('img') || sourceEl) : null;
+    activeThumbEl = imgThumb;
+
+    prevBodyOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+
+    const overlay = document.createElement('div');
+    overlay.className = 'kai-lightbox-dynamic';
+    overlay.setAttribute('role', 'dialog');
+    overlay.setAttribute('aria-modal', 'true');
+    overlay.setAttribute('aria-label', caption || 'Expanded image preview');
+
+    const closeBtn = document.createElement('button');
+    closeBtn.type = 'button';
+    closeBtn.className = 'kai-lightbox-close-dyn';
+    closeBtn.setAttribute('aria-label', 'Close image preview');
+    closeBtn.innerHTML = '&times;';
+
+    const bigImg = document.createElement('img');
+    bigImg.className = 'kai-lightbox-flip-img';
+    bigImg.src = src;
+    bigImg.alt = caption || 'Expanded image';
+
+    overlay.appendChild(closeBtn);
+    overlay.appendChild(bigImg);
+
+    if (caption) {
+      const capEl = document.createElement('div');
+      capEl.className = 'kai-lightbox-cap-dyn';
+      capEl.textContent = caption;
+      overlay.appendChild(capEl);
+    }
+
+    const handleClose = (e) => {
+      if (e) e.stopPropagation();
+      closeLightbox();
+    };
+    overlay.addEventListener('click', handleClose);
+    closeBtn.addEventListener('click', handleClose);
+    bigImg.addEventListener('click', handleClose);
+
+    document.body.appendChild(overlay);
+    activeDynamicLightbox = overlay;
+
+    if (prefersReducedMotion() || !imgThumb || typeof imgThumb.getBoundingClientRect !== 'function') {
+      requestAnimationFrame(() => overlay.classList.add('is-open'));
+      return;
+    }
+
+    const startRect = imgThumb.getBoundingClientRect();
+    const targetRect = bigImg.getBoundingClientRect();
+
+    if (startRect.width > 0 && startRect.height > 0 && targetRect.width > 0 && targetRect.height > 0) {
+      const dx = startRect.left + startRect.width / 2 - (targetRect.left + targetRect.width / 2);
+      const dy = startRect.top + startRect.height / 2 - (targetRect.top + targetRect.height / 2);
+      const sx = startRect.width / targetRect.width;
+      const sy = startRect.height / targetRect.height;
+
+      bigImg.style.transition = 'none';
+      bigImg.style.transform = `translate3d(${dx}px, ${dy}px, 0) scale(${sx}, ${sy})`;
+      bigImg.style.borderRadius = '10px';
+
+      void bigImg.offsetWidth;
+
+      requestAnimationFrame(() => {
+        overlay.classList.add('is-open');
+        bigImg.style.transition = 'transform 420ms cubic-bezier(0.22, 1, 0.36, 1), border-radius 420ms ease';
+        bigImg.style.transform = 'translate3d(0, 0, 0) scale(1)';
+        bigImg.style.borderRadius = '16px';
+      });
+    } else {
+      requestAnimationFrame(() => overlay.classList.add('is-open'));
+    }
   }
 
   function closeLightbox() {
-    if (!lightboxEl) return;
-    lightboxEl.hidden = true;
-    if (lightboxImgEl) lightboxImgEl.src = '';
+    if (lightboxClosing) return;
+    if (!activeDynamicLightbox) {
+      if (lightboxEl && !lightboxEl.hidden) {
+        lightboxEl.hidden = true;
+        if (lightboxImgEl) lightboxImgEl.src = '';
+      }
+      return;
+    }
+
+    lightboxClosing = true;
+    const overlay = activeDynamicLightbox;
+    const bigImg = overlay.querySelector('.kai-lightbox-flip-img');
+    const thumb = activeThumbEl;
+
+    const finish = () => {
+      if (overlay.parentNode) overlay.remove();
+      if (activeDynamicLightbox === overlay) activeDynamicLightbox = null;
+      activeThumbEl = null;
+      lightboxClosing = false;
+      document.body.style.overflow = prevBodyOverflow;
+    };
+
+    if (prefersReducedMotion() || !bigImg || !thumb || !document.body.contains(thumb)) {
+      overlay.classList.remove('is-open');
+      setTimeout(finish, prefersReducedMotion() ? 140 : 320);
+      return;
+    }
+
+    const endRect = thumb.getBoundingClientRect();
+    const curRect = bigImg.getBoundingClientRect();
+
+    if (endRect.width > 0 && endRect.height > 0 && curRect.width > 0 && curRect.height > 0) {
+      const dx = endRect.left + endRect.width / 2 - (curRect.left + curRect.width / 2);
+      const dy = endRect.top + endRect.height / 2 - (curRect.top + curRect.height / 2);
+      const sx = endRect.width / curRect.width;
+      const sy = endRect.height / curRect.height;
+
+      overlay.classList.remove('is-open');
+      bigImg.style.transition = 'transform 380ms cubic-bezier(0.22, 1, 0.36, 1), border-radius 380ms ease';
+      bigImg.style.transform = `translate3d(${dx}px, ${dy}px, 0) scale(${sx}, ${sy})`;
+      bigImg.style.borderRadius = '10px';
+
+      let cleaned = false;
+      const onEnd = () => {
+        if (cleaned) return;
+        cleaned = true;
+        finish();
+      };
+      bigImg.addEventListener('transitionend', onEnd, { once: true });
+      setTimeout(onEnd, 430);
+    } else {
+      overlay.classList.remove('is-open');
+      setTimeout(finish, 320);
+    }
   }
 
   function renderVisualHtml(visual) {
@@ -287,14 +420,15 @@
       ? `<div class="kai-visual-title">${escapeHtml(visual.title)}</div>`
       : '';
 
-    // 1. Generated Image Card (with click-to-zoom lightbox)
+    // 1. Generated Image Card (with hover zoom badge & FLIP lightbox)
     if (visual.type === 'image' && visual.url && String(visual.url).startsWith('data:image/')) {
       const cap = visual.caption || 'Illustration by Kosh AI';
       return `
         <div class="kai-visual-card">
           ${titleHtml}
-          <button type="button" class="kai-gen-image-btn" data-zoom-img="${escapeHtml(visual.url)}" data-zoom-cap="${escapeHtml(cap)}" aria-label="Zoom illustration">
+          <button type="button" class="kai-gen-image-btn kai-zoom-thumb" data-zoom-img="${escapeHtml(visual.url)}" data-zoom-cap="${escapeHtml(cap)}" aria-label="Zoom illustration">
             <img src="${escapeHtml(visual.url)}" alt="${escapeHtml(cap)}" loading="lazy" />
+            ${ZOOM_BADGE_HTML}
           </button>
           <div class="kai-visual-caption">${escapeHtml(cap)}</div>
         </div>
@@ -347,7 +481,10 @@
         .map(
           (it) => `
           <div class="kai-asset-item">
-            <img src="${escapeHtml(it.src)}" alt="${escapeHtml(it.label || 'Visual aid')}" loading="lazy" />
+            <button type="button" class="kai-zoom-thumb" data-zoom-img="${escapeHtml(it.src)}" data-zoom-cap="${escapeHtml(it.caption || it.label || 'Visual aid')}" aria-label="Zoom ${escapeHtml(it.label || 'visual aid')}">
+              <img src="${escapeHtml(it.src)}" alt="${escapeHtml(it.label || 'Visual aid')}" loading="lazy" />
+              ${ZOOM_BADGE_HTML}
+            </button>
             ${it.label ? `<div class="kai-asset-label">${escapeHtml(it.label)}</div>` : ''}
             ${it.caption ? `<div class="kai-asset-cap">${escapeHtml(it.caption)}</div>` : ''}
           </div>
@@ -858,7 +995,7 @@
 
       const userImgHtml =
         msg.role === 'user' && msg.imageDataUrl && String(msg.imageDataUrl).startsWith('data:image/')
-          ? `<button type="button" class="kai-user-image-btn" data-zoom-img="${escapeHtml(msg.imageDataUrl)}" data-zoom-cap="Uploaded image" aria-label="Zoom uploaded image"><img src="${escapeHtml(msg.imageDataUrl)}" alt="Uploaded image" loading="lazy" /></button>`
+          ? `<button type="button" class="kai-user-image-btn kai-zoom-thumb" data-zoom-img="${escapeHtml(msg.imageDataUrl)}" data-zoom-cap="Uploaded image" aria-label="Zoom uploaded image"><img src="${escapeHtml(msg.imageDataUrl)}" alt="Uploaded image" loading="lazy" />${ZOOM_BADGE_HTML}</button>`
           : '';
       const visualHtml = msg.role === 'assistant' ? renderVisualHtml(msg.visual) : '';
       const avatarHtml =
@@ -1628,7 +1765,7 @@
     messagesEl?.addEventListener('click', (e) => {
       const zoomBtn = e.target.closest('[data-zoom-img]');
       if (zoomBtn) {
-        openLightbox(zoomBtn.dataset.zoomImg, zoomBtn.dataset.zoomCap);
+        openLightbox(zoomBtn.dataset.zoomImg, zoomBtn.dataset.zoomCap, zoomBtn);
         return;
       }
       const retryBtn = e.target.closest('[data-retry-prompt]');
@@ -1654,7 +1791,7 @@
 
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape') {
-        if (lightboxEl && !lightboxEl.hidden) {
+        if (activeDynamicLightbox || (lightboxEl && !lightboxEl.hidden)) {
           closeLightbox();
         } else if (isGridOpen) {
           closeExpandedGrid();

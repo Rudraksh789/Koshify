@@ -13,7 +13,6 @@ const MODELS_TO_TRY = [
 
 const IMAGE_MODELS_TO_TRY = [
   "gemini-2.0-flash-exp-image-generation",
-  "gemini-2.5-flash-image-preview",
   "gemini-2.5-flash-image"
 ];
 
@@ -326,7 +325,45 @@ async function generateIllustrationDataUrl(prompt, apiKey) {
   let lastStatus = 0;
   let lastErrText = "";
 
-  // Try Gemini native image generation models first
+  // 1. Primary: Official Imagen 3 predict endpoint
+  const imagenModel = "imagen-3.0-generate-002";
+  const imagenUrl = `https://generativelanguage.googleapis.com/v1beta/models/${imagenModel}:predict?key=${encodeURIComponent(apiKey)}`;
+  const imagenRes = await fetchWithRetry(
+    imagenUrl,
+    {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        instances: [{ prompt: safePrompt }],
+        parameters: { sampleCount: 1, aspectRatio: "4:3" }
+      })
+    },
+    IMAGE_TIMEOUT_MS,
+    1
+  );
+
+  if (imagenRes.response) {
+    try {
+      const data = await imagenRes.response.json();
+      const base64Bytes = data?.predictions?.[0]?.bytesBase64Encoded;
+      if (base64Bytes) {
+        return { url: `data:image/png;base64,${base64Bytes}`, status: 200, model: imagenModel };
+      }
+      console.error("[Kosh AI Image Error]", imagenModel, "NO_BYTES", JSON.stringify(data).slice(0, 320));
+      lastStatus = 502;
+      lastErrText = "Imagen returned no image bytes";
+    } catch (err) {
+      console.error("[Kosh AI Image Error]", imagenModel, "IMAGEN_PARSE", err?.message || err);
+      lastStatus = 502;
+      lastErrText = err?.message || "Imagen parse error";
+    }
+  } else {
+    lastStatus = imagenRes.status || 0;
+    lastErrText = String(imagenRes.bodyText || imagenRes.error?.message || "").slice(0, 260);
+    console.error("[Kosh AI Image Error]", imagenModel, lastStatus, lastErrText);
+  }
+
+  // 2. Fallback: Gemini native image generation (generateContent with IMAGE modality)
   for (const model of IMAGE_MODELS_TO_TRY) {
     const url = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(apiKey)}`;
     const result = await fetchWithRetry(
@@ -361,48 +398,10 @@ async function generateIllustrationDataUrl(prompt, apiKey) {
         lastErrText = err?.message || "Image JSON parse error";
       }
     } else {
-      lastStatus = result.status || 0;
-      lastErrText = String(result.bodyText || result.error?.message || "").slice(0, 260);
+      lastStatus = result.status || lastStatus;
+      lastErrText = String(result.bodyText || result.error?.message || lastErrText).slice(0, 260);
       console.error("[Kosh AI Image Error]", model, lastStatus, lastErrText);
     }
-  }
-
-  // Fallback: Imagen 3 predict endpoint
-  const imagenUrl = `https://generativelanguage.googleapis.com/v1beta/models/imagen-3.0-generate-002:predict?key=${encodeURIComponent(apiKey)}`;
-  const imagenRes = await fetchWithRetry(
-    imagenUrl,
-    {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        instances: [{ prompt: safePrompt }],
-        parameters: { sampleCount: 1, aspectRatio: "4:3" }
-      })
-    },
-    IMAGE_TIMEOUT_MS,
-    1
-  );
-
-  if (imagenRes.response) {
-    try {
-      const data = await imagenRes.response.json();
-      const b64 = data?.predictions?.[0]?.bytesBase64Encoded;
-      if (b64) {
-        const mime = data?.predictions?.[0]?.mimeType || "image/png";
-        return { url: `data:${mime};base64,${b64}`, status: 200, model: "imagen-3.0-generate-002" };
-      }
-      console.error("[Kosh AI Image Error]", "imagen-3.0-generate-002", "NO_BYTES", JSON.stringify(data).slice(0, 320));
-      lastStatus = 502;
-      lastErrText = "Imagen returned no image bytes";
-    } catch (err) {
-      console.error("[Kosh AI Image Error]", "imagen-3.0-generate-002", "IMAGEN_PARSE", err?.message || err);
-      lastStatus = 502;
-      lastErrText = err?.message || "Imagen parse error";
-    }
-  } else {
-    lastStatus = imagenRes.status || lastStatus;
-    lastErrText = String(imagenRes.bodyText || imagenRes.error?.message || lastErrText).slice(0, 260);
-    console.error("[Kosh AI Image Error]", "imagen-3.0-generate-002", lastStatus, lastErrText);
   }
 
   return { url: null, status: lastStatus, error: lastErrText };

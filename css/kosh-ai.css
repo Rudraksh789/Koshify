@@ -1583,6 +1583,144 @@ body.is-koshai-active #tab-koshai {
   transform: translate3d(0, -1px, 0);
 }
 
+/* ================= CHAT IMAGE HOVER & ZOOM BADGE ================= */
+.kai-zoom-thumb {
+  position: relative;
+  display: block;
+  padding: 0;
+  border: none;
+  background: transparent;
+  cursor: zoom-in;
+  border-radius: 12px;
+  overflow: hidden;
+  transition:
+    transform 240ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 240ms ease;
+  will-change: transform;
+}
+
+.kai-zoom-thumb:hover {
+  transform: scale(1.025);
+  box-shadow: 0 10px 24px rgba(10, 30, 26, 0.16);
+}
+
+.kai-zoom-thumb:focus-visible {
+  outline: 2px solid var(--kai-emerald);
+  outline-offset: 2px;
+}
+
+.kai-zoom-badge {
+  position: absolute;
+  right: 8px;
+  bottom: 8px;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: rgba(10, 29, 25, 0.68);
+  color: #FFFFFF;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transform: scale(0.85);
+  pointer-events: none;
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  transition: opacity 200ms ease, transform 200ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.kai-zoom-thumb:hover .kai-zoom-badge,
+.kai-zoom-thumb:focus-visible .kai-zoom-badge {
+  opacity: 1;
+  transform: scale(1);
+}
+
+/* ================= FLIP ANIMATED LIGHTBOX ================= */
+.kai-lightbox-dynamic {
+  position: fixed;
+  inset: 0;
+  z-index: 260;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 28px;
+  background: rgba(8, 22, 19, 0.72);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  opacity: 0;
+  transition: opacity 320ms ease;
+  cursor: zoom-out;
+}
+
+.kai-lightbox-dynamic.is-open {
+  opacity: 1;
+}
+
+.kai-lightbox-close-dyn {
+  position: fixed;
+  top: 20px;
+  right: 22px;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  background: rgba(10, 29, 25, 0.62);
+  color: #FFFFFF;
+  font-size: 22px;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 262;
+  opacity: 0;
+  transform: scale(0.9);
+  transition: opacity 280ms ease, transform 240ms cubic-bezier(0.22, 1, 0.36, 1), background-color 180ms ease;
+}
+
+.kai-lightbox-dynamic.is-open .kai-lightbox-close-dyn {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.kai-lightbox-close-dyn:hover {
+  background: rgba(255, 255, 255, 0.22);
+}
+
+.kai-lightbox-flip-img {
+  max-width: 88vw;
+  max-height: 84vh;
+  object-fit: contain;
+  border-radius: 16px;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+  background: #FFFFFF;
+  transform-origin: center center;
+  will-change: transform, border-radius;
+  cursor: zoom-out;
+}
+
+.kai-lightbox-cap-dyn {
+  margin-top: 14px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: rgba(10, 29, 25, 0.66);
+  color: rgba(255, 255, 255, 0.94);
+  font-family: 'Inter', 'Plus Jakarta Sans', sans-serif;
+  font-size: 0.85rem;
+  text-align: center;
+  max-width: min(86vw, 640px);
+  opacity: 0;
+  transform: translateY(6px);
+  transition: opacity 260ms ease 100ms, transform 260ms cubic-bezier(0.22, 1, 0.36, 1) 100ms;
+  pointer-events: none;
+}
+
+.kai-lightbox-dynamic.is-open .kai-lightbox-cap-dyn {
+  opacity: 1;
+  transform: translateY(0);
+}
+
 .kai-lightbox[hidden],
 .kai-grid-overlay[hidden],
 .kai-btn-ghost[hidden],
@@ -1594,7 +1732,7 @@ body.is-koshai-active #tab-koshai {
   position: fixed;
   inset: 0;
   z-index: 200;
-  background: rgba(8, 22, 19, 0.84);
+  background: rgba(8, 22, 19, 0.72);
   backdrop-filter: blur(6px);
   -webkit-backdrop-filter: blur(6px);
   display: flex;
@@ -1606,8 +1744,9 @@ body.is-koshai-active #tab-koshai {
 }
 
 .kai-lightbox img {
-  max-width: min(92vw, 900px);
-  max-height: 78vh;
+  max-width: 88vw;
+  max-height: 84vh;
+  object-fit: contain;
   border-radius: 16px;
   box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
   background: #FFFFFF;
