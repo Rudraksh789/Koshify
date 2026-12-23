@@ -267,17 +267,50 @@ body.is-koshai-active #tab-koshai {
   margin: 0;
   padding: 12px;
   overflow: visible;
-  opacity: 0;
+  opacity: 1;
   transform: rotate(var(--rot, 0deg)) translateY(0);
   transition:
-    transform 200ms ease,
-    opacity 320ms ease,
-    box-shadow 200ms ease;
+    transform 240ms var(--kai-ease),
+    opacity 260ms ease,
+    box-shadow 220ms ease;
 }
 
 .kai-stack-deck .kai-chat-card.is-landed,
 .kai-stack-deck .kai-filler-card.is-landed {
   opacity: 1;
+}
+
+/* Subtle drop + fade for first entrance or newly created cards (no blink) */
+@keyframes kaiCardSoftDrop {
+  0% {
+    opacity: 0;
+    transform: rotate(calc(var(--rot, 0deg) - 2deg)) translate3d(0, -16px, 0) scale(0.97);
+  }
+  100% {
+    opacity: 1;
+    transform: rotate(var(--rot, 0deg)) translate3d(0, 0, 0) scale(1);
+  }
+}
+
+.kai-stack-deck .kai-chat-card.is-entering,
+.kai-stack-deck .kai-filler-card.is-entering {
+  animation: kaiCardSoftDrop 380ms var(--kai-ease) both;
+}
+
+/* Subtle fade-in for updated preview messages inside a card */
+@keyframes kaiMsgSoftFade {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 5px, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.kai-mini-bubble.is-fresh-msg {
+  animation: kaiMsgSoftFade 320ms var(--kai-ease) both;
 }
 
 .kai-stack-deck .kai-chat-card:focus-visible {

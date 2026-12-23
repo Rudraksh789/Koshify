@@ -645,6 +645,13 @@
     }, 550);
   }
 
+  function getCardContentSignature(chat) {
+    if (!chat) return 'blank';
+    const msgs = Array.isArray(chat.messages) ? chat.messages : [];
+    const tail = msgs.slice(-3).map((m) => `${m?.role || ''}:${String(m?.text || '').slice(0, 60)}:${m?.imageDataUrl ? '1' : '0'}`).join('|');
+    return `${chat.id}::${getCardTitleText(chat)}::${msgs.length}::${tail}`;
+  }
+
   function renderStack({ animateDrop = false, animateTopOnly = false } = {}) {
     if (!stackDeckEl || !stackCountEl) return;
     const totalChats = chats.length;
@@ -661,37 +668,100 @@
       scaler.appendChild(stackDeckEl);
     }
 
-    // Remove previous dynamic below-pile button
+    // Remove previous dynamic below-pile button only when visibility changes
     const prevBelowBtn = stackStageEl?.querySelector('.kai-view-all-below');
-    if (prevBelowBtn) prevBelowBtn.remove();
+    if (totalChats > MAX_SAVED_CHATS && stackStageEl) {
+      if (!prevBelowBtn) {
+        const belowBtn = document.createElement('button');
+        belowBtn.type = 'button';
+        belowBtn.className = 'kai-view-all-below';
+        belowBtn.textContent = `View all (${totalChats})`;
+        belowBtn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          openExpandedGrid();
+        });
+        stackStageEl.appendChild(belowBtn);
+      } else {
+        prevBelowBtn.textContent = `View all (${totalChats})`;
+      }
+    } else if (prevBelowBtn) {
+      prevBelowBtn.remove();
+    }
 
-    stackDeckEl.innerHTML = '';
-
-    // Always render EXACTLY 10 cards in a fixed 420 x 390 pile (no vertical growth)
+    // Always maintain EXACTLY 10 cards in a fixed 420 x 390 pile (update in place to prevent blinking!)
     const visibleChats = getRotatedVisibleChats();
     const filledCount = visibleChats.length;
     const stageHeight = STAGE_BASE_HEIGHT;
 
+    const existingSlots = new Map();
+    stackDeckEl.querySelectorAll('[data-stack-slot]').forEach((el) => {
+      existingSlots.set(Number(el.dataset.stackSlot), el);
+    });
+
+    const useInPlace = !animateDrop && existingSlots.size === 10;
     const allSheets = [];
+
+    if (!useInPlace) {
+      stackDeckEl.innerHTML = '';
+    }
+
     for (let slot = 1; slot <= 10; slot++) {
       const isFilled = slot <= filledCount;
+      const chat = isFilled ? visibleChats[slot - 1] : null;
       const geom = computeSlotGeometry(slot);
       const showPaperclip = slot === 3;
+      const newSig = getCardContentSignature(chat);
 
-      let el;
-      if (isFilled) {
-        el = buildCardElement(visibleChats[slot - 1], slot - 1, {
-          isStack: true,
-          slot,
-          showPaperclip
-        });
+      let el = useInPlace ? existingSlots.get(slot) : null;
+      let isNewCard = false;
+      let updatedSameChat = false;
+
+      if (el) {
+        const prevIsFilled = el.classList.contains('kai-chat-card');
+        const prevSig = el.dataset.cardSig || '';
+        const prevChatId = el.dataset.chatId || '';
+
+        if (prevIsFilled !== isFilled) {
+          // Swapped between blank <-> filled: replace cleanly with soft fade/drop
+          const replacement = isFilled
+            ? buildCardElement(chat, slot - 1, { isStack: true, slot, showPaperclip })
+            : createBlankCard(slot, showPaperclip);
+          el.replaceWith(replacement);
+          el = replacement;
+          isNewCard = isFilled && animateTopOnly && slot === 1;
+        } else if (isFilled && prevSig !== newSig) {
+          // Filled card content changed (either cycled chat or new message inside same chat)
+          updatedSameChat = prevChatId === chat.id;
+          const titleEl = el.querySelector('.kai-card-title');
+          const titleText = getCardTitleText(chat);
+          if (titleEl && titleEl.textContent !== titleText) titleEl.textContent = titleText;
+          el.dataset.chatId = chat.id;
+          el.setAttribute('aria-label', `Expand past conversations (includes: ${titleText})`);
+          const threadEl = el.querySelector('.kai-mini-thread');
+          if (threadEl) {
+            const temp = document.createElement('div');
+            temp.innerHTML = renderMiniThreadHtml(chat, { isStack: true, slot });
+            const nextThread = temp.firstElementChild;
+            if (nextThread) {
+              if (updatedSameChat && !prefersReducedMotion()) {
+                const bubbles = nextThread.querySelectorAll('.kai-mini-bubble');
+                if (bubbles.length > 0) bubbles[bubbles.length - 1].classList.add('is-fresh-msg');
+              }
+              threadEl.replaceWith(nextThread);
+            }
+          }
+          if (animateTopOnly && slot === 1 && !updatedSameChat) {
+            isNewCard = true;
+          }
+        }
+        el.dataset.cardSig = newSig;
+        el.classList.remove('is-lifting-back', 'is-pulling-front', 'is-shifting', 'is-entering');
       } else {
-        el = document.createElement('div');
-        el.className = 'kai-filler-card';
-        el.dataset.stackSlot = String(slot);
-        el.setAttribute('aria-hidden', 'true');
-        el.style.backgroundColor = BLANK_COLORS[slot];
-        if (showPaperclip) el.innerHTML = PAPERCLIP_SVG;
+        el = isFilled
+          ? buildCardElement(chat, slot - 1, { isStack: true, slot, showPaperclip })
+          : createBlankCard(slot, showPaperclip);
+        el.dataset.cardSig = newSig;
+        isNewCard = animateDrop || (animateTopOnly && slot === 1);
       }
 
       el.style.left = `${geom.left}px`;
@@ -700,56 +770,59 @@
       el.style.height = `${geom.height}px`;
       el.style.zIndex = String(geom.zIndex);
       el.style.setProperty('--rot', `${geom.rot}deg`);
-      allSheets.push(el);
+      el.classList.add('is-landed');
+
+      if (!useInPlace) {
+        allSheets.push(el);
+      } else if (isNewCard && !prefersReducedMotion()) {
+        // Trigger subtle soft drop only on the newly added top card
+        void el.offsetWidth;
+        el.classList.add('is-entering');
+      }
     }
 
-    // Append back-to-front (slot 10 -> slot 1)
-    for (let i = allSheets.length - 1; i >= 0; i--) {
-      stackDeckEl.appendChild(allSheets[i]);
+    if (!useInPlace) {
+      for (let i = allSheets.length - 1; i >= 0; i--) {
+        stackDeckEl.appendChild(allSheets[i]);
+      }
     }
 
-    // N = 0: small white label reading "No conversations" at centre above all cards
+    // Empty label toggle without rebuilding cards
+    const existingEmpty = stackDeckEl.querySelector('.kai-empty-label');
     if (totalChats === 0) {
-      const emptyLabel = document.createElement('div');
-      emptyLabel.className = 'kai-empty-label';
-      emptyLabel.textContent = 'No conversations';
-      stackDeckEl.appendChild(emptyLabel);
-    }
-
-    // N > 10: "View all (N)" button below the pile
-    if (totalChats > MAX_SAVED_CHATS && stackStageEl) {
-      const belowBtn = document.createElement('button');
-      belowBtn.type = 'button';
-      belowBtn.className = 'kai-view-all-below';
-      belowBtn.textContent = `View all (${totalChats})`;
-      belowBtn.addEventListener('click', (e) => {
-        e.stopPropagation();
-        openExpandedGrid();
-      });
-      stackStageEl.appendChild(belowBtn);
+      if (!existingEmpty) {
+        const emptyLabel = document.createElement('div');
+        emptyLabel.className = 'kai-empty-label';
+        emptyLabel.textContent = 'No conversations';
+        stackDeckEl.appendChild(emptyLabel);
+      }
+    } else if (existingEmpty) {
+      existingEmpty.remove();
     }
 
     updateStageScale(stageHeight);
 
-    if (prefersReducedMotion() || (!animateDrop && !animateTopOnly)) {
-      allSheets.forEach((el) => el.classList.add('is-landed'));
-      return;
-    }
+    if (prefersReducedMotion() || useInPlace) return;
 
-    if (animateTopOnly) {
-      allSheets.slice(1).forEach((el) => el.classList.add('is-landed'));
-      requestAnimationFrame(() => {
-        setTimeout(() => allSheets[0]?.classList.add('is-landed'), 30);
+    if (animateDrop) {
+      const backToFront = allSheets.slice().reverse();
+      backToFront.forEach((el, idx) => {
+        el.style.animationDelay = `${idx * 35}ms`;
+        el.classList.add('is-entering');
       });
-      return;
+    } else if (animateTopOnly && allSheets[0]) {
+      allSheets[0].classList.add('is-entering');
     }
+  }
 
-    const backToFront = allSheets.slice().reverse();
-    backToFront.forEach((el, idx) => {
-      setTimeout(() => {
-        el.classList.add('is-landed');
-      }, 40 + idx * 55);
-    });
+  function createBlankCard(slot, showPaperclip) {
+    const el = document.createElement('div');
+    el.className = 'kai-filler-card';
+    el.dataset.stackSlot = String(slot);
+    el.setAttribute('aria-hidden', 'true');
+    el.style.backgroundColor = BLANK_COLORS[slot];
+    if (showPaperclip) el.innerHTML = PAPERCLIP_SVG;
+    return el;
   }
 
   function scrollMessagesToBottom() {
