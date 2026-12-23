@@ -581,24 +581,17 @@ module.exports = async (req, res) => {
             caption: parsed.visual?.caption || "Generated illustration"
           };
         } else {
-          // Honest error reply — never pretend an image is attached
+          // Honest, simple error reply — never pretend an image is attached
           parsed.visual = null;
           if (explicitlyAsked || /^here is\b/i.test(parsed.reply.trim())) {
-            const errLower = String(imgRes.error || "").toLowerCase();
-            if (imgRes.status === 429 && (errLower.includes("limit: 0") || errLower.includes("free_tier") || errLower.includes("quota"))) {
-              parsed.reply = "Image generation is currently out of quota on the server's Google AI Studio key (HTTP 429). Please ask an admin to check quota/billing for Gemini/Imagen image models in Google AI Studio!";
-            } else if (imgRes.status === 429) {
-              parsed.reply = "Too many image requests right now (HTTP 429). Please wait a few seconds and try again!";
-            } else {
-              parsed.reply = `I tried generating that image, but the image generation API returned a temporary error${imgRes.status ? ` (HTTP ${imgRes.status})` : ""}. Please try again in a moment!`;
-            }
+            parsed.reply = "Cannot generate images right now. Please try again later!";
           }
         }
       } catch (err) {
         console.error("[Kosh AI Image Error]", "IMG_GEN_EXCEPTION", err?.message || err);
         parsed.visual = null;
         if (explicitlyAsked || /^here is\b/i.test(parsed.reply.trim())) {
-          parsed.reply = "I tried generating that image, but hit a temporary API error. Please try again in a moment!";
+          parsed.reply = "Cannot generate images right now. Please try again later!";
         }
       }
     } else if (!shouldGenerateImage && parsed.visual?.type === "image" && !parsed.visual.url) {
