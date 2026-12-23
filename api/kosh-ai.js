@@ -13,6 +13,7 @@ const MODELS_TO_TRY = [
 
 const IMAGE_MODELS_TO_TRY = [
   "gemini-2.0-flash-exp-image-generation",
+  "gemini-2.5-flash-image-preview",
   "gemini-2.5-flash-image"
 ];
 
@@ -145,7 +146,7 @@ STRICT IMAGE GENERATION RULE:
 }
 
 function userExplicitlyAskedForImage(text) {
-  return /\b(draw|picture|image|illustrate|illustration|sketch|cartoon|poster|generate an image|show me a)\b/i.test(
+  return /\b(generate an image|create a picture|create an image|make a picture|make an illustration|show me a picture|show a picture|draw|illustrate|illustration|sketch|cartoon of|picture of|image of)\b/i.test(
     String(text || "")
   );
 }
@@ -319,9 +320,11 @@ async function fetchWithRetry(url, options, timeoutMs, maxRetries = 2) {
 }
 
 async function generateIllustrationDataUrl(prompt, apiKey) {
-  if (!prompt || !apiKey) return null;
+  if (!prompt || !apiKey) return { url: null, status: 400, error: "MISSING_PROMPT_OR_KEY" };
 
-  const safePrompt = `Clean, kid-friendly flat vector educational illustration for a Class 6 financial literacy app (emerald green #147B68, warm gold #E5A93B, cream #F8F7F4 background, no watermarks, minimal or no text): ${prompt}`;
+  const safePrompt = `Clean, kid-friendly flat vector educational illustration for a Class 6 financial literacy app (warm natural colors, crisp details, no watermarks): ${prompt}`;
+  let lastStatus = 0;
+  let lastErrText = "";
 
   // Try Gemini native image generation models first
   for (const model of IMAGE_MODELS_TO_TRY) {
@@ -347,11 +350,20 @@ async function generateIllustrationDataUrl(prompt, apiKey) {
         const imgPart = parts.find((p) => p?.inlineData?.data);
         if (imgPart) {
           const mime = imgPart.inlineData.mimeType || "image/png";
-          return `data:${mime};base64,${imgPart.inlineData.data}`;
+          return { url: `data:${mime};base64,${imgPart.inlineData.data}`, status: 200, model };
         }
+        console.error("[Kosh AI Image Error]", model, "NO_INLINE_DATA", JSON.stringify(data).slice(0, 320));
+        lastStatus = 502;
+        lastErrText = "Model returned no inline image data";
       } catch (err) {
-        console.error("[Kosh AI Error]", "IMG_PARSE", err?.message || err);
+        console.error("[Kosh AI Image Error]", model, "IMG_PARSE", err?.message || err);
+        lastStatus = 502;
+        lastErrText = err?.message || "Image JSON parse error";
       }
+    } else {
+      lastStatus = result.status || 0;
+      lastErrText = String(result.bodyText || result.error?.message || "").slice(0, 260);
+      console.error("[Kosh AI Image Error]", model, lastStatus, lastErrText);
     }
   }
 
@@ -377,14 +389,23 @@ async function generateIllustrationDataUrl(prompt, apiKey) {
       const b64 = data?.predictions?.[0]?.bytesBase64Encoded;
       if (b64) {
         const mime = data?.predictions?.[0]?.mimeType || "image/png";
-        return `data:${mime};base64,${b64}`;
+        return { url: `data:${mime};base64,${b64}`, status: 200, model: "imagen-3.0-generate-002" };
       }
+      console.error("[Kosh AI Image Error]", "imagen-3.0-generate-002", "NO_BYTES", JSON.stringify(data).slice(0, 320));
+      lastStatus = 502;
+      lastErrText = "Imagen returned no image bytes";
     } catch (err) {
-      console.error("[Kosh AI Error]", "IMAGEN_PARSE", err?.message || err);
+      console.error("[Kosh AI Image Error]", "imagen-3.0-generate-002", "IMAGEN_PARSE", err?.message || err);
+      lastStatus = 502;
+      lastErrText = err?.message || "Imagen parse error";
     }
+  } else {
+    lastStatus = imagenRes.status || lastStatus;
+    lastErrText = String(imagenRes.bodyText || imagenRes.error?.message || lastErrText).slice(0, 260);
+    console.error("[Kosh AI Image Error]", "imagen-3.0-generate-002", lastStatus, lastErrText);
   }
 
-  return null;
+  return { url: null, status: lastStatus, error: lastErrText };
 }
 
 module.exports = async (req, res) => {
@@ -411,11 +432,11 @@ module.exports = async (req, res) => {
     if (action === "generate-image") {
       const prompt = String(body.prompt || "").trim().slice(0, 420);
       if (!prompt) return res.status(400).json({ error: "Image prompt is required." });
-      const dataUrl = await generateIllustrationDataUrl(prompt, apiKey.trim());
-      if (!dataUrl) {
-        return res.status(200).json({ url: null, error: "IMAGE_UNAVAILABLE" });
+      const imgRes = await generateIllustrationDataUrl(prompt, apiKey.trim());
+      if (!imgRes.url) {
+        return res.status(200).json({ url: null, error: "IMAGE_UNAVAILABLE", status: imgRes.status, details: imgRes.error });
       }
-      return res.status(200).json({ url: dataUrl });
+      return res.status(200).json({ url: imgRes.url, modelUsed: imgRes.model });
     }
 
     const message = String(body.message || "").trim().slice(0, 800);
@@ -533,7 +554,8 @@ module.exports = async (req, res) => {
 
     const parsed = parseModelResponse(rawReplyText);
 
-    // Restricted image generation (ONLY when explicitly requested or truly needed for a completed concept)
+    // Real AI image generation — NEVER substitute static /Assets/ for explicit image requests
+    // and NEVER claim "Here is..." if image generation fails.
     const blockedForImage =
       isCasualOrTestMessage(message) ||
       looksLikeTeaserOrRefusal(parsed.reply);
@@ -547,25 +569,31 @@ module.exports = async (req, res) => {
       const imgPrompt =
         modelRequestedImage
           ? parsed.visual.prompt
-          : `Educational illustration showing: ${message.slice(0, 180)}`;
+          : `Clear, kid-friendly educational illustration for a Class 6 Indian financial literacy student: ${message.slice(0, 220)}`;
       try {
-        const dataUrl = await generateIllustrationDataUrl(imgPrompt, apiKey.trim());
-        if (dataUrl) {
+        const imgRes = await generateIllustrationDataUrl(imgPrompt, apiKey.trim());
+        if (imgRes.url) {
           parsed.visual = {
             type: "image",
             prompt: imgPrompt,
-            url: dataUrl,
-            caption: parsed.visual?.caption || "Illustration by Kosh AI"
+            url: imgRes.url,
+            caption: parsed.visual?.caption || "Generated illustration"
           };
-        } else if (parsed.visual?.type === "image") {
+        } else {
+          // Honest error reply — never pretend an image is attached
           parsed.visual = null;
+          if (explicitlyAsked || /^here is\b/i.test(parsed.reply.trim())) {
+            parsed.reply = `I tried generating that image, but the image generation API returned a temporary error${imgRes.status ? ` (HTTP ${imgRes.status})` : ""}. Please try again in a moment!`;
+          }
         }
       } catch (err) {
-        console.error("[Kosh AI Error]", "IMG_GEN_FALLBACK", err?.message || err);
-        if (parsed.visual?.type === "image") parsed.visual = null;
+        console.error("[Kosh AI Image Error]", "IMG_GEN_EXCEPTION", err?.message || err);
+        parsed.visual = null;
+        if (explicitlyAsked || /^here is\b/i.test(parsed.reply.trim())) {
+          parsed.reply = "I tried generating that image, but hit a temporary API error. Please try again in a moment!";
+        }
       }
     } else if (!shouldGenerateImage && parsed.visual?.type === "image" && !parsed.visual.url) {
-      // Drop unnecessary ungenerated image stub so we return clean text
       parsed.visual = null;
     }
 

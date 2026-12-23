@@ -466,14 +466,7 @@
       return;
     }
 
-    // Subtle muted blank filler sheets tucked behind the cluster for desk-paper depth
-    stackDeckEl.insertAdjacentHTML(
-      'beforeend',
-      '<div class="kai-filler-sheet is-a" aria-hidden="true"></div><div class="kai-filler-sheet is-b" aria-hidden="true"></div>'
-    );
-
-    // Up to 4 visible foreground sheets arranged in scattered 2x2 overlapping collage
-    // Map newest chat (index 0) to frontmost slot (3), next to slot 2, then 1 (paperclip!), then 0
+    // Up to 4 visible foreground conversation sheets only (no blank backing sheets)
     const visible = chats.slice(0, 4);
     const slotOrder = visible.length === 1 ? [3] : visible.length === 2 ? [3, 1] : visible.length === 3 ? [3, 2, 1] : [3, 2, 1, 0];
     const cards = visible.map((chat, i) => {
