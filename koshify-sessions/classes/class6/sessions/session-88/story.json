@@ -1,0 +1,97 @@
+{
+  "sessionId": 88,
+  "classLevel": 6,
+  "unit": 9,
+  "title": "Teamwork, Roles & Fair Profit-Sharing",
+  "subtitle": "Repay Costs First, Split Fairly",
+  "durationMinutes": 15,
+  "scenes": [
+    {
+      "sceneId": 1,
+      "title": "Clear Team Roles",
+      "background": "market",
+      "cameraPreset": "kenBurnsSlow",
+      "characters": [
+        { "id": "aarav", "position": "left", "emotion": "happy" },
+        { "id": "diya", "position": "right", "emotion": "happy" }
+      ],
+      "speaker": "Diya",
+      "overlay": {
+        "type": "split-screen",
+        "left": { "title": "Aarav", "subtitle": "Maker & Sales" },
+        "right": { "title": "Diya", "subtitle": "Tracker & Quality Check" }
+      },
+      "caption": "Clear team roles stop arguments—everyone knows what they are responsible for before opening day!"
+    },
+    {
+      "sceneId": 2,
+      "title": "Agree on Splits Upfront",
+      "background": "classroom",
+      "cameraPreset": "kenBurnsSlow",
+      "characters": [
+        { "id": "diya", "position": "left", "emotion": "explaining" }
+      ],
+      "speaker": "Diya",
+      "visualProps": [
+        { "id": "passbook", "label": "Agree IN ADVANCE", "sub": "Decide roles & split before selling", "animation": "popBubble", "variant": "safe" }
+      ],
+      "caption": "Always agree on how you'll split profits—and cover supply costs—before selling the first item."
+    },
+    {
+      "sceneId": 3,
+      "title": "Equal Partner Math",
+      "background": "phone-screen",
+      "cameraPreset": "kenBurnsSlow",
+      "characters": [],
+      "speaker": "Aarav",
+      "visualProps": [
+        { "id": "rupee", "label": "₹240 ÷ 2 = ₹120 Each", "sub": "After supply costs are repaid", "animation": "popBubble", "variant": "safe" }
+      ],
+      "caption": "Two equal partners splitting ₹240 net profit cleanly get ₹120 each—after supply costs are repaid!"
+    },
+    {
+      "sceneId": 4,
+      "title": "Repay Costs First",
+      "background": "home",
+      "cameraPreset": "irisZoomOut",
+      "fxPreset": ["sparkleBurst"],
+      "characters": [
+        { "id": "aarav", "position": "left", "emotion": "happy" },
+        { "id": "diya", "position": "right", "emotion": "happy" }
+      ],
+      "speaker": "Caption",
+      "visualProps": [
+        { "id": "shield", "label": "Repay Costs → Split Profit", "sub": "Keeps friendships strong", "animation": "shieldLockIn", "variant": "safe" }
+      ],
+      "caption": "Repaying whoever bought the supplies first keeps teamwork fair and friendships strong."
+    }
+  ],
+  "playground": {
+    "mode": "passbook-audit",
+    "heading": "Fair Split Calculator",
+    "instruction": "Calculate fair team profit shares.",
+    "items": [
+      {
+        "prompt": "Revenue ₹400, Supplies ₹160 (paid by Diya). Repay Diya first, profit left?",
+        "options": ["₹240", "₹160", "₹400"],
+        "correctIndex": 0,
+        "explain": "₹400 revenue − ₹160 repaid for supplies = ₹240 profit to split.",
+        "wrongHint": "Subtract Diya's ₹160 supply cost first."
+      },
+      {
+        "prompt": "Split ₹240 profit equally between 2 partners:",
+        "options": ["₹120 each", "₹160 each", "₹200 each"],
+        "correctIndex": 0,
+        "explain": "₹240 ÷ 2 equal partners = ₹120 each.",
+        "wrongHint": "Divide ₹240 evenly by 2."
+      },
+      {
+        "prompt": "Best time to agree on roles and profit split?",
+        "options": ["Before starting the project", "After spending the cash", "Never discuss it"],
+        "correctIndex": 0,
+        "explain": "Agreeing upfront avoids misunderstandings and keeps teamwork smooth.",
+        "wrongHint": "Set the ground rules before the first sale."
+      }
+    ]
+  }
+}

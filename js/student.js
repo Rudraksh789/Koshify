@@ -362,7 +362,12 @@
     { id: 82, unit: 9, title: 'Revenue, Costs & Profit: The Golden Equation', subtitle: 'Profit = Revenue − Costs', duration: '15 min', icon: 'passbook' },
     { id: 83, unit: 9, title: 'Pricing Smartly: Covering Costs & Fair Value', subtitle: 'Finding the Fair Price Sweet Spot', duration: '15 min', icon: 'transfer' },
     { id: 84, unit: 9, title: 'Simple Sales Log & Keeping Track of Inventory', subtitle: 'Less Waste, Better Profit', duration: '15 min', icon: 'shield' },
-    { id: 85, unit: 9, title: 'Mid-Unit Consolidation: The Lemonade Stand Profit Lab', subtitle: 'Audit Sales From Supplies to Profit', duration: '15 min', icon: 'card' }
+    { id: 85, unit: 9, title: 'Mid-Unit Consolidation: The Lemonade Stand Profit Lab', subtitle: 'Audit Sales From Supplies to Profit', duration: '15 min', icon: 'card' },
+    { id: 86, unit: 9, title: 'Customer Service, Trust & Repeat Buyers', subtitle: 'Reputation Lasts Beyond One Sale', duration: '15 min', icon: 'shield' },
+    { id: 87, unit: 9, title: 'Reinvesting Profits to Grow Smarter', subtitle: 'Better Tools & Bigger Batches', duration: '15 min', icon: 'bank' },
+    { id: 88, unit: 9, title: 'Teamwork, Roles & Fair Profit-Sharing', subtitle: 'Repay Costs First, Split Fairly', duration: '15 min', icon: 'transfer' },
+    { id: 89, unit: 9, title: 'Unit 9 Comprehensive Revision', subtitle: 'Earning, Value & Mini-Businesses', duration: '15 min', icon: 'passbook' },
+    { id: 90, unit: 9, title: 'Unit 9 Mastery Challenge: Young Entrepreneur', subtitle: 'Saturday Craft Stand Audit', duration: '15 min', icon: 'card' }
   ];
   const SESSION_IDS = SESSION_CATALOG.map((c) => c.id);
   const loadedScriptPromises = {};

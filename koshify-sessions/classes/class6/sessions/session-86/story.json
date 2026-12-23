@@ -1,0 +1,99 @@
+{
+  "sessionId": 86,
+  "classLevel": 6,
+  "unit": 9,
+  "title": "Customer Service, Trust & Repeat Buyers",
+  "subtitle": "Reputation Lasts Beyond One Sale",
+  "durationMinutes": 15,
+  "scenes": [
+    {
+      "sceneId": 1,
+      "title": "Three Keys to Customer Trust",
+      "background": "market",
+      "cameraPreset": "kenBurnsSlow",
+      "characters": [
+        { "id": "aarav", "position": "left", "emotion": "curious" },
+        { "id": "diya", "position": "right", "emotion": "calm" }
+      ],
+      "speaker": "Diya",
+      "visualProps": [
+        { "id": "shield", "label": "Quality • Respect • Clear Price", "sub": "Turns buyers into repeat customers", "animation": "popBubble", "variant": "safe" }
+      ],
+      "caption": "Great customer service turns a one-time shopper into a repeat buyer who tells their friends!"
+    },
+    {
+      "sceneId": 2,
+      "title": "Word-of-Mouth Power",
+      "background": "market",
+      "cameraPreset": "kenBurnsSlow",
+      "characters": [
+        { "id": "aarav", "position": "left", "emotion": "happy" }
+      ],
+      "speaker": "Aarav",
+      "overlay": {
+        "type": "split-screen",
+        "left": { "title": "Word-of-Mouth", "subtitle": "Free promotion from trust" },
+        "right": { "title": "Broken Promise", "subtitle": "Lost trust & fewer buyers" }
+      },
+      "caption": "When a customer feels respected and gets what they paid for, word-of-mouth spreads naturally."
+    },
+    {
+      "sceneId": 3,
+      "title": "Fix Mistakes Fairly",
+      "background": "home",
+      "cameraPreset": "kenBurnsSlow",
+      "characters": [
+        { "id": "diya", "position": "right", "emotion": "explaining" }
+      ],
+      "speaker": "Diya",
+      "visualProps": [
+        { "id": "passbook", "label": "Mistake Happened?", "sub": "Apologize & replace it fairly", "animation": "popBubble", "variant": "safe" }
+      ],
+      "caption": "If a bookmark tears right away, replacing it politely keeps the customer's trust intact."
+    },
+    {
+      "sceneId": 4,
+      "title": "Trust Equals Long-Term Success",
+      "background": "market",
+      "cameraPreset": "irisZoomOut",
+      "fxPreset": ["sparkleBurst"],
+      "characters": [
+        { "id": "aarav", "position": "left", "emotion": "happy" },
+        { "id": "diya", "position": "right", "emotion": "happy" }
+      ],
+      "speaker": "Caption",
+      "visualProps": [
+        { "id": "shield", "label": "Trust = Long-Term Success", "sub": "Honest quality builds reputation", "animation": "shieldLockIn", "variant": "safe" }
+      ],
+      "caption": "Honest quality and kindness build a reputation that lasts far beyond one weekend sale."
+    }
+  ],
+  "playground": {
+    "mode": "threat-test",
+    "heading": "Customer Trust Builder",
+    "instruction": "Pick the choice that earns lasting customer trust.",
+    "items": [
+      {
+        "prompt": "A buyer says their new bookmark tore on day one. Best response?",
+        "options": ["Replace it politely", "Ignore them quickly", "Blame the buyer"],
+        "correctIndex": 0,
+        "explain": "Politely replacing a faulty item protects your reputation and builds loyalty.",
+        "wrongHint": "Which response keeps the customer's trust intact?"
+      },
+      {
+        "prompt": "Happy buyers recommending your stand to friends is called:",
+        "options": ["Word-of-mouth", "Slack fill", "Inflation"],
+        "correctIndex": 0,
+        "explain": "Word-of-mouth is free promotion earned from happy, satisfied buyers.",
+        "wrongHint": "Think of customers literally talking about your stand to others."
+      },
+      {
+        "prompt": "What keeps prices fair and clear at a market stand?",
+        "options": ["Visible honest price tag", "Guessing prices per buyer", "Hiding the bill"],
+        "correctIndex": 0,
+        "explain": "Clear price tags treat every customer fairly with zero surprises.",
+        "wrongHint": "Honest pricing should be visible before a customer decides to buy."
+      }
+    ]
+  }
+}

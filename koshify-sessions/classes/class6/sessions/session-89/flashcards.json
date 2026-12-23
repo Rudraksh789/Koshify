@@ -1,0 +1,55 @@
+{
+  "heading": "Quick Check · Unit 9 Revision",
+  "questions": [
+    {
+      "q": "What is the exact formula for Profit?",
+      "options": [
+        "Revenue minus Costs",
+        "Revenue plus Costs",
+        "Price times Inventory"
+      ],
+      "correct": "A",
+      "explain": "Profit is what remains after subtracting costs from revenue."
+    },
+    {
+      "q": "Made 15 items and sold 12. Leftover inventory?",
+      "options": [
+        "3 items",
+        "12 items",
+        "27 items"
+      ],
+      "correct": "A",
+      "explain": "15 minus 12 equals 3 leftover items."
+    },
+    {
+      "q": "Happy customers recommending your stand to friends is:",
+      "options": [
+        "Word-of-mouth promotion",
+        "Micro-spending leak",
+        "False urgency tactic"
+      ],
+      "correct": "A",
+      "explain": "Great trust creates free word-of-mouth recommendations."
+    },
+    {
+      "q": "Three equal teammates split ₹180 profit. Each gets:",
+      "options": [
+        "₹60",
+        "₹90",
+        "₹180"
+      ],
+      "correct": "A",
+      "explain": "₹180 divided equally by 3 teammates is ₹60 each."
+    },
+    {
+      "q": "Why reinvest a portion of profit back into a stand?",
+      "options": [
+        "Improves tools and stock",
+        "Causes immediate losses",
+        "Eliminates all customers"
+      ],
+      "correct": "A",
+      "explain": "Reinvestment funds stronger supplies and future growth."
+    }
+  ]
+}

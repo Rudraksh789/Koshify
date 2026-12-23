@@ -1,0 +1,55 @@
+{
+  "heading": "Quick Check · Customer Service & Trust",
+  "questions": [
+    {
+      "q": "What is 'word-of-mouth' promotion?",
+      "options": [
+        "Happy buyers telling friends",
+        "Buying huge TV commercials",
+        "Printing secret discount codes"
+      ],
+      "correct": "A",
+      "explain": "Satisfied customers naturally recommend good stands to others."
+    },
+    {
+      "q": "A customer shows a bookmark that tore on day one. Best move?",
+      "options": [
+        "Apologize and replace it",
+        "Ignore them and look away",
+        "Tell them to pay double"
+      ],
+      "correct": "A",
+      "explain": "Fixing mistakes politely turns problems into long-term trust."
+    },
+    {
+      "q": "Why display clear, honest price tags on every item?",
+      "options": [
+        "Builds trust with every buyer",
+        "Hides supply costs from view",
+        "Raises prices automatically"
+      ],
+      "correct": "A",
+      "explain": "Clear tags show respect and keep pricing fair for everyone."
+    },
+    {
+      "q": "What turns a first-time buyer into a repeat customer?",
+      "options": [
+        "Honest quality and respect",
+        "Rushing them out quickly",
+        "Changing prices every hour"
+      ],
+      "correct": "A",
+      "explain": "Quality products and polite service bring shoppers back."
+    },
+    {
+      "q": "Why is a strong reputation valuable for any mini-business?",
+      "options": [
+        "Brings steady repeat buyers",
+        "Removes the need for supplies",
+        "Stops all costs immediately"
+      ],
+      "correct": "A",
+      "explain": "A good name earns trust and steady word-of-mouth sales."
+    }
+  ]
+}

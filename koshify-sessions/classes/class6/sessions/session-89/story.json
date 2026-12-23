@@ -1,0 +1,84 @@
+{
+  "sessionId": 89,
+  "classLevel": 6,
+  "unit": 9,
+  "title": "Unit 9 Comprehensive Revision",
+  "subtitle": "Earning, Value & Mini-Businesses",
+  "durationMinutes": 15,
+  "scenes": [
+    {
+      "sceneId": 1,
+      "title": "Four Entrepreneur Pillars",
+      "background": "classroom",
+      "cameraPreset": "kenBurnsSlow",
+      "characters": [
+        { "id": "aarav", "position": "left", "emotion": "confident" },
+        { "id": "diya", "position": "right", "emotion": "happy" }
+      ],
+      "speaker": "Caption",
+      "visualProps": [
+        { "id": "shield", "label": "VALUE | PROFIT = REV − COST", "sub": "REINVEST | FAIR SPLIT", "animation": "popBubble", "variant": "safe" }
+      ],
+      "caption": "Unit 9 Recap: Creating value, profit math, fair pricing, reinvestment, and teamwork!"
+    },
+    {
+      "sceneId": 2,
+      "title": "Core Profit & Pricing Formulas",
+      "background": "classroom",
+      "cameraPreset": "kenBurnsSlow",
+      "characters": [
+        { "id": "diya", "position": "left", "emotion": "explaining" }
+      ],
+      "speaker": "Diya",
+      "overlay": {
+        "type": "split-screen",
+        "left": { "title": "Profit = Rev − Costs", "subtitle": "Subtract supplies first" },
+        "right": { "title": "Price > Unit Cost", "subtitle": "Cover every item" }
+      },
+      "caption": "Always subtract supply costs from revenue, and price each item above its unit cost."
+    },
+    {
+      "sceneId": 3,
+      "title": "Trust, Growth & Teamwork",
+      "background": "classroom",
+      "cameraPreset": "irisZoomOut",
+      "fxPreset": ["sparkleBurst"],
+      "characters": [
+        { "id": "aarav", "position": "right", "emotion": "explaining" }
+      ],
+      "speaker": "Aarav",
+      "visualProps": [
+        { "id": "shield", "label": "Word-of-Mouth • Reinvest", "sub": "Agree on fair splits upfront", "animation": "shieldLockIn", "variant": "safe" }
+      ],
+      "caption": "Treat customers well, reinvest part of your profit, and agree on team splits upfront."
+    }
+  ],
+  "playground": {
+    "mode": "passbook-audit",
+    "heading": "Mini-Business Rapid Review",
+    "instruction": "Solve three rapid Unit 9 review problems.",
+    "items": [
+      {
+        "prompt": "Formula for business Profit:",
+        "options": ["Revenue − Costs", "Revenue + Costs", "Costs ÷ Revenue"],
+        "correctIndex": 0,
+        "explain": "Profit equals total sales (Revenue) minus all Costs.",
+        "wrongHint": "Subtract expenses from total sales."
+      },
+      {
+        "prompt": "Made 15 items, sold 12 → Leftover inventory?",
+        "options": ["3", "12", "27"],
+        "correctIndex": 0,
+        "explain": "15 made − 12 sold = 3 items left over.",
+        "wrongHint": "Subtract sold items from items made."
+      },
+      {
+        "prompt": "Split ₹180 profit equally among 3 teammates:",
+        "options": ["₹60 each", "₹90 each", "₹180 each"],
+        "correctIndex": 0,
+        "explain": "₹180 ÷ 3 = ₹60 per teammate.",
+        "wrongHint": "Divide ₹180 evenly by 3."
+      }
+    ]
+  }
+}

@@ -1,0 +1,55 @@
+{
+  "heading": "Quick Check · Reinvesting Profits",
+  "questions": [
+    {
+      "q": "What does 'reinvesting profit' mean?",
+      "options": [
+        "Putting earnings back to grow",
+        "Spending all cash on snacks",
+        "Borrowing money for a party"
+      ],
+      "correct": "A",
+      "explain": "Reinvesting uses part of your profit to improve tools and stock."
+    },
+    {
+      "q": "Profit is ₹140. Reinvest ₹60 and save ₹50. Left to spend?",
+      "options": [
+        "₹30",
+        "₹50",
+        "₹80"
+      ],
+      "correct": "A",
+      "explain": "₹140 minus ₹110 (₹60 + ₹50) leaves ₹30."
+    },
+    {
+      "q": "Which is a smart reinvestment for a craft bookmark stand?",
+      "options": [
+        "Sturdy paper and sharp scissors",
+        "Expensive daily arcade tokens",
+        "Random impulse candy packs"
+      ],
+      "correct": "A",
+      "explain": "Better tools and materials improve quality and future earnings."
+    },
+    {
+      "q": "What happens if a business spends 100% of profit every week?",
+      "options": [
+        "Hard to grow or buy stock",
+        "Sales triple automatically",
+        "Supplies become completely free"
+      ],
+      "correct": "A",
+      "explain": "Without reinvestment, the project stays small and stuck."
+    },
+    {
+      "q": "Balancing reinvesting, saving, and spending helps:",
+      "options": [
+        "Build steady long-term growth",
+        "Empty your jar by Tuesday",
+        "Avoid tracking any receipts"
+      ],
+      "correct": "A",
+      "explain": "Balanced profit splits support both personal goals and growth."
+    }
+  ]
+}

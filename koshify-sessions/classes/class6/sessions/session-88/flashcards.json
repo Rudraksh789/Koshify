@@ -1,0 +1,55 @@
+{
+  "heading": "Quick Check · Teamwork & Fair Splits",
+  "questions": [
+    {
+      "q": "When should team partners agree on roles and profit splits?",
+      "options": [
+        "Before starting the project",
+        "After spending all profits",
+        "Only if someone gets upset"
+      ],
+      "correct": "A",
+      "explain": "Clear agreements upfront prevent arguments later."
+    },
+    {
+      "q": "Revenue is ₹400; Diya paid ₹160 for supplies. Profit after repaying her?",
+      "options": [
+        "₹160",
+        "₹240",
+        "₹400"
+      ],
+      "correct": "B",
+      "explain": "₹400 minus ₹160 supply repayment leaves ₹240 profit."
+    },
+    {
+      "q": "Two equal partners split ₹240 net profit. Share each?",
+      "options": [
+        "₹120 each",
+        "₹160 each",
+        "₹240 each"
+      ],
+      "correct": "A",
+      "explain": "Dividing ₹240 equally gives ₹120 to each partner."
+    },
+    {
+      "q": "Why repay supply costs BEFORE splitting profit?",
+      "options": [
+        "Keeps the split completely fair",
+        "Makes the total sales smaller",
+        "Doubles the store's expenses"
+      ],
+      "correct": "A",
+      "explain": "Whoever paid for supplies shouldn't lose their own money."
+    },
+    {
+      "q": "Clear written team roles mainly help prevent:",
+      "options": [
+        "Confusion and unfair disputes",
+        "Customers from buying items",
+        "Tracking daily sales logs"
+      ],
+      "correct": "A",
+      "explain": "Written roles keep everyone aligned on tasks and expectations."
+    }
+  ]
+}

@@ -156,7 +156,12 @@
     { id: 82, title: 'Revenue & Profit' },
     { id: 83, title: 'Pricing Smartly' },
     { id: 84, title: 'Sales & Inventory' },
-    { id: 85, title: 'Lemonade Profit Lab' }
+    { id: 85, title: 'Lemonade Profit Lab' },
+    { id: 86, title: 'Customer Trust' },
+    { id: 87, title: 'Reinvesting Profits' },
+    { id: 88, title: 'Teamwork & Splits' },
+    { id: 89, title: 'Unit 9 Revision' },
+    { id: 90, title: 'Unit 9 Mastery' }
   ];
 
   function showToast(msg, tone = 'emerald') {

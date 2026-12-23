@@ -1,0 +1,97 @@
+{
+  "sessionId": 90,
+  "classLevel": 6,
+  "unit": 9,
+  "title": "Unit 9 Mastery Challenge: Young Entrepreneur",
+  "subtitle": "Saturday Craft Stand Audit",
+  "durationMinutes": 15,
+  "scenes": [
+    {
+      "sceneId": 1,
+      "title": "Young Entrepreneur Challenge",
+      "background": "market",
+      "cameraPreset": "kenBurnsSlow",
+      "characters": [
+        { "id": "aarav", "position": "left", "emotion": "confident" },
+        { "id": "diya", "position": "right", "emotion": "happy" }
+      ],
+      "speaker": "Caption",
+      "visualProps": [
+        { "id": "shield", "label": "UNIT 9 MASTERY", "sub": "Young Entrepreneur", "animation": "popBubble", "variant": "safe" }
+      ],
+      "caption": "Run a complete Saturday craft stand audit to earn your Young Entrepreneur badge!"
+    },
+    {
+      "sceneId": 2,
+      "title": "Craft Stand Sales Numbers",
+      "background": "phone-screen",
+      "cameraPreset": "kenBurnsSlow",
+      "characters": [],
+      "speaker": "Aarav",
+      "overlay": {
+        "type": "split-screen",
+        "left": { "title": "Revenue: ₹500", "subtitle": "25 crafts × ₹20" },
+        "right": { "title": "Costs: ₹200", "subtitle": "Supplies paid" }
+      },
+      "caption": "25 crafts sold at ₹20 each brings ₹500 Revenue, minus ₹200 in supplies."
+    },
+    {
+      "sceneId": 3,
+      "title": "Reinvest & Split Fairly",
+      "background": "classroom",
+      "cameraPreset": "kenBurnsSlow",
+      "characters": [
+        { "id": "diya", "position": "left", "emotion": "happy" }
+      ],
+      "speaker": "Diya",
+      "visualProps": [
+        { "id": "piggy-bank", "label": "Profit: ₹300 • Reinvest: ₹100", "sub": "Split ₹200 = ₹100 each (2 partners)", "animation": "popBubble", "variant": "safe" }
+      ],
+      "caption": "That leaves ₹300 profit—reinvest ₹100 for next week, and split ₹200 fairly: ₹100 each!"
+    },
+    {
+      "sceneId": 4,
+      "title": "Lock In Unit 9",
+      "background": "classroom",
+      "cameraPreset": "irisZoomOut",
+      "fxPreset": ["sparkleBurst"],
+      "characters": [
+        { "id": "aarav", "position": "left", "emotion": "happy" },
+        { "id": "diya", "position": "right", "emotion": "happy" }
+      ],
+      "speaker": "Caption",
+      "visualProps": [
+        { "id": "shield", "label": "YOUNG ENTREPRENEUR", "sub": "Unit 9 Mastery Badge", "animation": "shieldLockIn", "variant": "safe" }
+      ],
+      "caption": "Complete the final craft stand challenge below to lock in Unit 9!"
+    }
+  ],
+  "playground": {
+    "mode": "passbook-audit",
+    "heading": "Craft Stand Boss Challenge",
+    "instruction": "Verify all three numbers to complete Unit 9.",
+    "items": [
+      {
+        "prompt": "Sold 25 crafts at ₹20 each → Revenue?",
+        "options": ["₹500", "₹200", "₹300"],
+        "correctIndex": 0,
+        "explain": "25 × ₹20 = ₹500 total revenue.",
+        "wrongHint": "Multiply 25 crafts by ₹20 each."
+      },
+      {
+        "prompt": "Revenue ₹500, Supplies ₹200 → Net Profit?",
+        "options": ["₹300", "₹200", "₹700"],
+        "correctIndex": 0,
+        "explain": "₹500 − ₹200 = ₹300 net profit.",
+        "wrongHint": "Subtract supply costs from revenue."
+      },
+      {
+        "prompt": "Reinvest ₹100 from ₹300 profit; split rest between 2 partners:",
+        "options": ["₹100 each", "₹150 each", "₹200 each"],
+        "correctIndex": 0,
+        "explain": "₹300 − ₹100 = ₹200 left; ₹200 ÷ 2 = ₹100 each.",
+        "wrongHint": "Subtract ₹100 reinvestment before dividing by 2."
+      }
+    ]
+  }
+}

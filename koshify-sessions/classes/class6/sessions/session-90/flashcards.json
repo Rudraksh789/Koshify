@@ -1,0 +1,55 @@
+{
+  "heading": "Quick Check · Unit 9 Mastery",
+  "questions": [
+    {
+      "q": "Sell 25 crafts at ₹20 each. Total Revenue?",
+      "options": [
+        "₹200",
+        "₹300",
+        "₹500"
+      ],
+      "correct": "C",
+      "explain": "25 × ₹20 = ₹500 in total sales revenue."
+    },
+    {
+      "q": "Revenue is ₹500 and supply Costs are ₹200. Profit?",
+      "options": [
+        "₹200",
+        "₹300",
+        "₹700"
+      ],
+      "correct": "B",
+      "explain": "₹500 minus ₹200 leaves ₹300 net profit."
+    },
+    {
+      "q": "From ₹300 profit, reinvest ₹100 and split rest between 2:",
+      "options": [
+        "₹100 each",
+        "₹150 each",
+        "₹200 each"
+      ],
+      "correct": "A",
+      "explain": "₹200 remaining divided equally between 2 partners is ₹100 each."
+    },
+    {
+      "q": "A buyer returns a slightly torn craft on day one. Best action?",
+      "options": [
+        "Replace politely to keep trust",
+        "Refuse and walk away fast",
+        "Charge extra for a replacement"
+      ],
+      "correct": "A",
+      "explain": "Honest service keeps customers coming back."
+    },
+    {
+      "q": "What defines a thoughtful young entrepreneur?",
+      "options": [
+        "Value, honesty, and math",
+        "Charging high unfair prices",
+        "Skipping cost calculations"
+      ],
+      "correct": "A",
+      "explain": "Solving real needs honestly with clear math builds lasting success."
+    }
+  ]
+}

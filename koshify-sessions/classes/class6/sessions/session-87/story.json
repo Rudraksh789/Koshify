@@ -1,0 +1,97 @@
+{
+  "sessionId": 87,
+  "classLevel": 6,
+  "unit": 9,
+  "title": "Reinvesting Profits to Grow Smarter",
+  "subtitle": "Better Tools & Bigger Batches",
+  "durationMinutes": 15,
+  "scenes": [
+    {
+      "sceneId": 1,
+      "title": "Spend All vs. Reinvest a Slice",
+      "background": "home",
+      "cameraPreset": "kenBurnsSlow",
+      "characters": [
+        { "id": "aarav", "position": "left", "emotion": "thinking" },
+        { "id": "diya", "position": "right", "emotion": "calm" }
+      ],
+      "speaker": "Diya",
+      "overlay": {
+        "type": "split-screen",
+        "left": { "title": "Spend All ₹140", "subtitle": "Same tiny stand" },
+        "right": { "title": "Reinvest ₹60", "subtitle": "Better tools & more stock" }
+      },
+      "caption": "Instead of spending 100% of profit, reinvesting a slice helps a project grow stronger!"
+    },
+    {
+      "sceneId": 2,
+      "title": "Smart ₹140 Profit Split",
+      "background": "phone-screen",
+      "cameraPreset": "kenBurnsSlow",
+      "characters": [],
+      "speaker": "Aarav",
+      "visualProps": [
+        { "id": "passbook", "label": "₹140 Profit Plan", "sub": "₹60 Reinvest • ₹50 Save • ₹30 Spend", "animation": "popBubble", "variant": "safe" }
+      ],
+      "caption": "Putting ₹60 back into supplies lets me buy better paper and double next week's batch!"
+    },
+    {
+      "sceneId": 3,
+      "title": "Why Reinvestment Works",
+      "background": "classroom",
+      "cameraPreset": "kenBurnsSlow",
+      "characters": [
+        { "id": "diya", "position": "left", "emotion": "explaining" }
+      ],
+      "speaker": "Diya",
+      "visualProps": [
+        { "id": "rupee", "label": "Better Supplies → Faster Work", "sub": "= Higher potential profit", "animation": "popBubble", "variant": "safe" }
+      ],
+      "caption": "Reinvestment turns a small one-day profit into lasting tools that make future work easier."
+    },
+    {
+      "sceneId": 4,
+      "title": "Balance All Three",
+      "background": "home",
+      "cameraPreset": "irisZoomOut",
+      "fxPreset": ["sparkleBurst"],
+      "characters": [
+        { "id": "aarav", "position": "left", "emotion": "happy" },
+        { "id": "diya", "position": "right", "emotion": "happy" }
+      ],
+      "speaker": "Caption",
+      "visualProps": [
+        { "id": "shield", "label": "Reinvest Wisely", "sub": "Save consistently & grow steadily", "animation": "shieldLockIn", "variant": "safe" }
+      ],
+      "caption": "Balancing reinvestment, saving, and spending keeps both you and your project growing."
+    }
+  ],
+  "playground": {
+    "mode": "passbook-audit",
+    "heading": "Profit Reinvestment Allocator",
+    "instruction": "Allocate profit wisely to help the stand grow.",
+    "items": [
+      {
+        "prompt": "Profit is ₹140: reinvest ₹60, save ₹50. Left to spend?",
+        "options": ["₹30", "₹50", "₹80"],
+        "correctIndex": 0,
+        "explain": "₹140 − ₹60 − ₹50 = ₹30 left over for spending.",
+        "wrongHint": "Subtract both ₹60 and ₹50 from ₹140."
+      },
+      {
+        "prompt": "Best reason to reinvest part of your profit?",
+        "options": ["Upgrade tools and stock", "Spend on impulse candy", "Hide cash in drawers"],
+        "correctIndex": 0,
+        "explain": "Reinvesting buys better supplies so future batches are stronger.",
+        "wrongHint": "Which choice actually improves next week's stand?"
+      },
+      {
+        "prompt": "What happens if you spend 100% of profit every single week?",
+        "options": ["Project stays the same size", "Stand doubles by magic", "Supply costs drop to zero"],
+        "correctIndex": 0,
+        "explain": "With zero reinvestment, there's no budget left to upgrade or expand.",
+        "wrongHint": "How can a stand grow if no money returns to supplies?"
+      }
+    ]
+  }
+}
