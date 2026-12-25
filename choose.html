@@ -186,7 +186,7 @@
         <p class="kosh-caption" id="kosh-caption" aria-label="An AI agent built to solve every doubt"></p>
       </div>
 
-      <!-- STAGE 4: LARGE 3D OPEN NOTEBOOK + PHOTOREALISTIC PEN + 24-STRIP CURLING PAGES -->
+      <!-- STAGE 4: LARGE 3D OPEN NOTEBOOK + PHOTOREALISTIC PEN + SILKY SINGLE-SHEET PAGE TURNS -->
       <div class="notebook-stage" id="notebook-stage" aria-hidden="true" aria-live="off">
         <div class="nb-scene" id="nb-scene">
           <div class="nb-book" id="nb-book">
@@ -205,8 +205,8 @@
             <div class="nb-edge-stack nb-edge-stack--bottom-left" aria-hidden="true"></div>
             <div class="nb-edge-stack nb-edge-stack--bottom-right" aria-hidden="true"></div>
 
-            <!-- z-index: 10 — Base Open Spread 3 (Fresh blank ruled spread) -->
-            <div class="nb-spread-base" id="nb-spread-3" aria-hidden="true">
+            <!-- z-index: 10 — Base Open Spread (Clean cream ruled pages for Spread 1, 2 & blank Spread 3) -->
+            <div class="nb-spread-base" aria-hidden="true">
               <div class="nb-half nb-half--left">
                 <div class="nb-paper-grain"></div>
                 <div class="nb-paper-lines"></div>
@@ -221,56 +221,66 @@
               </div>
             </div>
 
-            <!-- z-index: 20 — Spread 2 Static Background Pages -->
-            <div class="nb-spread-bg" id="nb-spread-2-bg" aria-hidden="true">
-              <div class="nb-half nb-half--left">
-                <div class="nb-paper-grain"></div>
-                <div class="nb-paper-lines"></div>
-                <div class="nb-margin-line nb-margin-line--left"></div>
-                <div class="nb-spine-gutter nb-spine-gutter--left"></div>
+            <!-- z-index: 25 — Shared Full-Spread SVG + Pen Coordinate Container (ZERO OFFSET NIB LOCK!) -->
+            <div class="nb-svg-stage" id="nb-svg-stage">
+              <svg class="nb-handwriting nb-handwriting--s1" id="nb-hw-1" viewBox="0 0 1000 660" preserveAspectRatio="none" aria-hidden="true"></svg>
+              <svg class="nb-handwriting nb-handwriting--s2" id="nb-hw-2" viewBox="0 0 1000 660" preserveAspectRatio="none" aria-hidden="true"></svg>
+
+              <!-- Photorealistic Fountain Pen directly inside same coordinate parent (nib tip at exact (0,0)) -->
+              <div class="nb-pen" id="nb-pen" aria-hidden="true">
+                <img
+                  id="nb-pen-img"
+                  class="nb-pen-img"
+                  src="Assets/Graphics/pen.png"
+                  alt=""
+                  draggable="false"
+                />
               </div>
-              <div class="nb-half nb-half--right">
+            </div>
+
+            <!-- z-index: 40 — Single Smooth Curved Turning Sheet 1 (display:none when turn1P === 0 or 1) -->
+            <div class="nb-turn-sheet" id="nb-turn-1" aria-hidden="true">
+              <div class="nb-turn-face nb-turn-face--front">
                 <div class="nb-paper-grain"></div>
                 <div class="nb-paper-lines"></div>
                 <div class="nb-margin-line"></div>
+                <svg class="nb-turn-svg" id="nb-turn-svg-1" viewBox="0 0 1000 660" preserveAspectRatio="none"></svg>
                 <div class="nb-spine-gutter nb-spine-gutter--right"></div>
+                <div class="nb-turn-sheen" id="nb-sheen-1f"></div>
+              </div>
+              <div class="nb-turn-face nb-turn-face--back">
+                <div class="nb-paper-grain"></div>
+                <div class="nb-paper-lines" style="opacity:0.42;"></div>
+                <div class="nb-margin-line nb-margin-line--left" style="opacity:0.32;"></div>
+                <div class="nb-spine-gutter nb-spine-gutter--left"></div>
+                <div class="nb-turn-sheen nb-turn-sheen--back" id="nb-sheen-1b"></div>
               </div>
             </div>
 
-            <!-- z-index: 22 — Spread 1 Static Left Half (covered as Sheet 1 lands) -->
-            <div class="nb-left-layer nb-left-layer--1" id="nb-left-1" aria-hidden="true">
-              <div class="nb-paper-grain"></div>
-              <div class="nb-paper-lines"></div>
-              <div class="nb-margin-line nb-margin-line--left"></div>
-              <div class="nb-spine-gutter nb-spine-gutter--left"></div>
+            <!-- z-index: 42 — Single Smooth Curved Turning Sheet 2 (display:none when turn2P === 0 or 1) -->
+            <div class="nb-turn-sheet" id="nb-turn-2" aria-hidden="true">
+              <div class="nb-turn-face nb-turn-face--front">
+                <div class="nb-paper-grain"></div>
+                <div class="nb-paper-lines"></div>
+                <div class="nb-margin-line"></div>
+                <svg class="nb-turn-svg" id="nb-turn-svg-2" viewBox="0 0 1000 660" preserveAspectRatio="none"></svg>
+                <div class="nb-spine-gutter nb-spine-gutter--right"></div>
+                <div class="nb-turn-sheen" id="nb-sheen-2f"></div>
+              </div>
+              <div class="nb-turn-face nb-turn-face--back">
+                <div class="nb-paper-grain"></div>
+                <div class="nb-paper-lines" style="opacity:0.42;"></div>
+                <div class="nb-margin-line nb-margin-line--left" style="opacity:0.32;"></div>
+                <div class="nb-spine-gutter nb-spine-gutter--left"></div>
+                <div class="nb-turn-sheen nb-turn-sheen--back" id="nb-sheen-2b"></div>
+              </div>
             </div>
 
-            <!-- z-index: 28 — Spread 1 Full-Width Stroke Handwriting SVG (dead-centered on x=500) -->
-            <svg class="nb-handwriting nb-handwriting--s1" id="nb-hw-1" viewBox="0 0 1000 660" preserveAspectRatio="none" aria-hidden="true"></svg>
-
-            <!-- z-index: 30 — Spread 2 Full-Width Stroke Handwriting SVG (dead-centered on x=500) -->
-            <svg class="nb-handwriting nb-handwriting--s2" id="nb-hw-2" viewBox="0 0 1000 660" preserveAspectRatio="none" aria-hidden="true"></svg>
-
-            <!-- 24-Strip Smooth Cylindrical 3D Turning Meshes -->
-            <div class="nb-curl-mesh nb-curl-mesh--2" id="nb-mesh-2" aria-hidden="true"></div>
-            <div class="nb-curl-mesh nb-curl-mesh--1" id="nb-mesh-1" aria-hidden="true"></div>
-
-            <!-- Soft Traveling Cast Shadow on Underneath Page During Curl -->
+            <!-- Soft Traveling Cast Shadow on Underneath Page During Turn -->
             <div class="nb-under-shadow" id="nb-under-shadow" aria-hidden="true"></div>
 
             <!-- z-index: 50 — Subtle Center Spine Crease Shadow Overlay -->
             <div class="nb-center-crease" aria-hidden="true"></div>
-
-            <!-- z-index: 60 — Photorealistic Fountain Pen (nib tip anchored at exact (0,0) of #nb-pen) -->
-            <div class="nb-pen" id="nb-pen" aria-hidden="true">
-              <img
-                id="nb-pen-img"
-                class="nb-pen-img"
-                src="Assets/Graphics/pen.png"
-                alt=""
-                draggable="false"
-              />
-            </div>
           </div>
         </div>
       </div>

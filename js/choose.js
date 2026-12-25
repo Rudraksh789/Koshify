@@ -606,21 +606,24 @@
     const koshVideo = document.getElementById('kosh-avatar-video');
     const koshCaption = document.getElementById('kosh-caption');
 
-    // Stage 4: Large 3D Open Notebook + True Stroke Handwriting + 24-Strip Smooth Curl
+    // Stage 4: Large 3D Open Notebook + Zero-Offset Pen Lock + Silky Single-Sheet Page Turns
     const nbStage = document.getElementById('notebook-stage');
     const nbScene = document.getElementById('nb-scene');
-    const nbBook = document.getElementById('nb-book');
-    const nbLeft1 = document.getElementById('nb-left-1');
-    const nbSpread2Bg = document.getElementById('nb-spread-2-bg');
+    const nbSvgStage = document.getElementById('nb-svg-stage');
     const nbHw1 = document.getElementById('nb-hw-1');
     const nbHw2 = document.getElementById('nb-hw-2');
-    const nbMesh1El = document.getElementById('nb-mesh-1');
-    const nbMesh2El = document.getElementById('nb-mesh-2');
+    const nbTurn1 = document.getElementById('nb-turn-1');
+    const nbTurn2 = document.getElementById('nb-turn-2');
+    const nbTurnSvg1 = document.getElementById('nb-turn-svg-1');
+    const nbTurnSvg2 = document.getElementById('nb-turn-svg-2');
+    const nbSheen1F = document.getElementById('nb-sheen-1f');
+    const nbSheen1B = document.getElementById('nb-sheen-1b');
+    const nbSheen2F = document.getElementById('nb-sheen-2f');
+    const nbSheen2B = document.getElementById('nb-sheen-2b');
     const nbUnderShadow = document.getElementById('nb-under-shadow');
     const nbPen = document.getElementById('nb-pen');
     const nbPenImg = document.getElementById('nb-pen-img');
 
-    const STRIP_COUNT = 12;
     const SVG_NS = 'http://www.w3.org/2000/svg';
     const NB_VB_W = 1000;
     const NB_VB_H = 660;
@@ -759,72 +762,17 @@
       { text: 'it makes it interesting.', y: 375, scale: 1.24, tracking: 2.4, strokeWidth: 3.2, accent: true }
     ]);
 
-    // Build completed right-half snapshot inside 12-strip curl mesh (NO live drawing sync needed!)
-    // Mesh stays display:none during writing phases and only appears while actively turning.
-    function buildCurlMesh(container, rawPaths) {
-      if (!container) return { strips: [], shadesFront: [], shadesBack: [] };
-      const strips = [];
-      const shadesFront = [];
-      const shadesBack = [];
-      const rightPageW = 500;
-      const stripVbW = rightPageW / STRIP_COUNT;
-
-      let parentEl = container;
-      for (let i = 0; i < STRIP_COUNT; i++) {
-        const strip = document.createElement('div');
-        strip.className = `nb-strip ${i === 0 ? 'nb-strip--root' : 'nb-strip--child'}`;
-        const offsetPct = -i * 100;
-
-        // Include ONLY strokes whose X-range overlaps this strip's band inside the right page [500..1000]
-        const bandL = 500 + i * stripVbW - 6;
-        const bandR = 500 + (i + 1) * stripVbW + 6;
-        const bandEntries = [];
-        for (let k = 0; k < rawPaths.length; k++) {
-          const p = rawPaths[k];
-          if (p.maxX >= bandL && p.minX <= bandR) {
-            bandEntries.push(p);
-          }
-        }
-        // Snapshot is ALREADY completed (stroke-dashoffset:0; opacity:1;) so turning never desyncs!
-        const pathsMarkup = bandEntries.map((p) => {
-          const cls = p.accent ? 'nb-stroke-path nb-stroke-path--accent' : 'nb-stroke-path';
-          return `<g transform="translate(${p.dx.toFixed(2)}, ${p.dy.toFixed(2)})"><path class="${cls}" d="${p.d}" stroke-width="${p.strokeWidth}" style="stroke-dashoffset:0;opacity:1;" /></g>`;
-        }).join('');
-
-        strip.innerHTML = `
-          <div class="nb-strip-face nb-strip-face--front">
-            <div class="nb-strip-content" style="left:${offsetPct}%;">
-              <div class="nb-paper-grain"></div>
-              <div class="nb-paper-lines"></div>
-              <div class="nb-margin-line"></div>
-              ${pathsMarkup ? `<svg class="nb-strip-svg" viewBox="0 0 1000 660" preserveAspectRatio="none">${pathsMarkup}</svg>` : ''}
-              <div class="nb-spine-gutter nb-spine-gutter--right"></div>
-            </div>
-            <div class="nb-strip-shade nb-strip-shade--front"></div>
-          </div>
-          <div class="nb-strip-face nb-strip-face--back">
-            <div class="nb-strip-content" style="left:${offsetPct}%;">
-              <div class="nb-paper-grain"></div>
-              <div class="nb-paper-lines" style="opacity:0.42;"></div>
-              <div class="nb-margin-line nb-margin-line--left" style="opacity:0.32;"></div>
-              <div class="nb-spine-gutter nb-spine-gutter--left"></div>
-            </div>
-            <div class="nb-strip-shade nb-strip-shade--back"></div>
-          </div>
-        `;
-
-        parentEl.appendChild(strip);
-        strips.push(strip);
-        shadesFront.push(strip.querySelector('.nb-strip-shade--front'));
-        shadesBack.push(strip.querySelector('.nb-strip-shade--back'));
-        parentEl = strip;
-      }
-
-      return { strips, shadesFront, shadesBack };
+    // Populate completed static right-half SVG snapshot on each single turning sheet
+    function populateTurnSnapshot(svgEl, rawPaths) {
+      if (!svgEl) return;
+      svgEl.innerHTML = rawPaths.map((p) => {
+        const cls = p.accent ? 'nb-stroke-path nb-stroke-path--accent' : 'nb-stroke-path';
+        return `<g transform="translate(${p.dx.toFixed(2)}, ${p.dy.toFixed(2)})"><path class="${cls}" d="${p.d}" stroke-width="${p.strokeWidth}" style="stroke-dashoffset:0;opacity:1;" /></g>`;
+      }).join('');
     }
 
-    const mesh1 = buildCurlMesh(nbMesh1El, spread1Data.allRawPaths);
-    const mesh2 = buildCurlMesh(nbMesh2El, spread2Data.allRawPaths);
+    populateTurnSnapshot(nbTurnSvg1, spread1Data.allRawPaths);
+    populateTurnSnapshot(nbTurnSvg2, spread2Data.allRawPaths);
 
     onlyWindChars = buildPersistentWindChars(onlyTyped, ONLY_TEXT, 'wind-char');
     everyWindChars = buildPersistentWindChars(everydayLine, EVERY_TEXT, 'wind-char');
@@ -856,8 +804,8 @@
     let isMobile = vw <= 820;
     let trackScrollable = track ? Math.max(1, track.offsetHeight - vh) : 1;
     let clockCenterDx = 0;
-    let nbWidth = 980;
-    let nbHeight = 644;
+    let spreadW = 980;
+    let spreadH = 644;
 
     let tgtP = 0;
     let curP = 0;
@@ -866,9 +814,11 @@
     let koshVideoPlaying = false;
 
     function measureNotebook() {
-      if (!nbBook) return;
-      nbWidth = nbBook.offsetWidth || 980;
-      nbHeight = nbBook.offsetHeight || 644;
+      if (!nbSvgStage) return;
+      if (nbSvgStage.clientWidth > 0 && nbSvgStage.clientHeight > 0) {
+        spreadW = nbSvgStage.clientWidth;
+        spreadH = nbSvgStage.clientHeight;
+      }
     }
 
     function computeClockCenterOffset() {
@@ -995,63 +945,39 @@
       return { x: activePt.x, y: activePt.y, writing, lift, localP };
     }
 
-    // Smooth 24-strip cylindrical C-curve bend — ZERO accordion lines & 100% FLAT at rest!
-    function applyCurlMesh(mesh, turnP) {
-      const { strips, shadesFront, shadesBack } = mesh;
-      if (!strips || strips.length === 0) return;
-
+    // Silky single-sheet curved page turn (zero strips, zero disappearing letters, locked 60 FPS!)
+    function applySingleSheetTurn(sheetEl, sheenF, sheenB, turnP) {
+      if (!sheetEl) return;
       const t = clamp01(turnP);
-      const isFlat = t <= 0.002 || t >= 0.998;
-      if (isFlat) {
-        const restAngle = t >= 0.998 ? -180 : 0;
-        strips[0].style.transform = `rotateY(${restAngle}deg)`;
-        if (shadesFront[0]) shadesFront[0].style.opacity = '0';
-        if (shadesBack[0]) shadesBack[0].style.opacity = '0';
-        for (let i = 1; i < STRIP_COUNT; i++) {
-          strips[i].style.transform = 'rotateY(0deg)';
-          if (shadesFront[i]) shadesFront[i].style.opacity = '0';
-          if (shadesBack[i]) shadesBack[i].style.opacity = '0';
-        }
+      if (t <= 0.001 || t >= 0.999) {
+        sheetEl.style.display = 'none';
+        if (sheenF) sheenF.style.opacity = '0';
+        if (sheenB) sheenB.style.opacity = '0';
         return;
       }
-
+      sheetEl.style.display = 'block';
       const eased = t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
-      const turnArc = Math.sin(t * Math.PI);
-      const baseAngle = -180 * eased + turnArc * 26;
-      let cumAngle = 0;
-
-      for (let i = 0; i < STRIP_COUNT; i++) {
-        const u = i / (STRIP_COUNT - 1);
-        const curve = Math.sin(u * Math.PI);
-        const localDeg = i === 0 ? baseAngle : -turnArc * curve * 8.4; // scaled for 12 strips = identical C-curve arc
-        cumAngle += localDeg;
-
-        strips[i].style.transform = `rotateY(${localDeg.toFixed(2)}deg)`;
-
-        // Smooth continuous lighting intensity from cumulative facing angle (NO striped ridges!)
-        const rad = (cumAngle * Math.PI) / 180;
-        const shadeOpacity = Math.max(0, Math.min(0.18, Math.abs(Math.sin(rad)) * turnArc * 0.19));
-        if (shadesFront[i]) shadesFront[i].style.opacity = shadeOpacity.toFixed(3);
-        if (shadesBack[i]) shadesBack[i].style.opacity = (shadeOpacity * 0.85).toFixed(3);
-      }
+      const arc = Math.sin(t * Math.PI);
+      const rotY = -180 * eased;
+      const skewY = arc * -4.5;
+      sheetEl.style.transform = `rotateY(${rotY.toFixed(2)}deg) skewY(${skewY.toFixed(2)}deg)`;
+      const sheenOp = (arc * 0.95).toFixed(3);
+      if (sheenF) sheenF.style.opacity = sheenOp;
+      if (sheenB) sheenB.style.opacity = sheenOp;
     }
 
-    // Exact nib tracking: (0,0) of #nb-pen sits dead-on (svgX, svgY) with zero gap!
+    // ZERO-OFFSET nib lock: #nb-pen sits inside #nb-svg-stage (EXACT same box as <svg viewBox="0 0 1000 660">)
     function positionPen(svgX, svgY, opacity, liftPx, tiltDeg) {
       if (!nbPen) return;
-      const scaleX = nbWidth / NB_VB_W;
-      const scaleY = nbHeight / NB_VB_H;
-      const px = svgX * scaleX;
-      const py = svgY * scaleY - liftPx;
+      const px = (svgX / NB_VB_W) * spreadW;
+      const py = (svgY / NB_VB_H) * spreadH - liftPx;
       const sc = 1 + (liftPx / 12) * 0.04;
       nbPen.style.opacity = clamp01(opacity).toFixed(3);
-      nbPen.style.transform = `translate3d(${px.toFixed(1)}px, ${py.toFixed(1)}px, 0) rotateZ(${tiltDeg.toFixed(2)}deg) scale(${sc.toFixed(3)})`;
+      nbPen.style.transform = `translate3d(${px.toFixed(2)}px, ${py.toFixed(2)}px, 0) rotateZ(${tiltDeg.toFixed(2)}deg) scale(${sc.toFixed(3)})`;
       if (nbPenImg) {
-        if (liftPx > 3) {
-          nbPenImg.style.filter = 'drop-shadow(8px 16px 10px rgba(10, 20, 18, 0.18))';
-        } else {
-          nbPenImg.style.filter = 'drop-shadow(2px 4px 3px rgba(10, 20, 18, 0.28))';
-        }
+        nbPenImg.style.filter = liftPx > 3
+          ? 'drop-shadow(8px 16px 10px rgba(10, 20, 18, 0.18))'
+          : 'drop-shadow(2px 4px 3px rgba(10, 20, 18, 0.28))';
       }
     }
 
@@ -1261,62 +1187,38 @@
       }
 
       if (nbVisible) {
+        // Ensure spreadW/spreadH match exact rendered SVG stage size
+        if (spreadW < 100) measureNotebook();
+
         if (nbScene) {
           const entryY = (1 - nbEnter) * 72;
           const entryScale = 0.86 + 0.14 * nbEnter;
-          const entryRotX = 22 - 12 * nbEnter; // settles grounded at rotateX(10deg)
+          const entryRotX = 22 - 12 * nbEnter;
           nbScene.style.transform = `translate3d(0, ${entryY.toFixed(1)}px, 0) scale(${entryScale.toFixed(3)}) rotateX(${entryRotX.toFixed(2)}deg) translateZ(0)`;
         }
 
         // STRICT NON-OVERLAPPING PHASES (single-source-of-truth state machine!)
-        // Phase 4A: Write Spread 1 (0.14 -> 0.34), Hold (0.34 -> 0.42)
         const write1P = clamp01((nbP - 0.14) / 0.20);
-        // Phase 4B: Turn Page 1 (0.42 -> 0.55)
         const turn1P = clamp01((nbP - 0.42) / 0.13);
-        // Phase 4C: Write Spread 2 FASTER (0.55 -> 0.72), Hold (0.72 -> 0.80)
         const write2P = clamp01((nbP - 0.55) / 0.17);
-        // Phase 4D: Turn Page 2 (0.80 -> 0.94), leaving blank Spread 3 open (0.94 -> 1.00)
         const turn2P = clamp01((nbP - 0.80) / 0.14);
 
         const turning1 = turn1P > 0.001 && turn1P < 0.999;
         const turning2 = turn2P > 0.001 && turn2P < 0.999;
 
-        // Draw strictly on ONE single full-width SVG per spread (ZERO duplicate live syncing!)
         const p1Nib = drawSpreadStrokes(spread1Data, write1P);
         const p2Nib = drawSpreadStrokes(spread2Data, write2P);
 
-        // Toggle turning meshes: display:none whenever turnP === 0 or turnP === 1!
-        if (nbMesh1El) {
-          if (turning1) {
-            nbMesh1El.style.display = 'block';
-            nbMesh1El.style.visibility = 'visible';
-            nbMesh1El.style.zIndex = '40'; // physically covers left half of Spread 1 as it flips over
-            applyCurlMesh(mesh1, turn1P);
-          } else {
-            nbMesh1El.style.display = 'none';
-            nbMesh1El.style.visibility = 'hidden';
-          }
-        }
+        // Single silky curved turning sheets (display:none when turnP === 0 or 1!)
+        applySingleSheetTurn(nbTurn1, nbSheen1F, nbSheen1B, turn1P);
+        applySingleSheetTurn(nbTurn2, nbSheen2F, nbSheen2B, turn2P);
 
-        if (nbMesh2El) {
-          if (turning2) {
-            nbMesh2El.style.display = 'block';
-            nbMesh2El.style.visibility = 'visible';
-            nbMesh2El.style.zIndex = '45';
-            applyCurlMesh(mesh2, turn2P);
-          } else {
-            nbMesh2El.style.display = 'none';
-            nbMesh2El.style.visibility = 'hidden';
-          }
-        }
-
-        // Spread 1 flat layer & left-half preservation during Turn 1
-        if (nbLeft1) nbLeft1.style.opacity = turn1P >= 0.72 ? '0' : '1';
+        // Spread 1: full SVG while writing; LEFT half stays flat underneath until covered at turn1P >= 0.5!
         if (nbHw1) {
           if (turn1P <= 0.001) {
             nbHw1.style.opacity = '1';
             nbHw1.style.clipPath = 'none';
-          } else if (turn1P < 0.72) {
+          } else if (turn1P < 0.52) {
             nbHw1.style.opacity = '1';
             nbHw1.style.clipPath = 'inset(0 50% 0 0)';
           } else {
@@ -1324,15 +1226,14 @@
           }
         }
 
-        // Spread 2 flat layer & left-half preservation during Turn 2 (completely hidden until Turn 1 finishes!)
-        if (nbSpread2Bg) nbSpread2Bg.style.opacity = turn2P >= 0.72 ? '0' : '1';
+        // Spread 2: hidden until Turn 1 finishes; LEFT half stays flat underneath until covered at turn2P >= 0.5!
         if (nbHw2) {
           if (turn1P < 0.999) {
             nbHw2.style.opacity = '0';
           } else if (turn2P <= 0.001) {
             nbHw2.style.opacity = '1';
             nbHw2.style.clipPath = 'none';
-          } else if (turn2P < 0.72) {
+          } else if (turn2P < 0.52) {
             nbHw2.style.opacity = '1';
             nbHw2.style.clipPath = 'inset(0 50% 0 0)';
           } else {

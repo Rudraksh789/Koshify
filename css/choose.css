@@ -905,6 +905,16 @@ body.is-unlocked {
   pointer-events: none;
 }
 
+/* Shared Full-Spread SVG + Pen Coordinate Stage (guarantees ZERO nib offset!) */
+.nb-svg-stage {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 25;
+  pointer-events: none;
+}
+
 /* Full-Spread Sequential Stroke Handwriting SVGs (viewBox 1000x660 dead-centered on x=500) */
 .nb-handwriting {
   position: absolute;
@@ -914,17 +924,8 @@ body.is-unlocked {
   pointer-events: none;
 }
 
-.nb-handwriting--s1 { z-index: 28; }
-.nb-handwriting--s2 { z-index: 30; }
-
-.nb-strip-svg {
-  position: absolute;
-  top: 0;
-  left: -100%;
-  width: 200%;
-  height: 100%;
-  pointer-events: none;
-}
+.nb-handwriting--s1 { z-index: 1; }
+.nb-handwriting--s2 { z-index: 2; opacity: 0; }
 
 .nb-stroke-path {
   fill: none;
@@ -939,7 +940,7 @@ body.is-unlocked {
   stroke: #0E4E40;
 }
 
-/* Traveling Cast Shadow on Underneath Page During Curl */
+/* Traveling Cast Shadow on Underneath Page During Turn */
 .nb-under-shadow {
   position: absolute;
   top: 0;
@@ -947,83 +948,73 @@ body.is-unlocked {
   left: 50%;
   width: 50%;
   z-index: 32;
-  background: linear-gradient(90deg, rgba(10, 18, 15, 0.22) 0%, rgba(10, 18, 15, 0.06) 45%, transparent 90%);
+  background: linear-gradient(90deg, rgba(10, 18, 15, 0.24) 0%, rgba(10, 18, 15, 0.08) 42%, transparent 88%);
   opacity: 0;
   pointer-events: none;
 }
 
-/* 12-Strip Smooth Nested Cylindrical 3D Page-Curl Mesh (hidden except during active turn!) */
-.nb-curl-mesh {
+/* Silky Single-Sheet Curved Turning Overlay (display:none except during active turn!) */
+.nb-turn-sheet {
   display: none;
-  visibility: hidden;
   position: absolute;
   top: 0;
   bottom: 0;
   left: 50%;
   width: 50%;
-  transform-style: preserve-3d;
-  pointer-events: none;
-}
-
-.nb-curl-mesh--2 { z-index: 34; }
-.nb-curl-mesh--1 { z-index: 40; }
-
-.nb-strip {
-  position: absolute;
-  top: 0;
-  height: 100%;
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
+  z-index: 40;
   transform-origin: left center;
   transform-style: preserve-3d;
+  pointer-events: none;
   will-change: transform;
 }
 
-.nb-strip--root {
-  left: 0;
-  width: calc(100% / 12);
+#nb-turn-2 {
+  z-index: 42;
 }
 
-.nb-strip--child {
-  left: 100%;
-  width: 100%; /* exact 100% — NO +0.6px compounding overflow past cover! */
-}
-
-.nb-strip-face {
+.nb-turn-face {
   position: absolute;
   inset: 0;
   overflow: hidden;
   backface-visibility: hidden;
   -webkit-backface-visibility: hidden;
   background: #FAF7F0;
-  box-shadow: inset -0.5px 0 0 #FAF7F0; /* hides hairline seams without widening strip */
 }
 
-.nb-strip-face--back {
+.nb-turn-face--front {
+  border-radius: 0 6px 6px 0;
+}
+
+.nb-turn-face--back {
+  border-radius: 6px 0 0 6px;
   transform: rotateY(180deg);
   background: #F4EFE3;
-  box-shadow: inset -0.5px 0 0 #F4EFE3;
 }
 
-.nb-strip-content {
+/* Completed right-half SVG snapshot aligned identically with full-spread SVG */
+.nb-turn-svg {
   position: absolute;
   top: 0;
-  bottom: 0;
-  width: 1200%; /* 12 * 100% = exact full right-page width */
+  left: -100%;
+  width: 200%;
+  height: 100%;
   pointer-events: none;
 }
 
-/* Smooth solid translucent tint per strip (NO repeating gradient ridges!) */
-.nb-strip-shade {
+/* Smooth moving gradient sheen peaking at mid-turn */
+.nb-turn-sheen {
   position: absolute;
   inset: 0;
   pointer-events: none;
-  background: rgb(15, 22, 18);
   opacity: 0;
+  background: linear-gradient(90deg, rgba(10, 20, 18, 0.0) 0%, rgba(255, 255, 255, 0.22) 38%, rgba(10, 20, 18, 0.22) 100%);
 }
 
-/* Photorealistic Angled Fountain Pen (z-index: 60, ZERO box/background/shadow!) */
+.nb-turn-sheen--back {
+  background: linear-gradient(270deg, rgba(10, 20, 18, 0.0) 0%, rgba(255, 255, 255, 0.18) 38%, rgba(10, 20, 18, 0.22) 100%);
+}
+
+/* Photorealistic Angled Fountain Pen (inside #nb-svg-stage, z-index: 60, ZERO box/shadow!) */
 .nb-pen {
   position: absolute;
   top: 0;
