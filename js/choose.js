@@ -607,44 +607,165 @@
     const koshVideo = document.getElementById('kosh-avatar-video');
     const koshCaption = document.getElementById('kosh-caption');
 
-    // Stage 4: Large 3D Open Notebook + Photorealistic Pen + 16-Strip Curling Pages
+    // Stage 4: Large 3D Open Notebook + True Stroke Handwriting + 24-Strip Smooth Curl
     const nbStage = document.getElementById('notebook-stage');
     const nbScene = document.getElementById('nb-scene');
     const nbBook = document.getElementById('nb-book');
     const nbLeft1 = document.getElementById('nb-left-1');
-    const nbLeft2 = document.getElementById('nb-left-2');
+    const nbSpread2Bg = document.getElementById('nb-spread-2-bg');
+    const nbHw1 = document.getElementById('nb-hw-1');
+    const nbHw2 = document.getElementById('nb-hw-2');
     const nbMesh1El = document.getElementById('nb-mesh-1');
     const nbMesh2El = document.getElementById('nb-mesh-2');
     const nbUnderShadow = document.getElementById('nb-under-shadow');
     const nbPen = document.getElementById('nb-pen');
-    const nbPenShadow = document.getElementById('nb-pen-shadow');
+    const nbPenImg = document.getElementById('nb-pen-img');
 
-    const STRIP_COUNT = 16;
+    const STRIP_COUNT = 24;
+    const SVG_NS = 'http://www.w3.org/2000/svg';
+    const NB_VB_W = 1000;
+    const NB_VB_H = 660;
 
-    // Build a nested 16-strip cylindrical 3D curl mesh (zero gaps, cumulative bend angles!)
-    function buildCurlMesh(container, spreadKey, pageNumText, linesSpec) {
-      if (!container) return { strips: [], shadesFront: [], shadesBack: [] };
+    // Natural everyday non-cursive PRINT handwriting glyphs (normalized box: height 28, baseline y=28)
+    // Every character is ordered strictly in natural human left-to-right stroke sequence.
+    const PRINT_GLYPHS = {
+      'N': { w: 18, d: ['M2 28 L2 2', 'M2 2 L16 28', 'M16 28 L16 2'] },
+      'K': { w: 17, d: ['M2 2 L2 28', 'M15 3 L3 15', 'M5 14 L16 28'] },
+      'o': { w: 15, d: ['M7.5 11 C2.5 11 1.5 28 7.5 28 C13.5 28 13.5 11 7.5 11'] },
+      's': { w: 14, d: ['M12 13 C9 10 3 11 3 15 C3 19 12 18.5 12 23.5 C12 28 4.5 29 2 26'] },
+      't': { w: 12, d: ['M6 4 L6 26 C6 28 9 28.5 10.5 27', 'M2 12 L10.5 12'] },
+      'r': { w: 11, d: ['M2.5 12 L2.5 28', 'M2.5 16 C4 11.5 8 11 10 12.5'] },
+      'e': { w: 14.5, d: ['M2.5 19.5 L12.5 19.5 C12.5 11.5 2.5 10 2.2 19.5 C2 27.5 9.5 29.5 13 25.5'] },
+      'f': { w: 11, d: ['M10 3 C6 2 5 6 5 10 L5 28', 'M1.5 12 L9.5 12'] },
+      'u': { w: 15, d: ['M2.5 12 L2.5 22 C2.5 28 10 29 12.5 22', 'M12.5 12 L12.5 28'] },
+      'l': { w: 7, d: ['M3.5 2 L3.5 26.5 C3.5 28 4.8 28.5 6 27.5'] },
+      'x': { w: 14, d: ['M2 12 L12.5 28', 'M12.5 12 L2 28'] },
+      'a': { w: 15, d: ['M12 15 C9 10 2 11.5 2 20 C2 28 9.5 29.5 12 23', 'M12 12 L12.5 28'] },
+      'm': { w: 23, d: ['M2 12 L2 28', 'M2 16 C4 10.5 10.5 11 11 17 L11 28', 'M11 16 C13 10.5 19.5 11 20 17 L20 28'] },
+      'h': { w: 15, d: ['M2.5 2 L2.5 28', 'M2.5 16.5 C4.5 10.5 12 11 12.5 17.5 L12.5 28'] },
+      'i': { w: 7.5, d: ['M3.8 12 L3.8 28', 'M3.8 6.5 L4.1 6.8'] },
+      'y': { w: 15, d: ['M2 12 L7.5 26.5', 'M13 12 L5.5 34 C4.5 36.5 2.5 37 1.5 36'] },
+      'd': { w: 15.5, d: ['M12.5 15 C9.5 10 2 11.5 2 20 C2 28 9.5 29.5 12.5 23', 'M12.5 2 L12.5 28'] },
+      'n': { w: 15, d: ['M2.5 12 L2.5 28', 'M2.5 16.5 C4.5 10.5 12 11 12.5 17.5 L12.5 28'] },
+      'k': { w: 14, d: ['M2.5 2 L2.5 28', 'M11.5 12.5 L3 20.5', 'M4.5 19.5 L12 28'] },
+      'c': { w: 13.5, d: ['M11.5 14 C8.5 10 2 12 2 19.5 C2 27.5 8.5 29.5 12 25.5'] },
+      'b': { w: 15.5, d: ['M2.5 2 L2.5 28', 'M2.5 16 C5.5 10.5 13 11.5 13 20 C13 28 5.5 29 2.5 25'] },
+      'j': { w: 8.5, d: ['M5 12 L5 31 C5 35.5 2.5 37 0.5 35.5', 'M5 6.5 L5.3 6.8'] },
+      'g': { w: 15.5, d: ['M12.5 15 C9.5 10 2 11.5 2 20 C2 28 9.5 29.5 12.5 23', 'M12.5 12 L12.5 31 C12.5 36.5 5 38 2 34.5'] },
+      '.': { w: 7, d: ['M3 26.8 L3.4 27.1'] },
+      '—': { w: 22, d: ['M2 18 L20 18'] },
+      '-': { w: 12, d: ['M2 18 L10 18'] },
+      ' ': { w: 11, d: [] }
+    };
+
+    // Shift raw SVG path coordinates by (tx, ty) and scale cleanly
+    function transformPath(dStr, scale, tx, ty) {
+      return dStr.replace(/([MLC])\s*([-\d.]+)\s+([-\d.]+)(?:\s+([-\d.]+)\s+([-\d.]+)\s+([-\d.]+)\s+([-\d.]+))?/g, (m, cmd, x1, y1, x2, y2, x3, y3) => {
+        if (cmd === 'C') {
+          return `C${(x1 * scale + tx).toFixed(2)} ${(y1 * scale + ty).toFixed(2)} ${(x2 * scale + tx).toFixed(2)} ${(y2 * scale + ty).toFixed(2)} ${(x3 * scale + tx).toFixed(2)} ${(y3 * scale + ty).toFixed(2)}`;
+        }
+        return `${cmd}${(x1 * scale + tx).toFixed(2)} ${(y1 * scale + ty).toFixed(2)}`;
+      });
+    }
+
+    // Build sequential SVG <path> strokes for a spread and dead-center each line mathematically at x = 500
+    function buildSpreadStrokes(svgEl, linesSpec) {
+      if (!svgEl) return { lines: [], allRawPaths: [] };
+      svgEl.textContent = '';
+      const lines = [];
+      const allRawPaths = [];
+
+      linesSpec.forEach((spec, lineIdx) => {
+        const g = document.createElementNS(SVG_NS, 'g');
+        const scale = spec.scale || 1;
+        const tracking = spec.tracking || 2.2;
+        let cursorX = 0;
+
+        const linePaths = [];
+        for (let ci = 0; ci < spec.text.length; ci++) {
+          const ch = spec.text[ci];
+          const glyph = PRINT_GLYPHS[ch];
+          if (!glyph) {
+            cursorX += 11 * scale;
+            continue;
+          }
+          // Tiny organic vertical wobble for natural human handwriting feel
+          const jitterY = Math.sin(ci * 2.1 + lineIdx * 4.3) * 0.85 * scale;
+          const baseY = spec.y - 28 * scale + jitterY;
+          for (let si = 0; si < glyph.d.length; si++) {
+            const pEl = document.createElementNS(SVG_NS, 'path');
+            const dAbs = transformPath(glyph.d[si], scale, cursorX, baseY);
+            pEl.setAttribute('d', dAbs);
+            pEl.setAttribute('class', spec.accent ? 'nb-stroke-path nb-stroke-path--accent' : 'nb-stroke-path');
+            if (spec.strokeWidth) pEl.setAttribute('stroke-width', String(spec.strokeWidth));
+            g.appendChild(pEl);
+            linePaths.push(pEl);
+          }
+          cursorX += (glyph.w + tracking) * scale;
+        }
+
+        svgEl.appendChild(g);
+
+        // Dead-center mathematically around x = 500 using getBBox() ONCE at init!
+        const bbox = g.getBBox();
+        const dx = 500 - (bbox.x + bbox.width / 2);
+        const dy = spec.y - (bbox.y + bbox.height * 0.86);
+        g.setAttribute('transform', `translate(${dx.toFixed(2)}, ${dy.toFixed(2)})`);
+
+        // Measure stroke lengths ONCE on load (zero layout reads in render!)
+        const strokeData = linePaths.map((el) => {
+          const len = Math.max(0.5, el.getTotalLength());
+          el.style.strokeDasharray = `${len.toFixed(2)}`;
+          el.style.strokeDashoffset = `${len.toFixed(2)}`;
+          allRawPaths.push({ el, d: el.getAttribute('d'), len, dx, dy, accent: Boolean(spec.accent), strokeWidth: spec.strokeWidth || 3.4 });
+          return { el, len, dx, dy };
+        });
+
+        const totalLen = strokeData.reduce((sum, s) => sum + s.len, 0) || 1;
+        const firstEl = strokeData[0]?.el;
+        const lastEl = strokeData[strokeData.length - 1]?.el;
+        const startLocal = firstEl ? firstEl.getPointAtLength(0) : { x: 500, y: spec.y };
+        const endLocal = lastEl ? lastEl.getPointAtLength(lastEl.getTotalLength()) : { x: 500, y: spec.y };
+
+        lines.push({
+          strokeData,
+          totalLen,
+          startPt: { x: startLocal.x + dx, y: startLocal.y + dy },
+          endPt: { x: endLocal.x + dx, y: endLocal.y + dy }
+        });
+      });
+
+      return { lines, allRawPaths };
+    }
+
+    const spread1Data = buildSpreadStrokes(nbHw1, [
+      { text: 'No stressful exams.', y: 285, scale: 1.56, tracking: 2.8, strokeWidth: 3.6 },
+      { text: 'No extra stress.', y: 375, scale: 1.56, tracking: 2.8, strokeWidth: 3.6, accent: true }
+    ]);
+
+    const spread2Data = buildSpreadStrokes(nbHw2, [
+      { text: 'Koshify does not make financial literacy a subject—', y: 285, scale: 0.94, tracking: 1.9, strokeWidth: 2.9 },
+      { text: 'it makes it interesting.', y: 375, scale: 1.24, tracking: 2.4, strokeWidth: 3.2, accent: true }
+    ]);
+
+    // Build smooth 24-strip nested cylindrical 3D curl mesh with ZERO repeating stripes
+    // Mirrors the EXACT same sequential stroke <path> elements so ink bends with the paper!
+    function buildCurlMesh(container, rawPaths) {
+      if (!container) return { strips: [], shadesFront: [], shadesBack: [], mirrorPathGroups: [] };
       const strips = [];
       const shadesFront = [];
       const shadesBack = [];
+      const mirrorPathGroups = rawPaths.map(() => []);
 
-      const textSvgMarkup = linesSpec.map((l, idx) => {
-        const cls = l.cls || '';
-        return `<text class="nb-ink-text ${cls}" x="${l.x}" y="${l.y}" clip-path="url(#${spreadKey}r-clip-${idx})">${l.text}</text>`;
-      }).join('');
-
-      const clipDefsMarkup = linesSpec.map((l, idx) => {
-        return `<clipPath id="${spreadKey}r-clip-${idx}"><rect class="${spreadKey}-rect-${idx}" x="${l.x - 16}" y="${l.y - 54}" width="0" height="76" /></clipPath>`;
+      const pathsMarkup = rawPaths.map((p) => {
+        const cls = p.accent ? 'nb-stroke-path nb-stroke-path--accent' : 'nb-stroke-path';
+        return `<g transform="translate(${p.dx.toFixed(2)}, ${p.dy.toFixed(2)})"><path class="${cls}" d="${p.d}" stroke-width="${p.strokeWidth}" style="stroke-dasharray:${p.len.toFixed(2)};stroke-dashoffset:${p.len.toFixed(2)};" /></g>`;
       }).join('');
 
       let parentEl = container;
       for (let i = 0; i < STRIP_COUNT; i++) {
         const strip = document.createElement('div');
         strip.className = `nb-strip ${i === 0 ? 'nb-strip--root' : 'nb-strip--child'}`;
-
-        // Unique clipPath IDs per strip so browsers never collide clip rects inside 3D layers
-        const stripDefs = clipDefsMarkup.replaceAll(`${spreadKey}r-clip-`, `${spreadKey}s${i}-clip-`);
-        const stripTexts = textSvgMarkup.replaceAll(`${spreadKey}r-clip-`, `${spreadKey}s${i}-clip-`);
         const offsetPct = -i * 100;
 
         strip.innerHTML = `
@@ -653,11 +774,7 @@
               <div class="nb-paper-grain"></div>
               <div class="nb-paper-lines"></div>
               <div class="nb-margin-line"></div>
-              <svg class="nb-spread-svg nb-spread-svg--right" viewBox="0 0 960 632" preserveAspectRatio="none">
-                <defs>${stripDefs}</defs>
-                <g class="nb-ink-group">${stripTexts}</g>
-              </svg>
-              <div class="nb-page-num">${pageNumText}</div>
+              <svg class="nb-strip-svg" viewBox="0 0 1000 660" preserveAspectRatio="none">${pathsMarkup}</svg>
               <div class="nb-spine-gutter nb-spine-gutter--right"></div>
             </div>
             <div class="nb-strip-shade nb-strip-shade--front"></div>
@@ -665,8 +782,8 @@
           <div class="nb-strip-face nb-strip-face--back">
             <div class="nb-strip-content" style="left:${offsetPct}%;">
               <div class="nb-paper-grain"></div>
-              <div class="nb-paper-lines" style="opacity:0.45;"></div>
-              <div class="nb-margin-line nb-margin-line--left" style="opacity:0.35;"></div>
+              <div class="nb-paper-lines" style="opacity:0.42;"></div>
+              <div class="nb-margin-line nb-margin-line--left" style="opacity:0.32;"></div>
               <div class="nb-spine-gutter nb-spine-gutter--left"></div>
             </div>
             <div class="nb-strip-shade nb-strip-shade--back"></div>
@@ -677,44 +794,19 @@
         strips.push(strip);
         shadesFront.push(strip.querySelector('.nb-strip-shade--front'));
         shadesBack.push(strip.querySelector('.nb-strip-shade--back'));
+
+        const stripPaths = strip.querySelectorAll('.nb-strip-svg path');
+        for (let k = 0; k < stripPaths.length; k++) {
+          mirrorPathGroups[k].push(stripPaths[k]);
+        }
         parentEl = strip;
       }
 
-      return { strips, shadesFront, shadesBack };
+      return { strips, shadesFront, shadesBack, mirrorPathGroups };
     }
 
-    const mesh1 = buildCurlMesh(nbMesh1El, 'nb1', '01', [
-      { text: 'No stressful exams.', x: 150, y: 266, cls: 'nb-ink-text--spread1' },
-      { text: 'No extra stress.', x: 195, y: 342, cls: 'nb-ink-text--spread1 nb-ink-text--accent' }
-    ]);
-
-    const mesh2 = buildCurlMesh(nbMesh2El, 'nb2', '02', [
-      { text: 'Koshify does not make financial literacy a subject—', x: 72, y: 264, cls: 'nb-ink-text--spread2' },
-      { text: 'it makes it interesting.', x: 72, y: 338, cls: 'nb-ink-text--spread2 nb-ink-text--accent' }
-    ]);
-
-    // Cache ALL clip rects (left page + all 16 strips) & guide path lengths ONCE (zero DOM queries in render!)
-    function cacheSpreadLines(guideIds, rectPrefix) {
-      const lines = guideIds.map((id, idx) => {
-        const path = document.getElementById(id);
-        const len = path ? Math.max(1, path.getTotalLength()) : 1;
-        const startPt = path ? path.getPointAtLength(0) : { x: 80, y: 260 };
-        const endPt = path ? path.getPointAtLength(len) : { x: 400, y: 260 };
-        const rects = Array.from(document.querySelectorAll(`.${rectPrefix}-${idx}`));
-        return { path, rects, len, startX: startPt.x, endX: endPt.x, y: startPt.y, weight: len };
-      });
-      const totalLen = lines.reduce((sum, l) => sum + l.weight, 0) || 1;
-      let acc = 0;
-      for (const l of lines) {
-        l.t0 = acc / totalLen;
-        acc += l.weight;
-        l.t1 = acc / totalLen;
-      }
-      return lines;
-    }
-
-    const nb1Lines = cacheSpreadLines(['nb1-guide-0', 'nb1-guide-1'], 'nb1-rect');
-    const nb2Lines = cacheSpreadLines(['nb2-guide-0', 'nb2-guide-1'], 'nb2-rect');
+    const mesh1 = buildCurlMesh(nbMesh1El, spread1Data.allRawPaths);
+    const mesh2 = buildCurlMesh(nbMesh2El, spread2Data.allRawPaths);
 
     onlyWindChars = buildPersistentWindChars(onlyTyped, ONLY_TEXT, 'wind-char');
     everyWindChars = buildPersistentWindChars(everydayLine, EVERY_TEXT, 'wind-char');
@@ -814,91 +906,131 @@
       }
     }
 
-    // Reveal full-spread handwriting lines synchronously on left page + all 16 curl strips
-    function updateSpreadWriting(lines, progress) {
-      let activeX = 150;
-      let activeY = 262;
+    // Sequential stroke-by-stroke drawing synced to BOTH main spread SVG AND 24-strip curl mesh
+    function drawSpreadStrokes(spreadData, mirrorGroups, progress, syncMirror) {
+      const lines = spreadData.lines;
+      if (!lines || lines.length === 0) return { x: 500, y: 285, writing: false, lift: 0, localP: 0 };
+
+      const w0 = lines[0].totalLen;
+      const w1 = lines[1] ? lines[1].totalLen : 0;
+      const sumW = w0 + w1 || 1;
+      const splitT = w0 / sumW;
+
+      let activePt = lines[0].startPt;
       let writing = false;
-      let liftOffset = 0;
+      let lift = 0;
+      let localP = 0;
+      let globalPathIdx = 0;
 
-      for (let i = 0; i < lines.length; i++) {
-        const l = lines[i];
-        const local = clamp01((progress - l.t0) / Math.max(0.0001, l.t1 - l.t0));
-        const clipW = local <= 0.001 ? '0' : Math.max(0, (l.endX - l.startX + 42) * local).toFixed(1);
-        for (let r = 0; r < l.rects.length; r++) {
-          l.rects[r].setAttribute('width', clipW);
+      for (let li = 0; li < lines.length; li++) {
+        const line = lines[li];
+        const t0 = li === 0 ? 0 : splitT + 0.04;
+        const t1 = li === 0 ? splitT - 0.04 : 1;
+        const lineP = clamp01((progress - t0) / Math.max(0.0001, t1 - t0));
+        const targetDist = lineP * line.totalLen;
+        let acc = 0;
+
+        for (let si = 0; si < line.strokeData.length; si++) {
+          const s = line.strokeData[si];
+          let dashVal;
+          if (targetDist >= acc + s.len) {
+            dashVal = '0';
+          } else if (targetDist <= acc) {
+            dashVal = s.len.toFixed(2);
+          } else {
+            const localLen = targetDist - acc;
+            dashVal = (s.len - localLen).toFixed(2);
+            const pt = s.el.getPointAtLength(localLen);
+            activePt = { x: pt.x + s.dx, y: pt.y + s.dy };
+            writing = true;
+            localP = localLen / s.len;
+          }
+          s.el.style.strokeDashoffset = dashVal;
+          if (syncMirror && mirrorGroups[globalPathIdx]) {
+            const mirrors = mirrorGroups[globalPathIdx];
+            for (let m = 0; m < mirrors.length; m++) {
+              mirrors[m].style.strokeDashoffset = dashVal;
+            }
+          }
+          acc += s.len;
+          globalPathIdx++;
         }
-        if (progress >= l.t0 && progress <= l.t1 && progress > 0.001 && progress < 0.999) {
-          const pt = l.path.getPointAtLength(local * l.len);
-          activeX = pt.x;
-          activeY = pt.y + Math.sin(local * Math.PI * 14 + i * 2.3) * 3.0;
-          writing = true;
-          if (local < 0.06) liftOffset = (1 - local / 0.06) * 14;
+
+        // Smooth lifted travel between end of Line 1 and start of Line 2
+        if (li === 0 && progress > t1 && progress < splitT + 0.04 && lines[1]) {
+          const hop = (progress - t1) / 0.08;
+          activePt = {
+            x: lerp(line.endPt.x, lines[1].startPt.x, hop),
+            y: lerp(line.endPt.y, lines[1].startPt.y, hop)
+          };
+          lift = Math.sin(hop * Math.PI) * 14;
         }
       }
 
-      if (!writing && lines.length > 0) {
-        const ref = progress <= 0.001 ? lines[0] : lines[lines.length - 1];
-        activeX = progress <= 0.001 ? ref.startX : ref.endX;
-        activeY = ref.y;
+      if (!writing && lift === 0) {
+        activePt = progress <= 0.001 ? lines[0].startPt : lines[lines.length - 1].endPt;
       }
 
-      return { x: activeX, y: activeY, writing, liftOffset };
+      return { x: activePt.x, y: activePt.y, writing, lift, localP };
     }
 
-    // Apply realistic 16-strip cylindrical C-curve bending (cumulative rotateY totaling -180deg!)
+    // Smooth 24-strip cylindrical C-curve bend — ZERO accordion lines & 100% FLAT at rest!
     function applyCurlMesh(mesh, turnP) {
       const { strips, shadesFront, shadesBack } = mesh;
       if (!strips || strips.length === 0) return;
 
       const t = clamp01(turnP);
-      const eased = t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
-      const arch = Math.sin(eased * Math.PI); // peaks mid-turn (0 -> 1 -> 0)
+      const isFlat = t <= 0.002 || t >= 0.998;
+      if (isFlat) {
+        const restAngle = t >= 0.998 ? -180 : 0;
+        strips[0].style.transform = `rotateY(${restAngle}deg)`;
+        if (shadesFront[0]) shadesFront[0].style.opacity = '0';
+        if (shadesBack[0]) shadesBack[0].style.opacity = '0';
+        for (let i = 1; i < STRIP_COUNT; i++) {
+          strips[i].style.transform = 'rotateY(0deg)';
+          if (shadesFront[i]) shadesFront[i].style.opacity = '0';
+          if (shadesBack[i]) shadesBack[i].style.opacity = '0';
+        }
+        return;
+      }
 
-      // Distribute bend angles across the 16 nested strips (bell curve lifts spine, arches middle, trails edge!)
+      const eased = t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+      const turnArc = Math.sin(t * Math.PI);
+      const baseAngle = -180 * eased + turnArc * 26;
       let cumAngle = 0;
+
       for (let i = 0; i < STRIP_COUNT; i++) {
         const u = i / (STRIP_COUNT - 1);
-        let localDeg = 0;
-
-        if (i === 0) {
-          // Root spine hinge carries main rotation smoothly from 0 -> -180
-          // Held slightly back mid-turn so the page forms a gorgeous rounded arch instead of a stiff door
-          localDeg = -180 * eased + arch * 38;
-        } else {
-          // Bell-curve curl along strips 1..15 peaks around the center of the sheet
-          const bell = Math.sin(u * Math.PI);
-          localDeg = -arch * (3.2 + bell * 6.8);
-          // On the final landing (eased -> 1), flatten seamlessly back to 0 so sheet rests flat on left side
-        }
-
-        // Prevent total cumulative rotation from overshooting -180.5deg when flattening
-        const minAllow = -180.5 - cumAngle;
-        if (i > 0 && cumAngle + localDeg < -180.5) localDeg = minAllow;
+        const curve = Math.sin(u * Math.PI);
+        const localDeg = i === 0 ? baseAngle : -turnArc * curve * 4.2;
         cumAngle += localDeg;
 
         strips[i].style.transform = `rotateY(${localDeg.toFixed(2)}deg)`;
 
-        // Dynamic highlight/shadow based on strip's angle facing away from overhead light
-        const shade = arch * (0.14 + Math.sin(u * Math.PI) * 0.42);
-        if (shadesFront[i]) shadesFront[i].style.opacity = shade.toFixed(3);
-        if (shadesBack[i]) shadesBack[i].style.opacity = (shade * 0.92).toFixed(3);
+        // Smooth continuous lighting intensity from cumulative facing angle (NO striped ridges!)
+        const rad = (cumAngle * Math.PI) / 180;
+        const shadeOpacity = Math.max(0, Math.min(0.18, Math.abs(Math.sin(rad)) * turnArc * 0.19));
+        if (shadesFront[i]) shadesFront[i].style.opacity = shadeOpacity.toFixed(3);
+        if (shadesBack[i]) shadesBack[i].style.opacity = (shadeOpacity * 0.85).toFixed(3);
       }
     }
 
-    // Position photorealistic pen.png nib tip (exact bottom-left 0% 100%) on full spread (960x632)
-    function positionPen(svgX, svgY, opacity, liftPx, tiltExtra) {
+    // Exact nib tracking: (0,0) of #nb-pen sits dead-on (svgX, svgY) with zero gap!
+    function positionPen(svgX, svgY, opacity, liftPx, tiltDeg) {
       if (!nbPen) return;
-      const penH = nbPen.offsetHeight || 190;
-      const px = (svgX / 960) * nbWidth;
-      const py = (svgY / 632) * nbHeight - penH - liftPx;
+      const scaleX = nbWidth / NB_VB_W;
+      const scaleY = nbHeight / NB_VB_H;
+      const px = svgX * scaleX;
+      const py = svgY * scaleY - liftPx;
+      const sc = 1 + (liftPx / 12) * 0.04;
       nbPen.style.opacity = clamp01(opacity).toFixed(3);
-      nbPen.style.transform = `translate3d(${px.toFixed(1)}px, ${py.toFixed(1)}px, 0) rotateZ(${tiltExtra.toFixed(2)}deg) scale(${(1 + liftPx * 0.0024).toFixed(3)})`;
-      if (nbPenShadow) {
-        const shX = 6 + liftPx * 0.65;
-        const shY = 8 + liftPx * 0.72;
-        nbPenShadow.style.transform = `translate3d(${shX.toFixed(1)}px, ${shY.toFixed(1)}px, 0) scale(${(0.95 + liftPx * 0.003).toFixed(3)})`;
-        nbPenShadow.style.opacity = Math.max(0.22, 0.90 - liftPx * 0.022).toFixed(3);
+      nbPen.style.transform = `translate3d(${px.toFixed(1)}px, ${py.toFixed(1)}px, 0) rotateZ(${tiltDeg.toFixed(2)}deg) scale(${sc.toFixed(3)})`;
+      if (nbPenImg) {
+        if (liftPx > 3) {
+          nbPenImg.style.filter = 'drop-shadow(8px 16px 10px rgba(10, 20, 18, 0.18))';
+        } else {
+          nbPenImg.style.filter = 'drop-shadow(2px 4px 3px rgba(10, 20, 18, 0.28))';
+        }
       }
     }
 
@@ -1086,7 +1218,7 @@
         windStreaksWrap.style.opacity = '0';
       }
 
-      // ---- STAGE 4 (curP 0.58 -> 1.00): LARGE 3D NOTEBOOK + FULL-SPREAD WRITING + 16-STRIP CURL ----
+      // ---- STAGE 4 (curP 0.58 -> 1.00): LARGE 3D NOTEBOOK + TRUE STROKES + 24-STRIP CURL ----
       const nbP = clamp01((curP - 0.58) / 0.42);
       const nbEnter = easeOutCubic(clamp01(nbP / 0.14));
 
@@ -1101,63 +1233,97 @@
         nbScene.style.transform = `translate3d(0, ${entryY.toFixed(1)}px, 0) scale(${entryScale.toFixed(3)}) rotateX(${entryRotX.toFixed(2)}deg) translateZ(0)`;
       }
 
-      // Beat 4B: Spread 1 write (0.14 -> 0.34), Hold (0.34 -> 0.42)
+      // Beat 4B: Write Spread 1 (0.14 -> 0.34), Hold (0.34 -> 0.42)
       const write1P = clamp01((nbP - 0.14) / 0.20);
-      // Beat 4C: Curl turn Page 1 (0.42 -> 0.55)
+      // Beat 4C: Curl turn Sheet 1 (0.42 -> 0.55)
       const turn1P = clamp01((nbP - 0.42) / 0.13);
-      // Beat 4D: Spread 2 write FASTER (0.55 -> 0.72), Hold (0.72 -> 0.80)
+      // Beat 4D: Write Spread 2 FASTER (0.55 -> 0.72), Hold (0.72 -> 0.80)
       const write2P = clamp01((nbP - 0.55) / 0.17);
-      // Beat 4E: Curl turn Page 2 (0.80 -> 0.94), leaving blank Spread 3 open (0.94 -> 1.00)
+      // Beat 4E: Curl turn Sheet 2 (0.80 -> 0.94), leaving blank Spread 3 open (0.94 -> 1.00)
       const turn2P = clamp01((nbP - 0.80) / 0.14);
 
-      const p1Nib = updateSpreadWriting(nb1Lines, write1P);
-      const p2Nib = updateSpreadWriting(nb2Lines, write2P);
+      const syncMirror1 = turn1P > 0.001 && turn1P < 0.999;
+      const syncMirror2 = turn2P > 0.001 && turn2P < 0.999;
+      const p1Nib = drawSpreadStrokes(spread1Data, mesh1.mirrorPathGroups, write1P, true);
+      const p2Nib = drawSpreadStrokes(spread2Data, mesh2.mirrorPathGroups, write2P, true);
 
-      // Smoothly transition left-page layer behind the curling sheet right as it lands past halfway
-      if (nbLeft1) nbLeft1.style.opacity = (1 - clamp01((turn1P - 0.52) / 0.30)).toFixed(3);
-      if (nbLeft2) nbLeft2.style.opacity = (1 - clamp01((turn2P - 0.52) / 0.30)).toFixed(3);
-
-      // Apply 16-strip cylindrical 3D curl meshes (SVG text curves along EVERY strip!)
+      // Smooth 24-strip curl meshes (100% flat at start & finish!)
       applyCurlMesh(mesh1, turn1P);
       applyCurlMesh(mesh2, turn2P);
 
-      // Stack meshes properly so turned sheet 1 drops underneath turning sheet 2
-      if (nbMesh1El) nbMesh1El.style.zIndex = turn1P > 0.65 ? '4' : '6';
-      if (nbMesh2El) nbMesh2El.style.zIndex = turn2P > 0.65 ? '3' : '5';
+      // EXACT Z-INDEX STATE MACHINE (guarantees Spread 2 text is 100% visible!)
+      if (nbLeft1) nbLeft1.style.opacity = turn1P >= 0.5 ? '0' : '1';
+      if (nbHw1) nbHw1.style.opacity = turn1P > 0.002 ? '0' : '1';
 
-      // Traveling cast shadow underneath the curling page
-      if (nbUnderShadow) {
-        const sh1 = Math.sin(clamp01(turn1P) * Math.PI);
-        const sh2 = Math.sin(clamp01(turn2P) * Math.PI);
-        nbUnderShadow.style.opacity = (Math.max(sh1, sh2) * 0.85).toFixed(3);
+      if (nbMesh1El) {
+        nbMesh1El.style.zIndex = turn1P > 0.5 ? '25' : '40';
+        nbMesh1El.style.opacity = turn1P >= 0.998 ? '0' : '1';
       }
 
-      // Photorealistic fountain pen tracking across full two-page spread
+      if (nbSpread2Bg) nbSpread2Bg.style.opacity = turn2P >= 0.5 ? '0' : '1';
+      if (nbHw2) {
+        // Show full-width Spread 2 SVG unobstructed once Sheet 1 has cleared, hide while Sheet 2 curls
+        const showS2 = turn1P > 0.80 && turn2P <= 0.002;
+        nbHw2.style.opacity = showS2 ? '1' : '0';
+      }
+
+      if (nbMesh2El) {
+        const showM2 = turn1P > 0.01 && turn2P < 0.998;
+        nbMesh2El.style.opacity = showM2 ? '1' : '0';
+        nbMesh2El.style.zIndex = turn2P > 0.002 ? '45' : '34';
+      }
+
+      // Soft traveling cast shadow underneath curling page
+      if (nbUnderShadow) {
+        const sh1 = syncMirror1 ? Math.sin(turn1P * Math.PI) : 0;
+        const sh2 = syncMirror2 ? Math.sin(turn2P * Math.PI) : 0;
+        nbUnderShadow.style.opacity = (Math.max(sh1, sh2) * 0.72).toFixed(3);
+      }
+
+      // Pen tracking: exact gold nib tip on active ink point; glides cleanly off-page during page turns!
       if (nbPen && nbP > 0.001) {
         if (nbP < 0.11) {
-          positionPen(p1Nib.x, p1Nib.y, 0, 28, 0);
+          positionPen(p1Nib.x, p1Nib.y, 0, 20, 0);
         } else if (nbP < 0.34) {
           const dropIn = easeOutCubic(clamp01((nbP - 0.11) / 0.03));
-          const tiltOsc = p1Nib.writing ? Math.sin(write1P * 54) * 2.4 : 0;
-          positionPen(p1Nib.x, p1Nib.y, dropIn, (1 - dropIn) * 24 + p1Nib.liftOffset, tiltOsc);
+          const tilt = p1Nib.writing ? Math.sin(p1Nib.localP * Math.PI * 2) * 1.4 : 0;
+          positionPen(p1Nib.x, p1Nib.y, dropIn, (1 - dropIn) * 18 + p1Nib.lift, tilt);
         } else if (nbP < 0.42) {
-          const lift = easeOutCubic(clamp01((nbP - 0.34) / 0.05));
-          positionPen(p1Nib.x + lift * 42, p1Nib.y - lift * 22, 1 - lift * 0.15, 6 + lift * 20, lift * 5);
+          // Lift & smoothly park toward upper-right margin before Page 1 starts bending
+          const park = easeOutCubic(clamp01((nbP - 0.34) / 0.08));
+          positionPen(
+            lerp(p1Nib.x, NB_VB_W * 1.04, park),
+            lerp(p1Nib.y, NB_VB_H * 0.22, park),
+            lerp(1, 0.85, park),
+            park * 14,
+            park * 4
+          );
         } else if (nbP < 0.55) {
-          const away = Math.sin(turn1P * Math.PI);
-          const bx = lerp(p1Nib.x + 42, p2Nib.x, turn1P);
-          const by = lerp(p1Nib.y - 22, p2Nib.y, turn1P);
-          positionPen(bx + away * 64, by - away * 32, Math.max(0.16, 0.85 - away * 0.68), 26 + away * 22, 5 + away * 7);
+          // Stay cleanly parked outside flipping sheet arc (never trapped behind page!)
+          const fadeOut = Math.sin(turn1P * Math.PI);
+          positionPen(NB_VB_W * 1.04, NB_VB_H * 0.22, 0.85 * (1 - fadeOut * 0.88), 14, 4);
         } else if (nbP < 0.72) {
           const dropIn = easeOutCubic(clamp01((nbP - 0.55) / 0.025));
-          const tiltOsc = p2Nib.writing ? Math.sin(write2P * 76) * 2.8 : 0;
-          positionPen(p2Nib.x, p2Nib.y, lerp(0.85, 1, dropIn), (1 - dropIn) * 18 + p2Nib.liftOffset, tiltOsc);
+          const tilt = p2Nib.writing ? Math.sin(p2Nib.localP * Math.PI * 2) * 1.4 : 0;
+          positionPen(
+            lerp(NB_VB_W * 1.04, p2Nib.x, dropIn),
+            lerp(NB_VB_H * 0.22, p2Nib.y, dropIn),
+            lerp(0.85, 1, dropIn),
+            (1 - dropIn) * 14 + p2Nib.lift,
+            tilt
+          );
         } else if (nbP < 0.80) {
-          const lift = easeOutCubic(clamp01((nbP - 0.72) / 0.05));
-          positionPen(p2Nib.x + lift * 48, p2Nib.y - lift * 24, 1 - lift * 0.18, 6 + lift * 20, lift * 5);
+          const park = easeOutCubic(clamp01((nbP - 0.72) / 0.08));
+          positionPen(
+            lerp(p2Nib.x, NB_VB_W * 1.04, park),
+            lerp(p2Nib.y, NB_VB_H * 0.22, park),
+            lerp(1, 0.85, park),
+            park * 14,
+            park * 4
+          );
         } else {
-          const exit = easeOutCubic(clamp01((nbP - 0.80) / 0.10));
-          positionPen(p2Nib.x + 48 + exit * 120, p2Nib.y - 24 - exit * 28, Math.max(0, 0.82 * (1 - exit)), 26 + exit * 26, 5 + exit * 9);
+          const exit = easeOutCubic(clamp01((nbP - 0.80) / 0.09));
+          positionPen(NB_VB_W * 1.04 + exit * 40, NB_VB_H * 0.22, Math.max(0, 0.85 * (1 - exit)), 14 + exit * 10, 4);
         }
       }
 
