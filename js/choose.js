@@ -580,7 +580,7 @@
     unlock();
   }
 
-  // ================= 2. 60FPS SCROLL ENGINE (950vh, FULLY REVERSIBLE, ZERO BLUR LAG) =================
+  // ================= 2. 60FPS SCROLL ENGINE (1550vh, FULLY REVERSIBLE, ZERO BLUR LAG) =================
   function initScrollStory() {
     const track = document.getElementById('choose-track');
     const heroStage = document.getElementById('hero-stage');
@@ -607,13 +607,59 @@
     const koshVideo = document.getElementById('kosh-avatar-video');
     const koshCaption = document.getElementById('kosh-caption');
 
+    // Stage 4: Open Notebook + Pen + Bending Pages
+    const nbStage = document.getElementById('notebook-stage');
+    const nbScene = document.getElementById('nb-scene');
+    const nbBook = document.getElementById('nb-book');
+    const nbSheet1 = document.getElementById('nb-sheet-1');
+    const nbSheet2 = document.getElementById('nb-sheet-2');
+    const nbShadow1 = document.getElementById('nb-shadow-1');
+    const nbBackShadow1 = document.getElementById('nb-back-shadow-1');
+    const nbShadow2 = document.getElementById('nb-shadow-2');
+    const nbBackShadow2 = document.getElementById('nb-back-shadow-2');
+    const nbPen = document.getElementById('nb-pen');
+    const nbPenShadow = document.getElementById('nb-pen-shadow');
+
+    // Cache handwriting SVG clip rects & guide path lengths ONCE (zero layout thrashing in render)
+    function cachePageLines(svgId, rectPrefix) {
+      const svg = document.getElementById(svgId);
+      if (!svg) return [];
+      const paths = Array.from(svg.querySelectorAll('.nb-guide'));
+      const lines = paths.map((path, idx) => {
+        const len = Math.max(1, path.getTotalLength());
+        const startPt = path.getPointAtLength(0);
+        const endPt = path.getPointAtLength(len);
+        const rect = document.getElementById(`${rectPrefix}-${idx}`);
+        return {
+          path,
+          rect,
+          len,
+          startX: startPt.x,
+          endX: endPt.x,
+          y: startPt.y,
+          weight: len
+        };
+      });
+      const totalLen = lines.reduce((sum, l) => sum + l.weight, 0) || 1;
+      let acc = 0;
+      for (const l of lines) {
+        l.t0 = acc / totalLen;
+        acc += l.weight;
+        l.t1 = acc / totalLen;
+      }
+      return lines;
+    }
+
+    const nb1Lines = cachePageLines('nb-hw-1', 'nb1-rect');
+    const nb2Lines = cachePageLines('nb-hw-2', 'nb2-rect');
+
     onlyWindChars = buildPersistentWindChars(onlyTyped, ONLY_TEXT, 'wind-char');
     everyWindChars = buildPersistentWindChars(everydayLine, EVERY_TEXT, 'wind-char');
     koshWindChars = buildPersistentWindChars(koshCaption, KOSH_TEXT, 'kosh-wind-char', [KOSH_ACCENT_START, KOSH_ACCENT_END]);
 
     const particleField = createKoshParticleField(koshCanvas);
 
-    // Track mouse smoothly on window so ALL 100k dust particles bunch at the cursor in Stage 3
+    // Track mouse smoothly on window so dust particles react in Stage 3
     window.addEventListener('pointermove', (e) => {
       particleField.setPointer(e.clientX, e.clientY);
     }, { passive: true });
@@ -624,7 +670,7 @@
       particleField.clearPointer();
     }, { passive: true });
 
-    // Rebuild once Bebas Neue finishes loading so 3D letters use the exact condensed display font
+    // Rebuild once Bebas Neue finishes loading so letters use the exact condensed display font
     if (document.fonts && document.fonts.ready) {
       document.fonts.ready.then(() => {
         particleField.resize();
@@ -637,12 +683,20 @@
     let isMobile = vw <= 820;
     let trackScrollable = track ? Math.max(1, track.offsetHeight - vh) : 1;
     let clockCenterDx = 0;
+    let nbWidth = 760;
+    let nbHeight = 513;
 
     let tgtP = 0;
     let curP = 0;
     let rafId = null;
     let lastTime = 0;
     let koshVideoPlaying = false;
+
+    function measureNotebook() {
+      if (!nbBook) return;
+      nbWidth = nbBook.offsetWidth || 760;
+      nbHeight = nbBook.offsetHeight || 513;
+    }
 
     function computeClockCenterOffset() {
       if (!clockWrap) return;
@@ -663,10 +717,12 @@
       isMobile = vw <= 820;
       trackScrollable = track ? Math.max(1, track.offsetHeight - vh) : 1;
       computeClockCenterOffset();
+      measureNotebook();
       particleField.resize();
       onScroll();
     }
     computeClockCenterOffset();
+    measureNotebook();
 
     function onScroll() {
       if (!track) return;
@@ -695,18 +751,90 @@
       }
     }
 
+    // Reveal handwriting lines cleanly via clip rects & return active nib position in SVG (320x420) space
+    function updatePageWriting(lines, progress) {
+      let activeX = 44;
+      let activeY = 160;
+      let writing = false;
+      let liftOffset = 0;
+
+      for (let i = 0; i < lines.length; i++) {
+        const l = lines[i];
+        const local = clamp01((progress - l.t0) / Math.max(0.0001, l.t1 - l.t0));
+        if (l.rect) {
+          const clipW = local <= 0.001 ? 0 : Math.max(0, (l.endX - l.startX + 18) * local);
+          l.rect.setAttribute('width', clipW.toFixed(1));
+        }
+        if (progress >= l.t0 && progress <= l.t1 && progress > 0.001 && progress < 0.999) {
+          const pt = l.path.getPointAtLength(local * l.len);
+          activeX = pt.x;
+          activeY = pt.y + Math.sin(local * Math.PI * 10 + i * 2.1) * 2.4;
+          writing = true;
+          // Gentle lift briefly right at the start/end of each line jump
+          if (local < 0.08) liftOffset = (1 - local / 0.08) * 10;
+        }
+      }
+
+      if (!writing && lines.length > 0) {
+        const ref = progress <= 0.001 ? lines[0] : lines[lines.length - 1];
+        activeX = progress <= 0.001 ? ref.startX : ref.endX;
+        activeY = ref.y;
+      }
+
+      return { x: activeX, y: activeY, writing, liftOffset };
+    }
+
+    // Apply realistic 3D bending turn (rotateY + midpoint skewY flex + dynamic crease shadows)
+    function applySheetTurn(sheetEl, frontShadow, backShadow, turnP) {
+      if (!sheetEl) return;
+      const t = clamp01(turnP);
+      // Smooth ease-in-out cubic so page accelerates gently then settles flat
+      const eased = t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+      const angle = -eased * 180;
+      const bend = Math.sin(eased * Math.PI);
+      const skew = bend * 6.0;
+      const flexX = 1 - bend * 0.04;
+      const liftZ = bend * 14;
+      sheetEl.style.transform = `translate3d(0, 0, ${liftZ.toFixed(1)}px) rotateY(${angle.toFixed(2)}deg) skewY(${skew.toFixed(2)}deg) scaleX(${flexX.toFixed(4)})`;
+
+      if (frontShadow) frontShadow.style.opacity = (bend * 0.92).toFixed(3);
+      if (backShadow) backShadow.style.opacity = (bend * 0.86).toFixed(3);
+    }
+
+    // Position the gel pen nib exactly over the right-hand page coordinate (viewBox 320x420)
+    function positionPen(svgX, svgY, opacity, liftPx, tiltExtra) {
+      if (!nbPen) return;
+      const pageLeft = nbWidth * 0.5;
+      const pageW = nbWidth * 0.5;
+      const scale = Math.min(pageW / 320, nbHeight / 420);
+      const px = pageLeft + svgX * scale;
+      const py = svgY * scale - liftPx;
+      const angle = -32 + tiltExtra;
+      nbPen.style.opacity = clamp01(opacity).toFixed(3);
+      nbPen.style.transform = `translate3d(${px.toFixed(1)}px, ${py.toFixed(1)}px, 0) rotateZ(${angle.toFixed(2)}deg) scale(${(1 + liftPx * 0.0022).toFixed(3)})`;
+      if (nbPenShadow) {
+        const shX = 4 + liftPx * 0.55;
+        const shY = 7 + liftPx * 0.65;
+        nbPenShadow.style.transform = `translate3d(${shX.toFixed(1)}px, ${shY.toFixed(1)}px, 0)`;
+        nbPenShadow.style.opacity = Math.max(0.25, 0.85 - liftPx * 0.025).toFixed(3);
+      }
+    }
+
     function render(now) {
       const dt = Math.min(0.05, Math.max(0.001, (now - lastTime) * 0.001));
       lastTime = now;
       curP = lerp(curP, tgtP, 1 - Math.exp(-12 * dt));
 
+      // Remap Stages 1–3 cleanly onto [0, 0.59] of the 1550vh track to preserve exact original pacing
+      const sP = Math.min(1.0, curP / 0.59);
+
       if (scrollCue && introDone) {
-        scrollCue.style.opacity = Math.max(0, 1 - curP * 20).toFixed(3);
+        scrollCue.style.opacity = Math.max(0, 1 - sP * 20).toFixed(3);
       }
 
-      // ---- STAGE 1 (0.00 -> 0.16): SHATTER ----
-      if (introDone && shards.length > 0 && curP <= 0.20) {
-        const shatterP = clamp01((curP - 0.01) / 0.15);
+      // ---- STAGE 1 (sP 0.00 -> 0.16): SHATTER ----
+      if (introDone && shards.length > 0 && sP <= 0.20) {
+        const shatterP = clamp01((sP - 0.01) / 0.15);
         for (let i = 0; i < shards.length; i++) {
           const item = shards[i];
           const tx = item.forceX * shatterP;
@@ -716,17 +844,17 @@
           item.el.style.opacity = op.toFixed(3);
         }
       }
-      if (heroStage) heroStage.style.opacity = curP > 0.16 ? '0' : '1';
+      if (heroStage) heroStage.style.opacity = sP > 0.16 ? '0' : '1';
 
-      // ---- STAGE 2 (0.13 -> 0.68): CLOCK + SYNCED TYPING + HOLD + RIGHT->LEFT WIND ----
-      const clockActive = curP >= 0.11 && curP <= 0.72;
-      const wind2P = clamp01((curP - 0.56) / 0.12);
-      if (clockStage) clockStage.style.opacity = curP >= 0.69 ? '0' : easeOutCubic(clamp01((curP - 0.13) / 0.08)).toFixed(3);
+      // ---- STAGE 2 (sP 0.13 -> 0.68): CLOCK + SYNCED TYPING + HOLD + RIGHT->LEFT WIND ----
+      const clockActive = sP >= 0.11 && sP <= 0.72;
+      const wind2P = clamp01((sP - 0.56) / 0.12);
+      if (clockStage) clockStage.style.opacity = sP >= 0.69 ? '0' : easeOutCubic(clamp01((sP - 0.13) / 0.08)).toFixed(3);
 
       if (clockActive) {
-        const clockEnter = easeOutCubic(clamp01((curP - 0.13) / 0.08));
-        const clockSweep = clamp01((curP - 0.17) / 0.13);
-        const moveLeftP = easeOutCubic(clamp01((curP - 0.30) / 0.05));
+        const clockEnter = easeOutCubic(clamp01((sP - 0.13) / 0.08));
+        const clockSweep = clamp01((sP - 0.17) / 0.13);
+        const moveLeftP = easeOutCubic(clamp01((sP - 0.30) / 0.05));
 
         if (clockWrap) {
           const baseScale = isMobile ? 0.95 : 1 - moveLeftP * 0.13;
@@ -754,10 +882,10 @@
         }
 
         // Exact caret sync: untyped spans use display:none so caret hugs the last typed letter!
-        const typeP = clamp01((curP - 0.35) / 0.08);
+        const typeP = clamp01((sP - 0.35) / 0.08);
         const charCount = Math.floor(typeP * ONLY_TEXT.length);
         if (onlyCaret) {
-          const showOnlyCaret = curP >= 0.35 && charCount < ONLY_TEXT.length && wind2P <= 0.001;
+          const showOnlyCaret = sP >= 0.35 && charCount < ONLY_TEXT.length && wind2P <= 0.001;
           onlyCaret.classList.toggle('is-active', showOnlyCaret);
           onlyCaret.classList.toggle('is-hidden', !showOnlyCaret);
         }
@@ -782,7 +910,7 @@
           }
         }
 
-        const everyPopRaw = clamp01((curP - 0.43) / 0.05);
+        const everyPopRaw = clamp01((sP - 0.43) / 0.05);
         const everyPopEase = easeOutBack(everyPopRaw);
         if (everydayLine) {
           if (everyPopRaw <= 0.001) {
@@ -810,11 +938,11 @@
         }
       }
 
-      // ---- STAGE 3 (0.66 -> 1.00): KoshAI PARTICLES + LARGE AVATAR + BOTTOM CAPTION + LEFT->RIGHT EXIT ----
-      const koshZoom = easeOutCubic(clamp01((curP - 0.66) / 0.10));
-      const koshLift = easeOutCubic(clamp01((curP - 0.76) / 0.04));
-      const wind3P = clamp01((curP - 0.87) / 0.13);
-      const koshStageOp = curP < 0.655 ? 0 : koshZoom;
+      // ---- STAGE 3 (sP 0.66 -> 1.00): KoshAI PARTICLES + LARGE AVATAR + BOTTOM CAPTION + LEFT->RIGHT EXIT ----
+      const koshZoom = easeOutCubic(clamp01((sP - 0.66) / 0.10));
+      const koshLift = easeOutCubic(clamp01((sP - 0.76) / 0.04));
+      const wind3P = clamp01((sP - 0.87) / 0.13);
+      const koshStageOp = (sP < 0.655 || curP > 0.62) ? 0 : koshZoom * (1 - clamp01((curP - 0.57) / 0.04));
       const stage3Visible = koshStageOp > 0.005 && wind3P < 0.995;
 
       if (koshStage) koshStage.style.opacity = koshStageOp.toFixed(3);
@@ -875,6 +1003,70 @@
         applyWindStreaks(wind3P, 1);
       } else if (windStreaksWrap) {
         windStreaksWrap.style.opacity = '0';
+      }
+
+      // ---- STAGE 4 (curP 0.58 -> 1.00): OPEN NOTEBOOK + PEN + BENDING PAGE TURNS ----
+      const nbP = clamp01((curP - 0.58) / 0.42);
+      const nbEnter = easeOutCubic(clamp01(nbP / 0.14));
+
+      if (nbStage) {
+        nbStage.style.opacity = nbP <= 0.001 ? '0' : nbEnter.toFixed(3);
+      }
+
+      if (nbScene && nbP > 0.001) {
+        const entryY = (1 - nbEnter) * 68;
+        const entryScale = 0.86 + 0.14 * nbEnter;
+        const entryRotX = 18 - 12 * nbEnter;
+        nbScene.style.transform = `translate3d(0, ${entryY.toFixed(1)}px, 0) scale(${entryScale.toFixed(3)}) rotateX(${entryRotX.toFixed(2)}deg)`;
+      }
+
+      // Beat 4B: Write Page 1 (0.14 -> 0.34), Hold (0.34 -> 0.42)
+      const write1P = clamp01((nbP - 0.14) / 0.20);
+      // Beat 4C: Turn Sheet 1 (0.42 -> 0.55)
+      const turn1P = clamp01((nbP - 0.42) / 0.13);
+      // Beat 4D: Write Page 2 FASTER (0.55 -> 0.72), Hold (0.72 -> 0.80)
+      const write2P = clamp01((nbP - 0.55) / 0.17);
+      // Beat 4E: Turn Sheet 2 (0.80 -> 0.94), leaving blank Page 3 open (0.94 -> 1.00)
+      const turn2P = clamp01((nbP - 0.80) / 0.14);
+
+      const p1Nib = updatePageWriting(nb1Lines, write1P);
+      const p2Nib = updatePageWriting(nb2Lines, write2P);
+
+      // Apply 3D bending page turns (SVG handwriting bends WITH each sheet!)
+      applySheetTurn(nbSheet1, nbShadow1, nbBackShadow1, turn1P);
+      applySheetTurn(nbSheet2, nbShadow2, nbBackShadow2, turn2P);
+
+      // Dynamic sheet stacking so turned pages stack naturally on the left side
+      if (nbSheet1) nbSheet1.style.zIndex = turn1P > 0.5 ? '2' : '4';
+      if (nbSheet2) nbSheet2.style.zIndex = turn2P > 0.5 ? '3' : '3';
+
+      // Pen tracking & smooth lift-offs during page turns
+      if (nbPen && nbP > 0.001) {
+        if (nbP < 0.11) {
+          positionPen(p1Nib.x, p1Nib.y, 0, 26, 0);
+        } else if (nbP < 0.34) {
+          const dropIn = easeOutCubic(clamp01((nbP - 0.11) / 0.03));
+          const tiltOsc = p1Nib.writing ? Math.sin(write1P * 48) * 2.4 : 0;
+          positionPen(p1Nib.x, p1Nib.y, dropIn, (1 - dropIn) * 22 + p1Nib.liftOffset, tiltOsc);
+        } else if (nbP < 0.42) {
+          const lift = easeOutCubic(clamp01((nbP - 0.34) / 0.05));
+          positionPen(p1Nib.x + lift * 26, p1Nib.y - lift * 14, 1 - lift * 0.15, 6 + lift * 18, lift * 6);
+        } else if (nbP < 0.55) {
+          const away = Math.sin(turn1P * Math.PI);
+          const bx = lerp(p1Nib.x + 26, p2Nib.x, turn1P);
+          const by = lerp(p1Nib.y - 14, p2Nib.y, turn1P);
+          positionPen(bx + away * 54, by - away * 26, Math.max(0.18, 0.85 - away * 0.65), 24 + away * 18, 6 + away * 8);
+        } else if (nbP < 0.72) {
+          const dropIn = easeOutCubic(clamp01((nbP - 0.55) / 0.025));
+          const tiltOsc = p2Nib.writing ? Math.sin(write2P * 68) * 2.6 : 0;
+          positionPen(p2Nib.x, p2Nib.y, lerp(0.85, 1, dropIn), (1 - dropIn) * 16 + p2Nib.liftOffset, tiltOsc);
+        } else if (nbP < 0.80) {
+          const lift = easeOutCubic(clamp01((nbP - 0.72) / 0.05));
+          positionPen(p2Nib.x + lift * 30, p2Nib.y - lift * 16, 1 - lift * 0.18, 6 + lift * 18, lift * 6);
+        } else {
+          const exit = easeOutCubic(clamp01((nbP - 0.80) / 0.10));
+          positionPen(p2Nib.x + 30 + exit * 80, p2Nib.y - 16 - exit * 20, Math.max(0, 0.82 * (1 - exit)), 24 + exit * 24, 6 + exit * 10);
+        }
       }
 
       if (Math.abs(tgtP - curP) > 0.0005) {
