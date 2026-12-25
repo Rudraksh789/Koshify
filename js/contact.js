@@ -127,7 +127,14 @@
 
     function getDocTop(el, fallback) {
       if (!el) return fallback;
-      return el.getBoundingClientRect().top + (window.scrollY || window.pageYOffset || 0);
+      // Walk offsetParent chain (immune to nested parents AND sticky pinning on mid-page reload/resize!)
+      let top = 0;
+      let cur = el;
+      while (cur) {
+        top += cur.offsetTop;
+        cur = cur.offsetParent;
+      }
+      return top;
     }
 
     function updateMetrics() {

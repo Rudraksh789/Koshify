@@ -200,19 +200,28 @@
     let dTop = 0, dSpan = 1;
     let fTop = 0, fSpan = 1;
 
+    function getDocTop(el) {
+      let top = 0;
+      let cur = el;
+      while (cur) {
+        top += cur.offsetTop;
+        cur = cur.offsetParent;
+      }
+      return top;
+    }
+
     function cacheSectionMetrics() {
       const vh = window.innerHeight;
-      const sy = window.scrollY || window.pageYOffset || 0;
       if (trackChallenge) {
-        cTop = trackChallenge.getBoundingClientRect().top + sy;
+        cTop = getDocTop(trackChallenge);
         cSpan = Math.max(1, trackChallenge.offsetHeight - vh);
       }
       if (trackDpdp) {
-        dTop = trackDpdp.getBoundingClientRect().top + sy;
+        dTop = getDocTop(trackDpdp);
         dSpan = Math.max(1, trackDpdp.offsetHeight - vh);
       }
       if (finaleTrack) {
-        fTop = finaleTrack.getBoundingClientRect().top + sy;
+        fTop = getDocTop(finaleTrack);
         fSpan = Math.max(1, finaleTrack.offsetHeight - vh);
       }
     }
