@@ -146,7 +146,7 @@
       return { resize() {}, setActive() {}, setPointer() {}, clearPointer() {}, setWind() {} };
     }
 
-    const PARTICLE_COUNT = 22000;
+    const PARTICLE_COUNT = 32000;
     const gl = canvas.getContext('webgl', {
       alpha: true,
       antialias: false,
@@ -224,10 +224,10 @@
         // Clean flat 2D orthographic mapping (no 3D tilt or perspective)
         gl_Position = vec4(p.x / uAspect, p.y, 0.0, 1.0);
 
-        gl_PointSize = clamp((aSize * 1.24 * (1.0 + influence * 0.22 + windEase * 0.30)) * uDpr, 1.5, 5.0);
+        gl_PointSize = clamp((aSize * 1.48 * (1.0 + influence * 0.22 + windEase * 0.28)) * uDpr, 2.2, 6.2);
 
-        vColor = aColor * (1.12 + influence * 0.26 + windEase * 0.20);
-        float baseAlpha = mix(0.78, 0.64, influence * 0.45);
+        vColor = aColor * (1.38 + influence * 0.28 + windEase * 0.20);
+        float baseAlpha = mix(0.92, 0.76, influence * 0.35);
         vAlpha = baseAlpha * clamp(1.0 - windLocal * 1.18, 0.0, 1.0);
       }
     `;
@@ -242,9 +242,8 @@
         vec2 uv = gl_PointCoord - vec2(0.5);
         float d2 = dot(uv, uv);
         if (d2 > 0.25) discard;
-        // Fast algebraic soft dust glow (replaces expensive per-pixel exp())
-        float t = 1.0 - d2 * 4.0;
-        float strength = t * t * (0.55 + 0.45 * t);
+        // Fast full-bodied soft glow so letters read crisply at low GPU cost
+        float strength = smoothstep(0.25, 0.03, d2);
         gl_FragColor = vec4(vColor, vAlpha * strength);
       }
     `;
@@ -403,7 +402,7 @@
         colors[o3 + 1] = col[1];
         colors[o3 + 2] = col[2];
 
-        sizes[i] = 1.45 + Math.random() * 1.55;
+        sizes[i] = 1.95 + Math.random() * 1.85;
       }
 
       gl.bindBuffer(gl.ARRAY_BUFFER, homeBuf);
