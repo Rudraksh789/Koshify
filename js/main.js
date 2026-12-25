@@ -93,6 +93,16 @@
     pendingSchoolId = null;
     if (editModal) editModal.hidden = true;
   });
+  document.getElementById('edit-open-reset-btn')?.addEventListener('click', () => {
+    const sid = pendingSchoolId;
+    if (!sid) return;
+    if (editModal) editModal.hidden = true;
+    if (resetIdDisplay) resetIdDisplay.textContent = sid;
+    if (resetPassInput) resetPassInput.value = '';
+    if (confirmResetBtn) confirmResetBtn.disabled = false;
+    if (resetModal) resetModal.hidden = false;
+    resetPassInput?.focus();
+  });
   editModal?.addEventListener('click', (e) => {
     if (e.target === editModal) {
       pendingSchoolId = null;
@@ -194,7 +204,7 @@
     if (schoolsCache.length === 0) {
       tbodyEl.innerHTML = `
         <tr>
-          <td colspan="6" class="table-empty">
+          <td colspan="5" class="table-empty">
             No institutional schools registered in Firestore yet. Use the form above to add your first school.
           </td>
         </tr>
@@ -222,13 +232,9 @@
             <td>
               <span class="classes-badge-cell" title="${escapeHtml(allowedLabel)}">${escapeHtml(allowedLabel)}</span>
             </td>
-            <td>
-              <span class="status-chip">Hashed in Firestore</span>
-            </td>
             <td>${screated}</td>
             <td class="td-actions">
               <button type="button" class="row-btn row-btn--edit" data-action="edit" data-id="${sid}">Edit</button>
-              <button type="button" class="row-btn row-btn--reset" data-action="reset" data-id="${sid}">Reset Pass</button>
               <button type="button" class="row-btn row-btn--delete" data-action="delete" data-id="${sid}" data-name="${sname}">Delete</button>
             </td>
           </tr>

@@ -238,7 +238,6 @@
                 <th>School ID</th>
                 <th>Institution Name</th>
                 <th>Allowed Classes</th>
-                <th>Password Status</th>
                 <th>Created Date</th>
                 <th class="th-right">Actions</th>
               </tr>
@@ -301,9 +300,12 @@
           </div>
         </div>
 
-        <div class="modal-actions">
-          <button type="button" id="cancel-edit-btn" class="btn-secondary">Cancel</button>
-          <button type="submit" id="confirm-edit-school-btn" class="btn-primary">Save Changes</button>
+        <div class="modal-actions modal-actions--spread">
+          <button type="button" id="edit-open-reset-btn" class="row-btn row-btn--reset">Reset Pass</button>
+          <div style="display:flex;gap:10px;">
+            <button type="button" id="cancel-edit-btn" class="btn-secondary">Cancel</button>
+            <button type="submit" id="confirm-edit-school-btn" class="btn-primary">Save Changes</button>
+          </div>
         </div>
       </form>
     </div>

@@ -1206,6 +1206,13 @@ html, body {
   text-align: left;
 }
 
+.modal-actions--spread {
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
 .modal-icon--emerald {
   background: #ECFDF5;
   color: #047857;
