@@ -135,196 +135,470 @@
     ticksGroup.innerHTML = html;
   }
 
-  // ================= HIGH-DENSITY 60FPS "KoshAI" DUST PARTICLE ENGINE =================
-  // Uses typed Float32Arrays + direct 32-bit Uint32Array ImageData blitting for zero-lag 60fps
+  // ================= 3D WEBGL 100,000-PARTICLE "KoshAI" DUST ENGINE =================
+  // Zero-dependency GPU WebGL point cloud:
+  // - 100,000 volumetric 3D extruded particles (front face + extruded edge walls + inner core)
+  // - Real 3D perspective projection & gentle ambient tilt
+  // - Global cursor bunching: moving the cursor pulls ALL particles into a bright swirling cloud at the cursor
+  // - Smooth return to crisp 3D "KoshAI" letters when cursor stops moving
   function createKoshParticleField(canvas) {
     if (!canvas || prefersReducedMotion) {
-      return { resize() {}, setActive() {}, setPointer() {} };
+      return { resize() {}, setActive() {}, setPointer() {}, clearPointer() {} };
     }
 
-    const ctx = canvas.getContext('2d', { alpha: true });
-    let w = 0;
-    let h = 0;
-    let count = 0;
-    let imgData = null;
-    let buf32 = null;
+    const PARTICLE_COUNT = 100000;
+    const gl = canvas.getContext('webgl', {
+      alpha: true,
+      antialias: false,
+      depth: false,
+      premultipliedAlpha: false,
+      powerPreference: 'high-performance'
+    }) || canvas.getContext('experimental-webgl', { alpha: true, antialias: false, depth: false });
 
-    let homeX = null;
-    let homeY = null;
-    let px = null;
-    let py = null;
-    let vx = null;
-    let vy = null;
-    let pColor = null;
+    if (!gl) {
+      return createFallback2DField(canvas);
+    }
 
-    let pointerX = -9999;
-    let pointerY = -9999;
-    let pointerActive = false;
-    let lastMoveTime = 0;
-    let fieldActive = false;
-    let loopRaf = null;
+    const VERT_SRC = `
+      precision highp float;
 
-    // Pack RGBA into little-endian ABGR 32-bit int for direct pixel writes
-    const COLOR_PALETTE = [
-      (135 << 24) | (153 << 16) | (211 << 8) | 52,   // emerald mint rgba(52,211,153,0.53)
-      (115 << 24) | (59 << 16)  | (169 << 8) | 229,  // brand gold   rgba(229,169,59,0.45)
-      (105 << 24) | (244 << 16) | (247 << 8) | 248,  // parchment    rgba(248,247,244,0.41)
-      (125 << 24) | (107 << 16) | (130 << 8) | 36    // teal         rgba(36,130,107,0.49)
+      attribute vec3 aHome;
+      attribute vec3 aSeed;
+      attribute vec3 aColor;
+      attribute float aSize;
+
+      uniform float uTime;
+      uniform float uAttract;
+      uniform vec2 uMouse;
+      uniform float uAspect;
+      uniform float uDpr;
+      uniform float uTiltX;
+      uniform float uTiltY;
+
+      varying vec3 vColor;
+      varying float vAlpha;
+
+      void main() {
+        // Gentle floating dust micro-drift on the 3D letters
+        float driftPhase = aSeed.x * 6.28318 + aSeed.y * 12.56637;
+        vec3 home = aHome;
+        home.x += sin(uTime * 0.9 + driftPhase) * 0.0022;
+        home.y += cos(uTime * 0.75 + driftPhase * 1.3) * 0.0028;
+        home.z += sin(uTime * 0.65 + aSeed.z * 6.28318) * 0.006;
+
+        // Ambient 3D rotation so the extruded letter thickness is unmistakable
+        float ry = uTiltY + sin(uTime * 0.42) * 0.17;
+        float rx = uTiltX + cos(uTime * 0.31) * 0.065;
+
+        float cy = cos(ry);
+        float sy = sin(ry);
+        float cx = cos(rx);
+        float sx = sin(rx);
+
+        // Rotate around Y
+        vec3 rot = vec3(
+          home.x * cy + home.z * sy,
+          home.y,
+          -home.x * sy + home.z * cy
+        );
+        // Rotate around X
+        vec3 p3 = vec3(
+          rot.x,
+          rot.y * cx - rot.z * sx,
+          rot.y * sx + rot.z * cx
+        );
+
+        // Staggered global attraction: ALL 100k particles rush toward the cursor into a swirling bunch
+        float stagger = clamp((uAttract - aSeed.x * 0.24) / 0.76, 0.0, 1.0);
+        float t = stagger * stagger * (3.0 - 2.0 * stagger);
+
+        // Swirling compact 3D sphere centered directly at cursor position
+        float orbitSpeed = 1.6 + aSeed.z * 2.4;
+        float angle = aSeed.y * 6.28318 + uTime * orbitSpeed;
+        float elev = (aSeed.x - 0.5) * 3.14159;
+        float radius = (0.012 + pow(aSeed.z, 0.65) * 0.105) * (1.0 + 0.12 * sin(uTime * 2.8 + driftPhase));
+        vec3 cloudOffset = vec3(
+          cos(angle) * cos(elev) * radius,
+          sin(angle) * cos(elev) * radius * 0.92,
+          sin(elev) * radius * 1.4
+        );
+
+        // Slight curved spiral swirl mid-flight so the transition feels magnetic & fluid
+        float arc = sin(t * 3.14159);
+        vec3 target = vec3(uMouse.x * uAspect, uMouse.y, 0.24) + cloudOffset;
+        vec3 pos = mix(p3, target, t);
+        pos.x += -sin(angle) * arc * 0.055;
+        pos.y += cos(angle) * arc * 0.055;
+
+        // Perspective projection
+        float camDist = 2.65;
+        float invZ = 1.0 / max(0.55, camDist - pos.z);
+        float projScale = 2.15 * invZ;
+
+        gl_Position = vec4((pos.x * projScale) / uAspect, pos.y * projScale, 0.0, 1.0);
+
+        // Depth-aware point size + slight glow swell when bunched at cursor
+        float depthFactor = clamp((pos.z + 0.28) / 0.56, 0.0, 1.0);
+        gl_PointSize = clamp((aSize * (0.78 + 0.62 * depthFactor) * (1.0 + t * 0.30)) * uDpr, 1.15, 5.2);
+
+        // Brighter front faces + warm depth shading on extruded 3D side walls
+        float shade = mix(0.62, 1.28, depthFactor);
+        vColor = aColor * shade * (1.0 + t * 0.28);
+        // Keep alpha crisp in text form, subtly softer per-particle in the dense bunch so additive blend glows instead of blowing out white
+        vAlpha = mix(mix(0.42, 0.88, depthFactor), 0.36, t);
+      }
+    `;
+
+    const FRAG_SRC = `
+      precision mediump float;
+
+      varying vec3 vColor;
+      varying float vAlpha;
+
+      void main() {
+        vec2 uv = gl_PointCoord - vec2(0.5);
+        float d2 = dot(uv, uv);
+        if (d2 > 0.25) discard;
+        // Bright glowing dust core with soft feather
+        float core = exp(-d2 * 16.0);
+        float rim = smoothstep(0.25, 0.02, d2) * 0.55;
+        float strength = clamp(core + rim, 0.0, 1.0);
+        gl_FragColor = vec4(vColor, vAlpha * strength);
+      }
+    `;
+
+    function compileShader(type, src) {
+      const sh = gl.createShader(type);
+      gl.shaderSource(sh, src);
+      gl.compileShader(sh);
+      if (!gl.getShaderParameter(sh, gl.COMPILE_STATUS)) {
+        console.warn('[KoshAI Particle Shader]', gl.getShaderInfoLog(sh));
+        gl.deleteShader(sh);
+        return null;
+      }
+      return sh;
+    }
+
+    const vs = compileShader(gl.VERTEX_SHADER, VERT_SRC);
+    const fs = compileShader(gl.FRAGMENT_SHADER, FRAG_SRC);
+    if (!vs || !fs) {
+      return createFallback2DField(canvas);
+    }
+
+    const program = gl.createProgram();
+    gl.attachShader(program, vs);
+    gl.attachShader(program, fs);
+    gl.linkProgram(program);
+    if (!gl.getProgramParameter(program, gl.LINK_STATUS)) {
+      console.warn('[KoshAI Particle Program]', gl.getProgramInfoLog(program));
+      return createFallback2DField(canvas);
+    }
+
+    gl.useProgram(program);
+
+    const aHomeLoc = gl.getAttribLocation(program, 'aHome');
+    const aSeedLoc = gl.getAttribLocation(program, 'aSeed');
+    const aColorLoc = gl.getAttribLocation(program, 'aColor');
+    const aSizeLoc = gl.getAttribLocation(program, 'aSize');
+
+    const uTimeLoc = gl.getUniformLocation(program, 'uTime');
+    const uAttractLoc = gl.getUniformLocation(program, 'uAttract');
+    const uMouseLoc = gl.getUniformLocation(program, 'uMouse');
+    const uAspectLoc = gl.getUniformLocation(program, 'uAspect');
+    const uDprLoc = gl.getUniformLocation(program, 'uDpr');
+    const uTiltXLoc = gl.getUniformLocation(program, 'uTiltX');
+    const uTiltYLoc = gl.getUniformLocation(program, 'uTiltY');
+
+    const homeBuf = gl.createBuffer();
+    const seedBuf = gl.createBuffer();
+    const colorBuf = gl.createBuffer();
+    const sizeBuf = gl.createBuffer();
+
+    // Brighter luminous palette (normalized RGB)
+    const FACE_COLORS = [
+      [0.44, 1.00, 0.79], // bright emerald mint
+      [1.00, 0.87, 0.34], // bright warm gold
+      [1.00, 0.99, 0.95], // luminous parchment white
+      [0.28, 0.92, 0.84]  // bright aqua teal
+    ];
+    const SIDE_COLORS = [
+      [0.16, 0.76, 0.62], // vivid deep emerald side wall
+      [0.92, 0.66, 0.18], // warm metallic gold bevel
+      [0.22, 0.68, 0.64]  // bright slate-teal extrusion
     ];
 
-    function buildTextParticles() {
-      const dpr = Math.min(1, window.devicePixelRatio > 1 ? 1 : 1);
-      w = Math.max(320, Math.round(window.innerWidth * dpr));
-      h = Math.max(240, Math.round(window.innerHeight * dpr));
-      canvas.width = w;
-      canvas.height = h;
-      imgData = ctx.createImageData(w, h);
-      buf32 = new Uint32Array(imgData.data.buffer);
+    let w = 0;
+    let h = 0;
+    let dpr = 1;
+    let aspect = 1;
+    let actualCount = 0;
 
-      // Rasterize giant edge-to-edge "KoshAI" text onto offscreen canvas
+    let mouseNdcX = 0;
+    let mouseNdcY = 0;
+    let smoothMouseX = 0;
+    let smoothMouseY = 0;
+    let lastMoveTime = 0;
+    let pointerActive = false;
+    let attract = 0;
+    let fieldActive = false;
+    let loopRaf = null;
+    let lastFrameTime = performance.now();
+    let elapsedTime = 0;
+
+    function buildGeometry() {
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      w = Math.max(320, Math.round(window.innerWidth));
+      h = Math.max(240, Math.round(window.innerHeight));
+      aspect = w / h;
+
+      canvas.width = Math.round(w * dpr);
+      canvas.height = Math.round(h * dpr);
+      gl.viewport(0, 0, canvas.width, canvas.height);
+
+      // Rasterize crisp edge-to-edge "KoshAI" on an offscreen canvas
+      const offW = Math.min(960, Math.max(480, Math.round(w * 0.75)));
+      const offH = Math.max(260, Math.round(offW / aspect));
       const off = document.createElement('canvas');
-      off.width = w;
-      off.height = h;
+      off.width = offW;
+      off.height = offH;
       const octx = off.getContext('2d');
-      octx.clearRect(0, 0, w, h);
+      octx.clearRect(0, 0, offW, offH);
 
-      let fontSize = Math.round(w * 0.34);
+      let fontSize = Math.round(offW * 0.34);
       octx.font = `700 ${fontSize}px "Bebas Neue", "Plus Jakarta Sans", sans-serif`;
       const measured = octx.measureText('KoshAI').width || 1;
-      fontSize = Math.floor(fontSize * ((w * 0.94) / measured));
-      fontSize = Math.min(fontSize, Math.round(h * 0.78));
+      fontSize = Math.floor(fontSize * ((offW * 0.90) / measured));
+      fontSize = Math.min(fontSize, Math.round(offH * 0.76));
 
       octx.font = `700 ${fontSize}px "Bebas Neue", "Plus Jakarta Sans", sans-serif`;
       octx.textAlign = 'center';
       octx.textBaseline = 'middle';
       octx.fillStyle = '#FFFFFF';
-      octx.fillText('KoshAI', w / 2, h / 2 + fontSize * 0.03);
+      octx.fillText('KoshAI', offW / 2, offH / 2 + fontSize * 0.03);
 
-      const pixels = octx.getImageData(0, 0, w, h).data;
-      const step = w > 1100 ? 3 : 2;
-      const maxParticles = 24000;
-      const xs = [];
-      const ys = [];
+      const pixels = octx.getImageData(0, 0, offW, offH).data;
+      const interior = [];
+      const edges = [];
 
-      for (let y = 0; y < h; y += step) {
-        const rowOffset = y * w;
-        for (let x = 0; x < w; x += step) {
-          const alpha = pixels[(rowOffset + x) * 4 + 3];
-          if (alpha > 110) {
-            // Subtle organic dust jitter
-            const jx = (Math.random() - 0.5) * step * 1.1;
-            const jy = (Math.random() - 0.5) * step * 1.1;
-            xs.push(x + jx);
-            ys.push(y + jy);
+      for (let y = 1; y < offH - 1; y++) {
+        const row = y * offW;
+        for (let x = 1; x < offW - 1; x++) {
+          const idx = (row + x) * 4 + 3;
+          if (pixels[idx] > 128) {
+            const isEdge =
+              pixels[((y - 1) * offW + x) * 4 + 3] <= 128 ||
+              pixels[((y + 1) * offW + x) * 4 + 3] <= 128 ||
+              pixels[(row + x - 1) * 4 + 3] <= 128 ||
+              pixels[(row + x + 1) * 4 + 3] <= 128;
+            if (isEdge) {
+              edges.push(x, y);
+            } else {
+              interior.push(x, y);
+            }
           }
         }
       }
 
-      // Cap cleanly so frame time stays strictly under 8ms (locked 60fps!)
-      const stride = Math.max(1, Math.ceil(xs.length / maxParticles));
-      count = Math.floor(xs.length / stride);
-      homeX = new Float32Array(count);
-      homeY = new Float32Array(count);
-      px = new Float32Array(count);
-      py = new Float32Array(count);
-      vx = new Float32Array(count);
-      vy = new Float32Array(count);
-      pColor = new Uint32Array(count);
+      const interiorPts = interior.length >> 1;
+      const edgePts = edges.length >> 1;
+      if (interiorPts === 0 && edgePts === 0) return;
 
-      for (let i = 0; i < count; i++) {
-        const src = i * stride;
-        const hx = xs[src];
-        const hy = ys[src];
-        homeX[i] = hx;
-        homeY[i] = hy;
-        px[i] = hx;
-        py[i] = hy;
-        pColor[i] = COLOR_PALETTE[i & 3];
+      actualCount = PARTICLE_COUNT;
+      const homes = new Float32Array(actualCount * 3);
+      const seeds = new Float32Array(actualCount * 3);
+      const colors = new Float32Array(actualCount * 3);
+      const sizes = new Float32Array(actualCount);
+
+      // 3D extrusion depth (scales cleanly with viewport aspect)
+      const depth = 0.24;
+      const halfDepth = depth * 0.5;
+      const scaleX = aspect * 1.16;
+      const scaleY = 1.16;
+
+      // Distribute: 38% front face, 42% extruded 3D side walls (edges), 20% back/interior volume
+      const frontCut = Math.floor(actualCount * 0.38);
+      const sideCut = Math.floor(actualCount * 0.80);
+
+      for (let i = 0; i < actualCount; i++) {
+        const o3 = i * 3;
+        let px;
+        let py;
+        let pz;
+        let col;
+        let sz;
+
+        if (i < frontCut && interiorPts > 0) {
+          const pick = Math.floor(Math.random() * interiorPts) * 2;
+          px = interior[pick] + (Math.random() - 0.5) * 1.2;
+          py = interior[pick + 1] + (Math.random() - 0.5) * 1.2;
+          pz = halfDepth - Math.random() * 0.025;
+          col = FACE_COLORS[i % FACE_COLORS.length];
+          sz = 1.45 + Math.random() * 1.45;
+        } else if (i < sideCut && edgePts > 0) {
+          const pick = Math.floor(Math.random() * edgePts) * 2;
+          px = edges[pick] + (Math.random() - 0.5) * 0.9;
+          py = edges[pick + 1] + (Math.random() - 0.5) * 0.9;
+          // Extrude cleanly from back face to front face
+          const zFrac = Math.random();
+          pz = -halfDepth + zFrac * depth;
+          // Front bevel rim is extra bright white/mint; deeper sides use vivid emerald/gold
+          col = zFrac > 0.86 ? FACE_COLORS[2] : SIDE_COLORS[i % SIDE_COLORS.length];
+          sz = 1.55 + Math.random() * 1.65;
+        } else {
+          const useEdge = edgePts > 0 && Math.random() < 0.25;
+          if (useEdge) {
+            const pick = Math.floor(Math.random() * edgePts) * 2;
+            px = edges[pick] + (Math.random() - 0.5);
+            py = edges[pick + 1] + (Math.random() - 0.5);
+          } else {
+            const pick = Math.floor(Math.random() * interiorPts) * 2;
+            px = interior[pick] + (Math.random() - 0.5) * 1.4;
+            py = interior[pick + 1] + (Math.random() - 0.5) * 1.4;
+          }
+          // Back face + subtle interior volume
+          pz = Math.random() < 0.65 ? -halfDepth + Math.random() * 0.03 : (Math.random() - 0.5) * depth;
+          col = SIDE_COLORS[i % SIDE_COLORS.length];
+          sz = 1.25 + Math.random() * 1.25;
+        }
+
+        // Convert pixel coords to 3D world space (Y flipped so top is +)
+        homes[o3] = ((px / offW) * 2 - 1) * scaleX;
+        homes[o3 + 1] = (1 - (py / offH) * 2) * scaleY;
+        homes[o3 + 2] = pz;
+
+        seeds[o3] = Math.random();
+        seeds[o3 + 1] = Math.random();
+        seeds[o3 + 2] = Math.random();
+
+        colors[o3] = col[0];
+        colors[o3 + 1] = col[1];
+        colors[o3 + 2] = col[2];
+
+        sizes[i] = sz;
       }
 
-      renderFrame();
+      gl.bindBuffer(gl.ARRAY_BUFFER, homeBuf);
+      gl.bufferData(gl.ARRAY_BUFFER, homes, gl.STATIC_DRAW);
+      gl.enableVertexAttribArray(aHomeLoc);
+      gl.vertexAttribPointer(aHomeLoc, 3, gl.FLOAT, false, 0, 0);
+
+      gl.bindBuffer(gl.ARRAY_BUFFER, seedBuf);
+      gl.bufferData(gl.ARRAY_BUFFER, seeds, gl.STATIC_DRAW);
+      gl.enableVertexAttribArray(aSeedLoc);
+      gl.vertexAttribPointer(aSeedLoc, 3, gl.FLOAT, false, 0, 0);
+
+      gl.bindBuffer(gl.ARRAY_BUFFER, colorBuf);
+      gl.bufferData(gl.ARRAY_BUFFER, colors, gl.STATIC_DRAW);
+      gl.enableVertexAttribArray(aColorLoc);
+      gl.vertexAttribPointer(aColorLoc, 3, gl.FLOAT, false, 0, 0);
+
+      gl.bindBuffer(gl.ARRAY_BUFFER, sizeBuf);
+      gl.bufferData(gl.ARRAY_BUFFER, sizes, gl.STATIC_DRAW);
+      gl.enableVertexAttribArray(aSizeLoc);
+      gl.vertexAttribPointer(aSizeLoc, 1, gl.FLOAT, false, 0, 0);
+
+      gl.enable(gl.BLEND);
+      gl.blendFunc(gl.SRC_ALPHA, gl.ONE);
+      gl.clearColor(0, 0, 0, 0);
+
+      renderFrame(0.016);
     }
 
-    function renderFrame() {
-      if (!buf32 || !imgData) return;
-      buf32.fill(0);
+    function renderFrame(dt) {
+      if (actualCount === 0) return;
+      elapsedTime += dt;
 
       const now = performance.now();
-      const interacting = pointerActive && (now - lastMoveTime) < 1600;
-      const radius = Math.min(w, h) * 0.22;
-      const radiusSq = radius * radius;
-      const spring = 0.065;
-      const damping = 0.80;
+      const interacting = pointerActive && (now - lastMoveTime) < 1050;
+      const targetAttract = interacting ? 1.0 : 0.0;
 
-      for (let i = 0; i < count; i++) {
-        let x = px[i];
-        let y = py[i];
-        let dx = homeX[i] - x;
-        let dy = homeY[i] - y;
-        let nvx = vx[i] + dx * spring;
-        let nvy = vy[i] + dy * spring;
+      // Fast smooth pull when cursor moves; silky spring-back when cursor stops
+      const attractRate = targetAttract > attract ? 5.2 : 2.3;
+      attract = lerp(attract, targetAttract, 1 - Math.exp(-attractRate * dt));
 
-        if (interacting) {
-          const mx = pointerX - x;
-          const my = pointerY - y;
-          const distSq = mx * mx + my * my;
-          if (distSq < radiusSq && distSq > 4) {
-            const dist = Math.sqrt(distSq);
-            const pull = (1 - dist / radius) * 2.4;
-            // Gentle magnetic follow + subtle dust swirl
-            nvx += (mx / dist) * pull * 1.15 - (my / dist) * pull * 0.45;
-            nvy += (my / dist) * pull * 1.15 + (mx / dist) * pull * 0.45;
-          }
-        }
+      const mouseRate = 1 - Math.exp(-10.0 * dt);
+      smoothMouseX = lerp(smoothMouseX, mouseNdcX, mouseRate);
+      smoothMouseY = lerp(smoothMouseY, mouseNdcY, mouseRate);
 
-        nvx *= damping;
-        nvy *= damping;
-        x += nvx;
-        y += nvy;
-        px[i] = x;
-        py[i] = y;
-        vx[i] = nvx;
-        vy[i] = nvy;
+      // Gentle cursor-coupled 3D tilt when resting
+      const tiltY = smoothMouseX * 0.16 * (1 - attract * 0.7);
+      const tiltX = -smoothMouseY * 0.10 * (1 - attract * 0.7);
 
-        const ix = x | 0;
-        const iy = y | 0;
-        if (ix >= 0 && ix < w && iy >= 0 && iy < h) {
-          buf32[iy * w + ix] = pColor[i];
-        }
-      }
+      gl.clear(gl.COLOR_BUFFER_BIT);
+      gl.useProgram(program);
 
-      ctx.putImageData(imgData, 0, 0);
+      gl.uniform1f(uTimeLoc, elapsedTime);
+      gl.uniform1f(uAttractLoc, attract);
+      gl.uniform2f(uMouseLoc, smoothMouseX, smoothMouseY);
+      gl.uniform1f(uAspectLoc, aspect);
+      gl.uniform1f(uDprLoc, dpr);
+      gl.uniform1f(uTiltXLoc, tiltX);
+      gl.uniform1f(uTiltYLoc, tiltY);
+
+      gl.drawArrays(gl.POINTS, 0, actualCount);
     }
 
-    function tick() {
+    function tick(now) {
       if (!fieldActive) {
         loopRaf = null;
         return;
       }
-      renderFrame();
+      const dt = Math.min(0.05, Math.max(0.001, (now - lastFrameTime) * 0.001));
+      lastFrameTime = now;
+      renderFrame(dt);
       loopRaf = requestAnimationFrame(tick);
     }
 
-    buildTextParticles();
+    buildGeometry();
 
     return {
       resize() {
-        buildTextParticles();
+        buildGeometry();
       },
       setActive(on) {
         if (fieldActive === on) return;
         fieldActive = on;
         if (on && !loopRaf) {
+          lastFrameTime = performance.now();
           loopRaf = requestAnimationFrame(tick);
         }
       },
       setPointer(clientX, clientY) {
-        pointerX = clientX;
-        pointerY = clientY;
+        mouseNdcX = (clientX / Math.max(1, w)) * 2 - 1;
+        mouseNdcY = 1 - (clientY / Math.max(1, h)) * 2;
         pointerActive = true;
         lastMoveTime = performance.now();
+      },
+      clearPointer() {
+        pointerActive = false;
       }
     };
+  }
+
+  // Lightweight 2D fallback only if WebGL is unavailable on very old browsers
+  function createFallback2DField(canvas) {
+    const ctx = canvas.getContext('2d', { alpha: true });
+    if (!ctx) return { resize() {}, setActive() {}, setPointer() {}, clearPointer() {} };
+    let w = 0;
+    let h = 0;
+    function draw() {
+      w = Math.max(320, Math.round(window.innerWidth));
+      h = Math.max(240, Math.round(window.innerHeight));
+      canvas.width = w;
+      canvas.height = h;
+      ctx.clearRect(0, 0, w, h);
+      let fontSize = Math.round(w * 0.34);
+      ctx.font = `700 ${fontSize}px "Bebas Neue", "Plus Jakarta Sans", sans-serif`;
+      const measured = ctx.measureText('KoshAI').width || 1;
+      fontSize = Math.min(Math.floor(fontSize * ((w * 0.90) / measured)), Math.round(h * 0.76));
+      ctx.font = `700 ${fontSize}px "Bebas Neue", "Plus Jakarta Sans", sans-serif`;
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillStyle = 'rgba(110, 231, 183, 0.35)';
+      ctx.fillText('KoshAI', w / 2, h / 2 + fontSize * 0.03);
+    }
+    draw();
+    return { resize: draw, setActive() {}, setPointer() {}, clearPointer() {} };
   }
 
   // ================= 1. OPENING INTRO =================
@@ -406,10 +680,23 @@
 
     const particleField = createKoshParticleField(koshCanvas);
 
-    // Track mouse smoothly on window so dust particles react anywhere in Stage 3
+    // Track mouse smoothly on window so ALL 100k dust particles bunch at the cursor in Stage 3
     window.addEventListener('pointermove', (e) => {
       particleField.setPointer(e.clientX, e.clientY);
     }, { passive: true });
+    document.addEventListener('pointerleave', () => {
+      particleField.clearPointer();
+    }, { passive: true });
+    window.addEventListener('blur', () => {
+      particleField.clearPointer();
+    }, { passive: true });
+
+    // Rebuild once Bebas Neue finishes loading so 3D letters use the exact condensed display font
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(() => {
+        particleField.resize();
+      }).catch(() => {});
+    }
 
     const ARC_CIRCUMFERENCE = 590.62;
     let vw = window.innerWidth;
