@@ -1243,11 +1243,49 @@
     return Array.from(map.values()).sort((a, b) => toMillis(b.updatedAt) - toMillis(a.updatedAt));
   }
 
+  async function callStudentChatApi(action, payload = {}) {
+    const user = window.auth?.currentUser;
+    if (!user || !studentId) return null;
+    try {
+      const token = await user.getIdToken();
+      const res = await fetch('/api/student', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Authorization: `Bearer ${token}`
+        },
+        body: JSON.stringify({ action, studentId, ...payload })
+      });
+      if (!res.ok) return null;
+      return await res.json().catch(() => null);
+    } catch (_) {
+      return null;
+    }
+  }
+
   async function loadChats() {
     const localList = readLocalChats();
     if (localList.length > 0 && chats.length === 0) {
       chats = localList.sort((a, b) => toMillis(b.updatedAt) - toMillis(a.updatedAt));
       renderStack({ animateDrop: false });
+    }
+
+    // Load authoritative list from Admin SDK backend API (bypasses client Firestore rules)
+    const apiRes = await callStudentChatApi('get-kosh-chats');
+    if (apiRes && Array.isArray(apiRes.chats)) {
+      const remoteList = apiRes.chats;
+      const remoteIds = new Set(remoteList.map((c) => c.id));
+      chats = mergeChats(remoteList, localList);
+      writeLocalChats(chats);
+      renderStack({ animateDrop: false });
+
+      // Backfill any localStorage-only conversations up to backend so Parent Portal sees them immediately!
+      for (const localChat of localList) {
+        if (localChat && localChat.id && !remoteIds.has(localChat.id)) {
+          callStudentChatApi('save-kosh-chat', { chat: localChat });
+        }
+      }
+      return;
     }
 
     const col = getChatsCollectionRef();
@@ -1334,13 +1372,16 @@
     updateChatHeaderTitle();
     renderStack({ animateTopOnly: animateTop && isNew });
 
-    // Persist to Firestore
-    const col = getChatsCollectionRef();
-    if (col) {
-      try {
-        await col.doc(activeChatId).set(record, { merge: true });
-      } catch (err) {
-        console.error('[Kosh AI Save]', 'Firestore write error:', err);
+    // Persist to backend via Admin SDK API (guaranteed sync for Student & Parent portals)
+    const saved = await callStudentChatApi('save-kosh-chat', { chat: record });
+    if (!saved) {
+      const col = getChatsCollectionRef();
+      if (col) {
+        try {
+          await col.doc(activeChatId).set(record, { merge: true });
+        } catch (err) {
+          console.error('[Kosh AI Save]', 'Firestore write error:', err);
+        }
       }
     }
     return true;
@@ -1406,12 +1447,15 @@
         if (chats.length === 0) closeExpandedGrid();
       }
 
-      const col = getChatsCollectionRef();
-      if (col) {
-        try {
-          await col.doc(chatId).delete();
-        } catch (err) {
-          console.error('[Kosh AI Save]', 'Firestore delete error:', err);
+      const deleted = await callStudentChatApi('delete-kosh-chat', { chatId });
+      if (!deleted) {
+        const col = getChatsCollectionRef();
+        if (col) {
+          try {
+            await col.doc(chatId).delete();
+          } catch (err) {
+            console.error('[Kosh AI Save]', 'Firestore delete error:', err);
+          }
         }
       }
 
@@ -1503,12 +1547,15 @@
       if (gridCountEl) gridCountEl.textContent = `Past Conversations (0 / ${MAX_SAVED_CHATS})`;
       if (isGridOpen) closeExpandedGrid();
 
-      const col = getChatsCollectionRef();
-      if (col) {
-        try {
-          await Promise.all(toDelete.map((c) => col.doc(c.id).delete()));
-        } catch (err) {
-          console.error('[Kosh AI Save]', 'Firestore delete-all error:', err);
+      const deletedAll = await callStudentChatApi('delete-all-kosh-chats');
+      if (!deletedAll) {
+        const col = getChatsCollectionRef();
+        if (col) {
+          try {
+            await Promise.all(toDelete.map((c) => col.doc(c.id).delete()));
+          } catch (err) {
+            console.error('[Kosh AI Save]', 'Firestore delete-all error:', err);
+          }
         }
       }
 

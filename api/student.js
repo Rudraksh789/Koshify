@@ -331,6 +331,81 @@ async function handleGetKoshChats(req, res, body) {
   return res.status(200).json({ success: true, chats });
 }
 
+async function handleSaveKoshChat(req, res, body) {
+  const claims = await verifyIdToken(req, ["student"]);
+  const studentId = String(body?.studentId || claims.studentId || "").trim();
+  const chat = body?.chat;
+
+  if (!/^\d{9}$/.test(studentId) || claims.studentId !== studentId) {
+    return res.status(403).json({ error: "Access denied." });
+  }
+  if (!chat || typeof chat !== "object" || !chat.id) {
+    return res.status(400).json({ error: "Valid chat object with id is required." });
+  }
+
+  const chatId = String(chat.id).trim().slice(0, 120);
+  if (!chatId) return res.status(400).json({ error: "Invalid chat id." });
+
+  const nowMs = Date.now();
+  const messages = Array.isArray(chat.messages)
+    ? chat.messages.slice(-100).map((m) => ({
+        role: m?.role === "user" ? "user" : "assistant",
+        text: String(m?.text || "").slice(0, 4000),
+        ...(m?.imageDataUrl && String(m.imageDataUrl).startsWith("data:image/")
+          ? { imageDataUrl: String(m.imageDataUrl) }
+          : {}),
+        visual: m?.visual || null,
+        timestamp: Number(m?.timestamp || nowMs)
+      }))
+    : [];
+
+  const record = {
+    id: chatId,
+    title: String(chat.title || "Untitled").slice(0, 100),
+    createdAt: Number(chat.createdAt || nowMs),
+    updatedAt: Number(chat.updatedAt || nowMs),
+    messages
+  };
+
+  const { db } = getFirebaseAdmin();
+  await db.collection("students").doc(studentId).collection("koshChats").doc(chatId).set(record, { merge: true });
+  return res.status(200).json({ success: true, chatId });
+}
+
+async function handleDeleteKoshChat(req, res, body) {
+  const claims = await verifyIdToken(req, ["student"]);
+  const studentId = String(body?.studentId || claims.studentId || "").trim();
+  const chatId = String(body?.chatId || "").trim();
+
+  if (!/^\d{9}$/.test(studentId) || claims.studentId !== studentId) {
+    return res.status(403).json({ error: "Access denied." });
+  }
+  if (!chatId) return res.status(400).json({ error: "chatId is required." });
+
+  const { db } = getFirebaseAdmin();
+  await db.collection("students").doc(studentId).collection("koshChats").doc(chatId).delete();
+  return res.status(200).json({ success: true, deletedChatId: chatId });
+}
+
+async function handleDeleteAllKoshChats(req, res, body) {
+  const claims = await verifyIdToken(req, ["student"]);
+  const studentId = String(body?.studentId || claims.studentId || "").trim();
+
+  if (!/^\d{9}$/.test(studentId) || claims.studentId !== studentId) {
+    return res.status(403).json({ error: "Access denied." });
+  }
+
+  const { db } = getFirebaseAdmin();
+  const colRef = db.collection("students").doc(studentId).collection("koshChats");
+  const snap = await colRef.limit(50).get();
+  if (!snap.empty) {
+    const batch = db.batch();
+    snap.docs.forEach((d) => batch.delete(d.ref));
+    await batch.commit();
+  }
+  return res.status(200).json({ success: true, deletedCount: snap.size });
+}
+
 module.exports = async (req, res) => {
   try {
     if (req.method === "GET") {
@@ -354,6 +429,12 @@ module.exports = async (req, res) => {
         return await handleLogin(req, res, body);
       case "get-kosh-chats":
         return await handleGetKoshChats(req, res, body);
+      case "save-kosh-chat":
+        return await handleSaveKoshChat(req, res, body);
+      case "delete-kosh-chat":
+        return await handleDeleteKoshChat(req, res, body);
+      case "delete-all-kosh-chats":
+        return await handleDeleteAllKoshChats(req, res, body);
       case "save-progress":
       case "heartbeat":
       case "save-mid-progress":
