@@ -3505,13 +3505,12 @@ body.is-verifying .student-layout {
   gap: 20px 48px;
 }
 
-/* Piggy Bank Graphic Container — cleanly crops out bottom-right watermark */
+/* Piggy Bank Graphic Container — shows full illustration cleanly */
 .prof-piggy-wrap {
-  width: 122px;
-  height: 104px;
+  width: 138px;
+  height: 118px;
   flex-shrink: 0;
   overflow: hidden;
-  border-radius: 12px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -3520,10 +3519,9 @@ body.is-verifying .student-layout {
 .prof-piggy-img {
   width: 100%;
   height: 100%;
-  object-fit: cover;
-  object-position: center 46%;
-  transform: scale(1.26);
-  transform-origin: center center;
+  object-fit: contain;
+  object-position: center center;
+  transform: scale(1);
   display: block;
   pointer-events: none;
   user-select: none;

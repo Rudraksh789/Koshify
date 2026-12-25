@@ -566,9 +566,9 @@
     setText('prof-avatar-initial', initial);
     setText('prof-name', name);
     setText('prof-id-line', `Student ID: ${studentId} • Class ${rawClass} • Section ${section}`);
-    setText('prof-level-text', `Level ${level} • ${levelTitle}`);
-    setText('prof-level-left', isMaxed ? 'Level 10 Complete' : `Level ${level} Progress`);
-    setText('prof-level-right', isMaxed ? '100% Mastered' : `${levelPct}% to Level ${level + 1}`);
+    setText('prof-level-text', `Unit ${level} • ${levelTitle}`);
+    setText('prof-level-left', isMaxed ? 'Unit 10 Complete' : `Unit ${level} Progress`);
+    setText('prof-level-right', isMaxed ? '100% Mastered' : `${levelPct}% to Unit ${level + 1}`);
     setText('prof-stat-stars', starsEarned.toLocaleString('en-IN'));
     setText('prof-stat-sessions', `${completedCount}/${totalSessions}`);
 
