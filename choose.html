@@ -186,140 +186,128 @@
         <p class="kosh-caption" id="kosh-caption" aria-label="An AI agent built to solve every doubt"></p>
       </div>
 
-      <!-- STAGE 4: REALISTIC OPEN NOTEBOOK + PEN + BENDING PAGE TURNS -->
+      <!-- STAGE 4: LARGE 3D OPEN NOTEBOOK + PHOTOREALISTIC PEN + 16-STRIP CURLING PAGES -->
       <div class="notebook-stage" id="notebook-stage" aria-hidden="true" aria-live="off">
         <div class="nb-scene" id="nb-scene">
           <div class="nb-book" id="nb-book">
-            <!-- Hardbound Emerald Leather Cover -->
+            <!-- Grounded Desk Contact Shadow -->
+            <div class="nb-desk-shadow" aria-hidden="true"></div>
+
+            <!-- Thick Embossed Emerald Leather Cover -->
             <div class="nb-cover" aria-hidden="true">
               <div class="nb-cover-stitch"></div>
               <div class="nb-cover-spine"></div>
             </div>
 
-            <!-- Left Static Base Page (gives full two-page spread depth) -->
-            <div class="nb-page nb-page--left" aria-hidden="true">
+            <!-- Multi-layered Stacked Paper Edges (Left / Right / Bottom thickness) -->
+            <div class="nb-edge-stack nb-edge-stack--left" aria-hidden="true"></div>
+            <div class="nb-edge-stack nb-edge-stack--right" aria-hidden="true"></div>
+            <div class="nb-edge-stack nb-edge-stack--bottom-left" aria-hidden="true"></div>
+            <div class="nb-edge-stack nb-edge-stack--bottom-right" aria-hidden="true"></div>
+
+            <!-- Spread 3 (Base Open Blank Ruled Spread revealed after Sheet 2 turns) -->
+            <div class="nb-spread-base" id="nb-spread-3" aria-hidden="true">
+              <div class="nb-half nb-half--left">
+                <div class="nb-paper-grain"></div>
+                <div class="nb-paper-lines"></div>
+                <div class="nb-margin-line nb-margin-line--left"></div>
+                <div class="nb-spine-gutter nb-spine-gutter--left"></div>
+              </div>
+              <div class="nb-half nb-half--right">
+                <div class="nb-paper-grain"></div>
+                <div class="nb-paper-lines"></div>
+                <div class="nb-margin-line"></div>
+                <div class="nb-page-num">03</div>
+                <div class="nb-spine-gutter nb-spine-gutter--right"></div>
+              </div>
+            </div>
+
+            <!-- Spread 2 Static Left Half (shows left half of Spread 2 text after Sheet 1 turns) -->
+            <div class="nb-left-layer nb-left-layer--2" id="nb-left-2" aria-hidden="true">
+              <div class="nb-paper-grain"></div>
               <div class="nb-paper-lines"></div>
               <div class="nb-margin-line nb-margin-line--left"></div>
-              <div class="nb-left-emblem">
-                <span class="nb-left-tag">KOSHIFY NOTES</span>
-              </div>
-              <div class="nb-spine-shadow nb-spine-shadow--left"></div>
+              <svg class="nb-spread-svg nb-spread-svg--left" viewBox="0 0 960 632" preserveAspectRatio="none">
+                <defs>
+                  <clipPath id="nb2l-clip-0"><rect class="nb2-rect-0" x="48" y="210" width="0" height="72" /></clipPath>
+                  <clipPath id="nb2l-clip-1"><rect class="nb2-rect-1" x="48" y="284" width="0" height="72" /></clipPath>
+                </defs>
+                <g class="nb-ink-group">
+                  <text class="nb-ink-text nb-ink-text--spread2" x="72" y="264" clip-path="url(#nb2l-clip-0)">Koshify does not make financial literacy a subject—</text>
+                  <text class="nb-ink-text nb-ink-text--spread2 nb-ink-text--accent" x="72" y="338" clip-path="url(#nb2l-clip-1)">it makes it interesting.</text>
+                </g>
+              </svg>
+              <div class="nb-spine-gutter nb-spine-gutter--left"></div>
             </div>
 
-            <!-- Right Base Page (Page 3 — fresh blank ruled page revealed after Sheet 2 turns) -->
-            <div class="nb-page nb-page--right" aria-hidden="true">
+            <!-- Spread 1 Static Left Half (shows left half of Spread 1 text initially) -->
+            <div class="nb-left-layer nb-left-layer--1" id="nb-left-1" aria-hidden="true">
+              <div class="nb-paper-grain"></div>
               <div class="nb-paper-lines"></div>
-              <div class="nb-margin-line"></div>
-              <div class="nb-spine-shadow nb-spine-shadow--right"></div>
+              <div class="nb-margin-line nb-margin-line--left"></div>
+              <svg class="nb-spread-svg nb-spread-svg--left" viewBox="0 0 960 632" preserveAspectRatio="none">
+                <defs>
+                  <clipPath id="nb1l-clip-0"><rect class="nb1-rect-0" x="48" y="210" width="0" height="76" /></clipPath>
+                  <clipPath id="nb1l-clip-1"><rect class="nb1-rect-1" x="48" y="286" width="0" height="76" /></clipPath>
+                </defs>
+                <g class="nb-ink-group">
+                  <text class="nb-ink-text nb-ink-text--spread1" x="150" y="266" clip-path="url(#nb1l-clip-0)">No stressful exams.</text>
+                  <text class="nb-ink-text nb-ink-text--spread1 nb-ink-text--accent" x="195" y="342" clip-path="url(#nb1l-clip-1)">No extra stress.</text>
+                </g>
+              </svg>
+              <div class="nb-spine-gutter nb-spine-gutter--left"></div>
             </div>
 
-            <!-- Stacked 3D Turning Sheets (hinged at center spine: left center) -->
-            <div class="nb-sheets" id="nb-sheets">
-              <!-- SHEET 2 (sits under Sheet 1 initially; turns in Beat 4E) -->
-              <div class="nb-sheet nb-sheet--2" id="nb-sheet-2">
-                <div class="nb-sheet-face nb-sheet-face--front">
-                  <div class="nb-paper-lines"></div>
-                  <div class="nb-margin-line"></div>
-                  <div class="nb-spine-shadow nb-spine-shadow--right"></div>
+            <!-- 16-Strip Cylindrical 3D Turning Meshes (Right Side -> Curls smoothly to Left Side) -->
+            <div class="nb-curl-mesh nb-curl-mesh--2" id="nb-mesh-2" aria-hidden="true"></div>
+            <div class="nb-curl-mesh nb-curl-mesh--1" id="nb-mesh-1" aria-hidden="true"></div>
 
-                  <!-- Handwriting SVG lives INSIDE the turning sheet face so it bends WITH the page -->
-                  <svg class="nb-handwriting" id="nb-hw-2" viewBox="0 0 320 420" preserveAspectRatio="xMinYMin meet" aria-hidden="true">
-                    <defs>
-                      <clipPath id="nb2-clip-0"><rect id="nb2-rect-0" x="34" y="68" width="0" height="46" /></clipPath>
-                      <clipPath id="nb2-clip-1"><rect id="nb2-rect-1" x="34" y="108" width="0" height="46" /></clipPath>
-                      <clipPath id="nb2-clip-2"><rect id="nb2-rect-2" x="34" y="148" width="0" height="46" /></clipPath>
-                      <clipPath id="nb2-clip-3"><rect id="nb2-rect-3" x="34" y="188" width="0" height="46" /></clipPath>
-                      <clipPath id="nb2-clip-4"><rect id="nb2-rect-4" x="34" y="228" width="0" height="46" /></clipPath>
-                    </defs>
-                    <g class="nb-ink-group">
-                      <text class="nb-ink-text nb-ink-text--p2" x="42" y="102" clip-path="url(#nb2-clip-0)">Koshify does not make</text>
-                      <text class="nb-ink-text nb-ink-text--p2" x="42" y="142" clip-path="url(#nb2-clip-1)">financial literacy a</text>
-                      <text class="nb-ink-text nb-ink-text--p2" x="42" y="182" clip-path="url(#nb2-clip-2)">subject —</text>
-                      <text class="nb-ink-text nb-ink-text--p2 nb-ink-text--accent" x="42" y="222" clip-path="url(#nb2-clip-3)">it makes it</text>
-                      <text class="nb-ink-text nb-ink-text--p2 nb-ink-text--accent" x="42" y="262" clip-path="url(#nb2-clip-4)">interesting.</text>
-                    </g>
-                    <!-- Invisible subtle underline guides cached via getTotalLength/getPointAtLength -->
-                    <path class="nb-guide" d="M 42 98 L 284 98" />
-                    <path class="nb-guide" d="M 42 138 L 240 138" />
-                    <path class="nb-guide" d="M 42 178 L 146 178" />
-                    <path class="nb-guide" d="M 42 218 L 166 218" />
-                    <path class="nb-guide" d="M 42 258 L 176 258" />
-                  </svg>
+            <!-- Hidden Full-Spread Handwriting Guide Paths (cached once on init for 60 FPS nib tracking) -->
+            <svg class="nb-guides-svg" id="nb-guides-svg" viewBox="0 0 960 632" aria-hidden="true">
+              <path id="nb1-guide-0" d="M 150 262 L 690 262" />
+              <path id="nb1-guide-1" d="M 195 338 L 620 338" />
+              <path id="nb2-guide-0" d="M 72 260 L 892 260" />
+              <path id="nb2-guide-1" d="M 72 334 L 465 334" />
+            </svg>
 
-                  <div class="nb-page-num">02</div>
-                  <div class="nb-curl-shadow" id="nb-shadow-2"></div>
-                </div>
-                <div class="nb-sheet-face nb-sheet-face--back">
-                  <div class="nb-paper-lines nb-paper-lines--faint"></div>
-                  <div class="nb-margin-line nb-margin-line--left nb-margin-line--faint"></div>
-                  <div class="nb-spine-shadow nb-spine-shadow--left"></div>
-                  <div class="nb-back-shadow" id="nb-back-shadow-2"></div>
-                </div>
-              </div>
+            <!-- Soft Traveling Cast Shadow on Underneath Page During Curl -->
+            <div class="nb-under-shadow" id="nb-under-shadow" aria-hidden="true"></div>
 
-              <!-- SHEET 1 (topmost initially; turns in Beat 4C) -->
-              <div class="nb-sheet nb-sheet--1" id="nb-sheet-1">
-                <div class="nb-sheet-face nb-sheet-face--front">
-                  <div class="nb-paper-lines"></div>
-                  <div class="nb-margin-line"></div>
-                  <div class="nb-spine-shadow nb-spine-shadow--right"></div>
+            <!-- Center Spine Crease Darkening Overlay -->
+            <div class="nb-center-crease" aria-hidden="true"></div>
 
-                  <!-- Handwriting SVG lives INSIDE the turning sheet face so it bends WITH the page -->
-                  <svg class="nb-handwriting" id="nb-hw-1" viewBox="0 0 320 420" preserveAspectRatio="xMinYMin meet" aria-hidden="true">
-                    <defs>
-                      <clipPath id="nb1-clip-0"><rect id="nb1-rect-0" x="34" y="128" width="0" height="52" /></clipPath>
-                      <clipPath id="nb1-clip-1"><rect id="nb1-rect-1" x="34" y="176" width="0" height="52" /></clipPath>
-                    </defs>
-                    <g class="nb-ink-group">
-                      <text class="nb-ink-text nb-ink-text--p1" x="44" y="166" clip-path="url(#nb1-clip-0)">No stressful</text>
-                      <text class="nb-ink-text nb-ink-text--p1 nb-ink-text--accent" x="44" y="214" clip-path="url(#nb1-clip-1)">exams.</text>
-                    </g>
-                    <path class="nb-guide" d="M 44 162 L 228 162" />
-                    <path class="nb-guide" d="M 44 210 L 154 210" />
-                  </svg>
-
-                  <div class="nb-page-num">01</div>
-                  <div class="nb-curl-shadow" id="nb-shadow-1"></div>
-                </div>
-                <div class="nb-sheet-face nb-sheet-face--back">
-                  <div class="nb-paper-lines nb-paper-lines--faint"></div>
-                  <div class="nb-margin-line nb-margin-line--left nb-margin-line--faint"></div>
-                  <div class="nb-spine-shadow nb-spine-shadow--left"></div>
-                  <div class="nb-back-shadow" id="nb-back-shadow-1"></div>
-                </div>
-              </div>
-            </div>
-
-            <!-- Realistic Emerald & Gold Gel/Fountain Pen (tracks exact active nib position) -->
+            <!-- Photorealistic Emerald & Gold Fountain Pen (nib tip anchored at exact bottom-left 0% 100%) -->
             <div class="nb-pen" id="nb-pen" aria-hidden="true">
               <div class="nb-pen-shadow" id="nb-pen-shadow"></div>
-              <svg class="nb-pen-svg" viewBox="0 0 220 34" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <img
+                id="nb-pen-img"
+                class="nb-pen-img"
+                src="Assets/Graphics/pen.png"
+                alt=""
+                draggable="false"
+                onerror="this.style.display='none'; document.getElementById('nb-pen-fallback').style.display='block';"
+              />
+              <svg id="nb-pen-fallback" class="nb-pen-fallback" viewBox="0 0 220 220" fill="none" xmlns="http://www.w3.org/2000/svg" style="display:none;">
                 <defs>
-                  <linearGradient id="penBodyGrad" x1="0" y1="0" x2="0" y2="34" gradientUnits="userSpaceOnUse">
-                    <stop offset="0%" stop-color="#228B72" />
-                    <stop offset="40%" stop-color="#115344" />
-                    <stop offset="100%" stop-color="#072921" />
+                  <linearGradient id="fbBody" x1="20" y1="200" x2="200" y2="20" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#1E7B64" />
+                    <stop offset="50%" stop-color="#0E4739" />
+                    <stop offset="100%" stop-color="#06221B" />
                   </linearGradient>
-                  <linearGradient id="penGoldGrad" x1="0" y1="0" x2="0" y2="34" gradientUnits="userSpaceOnUse">
+                  <linearGradient id="fbGold" x1="0" y1="220" x2="90" y2="130" gradientUnits="userSpaceOnUse">
                     <stop offset="0%" stop-color="#FDE68A" />
                     <stop offset="50%" stop-color="#E5A93B" />
-                    <stop offset="100%" stop-color="#9B6610" />
+                    <stop offset="100%" stop-color="#9A640D" />
                   </linearGradient>
                 </defs>
-                <!-- Nib tip anchored at exact (2, 17) -->
-                <path d="M2 17 L28 9 L32 17 L28 25 Z" fill="url(#penGoldGrad)" />
-                <line x1="2" y1="17" x2="21" y2="17" stroke="#07110F" stroke-width="1" stroke-linecap="round" opacity="0.55" />
-                <circle cx="19" cy="17" r="1.6" fill="#07110F" opacity="0.45" />
-                <!-- Grip Collar -->
-                <rect x="28" y="9.5" width="12" height="15" rx="2" fill="url(#penGoldGrad)" />
-                <!-- Barrel -->
-                <path d="M40 9 H188 C196 9 202 12.2 202 17 C202 21.8 196 25 188 25 H40 Z" fill="url(#penBodyGrad)" />
-                <!-- Subtle sheen highlight along barrel -->
-                <rect x="46" y="11.5" width="140" height="2.6" rx="1.3" fill="rgba(255,255,255,0.22)" />
-                <!-- Gold accent ring & clip -->
-                <rect x="166" y="9" width="5" height="16" fill="url(#penGoldGrad)" />
-                <path d="M126 9 H192 C197 9 198 6.5 194 6.5 H130 C127 6.5 126 7.5 126 9 Z" fill="url(#penGoldGrad)" />
-                <circle cx="204" cy="17" r="3" fill="url(#penGoldGrad)" />
+                <g transform="rotate(-45 0 220)">
+                  <path d="M0 220 L26 211 L32 220 L26 229 Z" fill="url(#fbGold)" />
+                  <line x1="0" y1="220" x2="20" y2="220" stroke="#07110F" stroke-width="1.2" opacity="0.6" />
+                  <rect x="28" y="212" width="14" height="16" rx="2" fill="url(#fbGold)" />
+                  <path d="M42 211 H235 C244 211 250 215 250 220 C250 225 244 229 235 229 H42 Z" fill="url(#fbBody)" />
+                  <rect x="52" y="214" width="175" height="3" rx="1.5" fill="rgba(255,255,255,0.22)" />
+                  <rect x="190" y="211" width="6" height="18" fill="url(#fbGold)" />
+                </g>
               </svg>
             </div>
           </div>

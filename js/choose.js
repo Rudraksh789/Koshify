@@ -607,38 +607,101 @@
     const koshVideo = document.getElementById('kosh-avatar-video');
     const koshCaption = document.getElementById('kosh-caption');
 
-    // Stage 4: Open Notebook + Pen + Bending Pages
+    // Stage 4: Large 3D Open Notebook + Photorealistic Pen + 16-Strip Curling Pages
     const nbStage = document.getElementById('notebook-stage');
     const nbScene = document.getElementById('nb-scene');
     const nbBook = document.getElementById('nb-book');
-    const nbSheet1 = document.getElementById('nb-sheet-1');
-    const nbSheet2 = document.getElementById('nb-sheet-2');
-    const nbShadow1 = document.getElementById('nb-shadow-1');
-    const nbBackShadow1 = document.getElementById('nb-back-shadow-1');
-    const nbShadow2 = document.getElementById('nb-shadow-2');
-    const nbBackShadow2 = document.getElementById('nb-back-shadow-2');
+    const nbLeft1 = document.getElementById('nb-left-1');
+    const nbLeft2 = document.getElementById('nb-left-2');
+    const nbMesh1El = document.getElementById('nb-mesh-1');
+    const nbMesh2El = document.getElementById('nb-mesh-2');
+    const nbUnderShadow = document.getElementById('nb-under-shadow');
     const nbPen = document.getElementById('nb-pen');
     const nbPenShadow = document.getElementById('nb-pen-shadow');
 
-    // Cache handwriting SVG clip rects & guide path lengths ONCE (zero layout thrashing in render)
-    function cachePageLines(svgId, rectPrefix) {
-      const svg = document.getElementById(svgId);
-      if (!svg) return [];
-      const paths = Array.from(svg.querySelectorAll('.nb-guide'));
-      const lines = paths.map((path, idx) => {
-        const len = Math.max(1, path.getTotalLength());
-        const startPt = path.getPointAtLength(0);
-        const endPt = path.getPointAtLength(len);
-        const rect = document.getElementById(`${rectPrefix}-${idx}`);
-        return {
-          path,
-          rect,
-          len,
-          startX: startPt.x,
-          endX: endPt.x,
-          y: startPt.y,
-          weight: len
-        };
+    const STRIP_COUNT = 16;
+
+    // Build a nested 16-strip cylindrical 3D curl mesh (zero gaps, cumulative bend angles!)
+    function buildCurlMesh(container, spreadKey, pageNumText, linesSpec) {
+      if (!container) return { strips: [], shadesFront: [], shadesBack: [] };
+      const strips = [];
+      const shadesFront = [];
+      const shadesBack = [];
+
+      const textSvgMarkup = linesSpec.map((l, idx) => {
+        const cls = l.cls || '';
+        return `<text class="nb-ink-text ${cls}" x="${l.x}" y="${l.y}" clip-path="url(#${spreadKey}r-clip-${idx})">${l.text}</text>`;
+      }).join('');
+
+      const clipDefsMarkup = linesSpec.map((l, idx) => {
+        return `<clipPath id="${spreadKey}r-clip-${idx}"><rect class="${spreadKey}-rect-${idx}" x="${l.x - 16}" y="${l.y - 54}" width="0" height="76" /></clipPath>`;
+      }).join('');
+
+      let parentEl = container;
+      for (let i = 0; i < STRIP_COUNT; i++) {
+        const strip = document.createElement('div');
+        strip.className = `nb-strip ${i === 0 ? 'nb-strip--root' : 'nb-strip--child'}`;
+
+        // Unique clipPath IDs per strip so browsers never collide clip rects inside 3D layers
+        const stripDefs = clipDefsMarkup.replaceAll(`${spreadKey}r-clip-`, `${spreadKey}s${i}-clip-`);
+        const stripTexts = textSvgMarkup.replaceAll(`${spreadKey}r-clip-`, `${spreadKey}s${i}-clip-`);
+        const offsetPct = -i * 100;
+
+        strip.innerHTML = `
+          <div class="nb-strip-face nb-strip-face--front">
+            <div class="nb-strip-content" style="left:${offsetPct}%;">
+              <div class="nb-paper-grain"></div>
+              <div class="nb-paper-lines"></div>
+              <div class="nb-margin-line"></div>
+              <svg class="nb-spread-svg nb-spread-svg--right" viewBox="0 0 960 632" preserveAspectRatio="none">
+                <defs>${stripDefs}</defs>
+                <g class="nb-ink-group">${stripTexts}</g>
+              </svg>
+              <div class="nb-page-num">${pageNumText}</div>
+              <div class="nb-spine-gutter nb-spine-gutter--right"></div>
+            </div>
+            <div class="nb-strip-shade nb-strip-shade--front"></div>
+          </div>
+          <div class="nb-strip-face nb-strip-face--back">
+            <div class="nb-strip-content" style="left:${offsetPct}%;">
+              <div class="nb-paper-grain"></div>
+              <div class="nb-paper-lines" style="opacity:0.45;"></div>
+              <div class="nb-margin-line nb-margin-line--left" style="opacity:0.35;"></div>
+              <div class="nb-spine-gutter nb-spine-gutter--left"></div>
+            </div>
+            <div class="nb-strip-shade nb-strip-shade--back"></div>
+          </div>
+        `;
+
+        parentEl.appendChild(strip);
+        strips.push(strip);
+        shadesFront.push(strip.querySelector('.nb-strip-shade--front'));
+        shadesBack.push(strip.querySelector('.nb-strip-shade--back'));
+        parentEl = strip;
+      }
+
+      return { strips, shadesFront, shadesBack };
+    }
+
+    const mesh1 = buildCurlMesh(nbMesh1El, 'nb1', '01', [
+      { text: 'No stressful exams.', x: 150, y: 266, cls: 'nb-ink-text--spread1' },
+      { text: 'No extra stress.', x: 195, y: 342, cls: 'nb-ink-text--spread1 nb-ink-text--accent' }
+    ]);
+
+    const mesh2 = buildCurlMesh(nbMesh2El, 'nb2', '02', [
+      { text: 'Koshify does not make financial literacy a subject—', x: 72, y: 264, cls: 'nb-ink-text--spread2' },
+      { text: 'it makes it interesting.', x: 72, y: 338, cls: 'nb-ink-text--spread2 nb-ink-text--accent' }
+    ]);
+
+    // Cache ALL clip rects (left page + all 16 strips) & guide path lengths ONCE (zero DOM queries in render!)
+    function cacheSpreadLines(guideIds, rectPrefix) {
+      const lines = guideIds.map((id, idx) => {
+        const path = document.getElementById(id);
+        const len = path ? Math.max(1, path.getTotalLength()) : 1;
+        const startPt = path ? path.getPointAtLength(0) : { x: 80, y: 260 };
+        const endPt = path ? path.getPointAtLength(len) : { x: 400, y: 260 };
+        const rects = Array.from(document.querySelectorAll(`.${rectPrefix}-${idx}`));
+        return { path, rects, len, startX: startPt.x, endX: endPt.x, y: startPt.y, weight: len };
       });
       const totalLen = lines.reduce((sum, l) => sum + l.weight, 0) || 1;
       let acc = 0;
@@ -650,8 +713,8 @@
       return lines;
     }
 
-    const nb1Lines = cachePageLines('nb-hw-1', 'nb1-rect');
-    const nb2Lines = cachePageLines('nb-hw-2', 'nb2-rect');
+    const nb1Lines = cacheSpreadLines(['nb1-guide-0', 'nb1-guide-1'], 'nb1-rect');
+    const nb2Lines = cacheSpreadLines(['nb2-guide-0', 'nb2-guide-1'], 'nb2-rect');
 
     onlyWindChars = buildPersistentWindChars(onlyTyped, ONLY_TEXT, 'wind-char');
     everyWindChars = buildPersistentWindChars(everydayLine, EVERY_TEXT, 'wind-char');
@@ -683,8 +746,8 @@
     let isMobile = vw <= 820;
     let trackScrollable = track ? Math.max(1, track.offsetHeight - vh) : 1;
     let clockCenterDx = 0;
-    let nbWidth = 760;
-    let nbHeight = 513;
+    let nbWidth = 980;
+    let nbHeight = 644;
 
     let tgtP = 0;
     let curP = 0;
@@ -694,8 +757,8 @@
 
     function measureNotebook() {
       if (!nbBook) return;
-      nbWidth = nbBook.offsetWidth || 760;
-      nbHeight = nbBook.offsetHeight || 513;
+      nbWidth = nbBook.offsetWidth || 980;
+      nbHeight = nbBook.offsetHeight || 644;
     }
 
     function computeClockCenterOffset() {
@@ -751,27 +814,26 @@
       }
     }
 
-    // Reveal handwriting lines cleanly via clip rects & return active nib position in SVG (320x420) space
-    function updatePageWriting(lines, progress) {
-      let activeX = 44;
-      let activeY = 160;
+    // Reveal full-spread handwriting lines synchronously on left page + all 16 curl strips
+    function updateSpreadWriting(lines, progress) {
+      let activeX = 150;
+      let activeY = 262;
       let writing = false;
       let liftOffset = 0;
 
       for (let i = 0; i < lines.length; i++) {
         const l = lines[i];
         const local = clamp01((progress - l.t0) / Math.max(0.0001, l.t1 - l.t0));
-        if (l.rect) {
-          const clipW = local <= 0.001 ? 0 : Math.max(0, (l.endX - l.startX + 18) * local);
-          l.rect.setAttribute('width', clipW.toFixed(1));
+        const clipW = local <= 0.001 ? '0' : Math.max(0, (l.endX - l.startX + 42) * local).toFixed(1);
+        for (let r = 0; r < l.rects.length; r++) {
+          l.rects[r].setAttribute('width', clipW);
         }
         if (progress >= l.t0 && progress <= l.t1 && progress > 0.001 && progress < 0.999) {
           const pt = l.path.getPointAtLength(local * l.len);
           activeX = pt.x;
-          activeY = pt.y + Math.sin(local * Math.PI * 10 + i * 2.1) * 2.4;
+          activeY = pt.y + Math.sin(local * Math.PI * 14 + i * 2.3) * 3.0;
           writing = true;
-          // Gentle lift briefly right at the start/end of each line jump
-          if (local < 0.08) liftOffset = (1 - local / 0.08) * 10;
+          if (local < 0.06) liftOffset = (1 - local / 0.06) * 14;
         }
       }
 
@@ -784,39 +846,59 @@
       return { x: activeX, y: activeY, writing, liftOffset };
     }
 
-    // Apply realistic 3D bending turn (rotateY + midpoint skewY flex + dynamic crease shadows)
-    function applySheetTurn(sheetEl, frontShadow, backShadow, turnP) {
-      if (!sheetEl) return;
-      const t = clamp01(turnP);
-      // Smooth ease-in-out cubic so page accelerates gently then settles flat
-      const eased = t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
-      const angle = -eased * 180;
-      const bend = Math.sin(eased * Math.PI);
-      const skew = bend * 6.0;
-      const flexX = 1 - bend * 0.04;
-      const liftZ = bend * 14;
-      sheetEl.style.transform = `translate3d(0, 0, ${liftZ.toFixed(1)}px) rotateY(${angle.toFixed(2)}deg) skewY(${skew.toFixed(2)}deg) scaleX(${flexX.toFixed(4)})`;
+    // Apply realistic 16-strip cylindrical C-curve bending (cumulative rotateY totaling -180deg!)
+    function applyCurlMesh(mesh, turnP) {
+      const { strips, shadesFront, shadesBack } = mesh;
+      if (!strips || strips.length === 0) return;
 
-      if (frontShadow) frontShadow.style.opacity = (bend * 0.92).toFixed(3);
-      if (backShadow) backShadow.style.opacity = (bend * 0.86).toFixed(3);
+      const t = clamp01(turnP);
+      const eased = t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+      const arch = Math.sin(eased * Math.PI); // peaks mid-turn (0 -> 1 -> 0)
+
+      // Distribute bend angles across the 16 nested strips (bell curve lifts spine, arches middle, trails edge!)
+      let cumAngle = 0;
+      for (let i = 0; i < STRIP_COUNT; i++) {
+        const u = i / (STRIP_COUNT - 1);
+        let localDeg = 0;
+
+        if (i === 0) {
+          // Root spine hinge carries main rotation smoothly from 0 -> -180
+          // Held slightly back mid-turn so the page forms a gorgeous rounded arch instead of a stiff door
+          localDeg = -180 * eased + arch * 38;
+        } else {
+          // Bell-curve curl along strips 1..15 peaks around the center of the sheet
+          const bell = Math.sin(u * Math.PI);
+          localDeg = -arch * (3.2 + bell * 6.8);
+          // On the final landing (eased -> 1), flatten seamlessly back to 0 so sheet rests flat on left side
+        }
+
+        // Prevent total cumulative rotation from overshooting -180.5deg when flattening
+        const minAllow = -180.5 - cumAngle;
+        if (i > 0 && cumAngle + localDeg < -180.5) localDeg = minAllow;
+        cumAngle += localDeg;
+
+        strips[i].style.transform = `rotateY(${localDeg.toFixed(2)}deg)`;
+
+        // Dynamic highlight/shadow based on strip's angle facing away from overhead light
+        const shade = arch * (0.14 + Math.sin(u * Math.PI) * 0.42);
+        if (shadesFront[i]) shadesFront[i].style.opacity = shade.toFixed(3);
+        if (shadesBack[i]) shadesBack[i].style.opacity = (shade * 0.92).toFixed(3);
+      }
     }
 
-    // Position the gel pen nib exactly over the right-hand page coordinate (viewBox 320x420)
+    // Position photorealistic pen.png nib tip (exact bottom-left 0% 100%) on full spread (960x632)
     function positionPen(svgX, svgY, opacity, liftPx, tiltExtra) {
       if (!nbPen) return;
-      const pageLeft = nbWidth * 0.5;
-      const pageW = nbWidth * 0.5;
-      const scale = Math.min(pageW / 320, nbHeight / 420);
-      const px = pageLeft + svgX * scale;
-      const py = svgY * scale - liftPx;
-      const angle = -32 + tiltExtra;
+      const penH = nbPen.offsetHeight || 190;
+      const px = (svgX / 960) * nbWidth;
+      const py = (svgY / 632) * nbHeight - penH - liftPx;
       nbPen.style.opacity = clamp01(opacity).toFixed(3);
-      nbPen.style.transform = `translate3d(${px.toFixed(1)}px, ${py.toFixed(1)}px, 0) rotateZ(${angle.toFixed(2)}deg) scale(${(1 + liftPx * 0.0022).toFixed(3)})`;
+      nbPen.style.transform = `translate3d(${px.toFixed(1)}px, ${py.toFixed(1)}px, 0) rotateZ(${tiltExtra.toFixed(2)}deg) scale(${(1 + liftPx * 0.0024).toFixed(3)})`;
       if (nbPenShadow) {
-        const shX = 4 + liftPx * 0.55;
-        const shY = 7 + liftPx * 0.65;
-        nbPenShadow.style.transform = `translate3d(${shX.toFixed(1)}px, ${shY.toFixed(1)}px, 0)`;
-        nbPenShadow.style.opacity = Math.max(0.25, 0.85 - liftPx * 0.025).toFixed(3);
+        const shX = 6 + liftPx * 0.65;
+        const shY = 8 + liftPx * 0.72;
+        nbPenShadow.style.transform = `translate3d(${shX.toFixed(1)}px, ${shY.toFixed(1)}px, 0) scale(${(0.95 + liftPx * 0.003).toFixed(3)})`;
+        nbPenShadow.style.opacity = Math.max(0.22, 0.90 - liftPx * 0.022).toFixed(3);
       }
     }
 
@@ -881,7 +963,6 @@
           }
         }
 
-        // Exact caret sync: untyped spans use display:none so caret hugs the last typed letter!
         const typeP = clamp01((sP - 0.35) / 0.08);
         const charCount = Math.floor(typeP * ONLY_TEXT.length);
         if (onlyCaret) {
@@ -1005,7 +1086,7 @@
         windStreaksWrap.style.opacity = '0';
       }
 
-      // ---- STAGE 4 (curP 0.58 -> 1.00): OPEN NOTEBOOK + PEN + BENDING PAGE TURNS ----
+      // ---- STAGE 4 (curP 0.58 -> 1.00): LARGE 3D NOTEBOOK + FULL-SPREAD WRITING + 16-STRIP CURL ----
       const nbP = clamp01((curP - 0.58) / 0.42);
       const nbEnter = easeOutCubic(clamp01(nbP / 0.14));
 
@@ -1014,58 +1095,69 @@
       }
 
       if (nbScene && nbP > 0.001) {
-        const entryY = (1 - nbEnter) * 68;
+        const entryY = (1 - nbEnter) * 72;
         const entryScale = 0.86 + 0.14 * nbEnter;
-        const entryRotX = 18 - 12 * nbEnter;
-        nbScene.style.transform = `translate3d(0, ${entryY.toFixed(1)}px, 0) scale(${entryScale.toFixed(3)}) rotateX(${entryRotX.toFixed(2)}deg)`;
+        const entryRotX = 22 - 12 * nbEnter; // settles grounded at rotateX(10deg)
+        nbScene.style.transform = `translate3d(0, ${entryY.toFixed(1)}px, 0) scale(${entryScale.toFixed(3)}) rotateX(${entryRotX.toFixed(2)}deg) translateZ(0)`;
       }
 
-      // Beat 4B: Write Page 1 (0.14 -> 0.34), Hold (0.34 -> 0.42)
+      // Beat 4B: Spread 1 write (0.14 -> 0.34), Hold (0.34 -> 0.42)
       const write1P = clamp01((nbP - 0.14) / 0.20);
-      // Beat 4C: Turn Sheet 1 (0.42 -> 0.55)
+      // Beat 4C: Curl turn Page 1 (0.42 -> 0.55)
       const turn1P = clamp01((nbP - 0.42) / 0.13);
-      // Beat 4D: Write Page 2 FASTER (0.55 -> 0.72), Hold (0.72 -> 0.80)
+      // Beat 4D: Spread 2 write FASTER (0.55 -> 0.72), Hold (0.72 -> 0.80)
       const write2P = clamp01((nbP - 0.55) / 0.17);
-      // Beat 4E: Turn Sheet 2 (0.80 -> 0.94), leaving blank Page 3 open (0.94 -> 1.00)
+      // Beat 4E: Curl turn Page 2 (0.80 -> 0.94), leaving blank Spread 3 open (0.94 -> 1.00)
       const turn2P = clamp01((nbP - 0.80) / 0.14);
 
-      const p1Nib = updatePageWriting(nb1Lines, write1P);
-      const p2Nib = updatePageWriting(nb2Lines, write2P);
+      const p1Nib = updateSpreadWriting(nb1Lines, write1P);
+      const p2Nib = updateSpreadWriting(nb2Lines, write2P);
 
-      // Apply 3D bending page turns (SVG handwriting bends WITH each sheet!)
-      applySheetTurn(nbSheet1, nbShadow1, nbBackShadow1, turn1P);
-      applySheetTurn(nbSheet2, nbShadow2, nbBackShadow2, turn2P);
+      // Smoothly transition left-page layer behind the curling sheet right as it lands past halfway
+      if (nbLeft1) nbLeft1.style.opacity = (1 - clamp01((turn1P - 0.52) / 0.30)).toFixed(3);
+      if (nbLeft2) nbLeft2.style.opacity = (1 - clamp01((turn2P - 0.52) / 0.30)).toFixed(3);
 
-      // Dynamic sheet stacking so turned pages stack naturally on the left side
-      if (nbSheet1) nbSheet1.style.zIndex = turn1P > 0.5 ? '2' : '4';
-      if (nbSheet2) nbSheet2.style.zIndex = turn2P > 0.5 ? '3' : '3';
+      // Apply 16-strip cylindrical 3D curl meshes (SVG text curves along EVERY strip!)
+      applyCurlMesh(mesh1, turn1P);
+      applyCurlMesh(mesh2, turn2P);
 
-      // Pen tracking & smooth lift-offs during page turns
+      // Stack meshes properly so turned sheet 1 drops underneath turning sheet 2
+      if (nbMesh1El) nbMesh1El.style.zIndex = turn1P > 0.65 ? '4' : '6';
+      if (nbMesh2El) nbMesh2El.style.zIndex = turn2P > 0.65 ? '3' : '5';
+
+      // Traveling cast shadow underneath the curling page
+      if (nbUnderShadow) {
+        const sh1 = Math.sin(clamp01(turn1P) * Math.PI);
+        const sh2 = Math.sin(clamp01(turn2P) * Math.PI);
+        nbUnderShadow.style.opacity = (Math.max(sh1, sh2) * 0.85).toFixed(3);
+      }
+
+      // Photorealistic fountain pen tracking across full two-page spread
       if (nbPen && nbP > 0.001) {
         if (nbP < 0.11) {
-          positionPen(p1Nib.x, p1Nib.y, 0, 26, 0);
+          positionPen(p1Nib.x, p1Nib.y, 0, 28, 0);
         } else if (nbP < 0.34) {
           const dropIn = easeOutCubic(clamp01((nbP - 0.11) / 0.03));
-          const tiltOsc = p1Nib.writing ? Math.sin(write1P * 48) * 2.4 : 0;
-          positionPen(p1Nib.x, p1Nib.y, dropIn, (1 - dropIn) * 22 + p1Nib.liftOffset, tiltOsc);
+          const tiltOsc = p1Nib.writing ? Math.sin(write1P * 54) * 2.4 : 0;
+          positionPen(p1Nib.x, p1Nib.y, dropIn, (1 - dropIn) * 24 + p1Nib.liftOffset, tiltOsc);
         } else if (nbP < 0.42) {
           const lift = easeOutCubic(clamp01((nbP - 0.34) / 0.05));
-          positionPen(p1Nib.x + lift * 26, p1Nib.y - lift * 14, 1 - lift * 0.15, 6 + lift * 18, lift * 6);
+          positionPen(p1Nib.x + lift * 42, p1Nib.y - lift * 22, 1 - lift * 0.15, 6 + lift * 20, lift * 5);
         } else if (nbP < 0.55) {
           const away = Math.sin(turn1P * Math.PI);
-          const bx = lerp(p1Nib.x + 26, p2Nib.x, turn1P);
-          const by = lerp(p1Nib.y - 14, p2Nib.y, turn1P);
-          positionPen(bx + away * 54, by - away * 26, Math.max(0.18, 0.85 - away * 0.65), 24 + away * 18, 6 + away * 8);
+          const bx = lerp(p1Nib.x + 42, p2Nib.x, turn1P);
+          const by = lerp(p1Nib.y - 22, p2Nib.y, turn1P);
+          positionPen(bx + away * 64, by - away * 32, Math.max(0.16, 0.85 - away * 0.68), 26 + away * 22, 5 + away * 7);
         } else if (nbP < 0.72) {
           const dropIn = easeOutCubic(clamp01((nbP - 0.55) / 0.025));
-          const tiltOsc = p2Nib.writing ? Math.sin(write2P * 68) * 2.6 : 0;
-          positionPen(p2Nib.x, p2Nib.y, lerp(0.85, 1, dropIn), (1 - dropIn) * 16 + p2Nib.liftOffset, tiltOsc);
+          const tiltOsc = p2Nib.writing ? Math.sin(write2P * 76) * 2.8 : 0;
+          positionPen(p2Nib.x, p2Nib.y, lerp(0.85, 1, dropIn), (1 - dropIn) * 18 + p2Nib.liftOffset, tiltOsc);
         } else if (nbP < 0.80) {
           const lift = easeOutCubic(clamp01((nbP - 0.72) / 0.05));
-          positionPen(p2Nib.x + lift * 30, p2Nib.y - lift * 16, 1 - lift * 0.18, 6 + lift * 18, lift * 6);
+          positionPen(p2Nib.x + lift * 48, p2Nib.y - lift * 24, 1 - lift * 0.18, 6 + lift * 20, lift * 5);
         } else {
           const exit = easeOutCubic(clamp01((nbP - 0.80) / 0.10));
-          positionPen(p2Nib.x + 30 + exit * 80, p2Nib.y - 16 - exit * 20, Math.max(0, 0.82 * (1 - exit)), 24 + exit * 24, 6 + exit * 10);
+          positionPen(p2Nib.x + 48 + exit * 120, p2Nib.y - 24 - exit * 28, Math.max(0, 0.82 * (1 - exit)), 26 + exit * 26, 5 + exit * 9);
         }
       }
 
