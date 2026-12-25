@@ -45,6 +45,9 @@
         panel.style.animation = '';
       }
     });
+
+    document.body.classList.toggle('is-koshai-active', tab === 'koshai-logs');
+    if (tab === 'koshai-logs') window.KoshifyParentKoshAI?.onTabOpen();
   }
 
   function setCollapsed(collapsed) {
@@ -59,6 +62,7 @@
   }
 
   async function logoutSession() {
+    window.KoshifyParentKoshAI?.cleanup();
     if (typeof activeStudentUnsub === 'function') {
       try { activeStudentUnsub(); } catch (_) {}
       activeStudentUnsub = null;
@@ -109,6 +113,7 @@
       };
 
       document.body.classList.remove('is-verifying');
+      window.KoshifyParentKoshAI?.onAuthReady(claims.studentId);
       setActiveTab('dashboard');
       const cur = navItems.find((b) => b.classList.contains('is-active')) || navItems[0];
       moveActivePill(cur);
