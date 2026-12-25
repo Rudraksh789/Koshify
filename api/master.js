@@ -215,6 +215,49 @@ async function handleResetSchoolPassword(req, res, body) {
   });
 }
 
+async function handleUpdateSchool(req, res, body) {
+  await verifyIdToken(req, ["master"]);
+
+  const schoolId = String(body.schoolId || "").trim();
+  const schoolName = String(body.schoolName || "").trim();
+  const allowedClasses = normalizeAllowedClasses(body.allowedClasses);
+
+  if (!/^\d{4}$/.test(schoolId)) {
+    return res.status(400).json({ error: "Invalid School ID (must be 4 digits)." });
+  }
+  if (!schoolName || schoolName.length > 150) {
+    return res.status(400).json({ error: "School / Institution name is required (max 150 characters)." });
+  }
+  if (allowedClasses.length === 0) {
+    return res.status(400).json({ error: "Please select at least one allowed class (1–12)." });
+  }
+
+  const { db } = getFirebaseAdmin();
+  const schoolRef = db.collection("schools").doc(schoolId);
+  const snap = await schoolRef.get();
+
+  if (!snap.exists) {
+    return res.status(404).json({ error: "School not found." });
+  }
+
+  const updatedAt = new Date().toISOString();
+  await schoolRef.update({
+    schoolName,
+    allowedClasses,
+    updatedAt
+  });
+
+  return res.status(200).json({
+    success: true,
+    school: {
+      ...snap.data(),
+      schoolName,
+      allowedClasses,
+      updatedAt
+    }
+  });
+}
+
 module.exports = async (req, res) => {
   if (req.method !== "POST") {
     res.setHeader("Allow", "POST");
@@ -230,6 +273,8 @@ module.exports = async (req, res) => {
         return await handleLogin(req, res, body);
       case "create-school":
         return await handleCreateSchool(req, res, body);
+      case "update-school":
+        return await handleUpdateSchool(req, res, body);
       case "delete-school":
         return await handleDeleteSchool(req, res, body);
       case "reset-school-password":

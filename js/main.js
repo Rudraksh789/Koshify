@@ -76,6 +76,74 @@
   const deleteNameDisplay = document.getElementById('delete-school-name-display');
   const confirmDeleteBtn = document.getElementById('confirm-delete-school-btn');
 
+  const editModal = document.getElementById('modal-edit-school');
+  const editForm = document.getElementById('edit-school-form');
+  const editIdDisplay = document.getElementById('edit-school-id-display');
+  const editNameInput = document.getElementById('edit-school-name-input');
+  const editClassesGrid = document.getElementById('edit-school-classes-grid');
+  const confirmEditBtn = document.getElementById('confirm-edit-school-btn');
+
+  document.getElementById('edit-classes-select-all')?.addEventListener('click', () => {
+    editClassesGrid?.querySelectorAll('input[type="checkbox"]').forEach((cb) => { cb.checked = true; });
+  });
+  document.getElementById('edit-classes-clear-all')?.addEventListener('click', () => {
+    editClassesGrid?.querySelectorAll('input[type="checkbox"]').forEach((cb) => { cb.checked = false; });
+  });
+  document.getElementById('cancel-edit-btn')?.addEventListener('click', () => {
+    pendingSchoolId = null;
+    if (editModal) editModal.hidden = true;
+  });
+  editModal?.addEventListener('click', (e) => {
+    if (e.target === editModal) {
+      pendingSchoolId = null;
+      editModal.hidden = true;
+    }
+  });
+
+  editForm?.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    if (!pendingSchoolId) return;
+    const schoolName = (editNameInput?.value || '').trim();
+    const allowedClasses = Array.from(editClassesGrid?.querySelectorAll('input[type="checkbox"]:checked') || [])
+      .map((cb) => String(cb.value).padStart(2, '0'))
+      .sort();
+
+    if (!schoolName) {
+      showToast('Please enter the School / Institution Name.', 'rose');
+      return;
+    }
+    if (allowedClasses.length === 0) {
+      showToast('Please select at least one allowed class (1–12).', 'rose');
+      return;
+    }
+
+    if (confirmEditBtn) confirmEditBtn.disabled = true;
+    try {
+      const idToken = await getIdToken();
+      const res = await fetch('/api/master', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Authorization: `Bearer ${idToken}`
+        },
+        body: JSON.stringify({ action: 'update-school', schoolId: pendingSchoolId, schoolName, allowedClasses })
+      });
+      const data = await res.json();
+      if (!res.ok) {
+        showToast(data.error || 'Failed to update school.', 'rose');
+        return;
+      }
+      const updatedId = pendingSchoolId;
+      pendingSchoolId = null;
+      if (editModal) editModal.hidden = true;
+      showToast(`Updated School ${updatedId} (${schoolName})!`, 'emerald');
+    } catch (_) {
+      showToast('Network error updating school.', 'rose');
+    } finally {
+      if (confirmEditBtn) confirmEditBtn.disabled = false;
+    }
+  });
+
   function escapeHtml(str) {
     if (!str) return '';
     return String(str)
@@ -159,6 +227,7 @@
             </td>
             <td>${screated}</td>
             <td class="td-actions">
+              <button type="button" class="row-btn row-btn--edit" data-action="edit" data-id="${sid}">Edit</button>
               <button type="button" class="row-btn row-btn--reset" data-action="reset" data-id="${sid}">Reset Pass</button>
               <button type="button" class="row-btn row-btn--delete" data-action="delete" data-id="${sid}" data-name="${sname}">Delete</button>
             </td>
@@ -311,7 +380,24 @@
     const sid = btn.dataset.id || '';
     const sname = btn.dataset.name || 'Institution';
 
-    if (action === 'reset') {
+    if (action === 'edit') {
+      const school = schoolsCache.find((s) => s.schoolId === sid);
+      if (!school) return;
+      pendingSchoolId = sid;
+      if (editIdDisplay) editIdDisplay.textContent = sid;
+      if (editNameInput) editNameInput.value = school.schoolName || '';
+      const allowedSet = new Set(
+        Array.isArray(school.allowedClasses) && school.allowedClasses.length > 0
+          ? school.allowedClasses.map((c) => String(c).trim().padStart(2, '0'))
+          : ['01', '02', '03', '04', '05', '06', '07', '08', '09', '10', '11', '12']
+      );
+      editClassesGrid?.querySelectorAll('input[type="checkbox"]').forEach((cb) => {
+        cb.checked = allowedSet.has(String(cb.value).padStart(2, '0'));
+      });
+      if (confirmEditBtn) confirmEditBtn.disabled = false;
+      if (editModal) editModal.hidden = false;
+      editNameInput?.focus();
+    } else if (action === 'reset') {
       pendingSchoolId = sid;
       if (resetIdDisplay) resetIdDisplay.textContent = sid;
       if (resetPassInput) resetPassInput.value = '';
