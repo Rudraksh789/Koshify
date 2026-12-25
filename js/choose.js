@@ -696,13 +696,34 @@
     const laptopVideoWrap = document.getElementById('laptop-video-wrap');
     const laptopVideo = document.getElementById('laptop-video');
 
-    // Keep laptop video strictly paused & scroll-scrubbed (autoplay OFF)
+    // Keep laptop video strictly paused & scroll-scrubbed with queue-safe seeking (never piles up decode jobs!)
+    let pendingLaptopTime = null;
     if (laptopVideo) {
       laptopVideo.pause();
+      laptopVideo.addEventListener('seeked', () => {
+        if (pendingLaptopTime !== null && Math.abs(laptopVideo.currentTime - pendingLaptopTime) > 0.016) {
+          const next = pendingLaptopTime;
+          pendingLaptopTime = null;
+          laptopVideo.currentTime = next;
+        }
+      });
       if (prefersReducedMotion) {
         laptopVideo.addEventListener('loadedmetadata', () => {
           if (laptopVideo.duration) laptopVideo.currentTime = Math.max(0, laptopVideo.duration - 0.05);
         }, { once: true });
+      }
+    }
+
+    function requestLaptopSeek(targetTime) {
+      if (!laptopVideo || laptopVideo.readyState < 2 || !laptopVideo.duration) return;
+      const clamped = Math.min(Math.max(0, laptopVideo.duration - 0.01), Math.max(0, targetTime));
+      if (laptopVideo.seeking) {
+        pendingLaptopTime = clamped;
+        return;
+      }
+      if (Math.abs(laptopVideo.currentTime - clamped) > 0.016) {
+        pendingLaptopTime = null;
+        laptopVideo.currentTime = clamped;
       }
     }
 
@@ -1006,10 +1027,8 @@
       if (laptopVideo && laptopVisible && laptopVideo.readyState >= 2 && laptopVideo.duration > 0) {
         const targetTime = prefersReducedMotion
           ? Math.max(0, laptopVideo.duration - 0.05)
-          : Math.min(Math.max(0, laptopVideo.duration - 0.01), scrubP * laptopVideo.duration);
-        if (Math.abs(laptopVideo.currentTime - targetTime) > 0.016) {
-          laptopVideo.currentTime = targetTime;
-        }
+          : scrubP * laptopVideo.duration;
+        requestLaptopSeek(targetTime);
       }
 
       // Wind streaks strictly for Stage 2 right->left exit
