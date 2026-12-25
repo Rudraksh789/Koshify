@@ -21,7 +21,7 @@
     href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Mono:wght@400;500&family=Fredoka:wght@600;700&family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
     rel="stylesheet"
   />
-  <link rel="stylesheet" href="css/choose.css" />
+  <link rel="stylesheet" href="css/choose.css?v=2" />
 </head>
 <body class="is-locked">
   <!-- Ambient Dark Background -->
@@ -186,23 +186,21 @@
         <p class="kosh-caption" id="kosh-caption" aria-label="An AI agent built to solve every doubt"></p>
       </div>
 
-      <!-- STAGE 4: SEAMLESS STUDIO BACKDROP + SCROLL-SCRUBBED LAPTOP -> 3-DEVICE FINALE -->
+      <!-- STAGE 4: SEAMLESS STUDIO BACKDROP + INSTANT 60FPS CANVAS FRAME SEQUENCE -->
       <div class="laptop-bg-match" id="laptop-bg-match" aria-hidden="true"></div>
       <div class="laptop-stage" id="laptop-stage" aria-hidden="true">
         <div class="laptop-video-wrap" id="laptop-video-wrap">
-          <video
-            id="laptop-video"
+          <canvas
+            id="laptop-canvas"
             class="laptop-video"
-            src="Assets/Graphics/laptop-open.mp4"
-            muted
-            playsinline
-            preload="auto"
-          ></video>
+            width="1120"
+            height="630"
+          ></canvas>
         </div>
       </div>
     </div>
   </section>
 
-  <script src="js/choose.js"></script>
+  <script src="js/choose.js?v=2"></script>
 </body>
 </html>

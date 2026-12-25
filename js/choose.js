@@ -694,37 +694,69 @@
     const laptopBgMatch = document.getElementById('laptop-bg-match');
     const laptopStage = document.getElementById('laptop-stage');
     const laptopVideoWrap = document.getElementById('laptop-video-wrap');
-    const laptopVideo = document.getElementById('laptop-video');
+    const laptopCanvas = document.getElementById('laptop-canvas');
+    const laptopCtx = laptopCanvas ? laptopCanvas.getContext('2d', { alpha: false }) : null;
 
-    // Keep laptop video strictly paused & scroll-scrubbed with queue-safe seeking (never piles up decode jobs!)
-    let pendingLaptopTime = null;
-    if (laptopVideo) {
-      laptopVideo.pause();
-      laptopVideo.addEventListener('seeked', () => {
-        if (pendingLaptopTime !== null && Math.abs(laptopVideo.currentTime - pendingLaptopTime) > 0.016) {
-          const next = pendingLaptopTime;
-          pendingLaptopTime = null;
-          laptopVideo.currentTime = next;
+    // Apple Keynote-style 73-frame JPEG sequence (876KB total, ZERO H.264 decoder lag -> locked 60 FPS!)
+    const LAPTOP_FRAME_COUNT = 73;
+    const laptopFrames = new Array(LAPTOP_FRAME_COUNT);
+    let laptopFramesPreloaded = false;
+    let lastDrawnFrame = -1;
+
+    function drawLaptopFrame(idx) {
+      if (!laptopCtx || !laptopCanvas) return;
+      const clampedIdx = Math.max(0, Math.min(LAPTOP_FRAME_COUNT - 1, idx));
+      if (clampedIdx === lastDrawnFrame) return;
+      const img = laptopFrames[clampedIdx];
+      if (img && img.complete && img.naturalWidth > 0) {
+        laptopCtx.drawImage(img, 0, 0, laptopCanvas.width, laptopCanvas.height);
+        lastDrawnFrame = clampedIdx;
+        return;
+      }
+      // Fallback to nearest loaded frame while progressive preload finishes
+      for (let off = 1; off < LAPTOP_FRAME_COUNT; off++) {
+        const prev = laptopFrames[clampedIdx - off];
+        if (prev && prev.complete && prev.naturalWidth > 0) {
+          laptopCtx.drawImage(prev, 0, 0, laptopCanvas.width, laptopCanvas.height);
+          return;
         }
-      });
-      if (prefersReducedMotion) {
-        laptopVideo.addEventListener('loadedmetadata', () => {
-          if (laptopVideo.duration) laptopVideo.currentTime = Math.max(0, laptopVideo.duration - 0.05);
-        }, { once: true });
+        const next = laptopFrames[clampedIdx + off];
+        if (next && next.complete && next.naturalWidth > 0) {
+          laptopCtx.drawImage(next, 0, 0, laptopCanvas.width, laptopCanvas.height);
+          return;
+        }
       }
     }
 
-    function requestLaptopSeek(targetTime) {
-      if (!laptopVideo || laptopVideo.readyState < 2 || !laptopVideo.duration) return;
-      const clamped = Math.min(Math.max(0, laptopVideo.duration - 0.01), Math.max(0, targetTime));
-      if (laptopVideo.seeking) {
-        pendingLaptopTime = clamped;
-        return;
-      }
-      if (Math.abs(laptopVideo.currentTime - clamped) > 0.016) {
-        pendingLaptopTime = null;
-        laptopVideo.currentTime = clamped;
-      }
+    function preloadLaptopFrames() {
+      if (laptopFramesPreloaded) return;
+      laptopFramesPreloaded = true;
+      // Load frame 0 and final frame first for instant readiness, then fill sequentially
+      const loadOne = (i) => {
+        if (laptopFrames[i]) return;
+        const img = new Image();
+        img.decoding = 'async';
+        img.src = `Assets/Graphics/laptop-frames/f_${String(i + 1).padStart(3, '0')}.jpg`;
+        if (i === 0) {
+          img.onload = () => { if (lastDrawnFrame < 0) drawLaptopFrame(0); };
+        }
+        if (prefersReducedMotion && i === LAPTOP_FRAME_COUNT - 1) {
+          img.onload = () => drawLaptopFrame(LAPTOP_FRAME_COUNT - 1);
+        }
+        laptopFrames[i] = img;
+      };
+      loadOne(0);
+      loadOne(LAPTOP_FRAME_COUNT - 1);
+      for (let i = 1; i < LAPTOP_FRAME_COUNT - 1; i++) loadOne(i);
+    }
+
+    // Start lazy preloading as soon as page settles (or immediately on reduced motion)
+    if (prefersReducedMotion) {
+      preloadLaptopFrames();
+    } else if (typeof requestIdleCallback === 'function') {
+      requestIdleCallback(preloadLaptopFrames, { timeout: 1500 });
+    } else {
+      setTimeout(preloadLaptopFrames, 400);
     }
 
     onlyWindChars = buildPersistentWindChars(onlyTyped, ONLY_TEXT, 'wind-char');
@@ -1016,6 +1048,8 @@
         laptopBgMatch.style.visibility = bgShow ? 'visible' : 'hidden';
       }
 
+      if (curP >= 0.55) preloadLaptopFrames();
+
       if (laptopStage) {
         laptopStage.style.opacity = laptopVisible ? easeOutCubic(crossFadeP).toFixed(3) : '0';
         laptopStage.style.visibility = laptopVisible ? 'visible' : 'hidden';
@@ -1024,11 +1058,11 @@
         laptopVideoWrap.style.opacity = laptopVisible ? '1' : '0';
       }
 
-      if (laptopVideo && laptopVisible && laptopVideo.readyState >= 2 && laptopVideo.duration > 0) {
-        const targetTime = prefersReducedMotion
-          ? Math.max(0, laptopVideo.duration - 0.05)
-          : scrubP * laptopVideo.duration;
-        requestLaptopSeek(targetTime);
+      if (laptopVisible) {
+        const targetIdx = prefersReducedMotion
+          ? LAPTOP_FRAME_COUNT - 1
+          : Math.round(scrubP * (LAPTOP_FRAME_COUNT - 1));
+        drawLaptopFrame(targetIdx);
       }
 
       // Wind streaks strictly for Stage 2 right->left exit
