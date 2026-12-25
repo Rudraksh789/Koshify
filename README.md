@@ -26,7 +26,6 @@ Koshify is a full-stack, multi-tenant financial literacy platform built for K-12
 14. [Security, Privacy & Vercel Configuration](#security-privacy--vercel-configuration)
 15. [Environment Variables](#environment-variables)
 16. [Local Development & Validation](#local-development--validation)
-17. [Planned Roadmap & Future Scaling](#planned-roadmap--future-scaling)
 
 ---
 
@@ -572,36 +571,6 @@ node --check koshify-sessions/core/components/ui-controls.js
 # PowerShell:
 Select-String -Path "koshify-sessions\core\**\*" -Pattern "speechSynthesis"
 ```
-
----
-
-## Planned Roadmap & Future Scaling
-
-Because Koshify was engineered from day one around **strict separation of concerns**, scaling beyond Class 6 requires zero engine rewrites:
-
-### Phase 1 — Multi-Grade Curriculum Expansion (Classes 7–12)
-- [ ] **Class 7** (`koshify-sessions/classes/class7/`): Compounding basics, digital banking apps, budgeting frameworks, consumer rights.
-- [ ] **Class 8** (`koshify-sessions/classes/class8/`): Taxes (GST/income overview), insurance fundamentals, credit vs. debit, scam forensics.
-- [ ] **Class 9–10**: Investing concepts (mutual funds, FDs, SIP math, inflation erosion), entrepreneurship unit economics, reading financial statements.
-- [ ] **Class 11–12**: Personal tax planning, asset allocation, retirement compounding, credit scores, macroeconomic literacy.
-
-### Phase 2 — Institutional & Teacher Tooling
-- [ ] **Classrooms / Sections inside `admin.html`:** Bulk CSV student onboarding, section-level mastery heatmaps, and printable progress reports.
-- [ ] **Teacher Dashboard:** View average unit quiz scores, identify struggling sessions, and assign optional revision goals.
-- [ ] **Parent Weekly Digest:** Automated summary emails/PDFs showing minutes learned, stars earned, and completed topics.
-
-### Phase 3 — Kosh AI Enhancements
-- [ ] **Multi-Grade Syllabus Scoping:** Dynamically load the student's enrolled class config (`class6`–`class12`) inside `/api/kosh-ai.js`.
-- [ ] **Paid Image Tier / Fallback Provider:** Enable Tier 1 Google AI Studio billing (or wire an alternate image provider fallback on HTTP 429) for consistent live illustrations.
-- [ ] **Concept Flashcard Generation:** Generate on-demand quick revision cards strictly from completed sessions.
-- [ ] **Bilingual / Regional Support:** Hindi and regional-language captions & Kosh AI responses for wider K-12 Indian reach.
-
-### Phase 4 — Engagement, Reliability & Scale
-- [ ] **Achievement Badges & Streak Milestones:** Visual badges inside the Student Profile & Dashboard (e.g., *7-Day Saver*, *Unit Master*, *Cyber Guardian*).
-- [ ] **Student Profile Tab (`#tab-profile`):** Editable avatar accents, password/PIN change requests, certificates for 100% class completion.
-- [ ] **Automated CI Validation Pipeline:** GitHub Actions check validating all `story.json` and `flashcards.json` schemas, asset path integrity, `api/` file count (`<= 4`), and JS syntax on every push to `main`.
-- [ ] **PWA / Offline Caching:** Service worker caching for session JSON and shared `/Assets/` to deliver instant loads on low-bandwidth school networks.
-- [ ] **Comprehensive Analytics:** Privacy-safe event tracking for session drop-off points and quiz difficulty calibration.
 
 ---
 

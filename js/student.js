@@ -364,6 +364,7 @@
 
     // Hero CTA & Status Bar (or celebratory Course Fully Completed state when 100%)
     const isCourseFullyDone = completedCount >= totalSessions && totalSessions > 0;
+    maybeShowCourseCompleteModal(isCourseFullyDone, studentName);
     const activeWrap = document.getElementById('dash-hero-active-wrap');
     const completeWrap = document.getElementById('dash-hero-complete-wrap');
     const replayBtn = document.getElementById('dash-replay-btn');
@@ -601,6 +602,10 @@
     setText('prof-parent-mobile', parentMobile);
     setText('prof-last-updated', `Last updated on ${formatProfileDate(d.updatedAt || d.createdAt)}`);
 
+    // Toggle Course Completion Certificate Card on Your Profile
+    const certCardEl = document.getElementById('prof-cert-card');
+    if (certCardEl) certCardEl.hidden = !isMaxed;
+
     const levelFill = document.getElementById('prof-level-fill');
     const compBar = document.getElementById('prof-completed-bar');
     if (animate) {
@@ -617,6 +622,52 @@
       if (compBar) compBar.style.width = `${overallPct}%`;
     }
   }
+
+  // ================= ONE-TIME COURSE COMPLETION CELEBRATION =================
+  const COURSE_COMPLETE_FLAG_BASE = 'koshify_c6_congrats_shown';
+  const ccModalEl = document.getElementById('course-complete-modal');
+  const ccConfettiEl = document.getElementById('cc-confetti');
+  const ccNameEl = document.getElementById('cc-student-name');
+  const ccCloseBtn = document.getElementById('cc-close-btn');
+
+  function spawnConfettiBurst() {
+    if (!ccConfettiEl || ccConfettiEl.children.length > 0) return;
+    const colors = ['#10B981', '#FBBF24', '#34D399', '#F59E0B', '#FDE047', '#FFFFFF'];
+    for (let i = 0; i < 36; i++) {
+      const piece = document.createElement('span');
+      piece.className = 'cc-piece';
+      piece.style.left = `${Math.random() * 100}%`;
+      piece.style.background = colors[i % colors.length];
+      piece.style.setProperty('--cc-dur', `${(2.6 + Math.random() * 2.2).toFixed(2)}s`);
+      piece.style.setProperty('--cc-delay', `${(Math.random() * 1.8).toFixed(2)}s`);
+      piece.style.setProperty('--cc-drift', `${Math.round((Math.random() - 0.5) * 140)}px`);
+      ccConfettiEl.appendChild(piece);
+    }
+  }
+
+  function maybeShowCourseCompleteModal(isFullyDone, studentName) {
+    if (!ccModalEl) return;
+    const flagKey = getStudentScopedKey(COURSE_COMPLETE_FLAG_BASE);
+    if (!isFullyDone) {
+      // Clear flag if sessions are reset below 100 so completing again celebrates anew
+      try { localStorage.removeItem(flagKey); } catch (_) {}
+      return;
+    }
+    try {
+      if (localStorage.getItem(flagKey) === '1') return;
+      localStorage.setItem(flagKey, '1');
+    } catch (_) {}
+    if (ccNameEl) ccNameEl.textContent = studentName || 'Explorer';
+    spawnConfettiBurst();
+    ccModalEl.hidden = false;
+  }
+
+  ccCloseBtn?.addEventListener('click', () => {
+    if (ccModalEl) ccModalEl.hidden = true;
+  });
+  ccModalEl?.addEventListener('click', (e) => {
+    if (e.target === ccModalEl) ccModalEl.hidden = true;
+  });
 
   // Initial Dashboard paint happens after catalog & progress load (via snapshot / tab init)
 

@@ -3601,3 +3601,231 @@ body.is-verifying .student-layout {
     transition-duration: 0.01ms !important;
   }
 }
+
+
+/* ================= PROFILE CERTIFICATE CARD ================= */
+.prof-cert-card[hidden] {
+  display: none !important;
+}
+
+.prof-cert-card {
+  margin-top: 20px;
+  padding: 20px 26px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  background: linear-gradient(135deg, #F0FDF4 0%, #FFFFFF 55%, #FFFBEB 100%);
+  border: 1.5px solid #A7F3D0;
+}
+
+.prof-cert-left {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  min-width: 0;
+}
+
+.prof-cert-icon {
+  width: 52px;
+  height: 52px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, #147B68, #10B981);
+  color: #FFFFFF;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  box-shadow: 0 8px 18px rgba(20, 123, 104, 0.25);
+}
+
+.prof-cert-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.prof-cert-title {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 15.5px;
+  font-weight: 800;
+  color: #0F172A;
+}
+
+.prof-cert-desc {
+  font-size: 13px;
+  color: #475569;
+  line-height: 1.45;
+}
+
+.prof-cert-badge {
+  flex-shrink: 0;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: #FFFBEB;
+  border: 1px solid #FDE68A;
+  color: #B45309;
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+@media (max-width: 720px) {
+  .prof-cert-card {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+/* ================= ONE-TIME COURSE COMPLETION CELEBRATION MODAL ================= */
+.cc-backdrop[hidden] {
+  display: none !important;
+}
+
+.cc-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 300;
+  background: rgba(7, 22, 18, 0.82);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  overflow: hidden;
+  animation: ccFadeIn 280ms ease;
+}
+
+@keyframes ccFadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.cc-confetti {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.cc-piece {
+  position: absolute;
+  top: -16px;
+  width: 10px;
+  height: 14px;
+  border-radius: 3px;
+  opacity: 0.92;
+  animation: ccFall var(--cc-dur, 3.2s) linear var(--cc-delay, 0s) infinite;
+}
+
+@keyframes ccFall {
+  0% {
+    transform: translate3d(0, -10px, 0) rotate(0deg);
+    opacity: 1;
+  }
+  100% {
+    transform: translate3d(var(--cc-drift, 40px), 108vh, 0) rotate(540deg);
+    opacity: 0.2;
+  }
+}
+
+@keyframes ccPop {
+  0% { opacity: 0; transform: scale(0.86) translateY(18px); }
+  100% { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+.cc-card {
+  position: relative;
+  z-index: 2;
+  width: min(92vw, 460px);
+  background: #FFFFFF;
+  border-radius: 24px;
+  padding: 36px 30px 30px;
+  text-align: center;
+  border: 2px solid rgba(16, 185, 129, 0.3);
+  box-shadow: 0 28px 70px rgba(0, 0, 0, 0.38), 0 0 40px rgba(16, 185, 129, 0.25);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  animation: ccPop 420ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@keyframes ccTrophyPulse {
+  0%, 100% { transform: scale(1); box-shadow: 0 0 28px rgba(251, 191, 36, 0.45); }
+  50% { transform: scale(1.06); box-shadow: 0 0 42px rgba(251, 191, 36, 0.65); }
+}
+
+.cc-trophy {
+  width: 84px;
+  height: 84px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #FDE047 0%, #F59E0B 100%);
+  color: #FFFFFF;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: ccTrophyPulse 2s ease-in-out infinite;
+}
+
+.cc-title {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 24px;
+  font-weight: 800;
+  color: #0F172A;
+  letter-spacing: -0.025em;
+}
+
+.cc-desc {
+  font-size: 14.5px;
+  color: #475569;
+  line-height: 1.5;
+  max-width: 380px;
+}
+
+.cc-cert-box {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: #ECFDF5;
+  border: 1px solid #A7F3D0;
+  color: #065F46;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.4;
+  text-align: left;
+}
+
+.cc-cert-box svg {
+  flex-shrink: 0;
+  color: #147B68;
+}
+
+.cc-btn {
+  margin-top: 6px;
+  padding: 12px 28px;
+  border-radius: 12px;
+  border: none;
+  background: linear-gradient(135deg, #147B68 0%, #10B981 100%);
+  color: #FFFFFF;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 14.5px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 10px 24px rgba(20, 123, 104, 0.3);
+  transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 200ms ease;
+}
+
+.cc-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 28px rgba(20, 123, 104, 0.4);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cc-confetti { display: none; }
+  .cc-trophy, .cc-card { animation: none; }
+}
