@@ -744,7 +744,178 @@
       </section>
 
       <div class="tab-panel" id="tab-profile" hidden>
-        <h1 class="page-heading">Your Profile</h1>
+        <!-- Top Header Row (clears fixed top-right timer pill) -->
+        <header class="prof-topbar">
+          <h1 class="prof-heading">Your Profile</h1>
+        </header>
+
+        <!-- Hero Profile Card with Line-Art Background Patterns -->
+        <section class="prof-hero prof-stagger" style="--prof-delay: 0ms;" aria-label="Student profile summary">
+          <div class="prof-hero-glow" aria-hidden="true"></div>
+          <svg class="prof-hero-art" viewBox="0 0 1000 220" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <!-- Delicate circular currency rings -->
+            <g fill="none" stroke="rgba(255,255,255,0.10)" stroke-width="1.3">
+              <circle cx="810" cy="110" r="88" stroke-dasharray="6 6" />
+              <circle cx="810" cy="110" r="64" />
+            </g>
+            <!-- Tilted Banknote Outline (upper center-right) -->
+            <g transform="translate(555, 58) rotate(-18)" fill="none" stroke="rgba(255,255,255,0.14)" stroke-width="1.6">
+              <rect x="-74" y="-39" width="148" height="78" rx="10" />
+              <rect x="-62" y="-28" width="124" height="56" rx="6" />
+              <circle cx="0" cy="0" r="16" />
+              <text x="0" y="6" text-anchor="middle" fill="rgba(255,255,255,0.14)" stroke="none" font-family="Plus Jakarta Sans, sans-serif" font-size="20" font-weight="700">&#8377;</text>
+              <line x1="-50" y1="16" x2="-30" y2="16" />
+              <line x1="30" y1="-16" x2="50" y2="-16" />
+            </g>
+            <!-- Stacked Coin Cylinders (lower center-right) -->
+            <g transform="translate(645, 178)" fill="none" stroke="rgba(255,255,255,0.14)" stroke-width="1.5">
+              <ellipse cx="0" cy="-38" rx="26" ry="8.5" />
+              <path d="M-26 -38 v13 a26 8.5 0 0 0 52 0 v-13" />
+              <path d="M-26 -25 v13 a26 8.5 0 0 0 52 0 v-13" />
+              <path d="M-26 -12 v13 a26 8.5 0 0 0 52 0 v-13" />
+              <path d="M-26 1 v13 a26 8.5 0 0 0 52 0 v-13" />
+              <g transform="translate(42, 12)">
+                <ellipse cx="0" cy="-24" rx="24" ry="8" />
+                <path d="M-24 -24 v12 a24 8 0 0 0 48 0 v-12" />
+                <path d="M-24 -12 v12 a24 8 0 0 0 48 0 v-12" />
+                <path d="M-24 0 v12 a24 8 0 0 0 48 0 v-12" />
+              </g>
+            </g>
+            <!-- Ascending line chart / growth arrow -->
+            <g fill="none" stroke="rgba(255,255,255,0.15)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="710,165 765,135 815,148 890,72 955,36" />
+              <polyline points="935,34 955,36 950,56" />
+              <circle cx="765" cy="135" r="3.5" fill="rgba(255,255,255,0.16)" />
+              <circle cx="815" cy="148" r="3.5" fill="rgba(255,255,255,0.16)" />
+              <circle cx="890" cy="72" r="3.5" fill="rgba(255,255,255,0.16)" />
+            </g>
+          </svg>
+
+          <div class="prof-hero-left">
+            <div class="prof-avatar-ring">
+              <span class="prof-avatar-inner" id="prof-avatar-initial" aria-hidden="true">J</span>
+            </div>
+            <div class="prof-details-stack">
+              <h2 class="prof-name" id="prof-name">John Doe</h2>
+              <p class="prof-id-line" id="prof-id-line">Student ID: KSH-2026-0424 &#8226; Class 6 &#8226; Section A</p>
+              <div class="prof-level-badge">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="#FDE047" stroke="#F59E0B" stroke-width="1" aria-hidden="true">
+                  <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
+                </svg>
+                <span id="prof-level-text">Level 1 &#8226; Money Explorer</span>
+              </div>
+              <div class="prof-level-prog">
+                <div class="prof-level-meta">
+                  <span id="prof-level-left">Level 1 Progress</span>
+                  <span id="prof-level-right">0% to Level 2</span>
+                </div>
+                <div class="prof-level-track" aria-hidden="true">
+                  <div class="prof-level-fill" id="prof-level-fill" style="width: 0%;"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="prof-hero-stats" aria-label="Profile highlights">
+            <div class="prof-stat-item">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="#FBBF24" stroke="#F59E0B" stroke-width="1" aria-hidden="true">
+                <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
+              </svg>
+              <div class="prof-stat-copy">
+                <strong id="prof-stat-stars">0</strong>
+                <span>Stars</span>
+              </div>
+            </div>
+            <span class="prof-stat-divider" aria-hidden="true"></span>
+            <div class="prof-stat-item">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#34D399" stroke-width="2.4" aria-hidden="true">
+                <circle cx="12" cy="12" r="9" stroke-opacity="0.35" />
+                <path d="M12 3a9 9 0 0 1 9 9" stroke-linecap="round" />
+              </svg>
+              <div class="prof-stat-copy">
+                <strong id="prof-stat-sessions">0/100</strong>
+                <span>Sessions Done</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Academic & Course Details Row (2 Equal Cards) -->
+        <section class="prof-cards-grid" aria-label="Academic and course details">
+          <article class="prof-card prof-stagger" style="--prof-delay: 60ms;">
+            <h3 class="prof-card-title">Academic Details</h3>
+            <div class="prof-fields-grid prof-fields-3">
+              <div class="prof-field">
+                <span class="prof-field-label">Institution</span>
+                <span class="prof-field-val" id="prof-institution">St. Xavier's High School, Mumbai</span>
+              </div>
+              <div class="prof-field">
+                <span class="prof-field-label">Class &amp; Section</span>
+                <span class="prof-field-val" id="prof-class-section">Class 6 - Section A</span>
+              </div>
+              <div class="prof-field">
+                <span class="prof-field-label">Roll Number</span>
+                <span class="prof-field-val" id="prof-roll-no">Roll No. 24</span>
+              </div>
+              <div class="prof-field">
+                <span class="prof-field-label">Academic Year</span>
+                <span class="prof-field-val" id="prof-acad-year">2026 - 2027</span>
+              </div>
+              <div class="prof-field">
+                <span class="prof-field-label">Medium of Instruction</span>
+                <span class="prof-field-val" id="prof-medium">English</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="prof-card prof-stagger" style="--prof-delay: 120ms;">
+            <h3 class="prof-card-title">Course &amp; Program Details</h3>
+            <div class="prof-fields-grid prof-fields-2">
+              <div class="prof-field">
+                <span class="prof-field-label">Enrolled Program</span>
+                <span class="prof-field-val" id="prof-program">Koshify Financial Literacy - Class 6</span>
+              </div>
+              <div class="prof-field">
+                <span class="prof-field-label">Current Session</span>
+                <span class="prof-field-val" id="prof-current-session">Session 1: What Is a Bank? (Up Next)</span>
+              </div>
+              <div class="prof-field">
+                <span class="prof-field-label">Completed Sessions</span>
+                <span class="prof-field-val" id="prof-completed-sessions">0 of 100</span>
+                <span class="prof-mini-track" aria-hidden="true">
+                  <span class="prof-mini-fill" id="prof-completed-bar" style="width: 0%;"></span>
+                </span>
+              </div>
+              <div class="prof-field">
+                <span class="prof-field-label">Average Quiz Score</span>
+                <span class="prof-field-val" id="prof-avg-score">0% Mastery Rate</span>
+              </div>
+            </div>
+          </article>
+        </section>
+
+        <!-- Parent & Contact Information Card (No Email Field) -->
+        <section class="prof-card prof-parent-card prof-stagger" style="--prof-delay: 180ms;" aria-label="Parent and contact information">
+          <div class="prof-parent-left">
+            <h3 class="prof-card-title">Parent &amp; Contact Information</h3>
+            <div class="prof-parent-fields">
+              <div class="prof-field">
+                <span class="prof-field-label">Parent/Guardian Name</span>
+                <span class="prof-field-val prof-field-lg" id="prof-parent-name">Mr. Rajesh Kumar Doe</span>
+              </div>
+              <div class="prof-field">
+                <span class="prof-field-label">Parent's Mobile</span>
+                <span class="prof-field-val prof-field-lg" id="prof-parent-mobile">+91 98765 43210</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="prof-piggy-wrap" aria-hidden="true">
+            <img class="prof-piggy-img" src="/Assets/Graphics/pcardyps.png" alt="" loading="lazy" />
+          </div>
+        </section>
+
+        <footer class="prof-footer-ts" id="prof-last-updated">Last updated on 25 Dec 2026</footer>
       </div>
     </main>
   </div>

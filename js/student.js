@@ -236,6 +236,7 @@
               renderTimerUI();
               renderCurriculum();
               renderDashboard(false);
+              renderProfile(false);
               startTimerLoops();
             },
             () => {}
@@ -280,6 +281,7 @@
     if (tab === 'dashboard') renderDashboard(true);
     if (tab === 'curriculum') renderCurriculum();
     if (tab === 'koshai') window.KoshifyKoshAI?.onTabOpen();
+    if (tab === 'profile') renderProfile(true);
     saveLastScreenState(tab, activeSession ? activeSession.id : null, activePhase);
   }
 
@@ -471,6 +473,139 @@
     } else {
       if (arcEl) arcEl.style.strokeDashoffset = `${targetOffset}`;
       if (sumBarEl) sumBarEl.style.width = `${overallPct}%`;
+    }
+  }
+
+  // ================= YOUR PROFILE RENDERER =================
+  const PROF_LEVEL_TITLES = [
+    '',
+    'Money Explorer',
+    'Smart Saver',
+    'Budget Builder',
+    'Interest Detective',
+    'Goal Planner',
+    'Financial Apprentice',
+    'Cyber Guardian',
+    'UPI Navigator',
+    'Young Entrepreneur',
+    'Koshify Master'
+  ];
+
+  function formatIndianMobile(raw) {
+    const digits = String(raw || '').replace(/\D/g, '');
+    if (digits.length === 10) return `+91 ${digits.slice(0, 5)} ${digits.slice(5)}`;
+    if (digits.length === 12 && digits.startsWith('91')) {
+      return `+91 ${digits.slice(2, 7)} ${digits.slice(7)}`;
+    }
+    return raw ? String(raw) : '+91 98765 43210';
+  }
+
+  function formatProfileDate(ts) {
+    try {
+      const d = ts && typeof ts.toDate === 'function' ? ts.toDate() : (ts ? new Date(ts) : new Date());
+      if (Number.isNaN(d.getTime())) return '25 Dec 2026';
+      return new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }).format(d);
+    } catch (_) {
+      return '25 Dec 2026';
+    }
+  }
+
+  function renderProfile(animate = false) {
+    const panel = document.getElementById('tab-profile');
+    if (!panel) return;
+
+    const d = window.CURRENT_STUDENT || {};
+    const name = String(d.fullName || d.studentName || '').trim() || 'John Doe';
+    const initial = name.charAt(0).toUpperCase() || 'J';
+    const studentId = String(d.studentId || window.CURRENT_AUTH?.studentId || '').trim() || 'KSH-2026-0424';
+    const rawClass = String(d.studentClass || '6').replace(/^0+/, '') || '6';
+    const section = String(d.section || 'A').trim().toUpperCase();
+    const schoolName = String(d.schoolName || '').trim() || "St. Xavier's High School, Mumbai";
+    const rollNo = String(d.rollNo || d.rollNumber || '').trim() || '24';
+    const acadYear = String(d.academicYear || '').trim() || '2026 - 2027';
+    const medium = String(d.medium || '').trim() || 'English';
+    const parentName = String(d.parentName || '').trim() || 'Mr. Rajesh Kumar Doe';
+    const parentMobile = formatIndianMobile(d.parentMobile);
+
+    const totalSessions = SESSION_CATALOG.length || 100;
+    let completedCount = 0;
+    let starsEarned = 0;
+    let quizzesDone = 0;
+    let scorePctSum = 0;
+    let nextSession = null;
+
+    for (const s of SESSION_CATALOG) {
+      const prog = sessionProgress[String(s.id)] || {};
+      if (prog.completed) {
+        completedCount++;
+        const st = Number(prog.stars || 0);
+        starsEarned += st;
+        quizzesDone++;
+        if (prog.score !== undefined && prog.total) {
+          scorePctSum += Math.round((Number(prog.score) / Math.max(1, Number(prog.total))) * 100);
+        } else {
+          scorePctSum += st >= 3 ? 100 : st === 2 ? 67 : st === 1 ? 33 : 0;
+        }
+      } else if (!nextSession) {
+        nextSession = s;
+      }
+    }
+
+    const overallPct = Math.round((completedCount / totalSessions) * 100);
+    const avgScore = quizzesDone > 0 ? Math.round(scorePctSum / quizzesDone) : 0;
+    const isMaxed = completedCount >= totalSessions;
+    const level = isMaxed ? 10 : Math.min(10, Math.floor(completedCount / 10) + 1);
+    const levelTitle = PROF_LEVEL_TITLES[level] || 'Financial Apprentice';
+    const levelPct = isMaxed ? 100 : (completedCount % 10) * 10;
+
+    const setText = (id, val) => {
+      const el = document.getElementById(id);
+      if (el) el.textContent = val;
+    };
+
+    setText('prof-avatar-initial', initial);
+    setText('prof-name', name);
+    setText('prof-id-line', `Student ID: ${studentId} • Class ${rawClass} • Section ${section}`);
+    setText('prof-level-text', `Level ${level} • ${levelTitle}`);
+    setText('prof-level-left', isMaxed ? 'Level 10 Complete' : `Level ${level} Progress`);
+    setText('prof-level-right', isMaxed ? '100% Mastered' : `${levelPct}% to Level ${level + 1}`);
+    setText('prof-stat-stars', starsEarned.toLocaleString('en-IN'));
+    setText('prof-stat-sessions', `${completedCount}/${totalSessions}`);
+
+    setText('prof-institution', schoolName);
+    setText('prof-class-section', `Class ${rawClass} - Section ${section}`);
+    setText('prof-roll-no', `Roll No. ${rollNo}`);
+    setText('prof-acad-year', acadYear);
+    setText('prof-medium', medium);
+
+    setText('prof-program', `Koshify Financial Literacy - Class ${rawClass}`);
+    setText(
+      'prof-current-session',
+      nextSession
+        ? `Session ${nextSession.id}: ${nextSession.title} (Up Next)`
+        : 'All 100 Sessions Completed!'
+    );
+    setText('prof-completed-sessions', `${completedCount} of ${totalSessions}`);
+    setText('prof-avg-score', `${avgScore}% Mastery Rate`);
+
+    setText('prof-parent-name', parentName);
+    setText('prof-parent-mobile', parentMobile);
+    setText('prof-last-updated', `Last updated on ${formatProfileDate(d.updatedAt || d.createdAt)}`);
+
+    const levelFill = document.getElementById('prof-level-fill');
+    const compBar = document.getElementById('prof-completed-bar');
+    if (animate) {
+      if (levelFill) levelFill.style.width = '0%';
+      if (compBar) compBar.style.width = '0%';
+      requestAnimationFrame(() => {
+        requestAnimationFrame(() => {
+          if (levelFill) levelFill.style.width = `${levelPct}%`;
+          if (compBar) compBar.style.width = `${overallPct}%`;
+        });
+      });
+    } else {
+      if (levelFill) levelFill.style.width = `${levelPct}%`;
+      if (compBar) compBar.style.width = `${overallPct}%`;
     }
   }
 
@@ -973,6 +1108,7 @@
     clearMidProgress(sessionId);
     renderCurriculum();
     renderDashboard(false);
+    renderProfile(false);
 
     const user = window.auth?.currentUser;
     const sid = window.CURRENT_AUTH?.studentId;
@@ -2122,6 +2258,7 @@
   const initialActive = navItems.find((b) => b.classList.contains('is-active')) || navItems[0];
   moveActivePill(initialActive);
   renderDashboard(true);
+  renderProfile(false);
   window.addEventListener('resize', () => {
     const cur = navItems.find((b) => b.classList.contains('is-active'));
     if (cur) moveActivePill(cur);
