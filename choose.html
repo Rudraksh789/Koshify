@@ -186,26 +186,27 @@
         <p class="kosh-caption" id="kosh-caption" aria-label="An AI agent built to solve every doubt"></p>
       </div>
 
-      <!-- STAGE 4: LARGE 3D OPEN NOTEBOOK + PHOTOREALISTIC PEN + SILKY SINGLE-SHEET PAGE TURNS -->
+      <!-- STAGE 4: LARGE 3D OPEN NOTEBOOK + ZERO-OFFSET PEN + 16-STRIP CURVED PAGE TURNS -->
       <div class="notebook-stage" id="notebook-stage" aria-hidden="true" aria-live="off">
         <div class="nb-scene" id="nb-scene">
           <div class="nb-book" id="nb-book">
-            <!-- Grounded Desk Contact Shadow -->
+            <!-- Grounded 2-Layer Desk Shadow -->
             <div class="nb-desk-shadow" aria-hidden="true"></div>
 
-            <!-- Thick Embossed Emerald Leather Cover -->
+            <!-- Deep Stitched Emerald Leather Cover -->
             <div class="nb-cover" aria-hidden="true">
+              <div class="nb-cover-foil"></div>
               <div class="nb-cover-stitch"></div>
               <div class="nb-cover-spine"></div>
             </div>
 
-            <!-- Multi-layered Stacked Paper Edges (Left / Right / Bottom thickness) -->
+            <!-- Thick Multi-Layer Stacked Ivory Page Edges (Left / Right / Bottom) -->
             <div class="nb-edge-stack nb-edge-stack--left" aria-hidden="true"></div>
             <div class="nb-edge-stack nb-edge-stack--right" aria-hidden="true"></div>
             <div class="nb-edge-stack nb-edge-stack--bottom-left" aria-hidden="true"></div>
             <div class="nb-edge-stack nb-edge-stack--bottom-right" aria-hidden="true"></div>
 
-            <!-- z-index: 10 — Base Open Spread (Clean cream ruled pages for Spread 1, 2 & blank Spread 3) -->
+            <!-- z-index: 10 — Base Open Spread -->
             <div class="nb-spread-base" aria-hidden="true">
               <div class="nb-half nb-half--left">
                 <div class="nb-paper-grain"></div>
@@ -221,12 +222,11 @@
               </div>
             </div>
 
-            <!-- z-index: 25 — Shared Full-Spread SVG + Pen Coordinate Container (ZERO OFFSET NIB LOCK!) -->
-            <div class="nb-svg-stage" id="nb-svg-stage">
+            <!-- z-index: 25 — Direct Sibling Parent for <svg> + #nb-pen (EXACT 0-OFFSET NIB LOCK) -->
+            <div class="nb-spread-canvas" id="nb-spread-canvas">
               <svg class="nb-handwriting nb-handwriting--s1" id="nb-hw-1" viewBox="0 0 1000 660" preserveAspectRatio="none" aria-hidden="true"></svg>
               <svg class="nb-handwriting nb-handwriting--s2" id="nb-hw-2" viewBox="0 0 1000 660" preserveAspectRatio="none" aria-hidden="true"></svg>
 
-              <!-- Photorealistic Fountain Pen directly inside same coordinate parent (nib tip at exact (0,0)) -->
               <div class="nb-pen" id="nb-pen" aria-hidden="true">
                 <img
                   id="nb-pen-img"
@@ -238,48 +238,14 @@
               </div>
             </div>
 
-            <!-- z-index: 40 — Single Smooth Curved Turning Sheet 1 (display:none when turn1P === 0 or 1) -->
-            <div class="nb-turn-sheet" id="nb-turn-1" aria-hidden="true">
-              <div class="nb-turn-face nb-turn-face--front">
-                <div class="nb-paper-grain"></div>
-                <div class="nb-paper-lines"></div>
-                <div class="nb-margin-line"></div>
-                <svg class="nb-turn-svg" id="nb-turn-svg-1" viewBox="0 0 1000 660" preserveAspectRatio="none"></svg>
-                <div class="nb-spine-gutter nb-spine-gutter--right"></div>
-                <div class="nb-turn-sheen" id="nb-sheen-1f"></div>
-              </div>
-              <div class="nb-turn-face nb-turn-face--back">
-                <div class="nb-paper-grain"></div>
-                <div class="nb-paper-lines" style="opacity:0.42;"></div>
-                <div class="nb-margin-line nb-margin-line--left" style="opacity:0.32;"></div>
-                <div class="nb-spine-gutter nb-spine-gutter--left"></div>
-                <div class="nb-turn-sheen nb-turn-sheen--back" id="nb-sheen-1b"></div>
-              </div>
-            </div>
+            <!-- z-index: 40 — True 16-Strip Curved 3D Turning Sheets (display:none when turnP === 0 or 1) -->
+            <div class="nb-turning-sheet" id="nb-turn-1" aria-hidden="true"></div>
+            <div class="nb-turning-sheet" id="nb-turn-2" aria-hidden="true"></div>
 
-            <!-- z-index: 42 — Single Smooth Curved Turning Sheet 2 (display:none when turn2P === 0 or 1) -->
-            <div class="nb-turn-sheet" id="nb-turn-2" aria-hidden="true">
-              <div class="nb-turn-face nb-turn-face--front">
-                <div class="nb-paper-grain"></div>
-                <div class="nb-paper-lines"></div>
-                <div class="nb-margin-line"></div>
-                <svg class="nb-turn-svg" id="nb-turn-svg-2" viewBox="0 0 1000 660" preserveAspectRatio="none"></svg>
-                <div class="nb-spine-gutter nb-spine-gutter--right"></div>
-                <div class="nb-turn-sheen" id="nb-sheen-2f"></div>
-              </div>
-              <div class="nb-turn-face nb-turn-face--back">
-                <div class="nb-paper-grain"></div>
-                <div class="nb-paper-lines" style="opacity:0.42;"></div>
-                <div class="nb-margin-line nb-margin-line--left" style="opacity:0.32;"></div>
-                <div class="nb-spine-gutter nb-spine-gutter--left"></div>
-                <div class="nb-turn-sheen nb-turn-sheen--back" id="nb-sheen-2b"></div>
-              </div>
-            </div>
-
-            <!-- Soft Traveling Cast Shadow on Underneath Page During Turn -->
+            <!-- Soft Traveling Cast Shadow Underneath Active Turning Sheet -->
             <div class="nb-under-shadow" id="nb-under-shadow" aria-hidden="true"></div>
 
-            <!-- z-index: 50 — Subtle Center Spine Crease Shadow Overlay -->
+            <!-- z-index: 50 — Real Curved Center Spine Crease Highlight & Shadow -->
             <div class="nb-center-crease" aria-hidden="true"></div>
           </div>
         </div>

@@ -633,7 +633,7 @@ body.is-unlocked {
   text-shadow: 0 0 24px rgba(229, 169, 59, 0.35);
 }
 
-/* ================= STAGE 4: LARGE 3D OPEN NOTEBOOK + PHOTOREALISTIC PEN + 16-STRIP CURL ================= */
+/* ================= STAGE 4: LARGE 3D OPEN NOTEBOOK + ZERO-OFFSET PEN + 16-STRIP CURL ================= */
 .notebook-stage {
   position: absolute;
   inset: 0;
@@ -645,7 +645,7 @@ body.is-unlocked {
   opacity: 0;
   pointer-events: none;
   contain: layout style paint;
-  perspective: 2200px;
+  perspective: 2000px;
 }
 
 .nb-scene {
@@ -653,7 +653,7 @@ body.is-unlocked {
   width: min(94vw, 1020px);
   max-height: 76vh;
   aspect-ratio: 1.52 / 1;
-  perspective: 2200px;
+  perspective: 2000px;
   transform-style: preserve-3d;
   will-change: transform, opacity;
 }
@@ -662,40 +662,50 @@ body.is-unlocked {
   position: relative;
   width: 100%;
   height: 100%;
+  transform: rotateX(12deg) translateZ(0);
   transform-style: preserve-3d;
 }
 
-/* Grounded Desk Contact Shadow */
+/* Grounded 2-Layer Desk Shadow */
 .nb-desk-shadow {
   position: absolute;
-  inset: 2% -2% -5% -2%;
-  border-radius: 22px;
-  background: radial-gradient(ellipse at 50% 62%, rgba(0, 0, 0, 0.72) 0%, rgba(0, 0, 0, 0.34) 55%, transparent 78%);
-  transform: translate3d(0, 26px, -40px);
+  inset: 0;
+  border-radius: 16px;
+  box-shadow:
+    0 28px 60px rgba(0, 0, 0, 0.65),
+    0 8px 18px rgba(0, 0, 0, 0.45);
   pointer-events: none;
 }
 
-/* Thick Embossed Emerald Leather Cover */
+/* Deep Stitched Emerald Leather Cover */
 .nb-cover {
   position: absolute;
   inset: -12px -14px -16px -14px;
-  border-radius: 16px;
+  border-radius: 14px;
   background:
-    radial-gradient(circle at 20% 15%, rgba(52, 211, 153, 0.14) 0%, transparent 45%),
-    linear-gradient(148deg, #0D3F34 0%, #092B24 52%, #051B16 100%);
-  border: 1.5px solid rgba(229, 169, 59, 0.32);
+    radial-gradient(circle at 22% 16%, rgba(52, 211, 153, 0.14) 0%, transparent 45%),
+    linear-gradient(155deg, #0B382E 0%, #07261F 52%, #041A15 100%);
+  border: 1px solid rgba(229, 169, 59, 0.22);
   box-shadow:
-    0 32px 68px rgba(0, 0, 0, 0.65),
-    0 12px 26px rgba(0, 0, 0, 0.45),
-    inset 0 1px 0 rgba(255, 255, 255, 0.14),
-    inset 0 -4px 10px rgba(0, 0, 0, 0.45);
+    0 28px 60px rgba(0, 0, 0, 0.65),
+    0 8px 18px rgba(0, 0, 0, 0.45),
+    inset 0 1px 0 rgba(255, 255, 255, 0.12),
+    inset 0 -4px 10px rgba(0, 0, 0, 0.48);
+}
+
+.nb-cover-foil {
+  position: absolute;
+  inset: 4px;
+  border-radius: 11px;
+  border: 1px solid rgba(229, 169, 59, 0.22);
+  pointer-events: none;
 }
 
 .nb-cover-stitch {
   position: absolute;
-  inset: 6px;
-  border-radius: 11px;
-  border: 1px dashed rgba(229, 169, 59, 0.30);
+  inset: 8px;
+  border-radius: 9px;
+  border: 1px dashed rgba(229, 169, 59, 0.28);
   pointer-events: none;
 }
 
@@ -719,71 +729,71 @@ body.is-unlocked {
 
 .nb-edge-stack--left {
   top: 2px;
-  bottom: -6px;
-  left: -8px;
-  width: 10px;
+  bottom: -8px;
+  left: -9px;
+  width: 11px;
   border-radius: 5px 0 0 5px;
   background:
     repeating-linear-gradient(
       to right,
-      #B8AC96 0px,
-      #DFD6C2 1px,
-      #EBE4D4 2px,
-      #CFC4AE 3px
+      #B5A88F 0px,
+      #CEC3AB 1px,
+      #DED5C1 2px,
+      #ECE5D5 3px
     );
-  box-shadow: -2px 4px 10px rgba(0, 0, 0, 0.32);
+  box-shadow: -3px 5px 12px rgba(0, 0, 0, 0.36);
 }
 
 .nb-edge-stack--right {
   top: 2px;
-  bottom: -6px;
-  right: -8px;
-  width: 10px;
+  bottom: -8px;
+  right: -9px;
+  width: 11px;
   border-radius: 0 5px 5px 0;
   background:
     repeating-linear-gradient(
       to left,
-      #B8AC96 0px,
-      #DFD6C2 1px,
-      #EBE4D4 2px,
-      #CFC4AE 3px
+      #B5A88F 0px,
+      #CEC3AB 1px,
+      #DED5C1 2px,
+      #ECE5D5 3px
     );
-  box-shadow: 2px 4px 10px rgba(0, 0, 0, 0.32);
+  box-shadow: 3px 5px 12px rgba(0, 0, 0, 0.36);
 }
 
 .nb-edge-stack--bottom-left {
-  bottom: -9px;
+  bottom: -10px;
   left: 0;
   width: 50%;
-  height: 10px;
+  height: 11px;
   border-radius: 0 0 2px 6px;
   background:
-    linear-gradient(90deg, transparent 78%, rgba(0, 0, 0, 0.25) 100%),
+    linear-gradient(90deg, transparent 74%, rgba(0, 0, 0, 0.28) 100%),
     repeating-linear-gradient(
       to bottom,
-      #EBE4D4 0px,
-      #DFD6C2 2px,
-      #CFC4AE 4px,
-      #B8AC96 6px
+      #ECE5D5 0px,
+      #DED5C1 2px,
+      #CEC3AB 4px,
+      #B5A88F 6px
     );
   transform-origin: top center;
   transform: skewX(18deg);
 }
 
 .nb-edge-stack--bottom-right {
-  bottom: -9px;
+  bottom: -10px;
   left: 50%;
   width: 50%;
-  height: 10px;
+  height: 11px;
   border-radius: 0 0 6px 2px;
   background:
-    linear-gradient(90deg, rgba(0, 0, 0, 0.25) 0%, transparent 22%),
+    linear-gradient(90deg, rgba(0, 0, 0, 0.28) 0%, transparent 26%),
     repeating-linear-gradient(
       to bottom,
-      #EBE4D4 0px,
-      #DFD6C2 2px,
-      #CFC4AE 4px,
-      #B8AC96 6px
+      #ECE5D5 0px,
+      #DED5C1 2px,
+      #CEC3AB 4px,
+      #B5A88F 6px
     );
   transform-origin: top center;
   transform: skewX(-18deg);
@@ -870,39 +880,39 @@ body.is-unlocked {
   right: 9.5%;
 }
 
-/* Deep Realistic Center Spine Gutter */
+/* Real Curved Center Spine Gutter */
 .nb-spine-gutter {
   position: absolute;
   top: 0;
   bottom: 0;
-  width: 24%;
+  width: 26%;
   pointer-events: none;
 }
 
 .nb-spine-gutter--left {
   right: 0;
-  background: linear-gradient(90deg, transparent 22%, rgba(15, 23, 18, 0.06) 68%, rgba(0, 0, 0, 0.22) 100%);
+  background: linear-gradient(90deg, transparent 14%, rgba(255, 255, 255, 0.22) 52%, rgba(15, 23, 18, 0.08) 78%, rgba(0, 0, 0, 0.28) 100%);
 }
 
 .nb-spine-gutter--right {
   left: 0;
-  background: linear-gradient(90deg, rgba(0, 0, 0, 0.22) 0%, rgba(15, 23, 18, 0.06) 32%, transparent 82%);
+  background: linear-gradient(90deg, rgba(0, 0, 0, 0.28) 0%, rgba(15, 23, 18, 0.08) 22%, rgba(255, 255, 255, 0.22) 48%, transparent 86%);
 }
 
 .nb-center-crease {
   position: absolute;
   top: 0;
   bottom: 0;
-  left: 48.8%;
-  width: 2.4%;
+  left: 48.2%;
+  width: 3.6%;
   z-index: 50;
-  opacity: 0.16;
-  background: linear-gradient(90deg, transparent 0%, rgba(0, 0, 0, 0.85) 50%, transparent 100%);
+  opacity: 0.22;
+  background: linear-gradient(90deg, transparent 0%, rgba(0, 0, 0, 0.65) 44%, rgba(0, 0, 0, 0.92) 50%, rgba(0, 0, 0, 0.65) 56%, transparent 100%);
   pointer-events: none;
 }
 
-/* Shared Full-Spread SVG + Pen Coordinate Stage (guarantees ZERO nib offset!) */
-.nb-svg-stage {
+/* Direct Sibling Parent for Full-Spread <svg> + #nb-pen (EXACT 0-OFFSET NIB LOCK) */
+.nb-spread-canvas {
   position: absolute;
   inset: 0;
   width: 100%;
@@ -949,8 +959,8 @@ body.is-unlocked {
   pointer-events: none;
 }
 
-/* Silky Single-Sheet Curved Turning Overlay (display:none except during active turn!) */
-.nb-turn-sheet {
+/* True 16-Strip Nested Cylindrical 3D Curved Turning Sheet (display:none at rest!) */
+.nb-turning-sheet {
   display: none;
   position: absolute;
   top: 0;
@@ -958,37 +968,61 @@ body.is-unlocked {
   left: 50%;
   width: 50%;
   z-index: 40;
-  transform-origin: left center;
   transform-style: preserve-3d;
   pointer-events: none;
-  will-change: transform;
 }
 
 #nb-turn-2 {
   z-index: 42;
 }
 
-.nb-turn-face {
+.nb-strip {
+  position: absolute;
+  top: 0;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  transform-origin: left center;
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+.nb-strip--root {
+  left: 0;
+  width: calc(100% / 16);
+}
+
+.nb-strip--child {
+  left: 100%;
+  width: 100%; /* exact 100% — zero compounding width overflow past cover! */
+}
+
+.nb-strip-face {
   position: absolute;
   inset: 0;
   overflow: hidden;
   backface-visibility: hidden;
   -webkit-backface-visibility: hidden;
   background: #FAF7F0;
+  box-shadow: inset -0.5px 0 0 #FAF7F0; /* hides hairline seams without widening */
 }
 
-.nb-turn-face--front {
-  border-radius: 0 6px 6px 0;
-}
-
-.nb-turn-face--back {
-  border-radius: 6px 0 0 6px;
+.nb-strip-face--back {
   transform: rotateY(180deg);
   background: #F4EFE3;
+  box-shadow: inset -0.5px 0 0 #F4EFE3;
 }
 
-/* Completed right-half SVG snapshot aligned identically with full-spread SVG */
-.nb-turn-svg {
+.nb-strip-content {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 1600%; /* 16 * 100% = exact full right-page width */
+  pointer-events: none;
+}
+
+.nb-strip-svg {
   position: absolute;
   top: 0;
   left: -100%;
@@ -997,17 +1031,13 @@ body.is-unlocked {
   pointer-events: none;
 }
 
-/* Smooth moving gradient sheen peaking at mid-turn */
-.nb-turn-sheen {
+/* Smooth solid translucent shade per strip (ZERO accordion stripes!) */
+.nb-strip-shade {
   position: absolute;
   inset: 0;
-  pointer-events: none;
+  background: rgb(12, 18, 16);
   opacity: 0;
-  background: linear-gradient(90deg, rgba(10, 20, 18, 0.0) 0%, rgba(255, 255, 255, 0.22) 38%, rgba(10, 20, 18, 0.22) 100%);
-}
-
-.nb-turn-sheen--back {
-  background: linear-gradient(270deg, rgba(10, 20, 18, 0.0) 0%, rgba(255, 255, 255, 0.18) 38%, rgba(10, 20, 18, 0.22) 100%);
+  pointer-events: none;
 }
 
 /* Photorealistic Angled Fountain Pen (inside #nb-svg-stage, z-index: 60, ZERO box/shadow!) */
