@@ -3,7 +3,7 @@
   "trailingSlash": false,
   "headers": [
     {
-      "source": "/(main|admin|admlogin|student|dev)(.*)",
+      "source": "/(main|admin|admlogin|student|parent|dev)(.*)",
       "headers": [
         { "key": "X-Robots-Tag", "value": "noindex, nofollow" }
       ]

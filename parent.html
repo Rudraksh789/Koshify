@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Koshify | Parent Portal</title>
+  <meta name="theme-color" content="#166552" />
+  <meta name="apple-mobile-web-app-title" content="Koshify" />
+  <link rel="apple-touch-icon" sizes="180x180" href="Assets/Favicon/apple-touch-icon.png" />
+  <link rel="icon" type="image/png" sizes="32x32" href="Assets/Favicon/favicon-32x32.png" />
+  <link rel="icon" type="image/png" sizes="16x16" href="Assets/Favicon/favicon-16x16.png" />
+  <link rel="shortcut icon" href="Assets/Favicon/favicon.ico" />
+  <link rel="manifest" href="Assets/Favicon/site.webmanifest" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Fredoka:wght@600;700&family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="css/student.css" />
+</head>
+<body class="is-verifying">
+  <div class="student-layout" id="parent-layout">
+    <!-- ================= COLLAPSIBLE LEFT SIDEBAR ================= -->
+    <aside class="sidebar" id="parent-sidebar" aria-label="Parent Portal Navigation">
+      <!-- Collapse / Expand Handle -->
+      <button
+        type="button"
+        class="sidebar-toggle"
+        id="parent-sidebar-toggle"
+        aria-label="Collapse navigation panel"
+        aria-expanded="true"
+        title="Collapse sidebar"
+      >
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M15 18l-6-6 6-6" />
+        </svg>
+      </button>
+
+      <!-- Top Brand: Treasure Box + Koshify Wordmark <-> Kf Initials -->
+      <a href="parent.html" class="sidebar-brand" title="Koshify Parent Portal" aria-label="Koshify Parent Portal">
+        <span class="brand-full" aria-hidden="true">
+          <span class="brand-chest">
+            <svg viewBox="0 -26 140 150" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <linearGradient id="psb-leaf-grad" x1="66" y1="44" x2="104" y2="-20" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#166552" />
+                  <stop offset="100%" stop-color="#24826B" />
+                </linearGradient>
+              </defs>
+              <path d="M68 42 C66 12 88 -14 102 -20 C80 -12 64 6 58 22 C54 32 62 40 66 42 Z" fill="#166552" />
+              <path d="M70 42 C70 12 102 -20 102 -20 C110 4 96 22 82 32 C76 38 72 42 70 42 Z" fill="url(#psb-leaf-grad)" />
+              <path d="M34 34 H106 Q122 34 122 50 V110 H18 V50 Q18 34 34 34 Z" fill="#F8F7F4" stroke="#166552" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round" />
+              <path d="M18 62 H122 M18 72 H54 Q62 84 70 84 Q78 84 86 72 H122 M46 35 Q42 48 42 62 M94 35 Q98 48 98 62 M42 72 V110 M98 72 V110" stroke="#166552" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" />
+              <circle cx="70" cy="65" r="17" fill="#166552" />
+              <circle cx="70" cy="65" r="13.2" fill="#E5A93B" />
+            </svg>
+          </span>
+          <span class="brand-wordmark">
+            <span>K</span><span>o</span><span>s</span><span>h</span><span class="wm-i"><span class="wm-i-stem">i</span><span class="wm-i-dot"></span></span><span>f</span><span>y</span>
+          </span>
+        </span>
+
+        <span class="brand-initials" aria-hidden="true">
+          <span class="bi-text">Kf</span>
+          <span class="bi-dot"></span>
+        </span>
+      </a>
+
+      <!-- Primary Navigation Links -->
+      <nav class="sidebar-nav" id="parent-sidebar-nav">
+        <div class="nav-active-pill" id="parent-nav-active-pill" aria-hidden="true"></div>
+
+        <button
+          type="button"
+          class="nav-item is-active"
+          data-tab="dashboard"
+          data-tooltip="Dashboard"
+          style="--item-delay: 80ms;"
+          aria-current="page"
+        >
+          <span class="nav-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="3" width="7" height="7" rx="2" />
+              <rect x="14" y="3" width="7" height="7" rx="2" />
+              <rect x="14" y="14" width="7" height="7" rx="2" />
+              <rect x="3" y="14" width="7" height="7" rx="2" />
+            </svg>
+          </span>
+          <span class="nav-label">Dashboard</span>
+        </button>
+
+        <button
+          type="button"
+          class="nav-item"
+          data-tab="units"
+          data-tooltip="Unit Status"
+          style="--item-delay: 140ms;"
+        >
+          <span class="nav-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="8" y1="6" x2="21" y2="6" />
+              <line x1="8" y1="12" x2="21" y2="12" />
+              <line x1="8" y1="18" x2="21" y2="18" />
+              <polyline points="3 6 4 7 6 5" />
+              <polyline points="3 12 4 13 6 11" />
+              <circle cx="4.5" cy="18" r="1" />
+            </svg>
+          </span>
+          <span class="nav-label">Unit Status</span>
+        </button>
+
+        <button
+          type="button"
+          class="nav-item"
+          data-tab="koshai-logs"
+          data-tooltip="Kosh AI Logs"
+          style="--item-delay: 200ms;"
+        >
+          <span class="nav-icon nav-avatar-icon" aria-hidden="true">
+            <img src="Assets/KoshAI/avatar.png" alt="" class="nav-avatar-img" />
+          </span>
+          <span class="nav-label">Kosh AI Logs</span>
+        </button>
+
+        <button
+          type="button"
+          class="nav-item"
+          data-tab="profile"
+          data-tooltip="Student Profile"
+          style="--item-delay: 260ms;"
+        >
+          <span class="nav-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+              <circle cx="12" cy="7" r="4" />
+            </svg>
+          </span>
+          <span class="nav-label">Student Profile</span>
+        </button>
+      </nav>
+
+      <!-- Bottom Logout Button -->
+      <div class="sidebar-footer">
+        <button
+          type="button"
+          class="logout-btn"
+          id="btn-parent-logout"
+          data-tooltip="Log Out"
+        >
+          <span class="nav-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
+              <polyline points="16 17 21 12 16 7" />
+              <line x1="21" y1="12" x2="9" y2="12" />
+            </svg>
+          </span>
+          <span class="nav-label">Log Out</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- ================= MAIN STAGE SHELL (READY FOR NEXT STEP) ================= -->
+    <main class="student-stage" id="parent-stage">
+      <div class="tab-panel is-active" id="tab-dashboard">
+        <h1 class="page-heading">Dashboard</h1>
+      </div>
+
+      <div class="tab-panel" id="tab-units" hidden>
+        <h1 class="page-heading">Individual Unit Status</h1>
+      </div>
+
+      <div class="tab-panel" id="tab-koshai-logs" hidden>
+        <h1 class="page-heading">Kosh AI Past Conversations</h1>
+      </div>
+
+      <div class="tab-panel" id="tab-profile" hidden>
+        <h1 class="page-heading">Student Profile</h1>
+      </div>
+    </main>
+  </div>
+
+  <!-- Firebase Auth & Firestore -->
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+  <script src="js/firebase-config.js"></script>
+  <script src="js/parent.js"></script>
+</body>
+</html>
