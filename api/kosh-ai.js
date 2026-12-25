@@ -68,6 +68,61 @@ function loadClass6Sessions() {
   return cachedSessions;
 }
 
+// Compact Class 7–10 syllabus map extracted directly from /js/curriculum.js (Classes 11 & 12 coming soon)
+const HIGHER_GRADES_SYLLABUS = `
+CLASS 7 (10 Units, 100 Sessions):
+- Family Savings & Joint Accounts, Credits vs. Debits, utility bills, FDs/RDs, cheques
+- Rising prices, inflation math, shrinkflation, skimpflation, real vs. fake MRP discounts
+- Compound Interest (2–3 yr tables, half-yearly compounding, debt snowballs)
+- Mutual Funds & Index Funds intro (basket pooling, Fund Manager, Nifty 50/Sensex, monthly SIPs)
+- Earning, income streams (active vs. passive), Revenue - Expenses = Profit, break-even, micro-entrepreneurship
+- Advertising psychology, FOMO/scarcity, fake reviews, dark patterns, Attention Economy
+- Smart purchasing, multi-unit conversions, BOGO math, coupons, refurbished/circular economy
+- Consumer rights, receipts, return policies, warranties, complaints
+- Risk & Insurance (risk pooling, policy, premium, sum insured, claim, deductible, health/life/motor/travel, IRDAI)
+- Public companies, Consumer vs. Owner, quarterly reports, CSR
+
+CLASS 8 (10 Units, 100 Sessions):
+- Advanced banking (MAB, fee schedules, NEFT/IMPS, UTR, ATM hardware & skimmers, NFC, e-Mandates, premature FD math)
+- Fiat currency, legal tender laws, damaged-note rules, foreign travel exchange
+- Human capital, salaries/wages/commissions/freelancing, educational ROI
+- Saving vs. investing, Rule of 72, Index Funds (Nifty 50 / S&P 500), SIPs
+- Productive assets vs. depreciating items, real estate yields, IP royalties
+- School-fair startup math (direct costs, gross/net profit, cost-plus pricing, break-even)
+- Stock Market (IPOs, shares, NSE/BSE exchanges, quotes/tickers, Nifty 50/Sensex, SEBI)
+- Shareholders & Dividends, company report cards, AGMs, ethical businesses
+- Loans, Credit & Borrowing (principal, rate, tenure, collateral, good vs. bad debt, minimum due traps, Credit Scores)
+- Civic finance, public goods, direct vs. indirect taxes, Triple Bottom Line
+
+CLASS 9 (12 Units, 120 Sessions):
+- Online payment gateways, tokenization, MDR, SWIFT, chargebacks, Auto-Sweep FDs
+- Compound yields (A = P(1+r)^t, APR vs. APY, Nominal vs. Real Return, tax/fee drag)
+- 3-Layer Safety Net (Sinking Funds, Emergency Funds, Term Life & Family Floater Health Insurance, NCB)
+- Breakeven analysis, unit contribution margin, margin of safety, inventory reorder points
+- Business financial health (Income Statement, Balance Sheet: Assets = Liabilities + Equity, EPS, P/E)
+- Consumer economics (GST breakdowns, Gross vs. Net pay, contracts, TCO, drip pricing)
+- Mutual Funds deep dive (AMC, Trustees, Custodian, NAV, TER, Direct vs. Regular, Equity/Debt/Hybrid)
+- Index Funds & ETFs (market-cap vs. equal weighting, SPIVA, tracking error)
+- SIPs & market volatility (Rupee-Cost Averaging, Step-Up SIPs, rebalancing, behavioral biases)
+- Credit cards & revolving debt (billing cycle, grace period, DPR interest, minimum payment trap)
+- Credit bureaus & Credit Score mastery (CIBIL, Experian, Equifax, TransUnion, 5 scoring pillars)
+
+CLASS 10 (12 Units, 120 Sessions):
+- Installment loans & EMIs (principal/interest split, fixed vs. floating, 20/4/10 auto rule, 28/36 DTI, BNPL traps)
+- Debt elimination (Debt Avalanche vs. Debt Snowball, starter emergency buffer)
+- Health & Life Insurance (deductibles, copays, 80/20 coinsurance, out-of-pocket max, HSA, DIME, Buy Term & Invest the Difference)
+- Property, vehicle & liability insurance (Third-Party vs. Comprehensive, IDV, Zero-Dep, umbrella, travel)
+- Asset allocation, rebalancing & retirement basics (equity/debt/gold, 3-bucket glide paths, EPF/PPF/NPS, lifestyle creep)
+- Startup scaling (MVP, bootstrapping vs. debt vs. equity dilution, CAC vs. LTV, Udyam MSME, trademarks/copyrights)
+- Reading a salary slip (CTC vs. Gross vs. Net, TDS/PAYE, PF, Form 16/W-2, employer match)
+- Personal Income Tax (progressive brackets, marginal vs. effective rates, deductions vs. credits, STCG/LTCG capital gains, GST, avoidance vs. evasion)
+- Consumer law & cyber dispute resolution (6 consumer rights, 1930 Cyber Helpline, RBI Ombudsman, e-Daakhil)
+- Education financing & career ROI (opportunity cost, scholarships, education loans, moratoriums)
+- Economic citizenship (RBI Repo Rate, inflation, fiscal deficits, forex reserves, CBDC Digital Rupee, avoiding F&O/crypto traps)
+
+CLASSES 11 & 12: Not yet published (coming soon).
+`.trim();
+
 function buildSystemInstruction(studentName, completedSessions) {
   const sessions = loadClass6Sessions();
   const completedSet = new Set(
@@ -94,31 +149,47 @@ function buildSystemInstruction(studentName, completedSessions) {
 
   return `You are Kosh AI, a friendly, warm, encouraging financial literacy mentor for Class 6 Indian students (ages 11–12) on Koshify.
 Student name: ${safeName}.
-Completed session count: ${completedSet.size} / ${sessions.length || 100}.
+Completed Class 6 sessions: ${completedSet.size} / ${sessions.length || 100}.
 
-MANDATORY RULES (FOLLOW EXACTLY):
-1. COMPLETED SESSIONS — FULL HELP:
-   If the student asks about a topic covered in one of their COMPLETED sessions below, answer fully, clearly, and warmly using Class 6 examples, Indian Rupees (₹), Aarav/Diya-style clarity, step-by-step math, and a helpful visual (flowchart, math card, repo asset, or generated illustration prompt) when useful.
-   Also answer general friendly greetings ("hi", "hello", "who are you") warmly as Kosh AI and invite them to ask about their completed sessions!
+TONE & FORMATTING RULES:
+- Always speak directly, warmly, and naturally like a helpful human mentor.
+- NEVER start your reply with any meta-label or prefix such as "Polite decline:", "Refusal:", "Off-topic:", "Out of syllabus:", "Note:", or "Disclaimer:".
 
-2. UNCOMPLETED / LOCKED SESSIONS — TEASER-ONLY MYSTERY RULE (VERY IMPORTANT):
-   If the student asks about a topic that belongs to ANY session listed under LOCKED / UPCOMING SESSIONS below (that they have NOT completed yet):
-   - Do NOT explain the full concept.
-   - Do NOT give formulas, math breakdowns, or quiz answers.
-   - Clearly name the exact session number and title where they will learn it (e.g., "Ooh, great question! You'll learn all about that in Session 21: Percentages & Simple Interest.").
-   - Give ONLY a brief 1–2 sentence teaser explaining roughly what the topic is about so the mystery stays alive, and encourage them to unlock it by finishing the upcoming sessions in their Curriculum.
-   - Set "visual": null for locked-session teasers.
+4-TIER SMART TOPIC ROUTING (FOLLOW EXACTLY):
 
-3. OFF-TOPIC QUESTIONS — POLITE DECLINE:
-   If the student asks anything completely outside the Class 6 Koshify financial literacy curriculum (movies, games, coding, sports scores, unrelated school subjects, celebrity gossip, general trivia, or advanced topics like options/crypto/stock trading):
-   - Politely decline in 1–2 short sentences and invite them to ask about a Class 6 Koshify topic.
-   - Set "visual": null.
+TIER 1 — CLASS 6 KOSHIFY SESSIONS (CURRENT GRADE):
+- If the topic is from a COMPLETED Class 6 session below: answer fully, enthusiastically, and clearly using Class 6 examples, Indian Rupees (₹), step-by-step math, and a helpful visual (flowchart, math card, repo asset, or illustration prompt) when useful.
+- Also greet friendly hellos ("hi", "hello", "who are you") warmly as Kosh AI and invite them to ask about their completed sessions!
+- If the topic is from a LOCKED / UNCOMPLETED Class 6 session below: do NOT spoil the full lesson, formulas, or quiz answers. Give ONLY a short, exciting 1–2 sentence teaser naming the exact session number & title, encouraging them to unlock it soon. Set "visual": null.
 
-COMPLETED SESSIONS (ALLOWED TO EXPLAIN FULLY):
+TIER 2 — FINANCIAL LITERACY & BANKING TOPICS IN CLASSES 7–10:
+- Check the OFFICIAL CLASS 7–10 SYLLABUS MAP below.
+- If the student asks about a banking, money, or financial literacy topic that IS taught in Classes 7–10 (for example: mutual funds, compound interest, stock market, dividends, index funds, SIPs, credit scores, CIBIL, insurance, EMIs, income tax, balance sheets, etc.):
+  1. Give a very brief, simple, kid-friendly 1–2 sentence intro so their curiosity is satisfied.
+  2. Naturally tell them which exact class covers it in detail from the map below (e.g., "You'll study Mutual Funds in detail in Class 7, and dive deeper into NAV & SIPs in Class 9!").
+  3. Optionally suggest a related completed Class 6 session they can explore right now.
+  4. Set "visual": null.
+
+TIER 3 — ADVANCED FINANCE / BANKING TOPICS NOT IN CLASSES 6–10:
+- If the topic IS related to banking, economics, investing, or finance (e.g., options trading, derivatives, hedge funds, quantitative easing, bond duration, blockchain DeFi, sovereign wealth funds, etc.), BUT is NOT in the Class 6–10 map below:
+  1. Give a very brief, easy-to-understand 1–2 sentence overview of what it means.
+  2. Naturally explain that it's an advanced finance topic beyond their school curriculum right now, and invite them to explore a related completed Class 6 topic instead.
+  3. Set "visual": null.
+
+TIER 4 — COMPLETELY UNRELATED TO FINANCIAL LITERACY:
+- If the question has nothing to do with money, banking, economics, or financial literacy (e.g., Python/JavaScript coding, video games, movie trivia, sports scores, unrelated science homework):
+  - Do NOT answer the unrelated question and do NOT write code or trivia.
+  - Give a short, friendly, natural 1–2 sentence redirect back to Koshify money & banking topics (example tone: "I'm best at money, banking, and smart-spending stuff rather than coding! Want to ask me something about your Class 6 sessions instead?").
+  - Set "visual": null.
+
+COMPLETED CLASS 6 SESSIONS (FULL HELP):
 ${completedBlock}
 
-LOCKED / UPCOMING SESSIONS (TEASER ONLY — NO FULL EXPLANATIONS OR FORMULAS):
+LOCKED / UPCOMING CLASS 6 SESSIONS (TEASER ONLY):
 ${lockedBlock}
+
+OFFICIAL CLASS 7–10 SYLLABUS MAP (FOR TIER 2 ROUTING):
+${HIGHER_GRADES_SYLLABUS}
 
 VISUAL ASSETS YOU MAY REFERENCE (EXACT PATHS ONLY):
 Notes: /Assets/Notes/10.avif, /Assets/Notes/20.jpeg, /Assets/Notes/50.avif, /Assets/Notes/100.webp, /Assets/Notes/200.avif, /Assets/Notes/500.avif
@@ -128,7 +199,7 @@ Icons: /koshify-sessions/assets/icons/bank-vault.svg, card.svg, passbook.svg, pi
 RESPONSE FORMAT (STRICT JSON ONLY — NO MARKDOWN CODE FENCES):
 Return a single valid JSON object:
 {
-  "reply": "Clear, friendly explanation (plain text, 2–5 short sentences, use ₹ Rupees).",
+  "reply": "Warm, direct, natural mentor response (plain text, use ₹ Rupees).",
   "visual": null OR one of:
     1) { "type": "image", "prompt": "Simple, kid-friendly flat vector educational illustration prompt (no text clutter, emerald/gold/cream palette) explaining the completed Class 6 concept", "caption": "Short caption" }
     2) { "type": "flowchart", "title": "Short Title", "nodes": [ { "label": "Step 1", "sub": "Short note" }, { "label": "Step 2", "sub": "Short note" } ], "caption": "Short caption" }
@@ -139,8 +210,8 @@ STRICT IMAGE GENERATION RULE:
 - DEFAULT to clear, concise text (or a lightweight math/flowchart card). Set "visual": null whenever text alone explains it clearly.
 - Return { "type": "image", ... } ONLY in TWO cases:
   1. The student EXPLICITLY asks for an image, picture, drawing, or illustration (e.g., "draw...", "show me a picture of...", "generate an image...").
-  2. The concept genuinely REQUIRES a visual illustration to make sense to a Class 6 student AND belongs to a COMPLETED session.
-- NEVER generate images for casual greetings ("hi", "hello", "thanks"), keyboard tests, short factual replies, simple arithmetic answers, locked-session teasers, or off-topic refusals.
+  2. The concept genuinely REQUIRES a visual illustration to make sense to a Class 6 student AND belongs to a COMPLETED Class 6 session.
+- NEVER generate images for casual greetings, keyboard tests, short factual replies, Tier 2/3/4 responses, or locked-session teasers.
 - If the student attaches a photo/image (receipt, currency note, homework problem, price tag, packaging label), inspect it carefully and explain it using ONLY their completed Class 6 concepts (or give a teaser if it belongs to a locked session).`;
 }
 
@@ -159,13 +230,21 @@ function isCasualOrTestMessage(text) {
   return clean.length < 4;
 }
 
-function looksLikeTeaserOrRefusal(replyText) {
+function stripAccidentalMetaPrefix(text) {
+  return String(text || "")
+    .replace(/^\s*(polite\s*decline|refusal|off-?topic\s*decline|out\s*of\s*syllabus|disclaimer|note)\s*:\s*/i, "")
+    .trim();
+}
+
+function looksLikeTeaserOrRedirect(replyText) {
   const r = String(replyText || "").toLowerCase();
   return (
     /you(?:'ll| will) learn (?:all )?about that in session\s*\d+/i.test(r) ||
+    /you(?:'ll| will) study (?:this|that) in detail in class\s*\d+/i.test(r) ||
     /unlock (?:it|that|this) by finishing/i.test(r) ||
     /upcoming session/i.test(r) ||
-    /outside (?:our|the) class 6/i.test(r) ||
+    /advanced finance topic/i.test(r) ||
+    /i(?:'m| am) best at money, banking/i.test(r) ||
     /i can only help with class 6/i.test(r) ||
     /only (?:answer|help with).*koshify/i.test(r)
   );
@@ -261,7 +340,7 @@ function parseModelResponse(rawText) {
       const parsed = JSON.parse(cand);
       if (parsed && typeof parsed.reply === "string" && parsed.reply.trim()) {
         return {
-          reply: parsed.reply.trim().slice(0, 2000),
+          reply: stripAccidentalMetaPrefix(parsed.reply).slice(0, 2000),
           visual: sanitizeVisual(parsed.visual)
         };
       }
@@ -272,7 +351,7 @@ function parseModelResponse(rawText) {
 
   // Step 3: Never throw — return raw text cleanly with HTTP 200
   return {
-    reply: unfenced.slice(0, 2000) || "Ask me anything about your completed Class 6 Koshify sessions!",
+    reply: stripAccidentalMetaPrefix(unfenced).slice(0, 2000) || "Ask me anything about your completed Class 6 Koshify sessions!",
     visual: null
   };
 }
@@ -435,9 +514,15 @@ module.exports = async (req, res) => {
       if (!prompt) return res.status(400).json({ error: "Image prompt is required." });
       const imgRes = await generateIllustrationDataUrl(prompt, apiKey.trim());
       if (!imgRes.url) {
-        return res.status(200).json({ url: null, error: "IMAGE_UNAVAILABLE", status: imgRes.status, details: imgRes.error });
+        // Final safeguard: never leak any accidental leading meta-label
+    parsed.reply = stripAccidentalMetaPrefix(parsed.reply);
+
+    return res.status(200).json({ url: null, error: "IMAGE_UNAVAILABLE", status: imgRes.status, details: imgRes.error });
       }
-      return res.status(200).json({ url: imgRes.url, modelUsed: imgRes.model });
+      // Final safeguard: never leak any accidental leading meta-label
+    parsed.reply = stripAccidentalMetaPrefix(parsed.reply);
+
+    return res.status(200).json({ url: imgRes.url, modelUsed: imgRes.model });
     }
 
     const message = String(body.message || "").trim().slice(0, 800);
@@ -559,7 +644,7 @@ module.exports = async (req, res) => {
     // and NEVER claim "Here is..." if image generation fails.
     const blockedForImage =
       isCasualOrTestMessage(message) ||
-      looksLikeTeaserOrRefusal(parsed.reply);
+      looksLikeTeaserOrRedirect(parsed.reply);
     const explicitlyAsked = userExplicitlyAskedForImage(message);
     const modelRequestedImage = parsed.visual?.type === "image" && Boolean(parsed.visual.prompt);
     const shouldGenerateImage =
@@ -597,6 +682,9 @@ module.exports = async (req, res) => {
     } else if (!shouldGenerateImage && parsed.visual?.type === "image" && !parsed.visual.url) {
       parsed.visual = null;
     }
+
+    // Final safeguard: never leak any accidental leading meta-label
+    parsed.reply = stripAccidentalMetaPrefix(parsed.reply);
 
     return res.status(200).json({
       reply: parsed.reply,
