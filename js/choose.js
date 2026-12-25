@@ -226,8 +226,8 @@
 
         gl_PointSize = clamp((aSize * 1.16 * (1.0 + influence * 0.20 + windEase * 0.24)) * uDpr, 1.7, 4.6);
 
-        vColor = aColor * (0.86 + influence * 0.28 + windEase * 0.22);
-        float baseAlpha = mix(0.44, 0.48, influence * 0.4);
+        vColor = aColor * (0.56 + influence * 0.24 + windEase * 0.20);
+        float baseAlpha = mix(0.24, 0.32, influence * 0.4);
         vAlpha = baseAlpha * clamp(1.0 - windLocal * 1.18, 0.0, 1.0);
       }
     `;
