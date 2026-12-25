@@ -305,17 +305,24 @@
     return String(raw).trim() || 'Explorer';
   }
 
+  function getStudentAvatarSrc(data) {
+    const g = String(data?.gender || '').trim().toLowerCase();
+    return (g === 'girl' || g === 'female') ? '/Assets/Avatar/Girl.png' : '/Assets/Avatar/Boy.png';
+  }
+
   function renderDashboard(animate = false) {
     const panel = document.getElementById('tab-dashboard');
     if (!panel) return;
 
     const studentName = getDashboardStudentName();
-    const initial = studentName.charAt(0).toUpperCase() || 'E';
+    const avatarSrc = getStudentAvatarSrc(window.CURRENT_STUDENT);
 
-    const avatarEl = document.getElementById('dash-avatar-initial');
+    const avatarImgEl = document.getElementById('dash-avatar-img');
     const nameEl = document.getElementById('dash-student-name');
     const heroNameEl = document.getElementById('dash-hero-name');
-    if (avatarEl) avatarEl.textContent = initial;
+    if (avatarImgEl && avatarImgEl.getAttribute('src') !== avatarSrc) {
+      avatarImgEl.setAttribute('src', avatarSrc);
+    }
     if (nameEl) nameEl.textContent = studentName;
     if (heroNameEl) heroNameEl.textContent = studentName;
 
@@ -563,7 +570,11 @@
       if (el) el.textContent = val;
     };
 
-    setText('prof-avatar-initial', initial);
+    const profAvatarImgEl = document.getElementById('prof-avatar-img');
+    const profAvatarSrc = getStudentAvatarSrc(d);
+    if (profAvatarImgEl && profAvatarImgEl.getAttribute('src') !== profAvatarSrc) {
+      profAvatarImgEl.setAttribute('src', profAvatarSrc);
+    }
     setText('prof-name', name);
     setText('prof-id-line', `Student ID: ${studentId}`);
     setText('prof-stat-stars', starsEarned.toLocaleString('en-IN'));
