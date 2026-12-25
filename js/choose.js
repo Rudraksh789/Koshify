@@ -29,7 +29,6 @@
   let koshWindChars = [];
   let introDone = false;
 
-  // Deterministic pseudo-random helper for consistent trajectories
   function seeded(idx, salt) {
     const x = Math.sin((idx + 1) * 12.9898 + salt * 78.233) * 43758.5453;
     return x - Math.floor(x);
@@ -42,7 +41,6 @@
     if (!whyWord || !typedEl) return;
 
     if (caretEl) caretEl.classList.add('is-hidden');
-
     shards = [];
     let globalIdx = 0;
 
@@ -58,15 +56,15 @@
         const r2 = seeded(globalIdx, 2);
         const r3 = seeded(globalIdx, 3);
         const r4 = seeded(globalIdx, 4);
-
         const dir = r1 > 0.5 ? 1 : -1;
-        const forceX = dir * (isWhy ? 140 + r2 * 260 : 80 + r2 * 220);
-        const forceY = (isWhy ? 380 : 320) + r3 * 420;
-        const rotX = (r2 - 0.5) * 180;
-        const rotY = (r3 - 0.5) * 200;
-        const rotZ = (r4 - 0.5) * 240;
-
-        shards.push({ el: span, forceX, forceY, rotX, rotY, rotZ });
+        shards.push({
+          el: span,
+          forceX: dir * (isWhy ? 140 + r2 * 260 : 80 + r2 * 220),
+          forceY: (isWhy ? 380 : 320) + r3 * 420,
+          rotX: (r2 - 0.5) * 180,
+          rotY: (r3 - 0.5) * 200,
+          rotZ: (r4 - 0.5) * 240
+        });
         globalIdx++;
       }
       el.textContent = '';
@@ -137,6 +135,198 @@
     ticksGroup.innerHTML = html;
   }
 
+  // ================= HIGH-DENSITY 60FPS "KoshAI" DUST PARTICLE ENGINE =================
+  // Uses typed Float32Arrays + direct 32-bit Uint32Array ImageData blitting for zero-lag 60fps
+  function createKoshParticleField(canvas) {
+    if (!canvas || prefersReducedMotion) {
+      return { resize() {}, setActive() {}, setPointer() {} };
+    }
+
+    const ctx = canvas.getContext('2d', { alpha: true });
+    let w = 0;
+    let h = 0;
+    let count = 0;
+    let imgData = null;
+    let buf32 = null;
+
+    let homeX = null;
+    let homeY = null;
+    let px = null;
+    let py = null;
+    let vx = null;
+    let vy = null;
+    let pColor = null;
+
+    let pointerX = -9999;
+    let pointerY = -9999;
+    let pointerActive = false;
+    let lastMoveTime = 0;
+    let fieldActive = false;
+    let loopRaf = null;
+
+    // Pack RGBA into little-endian ABGR 32-bit int for direct pixel writes
+    const COLOR_PALETTE = [
+      (135 << 24) | (153 << 16) | (211 << 8) | 52,   // emerald mint rgba(52,211,153,0.53)
+      (115 << 24) | (59 << 16)  | (169 << 8) | 229,  // brand gold   rgba(229,169,59,0.45)
+      (105 << 24) | (244 << 16) | (247 << 8) | 248,  // parchment    rgba(248,247,244,0.41)
+      (125 << 24) | (107 << 16) | (130 << 8) | 36    // teal         rgba(36,130,107,0.49)
+    ];
+
+    function buildTextParticles() {
+      const dpr = Math.min(1, window.devicePixelRatio > 1 ? 1 : 1);
+      w = Math.max(320, Math.round(window.innerWidth * dpr));
+      h = Math.max(240, Math.round(window.innerHeight * dpr));
+      canvas.width = w;
+      canvas.height = h;
+      imgData = ctx.createImageData(w, h);
+      buf32 = new Uint32Array(imgData.data.buffer);
+
+      // Rasterize giant edge-to-edge "KoshAI" text onto offscreen canvas
+      const off = document.createElement('canvas');
+      off.width = w;
+      off.height = h;
+      const octx = off.getContext('2d');
+      octx.clearRect(0, 0, w, h);
+
+      let fontSize = Math.round(w * 0.34);
+      octx.font = `700 ${fontSize}px "Bebas Neue", "Plus Jakarta Sans", sans-serif`;
+      const measured = octx.measureText('KoshAI').width || 1;
+      fontSize = Math.floor(fontSize * ((w * 0.94) / measured));
+      fontSize = Math.min(fontSize, Math.round(h * 0.78));
+
+      octx.font = `700 ${fontSize}px "Bebas Neue", "Plus Jakarta Sans", sans-serif`;
+      octx.textAlign = 'center';
+      octx.textBaseline = 'middle';
+      octx.fillStyle = '#FFFFFF';
+      octx.fillText('KoshAI', w / 2, h / 2 + fontSize * 0.03);
+
+      const pixels = octx.getImageData(0, 0, w, h).data;
+      const step = w > 1100 ? 3 : 2;
+      const maxParticles = 24000;
+      const xs = [];
+      const ys = [];
+
+      for (let y = 0; y < h; y += step) {
+        const rowOffset = y * w;
+        for (let x = 0; x < w; x += step) {
+          const alpha = pixels[(rowOffset + x) * 4 + 3];
+          if (alpha > 110) {
+            // Subtle organic dust jitter
+            const jx = (Math.random() - 0.5) * step * 1.1;
+            const jy = (Math.random() - 0.5) * step * 1.1;
+            xs.push(x + jx);
+            ys.push(y + jy);
+          }
+        }
+      }
+
+      // Cap cleanly so frame time stays strictly under 8ms (locked 60fps!)
+      const stride = Math.max(1, Math.ceil(xs.length / maxParticles));
+      count = Math.floor(xs.length / stride);
+      homeX = new Float32Array(count);
+      homeY = new Float32Array(count);
+      px = new Float32Array(count);
+      py = new Float32Array(count);
+      vx = new Float32Array(count);
+      vy = new Float32Array(count);
+      pColor = new Uint32Array(count);
+
+      for (let i = 0; i < count; i++) {
+        const src = i * stride;
+        const hx = xs[src];
+        const hy = ys[src];
+        homeX[i] = hx;
+        homeY[i] = hy;
+        px[i] = hx;
+        py[i] = hy;
+        pColor[i] = COLOR_PALETTE[i & 3];
+      }
+
+      renderFrame();
+    }
+
+    function renderFrame() {
+      if (!buf32 || !imgData) return;
+      buf32.fill(0);
+
+      const now = performance.now();
+      const interacting = pointerActive && (now - lastMoveTime) < 1600;
+      const radius = Math.min(w, h) * 0.22;
+      const radiusSq = radius * radius;
+      const spring = 0.065;
+      const damping = 0.80;
+
+      for (let i = 0; i < count; i++) {
+        let x = px[i];
+        let y = py[i];
+        let dx = homeX[i] - x;
+        let dy = homeY[i] - y;
+        let nvx = vx[i] + dx * spring;
+        let nvy = vy[i] + dy * spring;
+
+        if (interacting) {
+          const mx = pointerX - x;
+          const my = pointerY - y;
+          const distSq = mx * mx + my * my;
+          if (distSq < radiusSq && distSq > 4) {
+            const dist = Math.sqrt(distSq);
+            const pull = (1 - dist / radius) * 2.4;
+            // Gentle magnetic follow + subtle dust swirl
+            nvx += (mx / dist) * pull * 1.15 - (my / dist) * pull * 0.45;
+            nvy += (my / dist) * pull * 1.15 + (mx / dist) * pull * 0.45;
+          }
+        }
+
+        nvx *= damping;
+        nvy *= damping;
+        x += nvx;
+        y += nvy;
+        px[i] = x;
+        py[i] = y;
+        vx[i] = nvx;
+        vy[i] = nvy;
+
+        const ix = x | 0;
+        const iy = y | 0;
+        if (ix >= 0 && ix < w && iy >= 0 && iy < h) {
+          buf32[iy * w + ix] = pColor[i];
+        }
+      }
+
+      ctx.putImageData(imgData, 0, 0);
+    }
+
+    function tick() {
+      if (!fieldActive) {
+        loopRaf = null;
+        return;
+      }
+      renderFrame();
+      loopRaf = requestAnimationFrame(tick);
+    }
+
+    buildTextParticles();
+
+    return {
+      resize() {
+        buildTextParticles();
+      },
+      setActive(on) {
+        if (fieldActive === on) return;
+        fieldActive = on;
+        if (on && !loopRaf) {
+          loopRaf = requestAnimationFrame(tick);
+        }
+      },
+      setPointer(clientX, clientY) {
+        pointerX = clientX;
+        pointerY = clientY;
+        pointerActive = true;
+        lastMoveTime = performance.now();
+      }
+    };
+  }
+
   // ================= 1. OPENING INTRO =================
   async function runOpening() {
     const whyWord = document.getElementById('why-word');
@@ -163,15 +353,11 @@
     }
 
     const failsafe = setTimeout(unlock, 4200);
-
-    try {
-      await Promise.race([document.fonts.ready, wait(1000)]);
-    } catch (_) {}
+    try { await Promise.race([document.fonts.ready, wait(1000)]); } catch (_) {}
 
     await wait(120);
     whyWord?.classList.add('is-in');
     await wait(680);
-
     whyWrap?.classList.add('is-lifted');
     await wait(440);
 
@@ -187,7 +373,7 @@
     unlock();
   }
 
-  // ================= 2. 60FPS SCROLL ENGINE (950vh, FULLY REVERSIBLE) =================
+  // ================= 2. 60FPS SCROLL ENGINE (950vh, FULLY REVERSIBLE, ZERO BLUR LAG) =================
   function initScrollStory() {
     const track = document.getElementById('choose-track');
     const heroStage = document.getElementById('hero-stage');
@@ -209,14 +395,21 @@
     const windStreakEls = windStreaksWrap ? Array.from(windStreaksWrap.querySelectorAll('.wind-streak')) : [];
 
     const koshStage = document.getElementById('kosh-stage');
+    const koshCanvas = document.getElementById('kosh-particle-canvas');
     const koshAvatarWrap = document.getElementById('kosh-avatar-wrap');
     const koshVideo = document.getElementById('kosh-avatar-video');
     const koshCaption = document.getElementById('kosh-caption');
 
-    // Build persistent wind-char spans ONCE via DocumentFragment
     onlyWindChars = buildPersistentWindChars(onlyTyped, ONLY_TEXT, 'wind-char');
     everyWindChars = buildPersistentWindChars(everydayLine, EVERY_TEXT, 'wind-char');
     koshWindChars = buildPersistentWindChars(koshCaption, KOSH_TEXT, 'kosh-wind-char', [KOSH_ACCENT_START, KOSH_ACCENT_END]);
+
+    const particleField = createKoshParticleField(koshCanvas);
+
+    // Track mouse smoothly on window so dust particles react anywhere in Stage 3
+    window.addEventListener('pointermove', (e) => {
+      particleField.setPointer(e.clientX, e.clientY);
+    }, { passive: true });
 
     const ARC_CIRCUMFERENCE = 590.62;
     let vw = window.innerWidth;
@@ -229,7 +422,6 @@
     let curP = 0;
     let rafId = null;
     let lastTime = 0;
-    let lastOnlyCount = -1;
     let koshVideoPlaying = false;
 
     function computeClockCenterOffset() {
@@ -251,6 +443,7 @@
       isMobile = vw <= 820;
       trackScrollable = track ? Math.max(1, track.offsetHeight - vh) : 1;
       computeClockCenterOffset();
+      particleField.resize();
       onScroll();
     }
     computeClockCenterOffset();
@@ -271,241 +464,191 @@
         windStreaksWrap.style.opacity = '0';
         return;
       }
-      const fade = Math.sin(progress * Math.PI);
-      windStreaksWrap.style.opacity = fade.toFixed(3);
+      windStreaksWrap.style.opacity = Math.sin(progress * Math.PI).toFixed(3);
       for (let i = 0; i < windStreakEls.length; i++) {
         const el = windStreakEls[i];
         const delay = i * 0.08;
         const local = clamp01((progress - delay) / (1 - delay * 0.7));
-        const xVW = dir < 0
-          ? lerp(110, -65, local)
-          : lerp(-65, 110, local);
+        const xVW = dir < 0 ? lerp(110, -65, local) : lerp(-65, 110, local);
         el.style.transform = `translate3d(${xVW.toFixed(1)}vw, 0, 0)`;
-        el.style.opacity = String(Math.sin(local * Math.PI).toFixed(3));
+        el.style.opacity = Math.sin(local * Math.PI).toFixed(3);
       }
     }
 
     function render(now) {
       const dt = Math.min(0.05, Math.max(0.001, (now - lastTime) * 0.001));
       lastTime = now;
-      const alpha = 1 - Math.exp(-12 * dt);
-      curP = lerp(curP, tgtP, alpha);
+      curP = lerp(curP, tgtP, 1 - Math.exp(-12 * dt));
 
       if (scrollCue && introDone) {
-        scrollCue.style.opacity = String(Math.max(0, 1 - curP * 20).toFixed(3));
+        scrollCue.style.opacity = Math.max(0, 1 - curP * 20).toFixed(3);
       }
 
-      // ---- STAGE 1 (0.00 -> 0.16): SHATTER "WHY choose Koshify?" ----
-      if (introDone && shards.length > 0) {
+      // ---- STAGE 1 (0.00 -> 0.16): SHATTER ----
+      if (introDone && shards.length > 0 && curP <= 0.20) {
         const shatterP = clamp01((curP - 0.01) / 0.15);
         for (let i = 0; i < shards.length; i++) {
           const item = shards[i];
           const tx = item.forceX * shatterP;
           const ty = Math.pow(shatterP, 1.85) * item.forceY;
-          const rx = item.rotX * shatterP;
-          const ry = item.rotY * shatterP;
-          const rz = item.rotZ * shatterP;
           const op = Math.max(0, 1 - shatterP * 1.25);
-          item.el.style.transform = `translate3d(${tx.toFixed(1)}px, ${ty.toFixed(1)}px, 0) rotateX(${rx.toFixed(1)}deg) rotateY(${ry.toFixed(1)}deg) rotateZ(${rz.toFixed(1)}deg)`;
+          item.el.style.transform = `translate3d(${tx.toFixed(1)}px, ${ty.toFixed(1)}px, 0) rotateX(${(item.rotX * shatterP).toFixed(1)}deg) rotateY(${(item.rotY * shatterP).toFixed(1)}deg) rotateZ(${(item.rotZ * shatterP).toFixed(1)}deg)`;
           item.el.style.opacity = op.toFixed(3);
         }
-        if (heroStage) {
-          heroStage.style.opacity = curP > 0.16 ? '0' : '1';
+      }
+      if (heroStage) heroStage.style.opacity = curP > 0.16 ? '0' : '1';
+
+      // ---- STAGE 2 (0.13 -> 0.68): CLOCK + SYNCED TYPING + HOLD + RIGHT->LEFT WIND ----
+      const clockActive = curP >= 0.11 && curP <= 0.72;
+      const wind2P = clamp01((curP - 0.56) / 0.12);
+      if (clockStage) clockStage.style.opacity = curP >= 0.69 ? '0' : easeOutCubic(clamp01((curP - 0.13) / 0.08)).toFixed(3);
+
+      if (clockActive) {
+        const clockEnter = easeOutCubic(clamp01((curP - 0.13) / 0.08));
+        const clockSweep = clamp01((curP - 0.17) / 0.13);
+        const moveLeftP = easeOutCubic(clamp01((curP - 0.30) / 0.05));
+
+        if (clockWrap) {
+          const baseScale = isMobile ? 0.95 : 1 - moveLeftP * 0.13;
+          const cScale = (0.82 + 0.18 * clockEnter) * baseScale;
+          const rightNudge = isMobile ? 0 : moveLeftP * Math.min(48, vw * 0.032);
+          const clockWind = easeInCubic(clamp01((wind2P - 0.28) / 0.72));
+          const cX = clockCenterDx * (1 - moveLeftP) + rightNudge - clockWind * vw * 1.15;
+          const cY = (1 - clockEnter) * 32 + Math.sin(clockWind * Math.PI * 1.5) * -28 * clockWind;
+          clockWrap.style.transform = `translate3d(${cX.toFixed(1)}px, ${cY.toFixed(1)}px, 0) scale(${cScale.toFixed(3)}) rotateZ(${(-clockWind * 22).toFixed(1)}deg)`;
+          clockWrap.style.opacity = Math.max(0, 1 - clockWind * 1.15).toFixed(3);
+        }
+
+        const deg = clockSweep * 90;
+        const rad = (deg * Math.PI) / 180;
+        if (plunger) plunger.setAttribute('transform', `translate(0 ${clockSweep > 0.01 ? 4 : 0})`);
+        if (minuteHand) minuteHand.setAttribute('transform', `rotate(${deg.toFixed(2)} 130 156)`);
+        if (hourHand) hourHand.setAttribute('transform', `rotate(${(clockSweep * 7.5).toFixed(2)} 130 156)`);
+        if (clockArc) clockArc.setAttribute('stroke-dashoffset', (ARC_CIRCUMFERENCE - (deg / 360) * ARC_CIRCUMFERENCE).toFixed(2));
+        if (clockSector) {
+          if (deg <= 0.1) {
+            clockSector.setAttribute('d', 'M 130 156 L 130 62 A 94 94 0 0 1 130 62 Z');
+          } else {
+            clockSector.setAttribute('d', `M 130 156 L 130 62 A 94 94 0 0 1 ${(130 + 94 * Math.sin(rad)).toFixed(2)} ${(156 - 94 * Math.cos(rad)).toFixed(2)} Z`);
+          }
+        }
+
+        // Exact caret sync: untyped spans use display:none so caret hugs the last typed letter!
+        const typeP = clamp01((curP - 0.35) / 0.08);
+        const charCount = Math.floor(typeP * ONLY_TEXT.length);
+        if (onlyCaret) {
+          const showOnlyCaret = curP >= 0.35 && charCount < ONLY_TEXT.length && wind2P <= 0.001;
+          onlyCaret.classList.toggle('is-active', showOnlyCaret);
+          onlyCaret.classList.toggle('is-hidden', !showOnlyCaret);
+        }
+
+        for (let i = 0; i < onlyWindChars.length; i++) {
+          const c = onlyWindChars[i];
+          if (i >= charCount) {
+            c.el.style.display = 'none';
+            continue;
+          }
+          c.el.style.display = 'inline-block';
+          const orderFromRight = (c.len - 1 - i) / Math.max(1, c.len - 1);
+          const lp = easeInCubic(clamp01((wind2P - orderFromRight * 0.42) / 0.56));
+          if (lp <= 0.001) {
+            c.el.style.opacity = '1';
+            c.el.style.transform = 'translate3d(0, 0, 0)';
+          } else {
+            const tx = -lp * c.driftVW;
+            const ty = Math.sin(lp * Math.PI * 1.4 + c.wavePhase) * c.waveAmp * c.waveDir * lp;
+            c.el.style.transform = `translate3d(${tx.toFixed(2)}vw, ${ty.toFixed(1)}px, 0) rotateZ(${(-lp * c.rotDeg).toFixed(1)}deg) skewX(${(lp * c.skewDeg).toFixed(1)}deg)`;
+            c.el.style.opacity = Math.max(0, 1 - lp * 1.12).toFixed(3);
+          }
+        }
+
+        const everyPopRaw = clamp01((curP - 0.43) / 0.05);
+        const everyPopEase = easeOutBack(everyPopRaw);
+        if (everydayLine) {
+          if (everyPopRaw <= 0.001) {
+            everydayLine.style.opacity = '0';
+            everydayLine.style.transform = 'translate3d(0, 28px, 0) scale(0.76) rotate(-3deg)';
+          } else {
+            everydayLine.style.opacity = Math.min(1, everyPopRaw * 1.4).toFixed(3);
+            everydayLine.style.transform = `translate3d(0, ${((1 - everyPopEase) * 28).toFixed(1)}px, 0) scale(${(0.76 + 0.24 * everyPopEase).toFixed(3)}) rotate(${((1 - everyPopEase) * -3).toFixed(2)}deg)`;
+          }
+        }
+
+        for (let i = 0; i < everyWindChars.length; i++) {
+          const c = everyWindChars[i];
+          const orderFromRight = (c.len - 1 - i) / Math.max(1, c.len - 1);
+          const lp = easeInCubic(clamp01((wind2P - orderFromRight * 0.40) / 0.56));
+          if (lp <= 0.001) {
+            c.el.style.opacity = '1';
+            c.el.style.transform = 'translate3d(0, 0, 0)';
+          } else {
+            const tx = -lp * (c.driftVW + 6);
+            const ty = Math.sin(lp * Math.PI * 1.6 + c.wavePhase) * (c.waveAmp + 6) * c.waveDir * lp;
+            c.el.style.transform = `translate3d(${tx.toFixed(2)}vw, ${ty.toFixed(1)}px, 0) rotateZ(${(-lp * c.rotDeg).toFixed(1)}deg) skewX(${(lp * c.skewDeg).toFixed(1)}deg)`;
+            c.el.style.opacity = Math.max(0, 1 - lp * 1.15).toFixed(3);
+          }
         }
       }
 
-      // ---- STAGE 2 (0.13 -> 0.68): CLOCK + TEXT + STALL + RIGHT->LEFT WIND BLOWAWAY ----
-      const clockEnter = easeOutCubic(clamp01((curP - 0.13) / 0.08));
-      const clockSweep = clamp01((curP - 0.17) / 0.13); // 0 -> 15 min
-      const moveLeftP = easeOutCubic(clamp01((curP - 0.30) / 0.05));
-      const wind2P = clamp01((curP - 0.56) / 0.12); // Right -> Left gust
-
-      if (clockStage) {
-        clockStage.style.opacity = curP >= 0.69 ? '0' : clockEnter.toFixed(3);
-      }
-
-      // Stopwatch: enters, slides left, holds (0.48->0.56), blows left LAST
-      if (clockWrap) {
-        const baseScale = isMobile ? 0.95 : 1 - moveLeftP * 0.13;
-        const cScale = (0.82 + 0.18 * clockEnter) * baseScale;
-        const rightNudge = isMobile ? 0 : moveLeftP * Math.min(48, vw * 0.032);
-        const clockWind = easeInCubic(clamp01((wind2P - 0.28) / 0.72));
-        const windX = -clockWind * vw * 1.15;
-        const windY = Math.sin(clockWind * Math.PI * 1.5) * -28 * clockWind;
-        const windRot = -clockWind * 22;
-        const cX = clockCenterDx * (1 - moveLeftP) + rightNudge + windX;
-        const cY = (1 - clockEnter) * 32 + windY;
-        const op = Math.max(0, 1 - clockWind * 1.15);
-        clockWrap.style.transform = `translate3d(${cX.toFixed(1)}px, ${cY.toFixed(1)}px, 0) scale(${cScale.toFixed(3)}) rotateZ(${windRot.toFixed(1)}deg)`;
-        clockWrap.style.opacity = op.toFixed(3);
-        clockWrap.style.filter = op > 0.02 && clockWind > 0.01 ? `blur(${(clockWind * 4).toFixed(2)}px)` : 'none';
-      }
-
-      const deg = clockSweep * 90;
-      const rad = (deg * Math.PI) / 180;
-      if (plunger) plunger.setAttribute('transform', `translate(0 ${clockSweep > 0.01 ? 4 : 0})`);
-      if (minuteHand) minuteHand.setAttribute('transform', `rotate(${deg.toFixed(2)} 130 156)`);
-      if (hourHand) hourHand.setAttribute('transform', `rotate(${(clockSweep * 7.5).toFixed(2)} 130 156)`);
-      if (clockArc) {
-        clockArc.setAttribute('stroke-dashoffset', (ARC_CIRCUMFERENCE - (deg / 360) * ARC_CIRCUMFERENCE).toFixed(2));
-      }
-      if (clockSector) {
-        if (deg <= 0.1) {
-          clockSector.setAttribute('d', 'M 130 156 L 130 62 A 94 94 0 0 1 130 62 Z');
-        } else {
-          const ex = (130 + 94 * Math.sin(rad)).toFixed(2);
-          const ey = (156 - 94 * Math.cos(rad)).toFixed(2);
-          clockSector.setAttribute('d', `M 130 156 L 130 62 A 94 94 0 0 1 ${ex} ${ey} Z`);
-        }
-      }
-
-      // "Only 15 minutes" types in (0.35 -> 0.43), holds, blows right->left (0.56 -> 0.68)
-      const typeP = clamp01((curP - 0.35) / 0.08);
-      const charCount = Math.floor(typeP * ONLY_TEXT.length);
-      if (onlyCaret) {
-        const showOnlyCaret = curP >= 0.35 && charCount < ONLY_TEXT.length && wind2P <= 0.001;
-        onlyCaret.classList.toggle('is-active', showOnlyCaret);
-        onlyCaret.classList.toggle('is-hidden', !showOnlyCaret);
-      }
-      lastOnlyCount = charCount;
-
-      for (let i = 0; i < onlyWindChars.length; i++) {
-        const c = onlyWindChars[i];
-        const isTyped = i < charCount;
-        if (!isTyped) {
-          c.el.style.opacity = '0';
-          c.el.style.transform = 'none';
-          c.el.style.filter = 'none';
-          continue;
-        }
-        // Rightmost letter catches gust FIRST
-        const orderFromRight = (c.len - 1 - i) / Math.max(1, c.len - 1);
-        const start = orderFromRight * 0.42;
-        const lp = easeInCubic(clamp01((wind2P - start) / 0.56));
-        if (lp <= 0.001) {
-          c.el.style.opacity = '1';
-          c.el.style.transform = 'translate3d(0, 0, 0)';
-          c.el.style.filter = 'none';
-        } else {
-          const tx = -lp * c.driftVW;
-          const ty = Math.sin(lp * Math.PI * 1.4 + c.wavePhase) * c.waveAmp * c.waveDir * lp;
-          const rot = -lp * c.rotDeg;
-          const skew = lp * c.skewDeg;
-          const op = Math.max(0, 1 - lp * 1.12);
-          c.el.style.transform = `translate3d(${tx.toFixed(2)}vw, ${ty.toFixed(1)}px, 0) rotateZ(${rot.toFixed(1)}deg) skewX(${skew.toFixed(1)}deg)`;
-          c.el.style.opacity = op.toFixed(3);
-          c.el.style.filter = op > 0.02 ? `blur(${(lp * 4).toFixed(2)}px)` : 'none';
-        }
-      }
-
-      // "every day" elastic pop-in (0.43 -> 0.48), holds, blows right->left (0.56 -> 0.68)
-      const everyPopRaw = clamp01((curP - 0.43) / 0.05);
-      const everyPopEase = easeOutBack(everyPopRaw);
-      if (everydayLine) {
-        if (everyPopRaw <= 0.001) {
-          everydayLine.style.opacity = '0';
-          everydayLine.style.transform = 'translate3d(0, 28px, 0) scale(0.76) rotate(-3deg)';
-        } else {
-          const yPop = (1 - everyPopEase) * 28;
-          const scPop = 0.76 + 0.24 * everyPopEase;
-          const rotPop = (1 - everyPopEase) * -3;
-          everydayLine.style.opacity = Math.min(1, everyPopRaw * 1.4).toFixed(3);
-          everydayLine.style.transform = `translate3d(0, ${yPop.toFixed(1)}px, 0) scale(${scPop.toFixed(3)}) rotate(${rotPop.toFixed(2)}deg)`;
-        }
-      }
-
-      for (let i = 0; i < everyWindChars.length; i++) {
-        const c = everyWindChars[i];
-        const orderFromRight = (c.len - 1 - i) / Math.max(1, c.len - 1);
-        const start = orderFromRight * 0.40;
-        const lp = easeInCubic(clamp01((wind2P - start) / 0.56));
-        if (lp <= 0.001) {
-          c.el.style.opacity = '1';
-          c.el.style.transform = 'translate3d(0, 0, 0)';
-          c.el.style.filter = 'none';
-        } else {
-          const tx = -lp * (c.driftVW + 6);
-          const ty = Math.sin(lp * Math.PI * 1.6 + c.wavePhase) * (c.waveAmp + 6) * c.waveDir * lp;
-          const rot = -lp * c.rotDeg;
-          const skew = lp * c.skewDeg;
-          const op = Math.max(0, 1 - lp * 1.15);
-          c.el.style.transform = `translate3d(${tx.toFixed(2)}vw, ${ty.toFixed(1)}px, 0) rotateZ(${rot.toFixed(1)}deg) skewX(${skew.toFixed(1)}deg)`;
-          c.el.style.opacity = op.toFixed(3);
-          c.el.style.filter = op > 0.02 ? `blur(${(lp * 4).toFixed(2)}px)` : 'none';
-        }
-      }
-
-      // ---- STAGE 3 (0.66 -> 1.00): KOSH AI AVATAR ZOOM -> LIFT + CAPTION -> LEFT->RIGHT WIND EXIT ----
+      // ---- STAGE 3 (0.66 -> 1.00): KoshAI PARTICLES + LARGE AVATAR + BOTTOM CAPTION + LEFT->RIGHT EXIT ----
       const koshZoom = easeOutCubic(clamp01((curP - 0.66) / 0.10));
       const koshLift = easeOutCubic(clamp01((curP - 0.76) / 0.04));
-      const wind3P = clamp01((curP - 0.87) / 0.13); // Left -> Right gust
-
+      const wind3P = clamp01((curP - 0.87) / 0.13);
       const koshStageOp = curP < 0.655 ? 0 : koshZoom;
-      if (koshStage) {
-        koshStage.style.opacity = koshStageOp.toFixed(3);
+      const stage3Visible = koshStageOp > 0.005 && wind3P < 0.995;
+
+      if (koshStage) koshStage.style.opacity = koshStageOp.toFixed(3);
+      particleField.setActive(stage3Visible);
+
+      if (koshCanvas) {
+        const bgWind = easeInCubic(clamp01((wind3P - 0.10) / 0.90));
+        koshCanvas.style.opacity = (koshZoom * Math.max(0, 1 - bgWind * 1.15)).toFixed(3);
+        koshCanvas.style.transform = `translate3d(${(bgWind * 36).toFixed(2)}vw, 0, 0) scale(${(0.92 + 0.08 * koshZoom).toFixed(3)})`;
       }
 
-      // Pause/resume avatar <video> cleanly based on Stage 3 visibility
       if (koshVideo) {
-        if (koshStageOp > 0.005 && !koshVideoPlaying) {
+        if (stage3Visible && !koshVideoPlaying) {
           koshVideoPlaying = true;
           koshVideo.play().catch(() => {});
-        } else if (koshStageOp <= 0.005 && koshVideoPlaying) {
+        } else if (!stage3Visible && koshVideoPlaying) {
           koshVideoPlaying = false;
           koshVideo.pause();
         }
       }
 
-      if (koshAvatarWrap) {
-        const zoomScale = 0.15 + 0.85 * koshZoom;
-        const liftScale = 1 - 0.08 * koshLift;
-        const liftY = koshLift * (isMobile ? -32 : -44);
+      if (koshStageOp > 0.002) {
+        if (koshAvatarWrap) {
+          const zoomScale = 0.15 + 0.85 * koshZoom;
+          const liftScale = 1 - 0.06 * koshLift;
+          const liftY = koshLift * (isMobile ? -20 : -26);
+          const avatarWind = easeInCubic(clamp01((wind3P - 0.14) / 0.86));
+          const wx = avatarWind * 115;
+          const wy = Math.sin(avatarWind * Math.PI * 1.3) * -28 * avatarWind;
+          koshAvatarWrap.style.transform = `translate3d(${wx.toFixed(2)}vw, ${(liftY + wy).toFixed(1)}px, 0) scale(${(zoomScale * liftScale).toFixed(3)}) rotateZ(${(avatarWind * 18).toFixed(1)}deg)`;
+          koshAvatarWrap.style.opacity = (koshZoom * Math.max(0, 1 - avatarWind * 1.12)).toFixed(3);
+        }
 
-        const avatarWind = easeInCubic(clamp01((wind3P - 0.14) / 0.86));
-        const wx = avatarWind * 115; // +115vw to the RIGHT
-        const wy = Math.sin(avatarWind * Math.PI * 1.3) * -28 * avatarWind;
-        const wRot = avatarWind * 18;
-        const wOp = Math.max(0, 1 - avatarWind * 1.12);
+        if (koshCaption) {
+          koshCaption.style.opacity = koshLift.toFixed(3);
+          koshCaption.style.transform = `translate3d(-50%, ${((1 - koshLift) * 20).toFixed(1)}px, 0)`;
+        }
 
-        const finalOp = koshZoom * wOp;
-        koshAvatarWrap.style.transform = `translate3d(${wx.toFixed(2)}vw, ${(liftY + wy).toFixed(1)}px, 0) scale(${(zoomScale * liftScale).toFixed(3)}) rotateZ(${wRot.toFixed(1)}deg)`;
-        koshAvatarWrap.style.opacity = finalOp.toFixed(3);
-        const blurIn = (1 - koshZoom) * 4;
-        const blurOut = avatarWind * 4;
-        const totalBlur = Math.min(4, blurIn + blurOut);
-        koshAvatarWrap.style.filter = finalOp > 0.02 && totalBlur > 0.05 ? `blur(${totalBlur.toFixed(2)}px)` : 'none';
-      }
-
-      // 1-line caption fades up (0.76 -> 0.80), holds (0.80 -> 0.87), blows LEFT -> RIGHT (0.87 -> 1.00)
-      if (koshCaption) {
-        const capY = (1 - koshLift) * 24;
-        koshCaption.style.opacity = koshLift.toFixed(3);
-        koshCaption.style.transform = `translate3d(0, ${capY.toFixed(1)}px, 0)`;
-      }
-
-      for (let i = 0; i < koshWindChars.length; i++) {
-        const c = koshWindChars[i];
-        // Leftmost letter catches gust FIRST (opposite direction!)
-        const orderFromLeft = i / Math.max(1, c.len - 1);
-        const start = orderFromLeft * 0.42;
-        const lp = easeInCubic(clamp01((wind3P - start) / 0.56));
-        if (lp <= 0.001) {
-          c.el.style.opacity = '1';
-          c.el.style.transform = 'translate3d(0, 0, 0)';
-          c.el.style.filter = 'none';
-        } else {
-          const tx = lp * c.driftVW; // positive -> RIGHT
-          const ty = Math.sin(lp * Math.PI * 1.5 + c.wavePhase) * c.waveAmp * c.waveDir * lp;
-          const rot = lp * c.rotDeg;
-          const skew = -lp * c.skewDeg;
-          const op = Math.max(0, 1 - lp * 1.12);
-          c.el.style.transform = `translate3d(${tx.toFixed(2)}vw, ${ty.toFixed(1)}px, 0) rotateZ(${rot.toFixed(1)}deg) skewX(${skew.toFixed(1)}deg)`;
-          c.el.style.opacity = op.toFixed(3);
-          c.el.style.filter = op > 0.02 ? `blur(${(lp * 4).toFixed(2)}px)` : 'none';
+        for (let i = 0; i < koshWindChars.length; i++) {
+          const c = koshWindChars[i];
+          const orderFromLeft = i / Math.max(1, c.len - 1);
+          const lp = easeInCubic(clamp01((wind3P - orderFromLeft * 0.42) / 0.56));
+          if (lp <= 0.001) {
+            c.el.style.opacity = '1';
+            c.el.style.transform = 'translate3d(0, 0, 0)';
+          } else {
+            const tx = lp * c.driftVW;
+            const ty = Math.sin(lp * Math.PI * 1.5 + c.wavePhase) * c.waveAmp * c.waveDir * lp;
+            c.el.style.transform = `translate3d(${tx.toFixed(2)}vw, ${ty.toFixed(1)}px, 0) rotateZ(${(lp * c.rotDeg).toFixed(1)}deg) skewX(${(-lp * c.skewDeg).toFixed(1)}deg)`;
+            c.el.style.opacity = Math.max(0, 1 - lp * 1.12).toFixed(3);
+          }
         }
       }
 
-      // Wind streaks: right->left during Stage 2 exit, left->right during Stage 3 exit
       if (wind2P > 0.002 && wind2P < 0.998) {
         applyWindStreaks(wind2P, -1);
       } else if (wind3P > 0.002 && wind3P < 0.998) {

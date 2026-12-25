@@ -164,8 +164,9 @@
         <span class="wind-streak wind-streak--5"></span>
       </div>
 
-      <!-- STAGE 3: KOSH AI VIDEO AVATAR -> LIFT -> 1-LINE TEXT -> LEFT->RIGHT WIND EXIT -->
+      <!-- STAGE 3: FULL-SCREEN KoshAI DUST PARTICLES + LARGE AVATAR + BOTTOM CAPTION -->
       <div class="kosh-stage" id="kosh-stage" aria-hidden="true" aria-live="off">
+        <canvas id="kosh-particle-canvas" class="kosh-particle-canvas" aria-hidden="true"></canvas>
         <figure class="kosh-avatar-wrap" id="kosh-avatar-wrap">
           <div class="kosh-avatar-aura" aria-hidden="true"></div>
           <div class="kosh-avatar-frame" id="kosh-avatar-frame">
@@ -181,8 +182,8 @@
               preload="auto"
             ></video>
           </div>
-          <figcaption class="kosh-caption" id="kosh-caption" aria-label="An AI agent built to solve every doubt"></figcaption>
         </figure>
+        <p class="kosh-caption" id="kosh-caption" aria-label="An AI agent built to solve every doubt"></p>
       </div>
     </div>
   </section>

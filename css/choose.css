@@ -538,14 +538,14 @@ body.is-unlocked {
 .wind-streak--4 { top: 68%; width: 42vw; }
 .wind-streak--5 { top: 79%; width: 30vw; }
 
-/* ================= STAGE 3: KOSH AI VIDEO AVATAR ================= */
+/* ================= STAGE 3: FULL-SCREEN KoshAI PARTICLES + LARGE AVATAR ================= */
 .kosh-stage {
   position: absolute;
   inset: 0;
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 72px 20px 28px;
+  padding: 64px 20px 88px;
   opacity: 0;
   pointer-events: none;
   contain: layout style paint;
@@ -553,8 +553,19 @@ body.is-unlocked {
   will-change: opacity;
 }
 
+.kosh-particle-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  pointer-events: none;
+  will-change: transform, opacity;
+}
+
 .kosh-avatar-wrap {
   position: relative;
+  z-index: 1;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -565,13 +576,13 @@ body.is-unlocked {
 
 .kosh-avatar-aura {
   position: absolute;
-  top: 46%;
+  top: 50%;
   left: 50%;
-  width: clamp(260px, 44vw, 460px);
-  height: clamp(260px, 44vw, 460px);
+  width: clamp(320px, 52vw, 580px);
+  height: clamp(320px, 52vw, 580px);
   transform: translate(-50%, -50%);
   border-radius: 50%;
-  background: radial-gradient(circle, rgba(22, 101, 82, 0.42) 0%, rgba(229, 169, 59, 0.14) 48%, transparent 72%);
+  background: radial-gradient(circle, rgba(22, 101, 82, 0.44) 0%, rgba(229, 169, 59, 0.14) 48%, transparent 72%);
   pointer-events: none;
   z-index: 0;
 }
@@ -579,15 +590,15 @@ body.is-unlocked {
 .kosh-avatar-frame {
   position: relative;
   z-index: 1;
-  width: clamp(200px, 32vw, 320px);
+  width: clamp(250px, 38vw, 410px);
   aspect-ratio: 1 / 1;
   border-radius: 50%;
   overflow: hidden;
-  border: 2.5px solid rgba(229, 169, 59, 0.55);
+  border: 3px solid rgba(229, 169, 59, 0.62);
   background: #07110F;
   box-shadow:
-    0 0 60px rgba(22, 101, 82, 0.45),
-    0 24px 56px rgba(0, 0, 0, 0.55),
+    0 0 70px rgba(22, 101, 82, 0.48),
+    0 26px 60px rgba(0, 0, 0, 0.58),
     inset 0 0 28px rgba(0, 0, 0, 0.35);
 }
 
@@ -601,19 +612,22 @@ body.is-unlocked {
 }
 
 .kosh-caption {
-  position: relative;
-  z-index: 2;
-  margin-top: clamp(20px, 3.2vh, 30px);
+  position: absolute;
+  bottom: clamp(26px, 5.2vh, 52px);
+  left: 50%;
+  z-index: 3;
+  margin: 0;
   font-family: 'Fredoka', sans-serif;
   font-weight: 700;
-  font-size: clamp(1.15rem, 3.1vw, 2.7rem);
+  font-size: clamp(1.1rem, 2.85vw, 2.45rem);
   line-height: 1.18;
   letter-spacing: -0.015em;
   color: var(--parchment);
   white-space: nowrap;
   text-align: center;
-  text-shadow: 0 10px 28px rgba(0, 0, 0, 0.46);
+  text-shadow: 0 10px 28px rgba(0, 0, 0, 0.62);
   opacity: 0;
+  pointer-events: none;
   will-change: transform, opacity;
 }
 
