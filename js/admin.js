@@ -186,12 +186,35 @@
       .join('');
   }
 
+  const ALL_CLASSES = Array.from({ length: 12 }, (_, i) => String(i + 1).padStart(2, '0'));
+  let allowedClassesCache = [...ALL_CLASSES];
+
+  function applyAllowedClassesToUI() {
+    const formClassEl = document.getElementById('form-student-class');
+    const prevFilter = filterClass?.value || 'ALL';
+    if (filterClass) {
+      filterClass.innerHTML = [
+        '<option value="ALL">All Classes</option>',
+        ...allowedClassesCache.map((c) => `<option value="${c}">Class ${c}</option>`)
+      ].join('');
+      filterClass.value = prevFilter !== 'ALL' && allowedClassesCache.includes(prevFilter) ? prevFilter : 'ALL';
+    }
+    if (formClassEl) {
+      const prevFormVal = formClassEl.value;
+      formClassEl.innerHTML = allowedClassesCache
+        .map((c) => `<option value="${c}">Class ${c}</option>`)
+        .join('');
+      if (allowedClassesCache.includes(prevFormVal)) {
+        formClassEl.value = prevFormVal;
+      }
+    }
+  }
+
   function updateSummaryBox() {
     if (summaryTotalEl) summaryTotalEl.textContent = String(studentsCache.length);
     if (!summaryClassesEl) return;
 
-    const classes = ['01', '02', '06', '07', '08', '09', '10'];
-    const counts = Object.fromEntries(classes.map((c) => [c, 0]));
+    const counts = Object.fromEntries(allowedClassesCache.map((c) => [c, 0]));
     for (const s of studentsCache) {
       const cls = String(s.studentClass || '01').trim().padStart(2, '0');
       counts[cls] = (counts[cls] || 0) + 1;
@@ -217,10 +240,20 @@
 
     try {
       const schoolDoc = await window.db.collection('schools').doc(currentSchoolId).get();
-      if (schoolDoc.exists && nameEl) {
-        nameEl.textContent = schoolDoc.data().schoolName || `School #${currentSchoolId}`;
+      if (schoolDoc.exists) {
+        const sData = schoolDoc.data() || {};
+        if (nameEl) nameEl.textContent = sData.schoolName || `School #${currentSchoolId}`;
+        if (Array.isArray(sData.allowedClasses) && sData.allowedClasses.length > 0) {
+          allowedClassesCache = sData.allowedClasses
+            .map((c) => String(c).trim().padStart(2, '0'))
+            .filter((c) => ALL_CLASSES.includes(c))
+            .sort();
+        } else {
+          allowedClassesCache = [...ALL_CLASSES];
+        }
       }
     } catch (_) {}
+    applyAllowedClassesToUI();
 
     if (studentsUnsubscribe) studentsUnsubscribe();
     studentsUnsubscribe = window.db

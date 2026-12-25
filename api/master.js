@@ -54,12 +54,36 @@ async function handleLogin(req, res, body) {
   });
 }
 
+const ALL_CLASSES = Array.from({ length: 12 }, (_, i) => String(i + 1).padStart(2, "0"));
+
+function normalizeAllowedClasses(raw) {
+  if (!Array.isArray(raw)) return ALL_CLASSES;
+  const set = new Set(
+    raw
+      .map((c) => String(c || "").trim().padStart(2, "0"))
+      .filter((c) => ALL_CLASSES.includes(c))
+  );
+  return Array.from(set).sort();
+}
+
+async function deleteSubcollectionDocs(collectionRef, batchSize = 100) {
+  while (true) {
+    const snap = await collectionRef.limit(batchSize).get();
+    if (snap.empty) break;
+    const batch = collectionRef.firestore.batch();
+    snap.docs.forEach((doc) => batch.delete(doc.ref));
+    await batch.commit();
+    if (snap.size < batchSize) break;
+  }
+}
+
 async function handleCreateSchool(req, res, body) {
   await verifyIdToken(req, ["master"]);
 
   const schoolId = String(body.schoolId || "").trim();
   const schoolName = String(body.schoolName || "").trim();
   const password = String(body.password || body.adminPass || "").trim();
+  const allowedClasses = normalizeAllowedClasses(body.allowedClasses);
 
   if (!/^\d{4}$/.test(schoolId)) {
     return res.status(400).json({ error: "School ID must be exactly 4 digits (e.g. 0002)." });
@@ -69,6 +93,9 @@ async function handleCreateSchool(req, res, body) {
   }
   if (!password || password.length < 4) {
     return res.status(400).json({ error: "Admin password must be at least 4 characters." });
+  }
+  if (allowedClasses.length === 0) {
+    return res.status(400).json({ error: "Please select at least one allowed class (1–12)." });
   }
 
   const { db } = getFirebaseAdmin();
@@ -85,6 +112,7 @@ async function handleCreateSchool(req, res, body) {
   await schoolDocRef.set({
     schoolId,
     schoolName,
+    allowedClasses,
     createdAt
   });
 
@@ -98,6 +126,7 @@ async function handleCreateSchool(req, res, body) {
     school: {
       schoolId,
       schoolName,
+      allowedClasses,
       createdAt
     }
   });
@@ -119,13 +148,34 @@ async function handleDeleteSchool(req, res, body) {
     return res.status(404).json({ error: "School not found." });
   }
 
+  // Cascade-delete ALL students belonging to this school (plus credentials, koshChats & rate limits)
+  const studentsSnap = await db.collection("students").where("schoolId", "==", schoolId).get();
+  let deletedStudentsCount = 0;
+
+  for (const studentDoc of studentsSnap.docs) {
+    const sRef = studentDoc.ref;
+    await deleteSubcollectionDocs(sRef.collection("koshChats")).catch(() => {});
+    await sRef.collection("private").doc("credentials").delete().catch(() => {});
+    await db.collection("loginAttempts").doc(`student_${studentDoc.id}`).delete().catch(() => {});
+    await sRef.delete();
+    deletedStudentsCount++;
+  }
+
+  // Delete all class counters for this school so reusing schoolId starts from xxxxxx001 again
+  const counterBatch = db.batch();
+  for (const cls of ALL_CLASSES) {
+    counterBatch.delete(db.collection("counters").doc(`${schoolId}_${cls}`));
+  }
+  await counterBatch.commit().catch(() => {});
+
   await schoolRef.collection("private").doc("credentials").delete().catch(() => {});
   await schoolRef.delete();
   await db.collection("loginAttempts").doc(`admin_${schoolId}`).delete().catch(() => {});
 
   return res.status(200).json({
     success: true,
-    deletedSchoolId: schoolId
+    deletedSchoolId: schoolId,
+    deletedStudentsCount
   });
 }
 

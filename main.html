@@ -183,6 +183,33 @@
             </div>
           </div>
 
+          <div class="field-group field-group--classes">
+            <span class="field-label">Classes Available (1–12)</span>
+            <details class="classes-dropdown" id="new-school-classes-dropdown">
+              <summary class="classes-dropdown-trigger" id="new-school-classes-summary">All Classes (1–12)</summary>
+              <div class="classes-dropdown-panel">
+                <div class="classes-dropdown-actions">
+                  <button type="button" class="classes-quick-btn" id="classes-select-all">Select All</button>
+                  <button type="button" class="classes-quick-btn" id="classes-clear-all">Clear</button>
+                </div>
+                <div class="classes-grid" id="new-school-classes-grid">
+                  <label class="class-check-chip"><input type="checkbox" value="01" checked /><span>Class 1</span></label>
+                  <label class="class-check-chip"><input type="checkbox" value="02" checked /><span>Class 2</span></label>
+                  <label class="class-check-chip"><input type="checkbox" value="03" checked /><span>Class 3</span></label>
+                  <label class="class-check-chip"><input type="checkbox" value="04" checked /><span>Class 4</span></label>
+                  <label class="class-check-chip"><input type="checkbox" value="05" checked /><span>Class 5</span></label>
+                  <label class="class-check-chip"><input type="checkbox" value="06" checked /><span>Class 6</span></label>
+                  <label class="class-check-chip"><input type="checkbox" value="07" checked /><span>Class 7</span></label>
+                  <label class="class-check-chip"><input type="checkbox" value="08" checked /><span>Class 8</span></label>
+                  <label class="class-check-chip"><input type="checkbox" value="09" checked /><span>Class 9</span></label>
+                  <label class="class-check-chip"><input type="checkbox" value="10" checked /><span>Class 10</span></label>
+                  <label class="class-check-chip"><input type="checkbox" value="11" checked /><span>Class 11</span></label>
+                  <label class="class-check-chip"><input type="checkbox" value="12" checked /><span>Class 12</span></label>
+                </div>
+              </div>
+            </details>
+          </div>
+
           <div class="school-form-actions">
             <button type="submit" id="create-school-btn" class="btn-primary">
               <span>Save &amp; Authorize School</span>
@@ -210,6 +237,7 @@
               <tr>
                 <th>School ID</th>
                 <th>Institution Name</th>
+                <th>Allowed Classes</th>
                 <th>Password Status</th>
                 <th>Created Date</th>
                 <th class="th-right">Actions</th>

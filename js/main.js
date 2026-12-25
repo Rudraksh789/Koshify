@@ -23,6 +23,47 @@
   const newIdInput = document.getElementById('new-school-id');
   const newNameInput = document.getElementById('new-school-name');
   const newPassInput = document.getElementById('new-school-pass');
+  const classesDropdown = document.getElementById('new-school-classes-dropdown');
+  const classesSummaryEl = document.getElementById('new-school-classes-summary');
+  const classesGridEl = document.getElementById('new-school-classes-grid');
+
+  function getSelectedAllowedClasses() {
+    if (!classesGridEl) return [];
+    return Array.from(classesGridEl.querySelectorAll('input[type="checkbox"]:checked'))
+      .map((cb) => String(cb.value).padStart(2, '0'))
+      .sort();
+  }
+
+  function updateClassesSummary() {
+    if (!classesSummaryEl) return;
+    const selected = getSelectedAllowedClasses();
+    if (selected.length === 12) {
+      classesSummaryEl.textContent = 'All Classes (1–12)';
+    } else if (selected.length === 0) {
+      classesSummaryEl.textContent = 'None selected';
+    } else {
+      const nums = selected.map((c) => Number(c)).join(', ');
+      classesSummaryEl.textContent = selected.length <= 4
+        ? `Class ${nums}`
+        : `${selected.length} Classes (${nums.slice(0, 14)}${nums.length > 14 ? '...' : ''})`;
+    }
+  }
+
+  classesGridEl?.addEventListener('change', updateClassesSummary);
+  document.getElementById('classes-select-all')?.addEventListener('click', () => {
+    classesGridEl?.querySelectorAll('input[type="checkbox"]').forEach((cb) => { cb.checked = true; });
+    updateClassesSummary();
+  });
+  document.getElementById('classes-clear-all')?.addEventListener('click', () => {
+    classesGridEl?.querySelectorAll('input[type="checkbox"]').forEach((cb) => { cb.checked = false; });
+    updateClassesSummary();
+  });
+  document.addEventListener('click', (e) => {
+    if (classesDropdown?.open && !classesDropdown.contains(e.target)) {
+      classesDropdown.open = false;
+    }
+  });
+  updateClassesSummary();
 
   const resetModal = document.getElementById('modal-reset-password');
   const resetForm = document.getElementById('reset-password-form');
@@ -85,7 +126,7 @@
     if (schoolsCache.length === 0) {
       tbodyEl.innerHTML = `
         <tr>
-          <td colspan="5" class="table-empty">
+          <td colspan="6" class="table-empty">
             No institutional schools registered in Firestore yet. Use the form above to add your first school.
           </td>
         </tr>
@@ -98,11 +139,20 @@
         const sid = escapeHtml(school.schoolId || '');
         const sname = escapeHtml(school.schoolName || '');
         const screated = escapeHtml(school.createdAt || '-');
+        const allowed = Array.isArray(school.allowedClasses) && school.allowedClasses.length > 0
+          ? school.allowedClasses.map((c) => Number(c)).sort((a, b) => a - b)
+          : [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12];
+        const allowedLabel = allowed.length === 12
+          ? 'All (1–12)'
+          : `Class ${allowed.join(', ')}`;
         return `
           <tr style="--row-idx: ${idx};">
             <td class="td-id">${sid}</td>
             <td>
               <div class="td-name">${sname}</div>
+            </td>
+            <td>
+              <span class="classes-badge-cell" title="${escapeHtml(allowedLabel)}">${escapeHtml(allowedLabel)}</span>
             </td>
             <td>
               <span class="status-chip">Hashed in Firestore</span>
@@ -205,6 +255,7 @@
     const schoolId = (newIdInput?.value || '').trim();
     const schoolName = (newNameInput?.value || '').trim();
     const password = (newPassInput?.value || '').trim();
+    const allowedClasses = getSelectedAllowedClasses();
 
     if (!/^\d{4}$/.test(schoolId)) {
       showToast('School ID must be exactly 4 digits (e.g. 0001).', 'rose');
@@ -218,6 +269,11 @@
       showToast('Admin Password must be at least 4 characters.', 'rose');
       return;
     }
+    if (allowedClasses.length === 0) {
+      showToast('Please select at least one allowed class (1–12).', 'rose');
+      if (classesDropdown) classesDropdown.open = true;
+      return;
+    }
 
     if (createBtn) createBtn.disabled = true;
     try {
@@ -228,7 +284,7 @@
           'Content-Type': 'application/json',
           Authorization: `Bearer ${idToken}`
         },
-        body: JSON.stringify({ action: 'create-school', schoolId, schoolName, password })
+        body: JSON.stringify({ action: 'create-school', schoolId, schoolName, password, allowedClasses })
       });
       const data = await res.json();
       if (!res.ok) {
@@ -236,6 +292,9 @@
         return;
       }
       createForm.reset();
+      classesGridEl?.querySelectorAll('input[type="checkbox"]').forEach((cb) => { cb.checked = true; });
+      if (classesDropdown) classesDropdown.open = false;
+      updateClassesSummary();
       showToast(`Created School ${schoolId} (${schoolName}) in Firestore!`, 'emerald');
     } catch (_) {
       showToast('Network error creating school.', 'rose');
@@ -339,7 +398,8 @@
       }
       pendingSchoolId = null;
       if (deleteModal) deleteModal.hidden = true;
-      showToast(`Deleted School ${sid} from active Firestore registry.`, 'rose');
+      const count = Number(data.deletedStudentsCount || 0);
+      showToast(`Deleted School ${sid} and ${count} student account${count === 1 ? '' : 's'}.`, 'rose');
     } catch (_) {
       showToast('Network error deleting school.', 'rose');
       confirmDeleteBtn.disabled = false;

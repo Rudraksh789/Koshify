@@ -114,7 +114,17 @@ async function handleCreateStudent(req, res, body) {
 
   const { db } = getFirebaseAdmin();
   const schoolSnap = await db.collection("schools").doc(schoolId).get();
-  const schoolName = schoolSnap.exists ? (schoolSnap.data().schoolName || `School #${schoolId}`) : `School #${schoolId}`;
+  const schoolData = schoolSnap.exists ? schoolSnap.data() : {};
+  const schoolName = schoolData.schoolName || `School #${schoolId}`;
+  const allowedClasses = Array.isArray(schoolData.allowedClasses) && schoolData.allowedClasses.length > 0
+    ? schoolData.allowedClasses.map((c) => String(c).trim().padStart(2, "0"))
+    : null;
+
+  if (allowedClasses && !allowedClasses.includes(studentClass)) {
+    return res.status(403).json({
+      error: `Class ${studentClass} is not enabled for ${schoolName}. Please contact Master Admin.`
+    });
+  }
 
   const studentPin = generate4DigitPin();
   const parentPin = generate4DigitPin();
@@ -129,14 +139,30 @@ async function handleCreateStudent(req, res, body) {
 
   await db.runTransaction(async (t) => {
     const counterRef = db.collection("counters").doc(`${schoolId}_${studentClass}`);
-    const counterSnap = await t.get(counterRef);
+    const existingClassQuery = db
+      .collection("students")
+      .where("schoolId", "==", schoolId)
+      .where("studentClass", "==", studentClass);
+    const existingClassSnap = await t.get(existingClassQuery);
 
+    const usedSeqs = new Set();
+    let maxSeq = 0;
+    existingClassSnap.forEach((doc) => {
+      const id = String(doc.id || "");
+      const suffix = id.slice(6);
+      const seqNum = parseInt(suffix, 10);
+      if (Number.isInteger(seqNum) && seqNum > 0) {
+        usedSeqs.add(seqNum);
+        if (seqNum > maxSeq) maxSeq = seqNum;
+      }
+    });
+
+    // Find the smallest vacant sequence number (reuses deleted student IDs!)
     let nextSeq = 1;
-    if (counterSnap.exists && counterSnap.data().current) {
-      nextSeq = counterSnap.data().current + 1;
-    }
+    while (usedSeqs.has(nextSeq)) nextSeq++;
+    const newMax = Math.max(maxSeq, nextSeq);
 
-    t.set(counterRef, { current: nextSeq }, { merge: true });
+    t.set(counterRef, { current: newMax }, { merge: true });
 
     const seqStr = String(nextSeq).padStart(3, "0");
     createdStudentId = `${schoolId}${studentClass}${seqStr}`;
@@ -227,6 +253,21 @@ async function handleUpdateStudent(req, res, body) {
     return res.status(403).json({ error: "Access denied. Student does not belong to your school." });
   }
 
+  // Enforce school's allowedClasses on edit too
+  const targetSchoolId = currentData.schoolId || claims.schoolId;
+  if (targetSchoolId) {
+    const sSnap = await db.collection("schools").doc(targetSchoolId).get();
+    const sData = sSnap.exists ? sSnap.data() : {};
+    const allowedClasses = Array.isArray(sData.allowedClasses) && sData.allowedClasses.length > 0
+      ? sData.allowedClasses.map((c) => String(c).trim().padStart(2, "0"))
+      : null;
+    if (allowedClasses && !allowedClasses.includes(studentClass)) {
+      return res.status(403).json({
+        error: `Class ${studentClass} is not enabled for this school.`
+      });
+    }
+  }
+
   const updates = {
     fullName: studentName,
     gender,
@@ -283,6 +324,13 @@ async function handleDeleteStudent(req, res, body) {
     return res.status(403).json({ error: "Access denied. Student does not belong to your school." });
   }
 
+  // Clean up subcollections so deleted student leaves zero orphan data
+  const chatsSnap = await studentRef.collection("koshChats").get().catch(() => null);
+  if (chatsSnap && !chatsSnap.empty) {
+    const batch = db.batch();
+    chatsSnap.docs.forEach((d) => batch.delete(d.ref));
+    await batch.commit().catch(() => {});
+  }
   await studentRef.collection("private").doc("credentials").delete().catch(() => {});
   await studentRef.delete();
   await db.collection("loginAttempts").doc(`student_${studentId}`).delete().catch(() => {});
