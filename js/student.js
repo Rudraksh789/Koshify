@@ -600,7 +600,6 @@
 
     setText('prof-parent-name', parentName);
     setText('prof-parent-mobile', parentMobile);
-    setText('prof-last-updated', `Last updated on ${formatProfileDate(d.updatedAt || d.createdAt)}`);
 
     // Toggle Course Completion Certificate Card on Your Profile
     const certCardEl = document.getElementById('prof-cert-card');
