@@ -125,14 +125,20 @@
     let fbCardOffTop = vh;
     let finOffTop = vh;
 
+    function getDocTop(el, fallback) {
+      if (!el) return fallback;
+      return el.getBoundingClientRect().top + (window.scrollY || window.pageYOffset || 0);
+    }
+
     function updateMetrics() {
       vh = window.innerHeight;
       finScrollable = finaleTrack ? Math.max(1, finaleTrack.offsetHeight - vh) : 1;
-      srOffTop = sheetSocials ? sheetSocials.offsetTop : vh;
-      frOffTop = sheetFeedback ? sheetFeedback.offsetTop : vh;
-      fbHeadOffTop = feedbackHead ? feedbackHead.offsetTop : vh;
-      fbCardOffTop = feedbackCard ? feedbackCard.offsetTop : vh;
-      finOffTop = finaleTrack ? finaleTrack.offsetTop : vh;
+      // True document-relative tops (fixes nested offsetParent bug that dimmed sections!)
+      srOffTop = getDocTop(sheetSocials, vh);
+      frOffTop = getDocTop(sheetFeedback, vh * 2);
+      fbHeadOffTop = getDocTop(feedbackHead, vh * 2);
+      fbCardOffTop = getDocTop(feedbackCard, vh * 2);
+      finOffTop = getDocTop(finaleTrack, vh * 3);
       requestTick();
     }
 

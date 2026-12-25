@@ -202,16 +202,17 @@
 
     function cacheSectionMetrics() {
       const vh = window.innerHeight;
+      const sy = window.scrollY || window.pageYOffset || 0;
       if (trackChallenge) {
-        cTop = trackChallenge.offsetTop;
+        cTop = trackChallenge.getBoundingClientRect().top + sy;
         cSpan = Math.max(1, trackChallenge.offsetHeight - vh);
       }
       if (trackDpdp) {
-        dTop = trackDpdp.offsetTop;
+        dTop = trackDpdp.getBoundingClientRect().top + sy;
         dSpan = Math.max(1, trackDpdp.offsetHeight - vh);
       }
       if (finaleTrack) {
-        fTop = finaleTrack.offsetTop;
+        fTop = finaleTrack.getBoundingClientRect().top + sy;
         fSpan = Math.max(1, finaleTrack.offsetHeight - vh);
       }
     }
