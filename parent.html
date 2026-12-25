@@ -165,7 +165,179 @@
     <!-- ================= MAIN STAGE SHELL (READY FOR NEXT STEP) ================= -->
     <main class="student-stage" id="parent-stage">
       <div class="tab-panel is-active" id="tab-dashboard">
-        <h1 class="page-heading">Dashboard</h1>
+        <!-- Top Header Row -->
+        <header class="dash-topbar dash-topbar--parent">
+          <h1 class="dash-heading">Dashboard</h1>
+          <div class="dash-profile-pill" aria-label="Child account">
+            <span class="dash-avatar" aria-hidden="true">
+              <img id="pdash-avatar-img" class="student-pfp-img" src="/Assets/Avatar/Boy.png" alt="" />
+            </span>
+            <span class="dash-student-name" id="pdash-student-name">Student</span>
+          </div>
+        </header>
+
+        <!-- Hero Card: "Track Progress" on left, transparent white status box on right (no play button) -->
+        <section class="dash-hero dash-stagger" style="--dash-delay: 0ms;" aria-label="Track progress summary">
+          <div class="dash-hero-glow" aria-hidden="true"></div>
+          <div class="dash-hero-sheen" aria-hidden="true"></div>
+          <svg class="dash-hero-art" viewBox="0 0 1000 220" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <g transform="translate(570, 56) rotate(-18)" fill="none" stroke="rgba(255,255,255,0.14)" stroke-width="1.6">
+              <rect x="-78" y="-42" width="156" height="84" rx="10" />
+              <rect x="-66" y="-31" width="132" height="62" rx="6" />
+              <circle cx="0" cy="0" r="18" />
+              <text x="0" y="7" text-anchor="middle" fill="rgba(255,255,255,0.14)" stroke="none" font-family="Plus Jakarta Sans, sans-serif" font-size="22" font-weight="700">&#8377;</text>
+              <circle cx="-50" cy="-16" r="2.5" />
+              <circle cx="50" cy="16" r="2.5" />
+              <line x1="-54" y1="18" x2="-34" y2="18" />
+              <line x1="34" y1="-18" x2="54" y2="-18" />
+            </g>
+            <g transform="translate(650, 178)" fill="none" stroke="rgba(255,255,255,0.14)" stroke-width="1.5">
+              <ellipse cx="0" cy="-42" rx="28" ry="9" />
+              <path d="M-28 -42 v14 a28 9 0 0 0 56 0 v-14" />
+              <path d="M-28 -28 v14 a28 9 0 0 0 56 0 v-14" />
+              <path d="M-28 -14 v14 a28 9 0 0 0 56 0 v-14" />
+              <path d="M-28 0 v14 a28 9 0 0 0 56 0 v-14" />
+              <g transform="translate(46, 12)">
+                <ellipse cx="0" cy="-26" rx="26" ry="8.5" />
+                <path d="M-26 -26 v13 a26 8.5 0 0 0 52 0 v-13" />
+                <path d="M-26 -13 v13 a26 8.5 0 0 0 52 0 v-13" />
+                <path d="M-26 0 v13 a26 8.5 0 0 0 52 0 v-13" />
+              </g>
+            </g>
+          </svg>
+
+          <div class="dash-hero-left">
+            <h2 class="dash-hero-title">Track Progress</h2>
+          </div>
+
+          <div class="dash-hero-right">
+            <div class="dash-hero-glass-box" id="pdash-hero-box">
+              <span class="dash-glass-kicker" id="pdash-hero-kicker">Next in Queue</span>
+              <strong class="dash-glass-title" id="pdash-hero-status">Session 1: What Is a Bank?</strong>
+            </div>
+          </div>
+        </section>
+
+        <!-- Middle Row: 4 KPI Stat Cards -->
+        <section class="dash-kpi-grid dash-kpi-grid--4" aria-label="Key performance stats">
+          <article class="dash-card dash-kpi-card dash-stagger" style="--dash-delay: 60ms;">
+            <div class="dash-kpi-label">Kosh Stars Earned</div>
+            <div class="dash-kpi-row">
+              <div class="dash-kpi-icon dash-kpi-icon-star" aria-hidden="true">
+                <svg width="32" height="32" viewBox="0 0 24 24" fill="url(#pdashStarGrad)">
+                  <defs>
+                    <linearGradient id="pdashStarGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                      <stop offset="0%" stop-color="#FDE047" />
+                      <stop offset="100%" stop-color="#F59E0B" />
+                    </linearGradient>
+                  </defs>
+                  <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
+                </svg>
+              </div>
+              <div class="dash-kpi-val" id="pdash-stars-val">0 Stars</div>
+            </div>
+          </article>
+
+          <article class="dash-card dash-kpi-card dash-stagger" style="--dash-delay: 110ms;">
+            <div class="dash-kpi-label">Average Quiz Score</div>
+            <div class="dash-kpi-row">
+              <div class="dash-kpi-icon dash-kpi-icon-seal" aria-hidden="true">
+                <svg width="30" height="30" viewBox="0 0 24 24" fill="none">
+                  <path d="M12 2l2.6 1.9 3.2-.2 1 3.1 2.7 1.8-.9 3.1.9 3.1-2.7 1.8-1 3.1-3.2-.2L12 22l-2.6-1.9-3.2.2-1-3.1-2.7-1.8.9-3.1-.9-3.1 2.7-1.8 1-3.1 3.2.2L12 2z" fill="#147B68" />
+                  <polyline points="8.5 12.2 11 14.7 15.8 9.6" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </div>
+              <div class="dash-kpi-copy">
+                <div class="dash-kpi-val" id="pdash-avg-score">0%</div>
+                <div class="dash-kpi-sub" id="pdash-quiz-sub">Mastery Rate &#8226; 0 Quizzes</div>
+              </div>
+            </div>
+          </article>
+
+          <article class="dash-card dash-kpi-card dash-stagger" style="--dash-delay: 160ms;">
+            <div class="dash-kpi-label">Daily Session Limit</div>
+            <div class="dash-kpi-row">
+              <div class="dash-kpi-icon dash-kpi-icon-limit" aria-hidden="true">
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#147B68" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="4" width="18" height="18" rx="2" ry="2" />
+                  <line x1="16" y1="2" x2="16" y2="6" />
+                  <line x1="8" y1="2" x2="8" y2="6" />
+                  <line x1="3" y1="10" x2="21" y2="10" />
+                  <polyline points="9 16 11 18 15 14" />
+                </svg>
+              </div>
+              <div class="dash-kpi-copy">
+                <div class="dash-kpi-val" id="pdash-limit-val">0 / 1</div>
+                <div class="dash-kpi-sub" id="pdash-limit-sub">Available Today</div>
+              </div>
+            </div>
+          </article>
+
+          <article class="dash-card dash-kpi-card dash-stagger" style="--dash-delay: 210ms;">
+            <div class="dash-kpi-label">Time Left Today</div>
+            <div class="dash-kpi-row">
+              <div class="dash-kpi-icon dash-kpi-icon-time" id="pdash-time-icon" aria-hidden="true">
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                  <line x1="10" y1="2" x2="14" y2="2" />
+                  <circle cx="12" cy="13" r="8" />
+                  <polyline points="12 9 12 13 15 15" />
+                </svg>
+              </div>
+              <div class="dash-kpi-copy">
+                <div class="dash-kpi-val" id="pdash-time-val">15:00</div>
+                <div class="dash-kpi-sub" id="pdash-time-sub">Active</div>
+              </div>
+            </div>
+          </article>
+        </section>
+
+        <!-- Bottom Row: Unit-Wise Progress + Overall Progress -->
+        <section class="dash-bottom-grid" aria-label="Curriculum progress breakdown">
+          <article class="dash-card dash-units-card dash-stagger" style="--dash-delay: 240ms;">
+            <div class="dash-card-head">
+              <h3 class="dash-card-title">Unit-Wise Progress</h3>
+              <span class="dash-card-meta">Class 6 &#8226; 10 Units</span>
+            </div>
+            <div class="dash-units-list" id="pdash-units-list"></div>
+          </article>
+
+          <article class="dash-card dash-overall-card dash-stagger" style="--dash-delay: 290ms;">
+            <h3 class="dash-card-title">Overall Progress</h3>
+            <div class="dash-donut-wrap">
+              <svg class="dash-donut" width="144" height="144" viewBox="0 0 144 144" aria-hidden="true">
+                <circle class="dash-donut-track" cx="72" cy="72" r="58" fill="none" stroke="#E2E8F0" stroke-width="12" />
+                <circle class="dash-donut-arc" id="pdash-donut-arc" cx="72" cy="72" r="58" fill="none" stroke="#147B68" stroke-width="12" stroke-linecap="round" transform="rotate(-90 72 72)" stroke-dasharray="364.42" stroke-dashoffset="364.42" />
+              </svg>
+              <div class="dash-donut-center">
+                <span class="dash-donut-pct" id="pdash-overall-pct">0%</span>
+              </div>
+            </div>
+            <div class="dash-overall-caption">
+              <strong id="pdash-sessions-caption">0 / 100 Sessions Completed</strong>
+              <span>Class 6 Mastery</span>
+            </div>
+
+            <div class="dash-summary-list">
+              <div class="dash-summary-row">
+                <span class="dash-sum-label">Sessions Done:</span>
+                <span class="dash-sum-track" aria-hidden="true"><span class="dash-sum-fill" id="pdash-sum-bar" style="width: 0%;"></span></span>
+                <strong class="dash-sum-val" id="pdash-sum-sessions">0 / 100</strong>
+              </div>
+              <div class="dash-summary-row">
+                <span class="dash-sum-label">Class 6 Mastery Rate:</span>
+                <strong class="dash-sum-val" id="pdash-sum-rate">0%</strong>
+              </div>
+              <div class="dash-summary-split">
+                <span>Units Completed: <strong id="pdash-sum-units">0 of 10</strong></span>
+                <span>Quizzes Completed: <strong id="pdash-sum-quizzes">0</strong></span>
+              </div>
+              <div class="dash-summary-row">
+                <span class="dash-sum-label">Completion Goal:</span>
+                <strong class="dash-sum-val">100%</strong>
+              </div>
+            </div>
+          </article>
+        </section>
       </div>
 
       <div class="tab-panel" id="tab-units" hidden>
@@ -255,6 +427,7 @@
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
   <script src="js/firebase-config.js"></script>
+  <script src="koshify-sessions/classes/class6/class6-config.js"></script>
   <script src="js/parent-koshai.js"></script>
   <script src="js/parent.js"></script>
 </body>

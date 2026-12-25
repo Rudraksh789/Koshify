@@ -14,7 +14,261 @@
     profile: document.getElementById('tab-profile')
   };
 
+  const DAILY_MAX_SECONDS = 900;
+  const DAILY_NEW_SESSION_LIMIT = 1;
+  const TOTAL_CLASS6_SESSIONS = 100;
+
+  const DASH_UNIT_TITLES = {
+    1: 'Everyday Banking',
+    2: 'Evolution of Money & Currency',
+    3: 'Percentages & Simple Interest',
+    4: 'Smart Goal Planning & Saving Habits',
+    5: 'Personal Budgeting & Money Tracking',
+    6: 'Smart Consumerism & Ad Psychology',
+    7: 'Digital Safety & Cybersecurity',
+    8: 'Digital Payments & UPI Safety',
+    9: 'Earning, Value & Mini-Businesses',
+    10: 'Giving, Community & Citizenship'
+  };
+
   let activeStudentUnsub = null;
+  let sessionTitleMap = null;
+
+  function getTodayDateKeyIST() {
+    try {
+      return new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Kolkata' }).format(new Date());
+    } catch (_) {
+      return new Date().toISOString().slice(0, 10);
+    }
+  }
+
+  function toISTDateKey(ts) {
+    if (!ts) return '';
+    try {
+      const d = typeof ts.toDate === 'function' ? ts.toDate() : new Date(ts);
+      if (Number.isNaN(d.getTime())) return '';
+      return new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Kolkata' }).format(d);
+    } catch (_) {
+      return '';
+    }
+  }
+
+  function formatTime(sec) {
+    const rem = Math.max(0, Math.round(sec));
+    const mm = String(Math.floor(rem / 60)).padStart(2, '0');
+    const ss = String(rem % 60).padStart(2, '0');
+    return `${mm}:${ss}`;
+  }
+
+  function getStudentAvatarSrc(data) {
+    const g = String(data?.gender || '').trim().toLowerCase();
+    return (g === 'girl' || g === 'female') ? '/Assets/Avatar/Girl.png' : '/Assets/Avatar/Boy.png';
+  }
+
+  function loadSessionTitleMap() {
+    if (sessionTitleMap) return sessionTitleMap;
+    sessionTitleMap = {};
+    const cfg = window.KOSHIFY_CLASS6_CONFIG?.sessions;
+    if (Array.isArray(cfg)) {
+      cfg.forEach((s) => {
+        sessionTitleMap[Number(s.sessionId)] = s.title || `Session ${s.sessionId}`;
+      });
+    }
+    return sessionTitleMap;
+  }
+
+  function renderParentDashboard(animate = false) {
+    const panel = document.getElementById('tab-dashboard');
+    if (!panel) return;
+
+    const d = window.CURRENT_STUDENT || {};
+    const prog = d.progress || {};
+    const sessionsMap = prog.sessions && typeof prog.sessions === 'object' ? prog.sessions : {};
+
+    const name = String(d.fullName || d.studentName || '').trim() || 'Student';
+    const nameEl = document.getElementById('pdash-student-name');
+    const avatarEl = document.getElementById('pdash-avatar-img');
+    if (nameEl) nameEl.textContent = name;
+    const avatarSrc = getStudentAvatarSrc(d);
+    if (avatarEl && avatarEl.getAttribute('src') !== avatarSrc) avatarEl.setAttribute('src', avatarSrc);
+
+    const titles = loadSessionTitleMap();
+    const todayIST = getTodayDateKeyIST();
+
+    let completedCount = 0;
+    let starsEarned = 0;
+    let quizzesDone = 0;
+    let scorePctSum = 0;
+    let nextSessionId = null;
+    let unfinishedSessionId = null;
+    let newCompletedToday = 0;
+
+    const unitTotals = {};
+    const unitDone = {};
+
+    for (let id = 1; id <= TOTAL_CLASS6_SESSIONS; id++) {
+      const unit = Math.ceil(id / 10);
+      unitTotals[unit] = (unitTotals[unit] || 0) + 1;
+      const s = sessionsMap[String(id)] || {};
+      if (s.completed) {
+        completedCount++;
+        unitDone[unit] = (unitDone[unit] || 0) + 1;
+        const st = Number(s.stars || 0);
+        starsEarned += st;
+        quizzesDone++;
+        if (s.score !== undefined && s.total) {
+          scorePctSum += Math.round((Number(s.score) / Math.max(1, Number(s.total))) * 100);
+        } else {
+          scorePctSum += st >= 3 ? 100 : st === 2 ? 67 : st === 1 ? 33 : 0;
+        }
+        if (toISTDateKey(s.completedAt) === todayIST) {
+          newCompletedToday++;
+        }
+      } else {
+        if (!nextSessionId) nextSessionId = id;
+        if (!unfinishedSessionId && s.inProgress) unfinishedSessionId = id;
+      }
+    }
+
+    const overallPct = Math.round((completedCount / TOTAL_CLASS6_SESSIONS) * 100);
+    const avgScore = quizzesDone > 0 ? Math.round(scorePctSum / quizzesDone) : 0;
+
+    // Hero Right Glass Box (NO play button on Parent Portal)
+    const kickerEl = document.getElementById('pdash-hero-kicker');
+    const heroStatusEl = document.getElementById('pdash-hero-status');
+    if (completedCount >= TOTAL_CLASS6_SESSIONS) {
+      if (kickerEl) kickerEl.textContent = 'Status';
+      if (heroStatusEl) heroStatusEl.textContent = '🎉 Course Fully Completed!';
+    } else if (unfinishedSessionId) {
+      const t = titles[unfinishedSessionId] || `Session ${unfinishedSessionId}`;
+      if (kickerEl) kickerEl.textContent = 'Unfinished · Ready to Resume';
+      if (heroStatusEl) heroStatusEl.textContent = `Session ${unfinishedSessionId}: ${t}`;
+    } else {
+      const nid = nextSessionId || 1;
+      const t = titles[nid] || `Session ${nid}`;
+      if (kickerEl) kickerEl.textContent = 'Next Session in Queue';
+      if (heroStatusEl) heroStatusEl.textContent = `Session ${nid}: ${t}`;
+    }
+
+    // KPI 1 & 2: Stars & Avg Score
+    const starsEl = document.getElementById('pdash-stars-val');
+    const avgEl = document.getElementById('pdash-avg-score');
+    const quizSubEl = document.getElementById('pdash-quiz-sub');
+    if (starsEl) starsEl.textContent = `${starsEarned.toLocaleString('en-IN')} Stars`;
+    if (avgEl) avgEl.textContent = `${avgScore}%`;
+    if (quizSubEl) quizSubEl.textContent = `Mastery Rate • ${quizzesDone} ${quizzesDone === 1 ? 'Quiz' : 'Quizzes'}`;
+
+    // KPI 3: Daily Session Limit
+    const limitValEl = document.getElementById('pdash-limit-val');
+    const limitSubEl = document.getElementById('pdash-limit-sub');
+    const isLimitFrozen = prog.dailySessionOverride === 'frozen';
+    let doneToday = Math.min(DAILY_NEW_SESSION_LIMIT, newCompletedToday);
+    if (prog.dailySessionOverrideDate === todayIST) {
+      if (prog.dailySessionOverride === 'reset') doneToday = 0;
+      if (prog.dailySessionOverride === 'locked') doneToday = DAILY_NEW_SESSION_LIMIT;
+    }
+    if (isLimitFrozen) {
+      if (limitValEl) limitValEl.textContent = 'Unlimited';
+      if (limitSubEl) {
+        limitSubEl.textContent = 'Limit Paused';
+        limitSubEl.className = 'dash-kpi-sub is-blue';
+      }
+    } else {
+      if (limitValEl) limitValEl.textContent = `${doneToday} / ${DAILY_NEW_SESSION_LIMIT}`;
+      if (limitSubEl) {
+        limitSubEl.textContent = doneToday >= DAILY_NEW_SESSION_LIMIT ? 'Completed Today' : 'Available Today';
+        limitSubEl.className = `dash-kpi-sub ${doneToday >= DAILY_NEW_SESSION_LIMIT ? 'is-rose' : 'is-emerald'}`;
+      }
+    }
+
+    // KPI 4: Time Left Today (mirrors exact dev.html logic)
+    const todayLocalKey = new Date().toISOString().slice(0, 10);
+    const usedSeconds = (!prog.dateKey || (prog.dateKey !== todayLocalKey && prog.dateKey !== todayIST))
+      ? 0
+      : Math.min(DAILY_MAX_SECONDS, Math.max(0, Number(prog.secondsUsedToday || 0)));
+    const remainingSeconds = Math.max(0, DAILY_MAX_SECONDS - usedSeconds);
+    const isTimerFrozen = Boolean(prog.timerFrozen);
+
+    const timeValEl = document.getElementById('pdash-time-val');
+    const timeSubEl = document.getElementById('pdash-time-sub');
+    const timeIconEl = document.getElementById('pdash-time-icon');
+    if (timeValEl) timeValEl.textContent = formatTime(remainingSeconds);
+    if (isTimerFrozen) {
+      if (timeSubEl) { timeSubEl.textContent = 'Frozen'; timeSubEl.className = 'dash-kpi-sub is-blue'; }
+      if (timeIconEl) timeIconEl.className = 'dash-kpi-icon dash-kpi-icon-time is-blue';
+    } else if (remainingSeconds <= 0) {
+      if (timeSubEl) { timeSubEl.textContent = 'Locked'; timeSubEl.className = 'dash-kpi-sub is-rose'; }
+      if (timeIconEl) timeIconEl.className = 'dash-kpi-icon dash-kpi-icon-time is-rose';
+    } else {
+      if (timeSubEl) { timeSubEl.textContent = 'Active'; timeSubEl.className = 'dash-kpi-sub is-emerald'; }
+      if (timeIconEl) timeIconEl.className = 'dash-kpi-icon dash-kpi-icon-time';
+    }
+
+    // Unit-Wise Progress Rows
+    const unitsListEl = document.getElementById('pdash-units-list');
+    let unitsCompletedCount = 0;
+    const unitNums = Object.keys(DASH_UNIT_TITLES).map(Number).sort((a, b) => a - b);
+
+    if (unitsListEl) {
+      unitsListEl.innerHTML = unitNums
+        .map((u) => {
+          const total = unitTotals[u] || 10;
+          const done = unitDone[u] || 0;
+          const pct = Math.round((done / total) * 100);
+          if (pct === 100) unitsCompletedCount++;
+          const badgeCls = pct === 100 ? 'is-done' : pct > 0 ? 'is-progress' : 'is-upcoming';
+          const badgeText = pct === 100 ? '✓ Completed' : pct > 0 ? 'In Progress' : 'Upcoming';
+          const fillWidth = animate ? 0 : pct;
+          return `
+            <div class="dash-unit-row">
+              <span class="dash-unit-label" title="Unit ${u}: ${DASH_UNIT_TITLES[u]}">Unit ${u}: ${DASH_UNIT_TITLES[u]}</span>
+              <div class="dash-unit-track" aria-hidden="true">
+                <div class="dash-unit-fill" data-target-pct="${pct}" style="width: ${fillWidth}%;"></div>
+              </div>
+              <span class="dash-unit-pct">${pct}%</span>
+              <span class="dash-unit-badge ${badgeCls}">${badgeText}</span>
+            </div>
+          `;
+        })
+        .join('');
+    }
+
+    // Overall Progress Donut Ring
+    const arcEl = document.getElementById('pdash-donut-arc');
+    const circumference = 2 * Math.PI * 58;
+    const targetOffset = circumference * (1 - overallPct / 100);
+    const pctEl = document.getElementById('pdash-overall-pct');
+    const capEl = document.getElementById('pdash-sessions-caption');
+    const sumBarEl = document.getElementById('pdash-sum-bar');
+    const sumSessionsEl = document.getElementById('pdash-sum-sessions');
+    const sumRateEl = document.getElementById('pdash-sum-rate');
+    const sumUnitsEl = document.getElementById('pdash-sum-units');
+    const sumQuizzesEl = document.getElementById('pdash-sum-quizzes');
+
+    if (pctEl) pctEl.textContent = `${overallPct}%`;
+    if (capEl) capEl.textContent = `${completedCount} / ${TOTAL_CLASS6_SESSIONS} Sessions Completed`;
+    if (sumSessionsEl) sumSessionsEl.textContent = `${completedCount} / ${TOTAL_CLASS6_SESSIONS}`;
+    if (sumRateEl) sumRateEl.textContent = `${overallPct}%`;
+    if (sumUnitsEl) sumUnitsEl.textContent = `${unitsCompletedCount} of ${unitNums.length}`;
+    if (sumQuizzesEl) sumQuizzesEl.textContent = `${quizzesDone}`;
+
+    if (animate) {
+      if (arcEl) arcEl.style.strokeDashoffset = `${circumference}`;
+      if (sumBarEl) sumBarEl.style.width = '0%';
+      requestAnimationFrame(() => {
+        requestAnimationFrame(() => {
+          if (arcEl) arcEl.style.strokeDashoffset = `${targetOffset}`;
+          if (sumBarEl) sumBarEl.style.width = `${overallPct}%`;
+          unitsListEl?.querySelectorAll('.dash-unit-fill').forEach((bar) => {
+            bar.style.width = `${bar.dataset.targetPct || 0}%`;
+          });
+        });
+      });
+    } else {
+      if (arcEl) arcEl.style.strokeDashoffset = `${targetOffset}`;
+      if (sumBarEl) sumBarEl.style.width = `${overallPct}%`;
+    }
+  }
 
   function moveActivePill(btn) {
     if (!activePill || !btn) return;
@@ -47,6 +301,7 @@
     });
 
     document.body.classList.toggle('is-koshai-active', tab === 'koshai-logs');
+    if (tab === 'dashboard') renderParentDashboard(true);
     if (tab === 'koshai-logs') window.KoshifyParentKoshAI?.onTabOpen();
   }
 
@@ -118,7 +373,7 @@
       const cur = navItems.find((b) => b.classList.contains('is-active')) || navItems[0];
       moveActivePill(cur);
 
-      // Subscribe live to the linked child's Firestore document for upcoming tabs
+      // Live real-time subscription to linked child's Firestore doc
       if (window.db) {
         if (typeof activeStudentUnsub === 'function') activeStudentUnsub();
         activeStudentUnsub = window.db
@@ -131,6 +386,7 @@
                 return;
               }
               window.CURRENT_STUDENT = snap.data();
+              renderParentDashboard(false);
             },
             () => {}
           );
@@ -159,6 +415,7 @@
 
   const initialActive = navItems.find((b) => b.classList.contains('is-active')) || navItems[0];
   moveActivePill(initialActive);
+  renderParentDashboard(true);
   window.addEventListener('resize', () => {
     const cur = navItems.find((b) => b.classList.contains('is-active'));
     if (cur) moveActivePill(cur);
