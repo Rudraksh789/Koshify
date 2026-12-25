@@ -146,7 +146,7 @@
       return { resize() {}, setActive() {}, setPointer() {}, clearPointer() {}, setWind() {} };
     }
 
-    const PARTICLE_COUNT = 32000;
+    const PARTICLE_COUNT = 18000;
     const gl = canvas.getContext('webgl', {
       alpha: true,
       antialias: false,
@@ -224,11 +224,11 @@
         // Clean flat 2D orthographic mapping (no 3D tilt or perspective)
         gl_Position = vec4(p.x / uAspect, p.y, 0.0, 1.0);
 
-        gl_PointSize = clamp((aSize * 1.18 * (1.0 + influence * 0.16 + windEase * 0.22)) * uDpr, 1.8, 3.9);
+        gl_PointSize = clamp((aSize * 1.32 * (1.0 + influence * 0.16 + windEase * 0.22)) * uDpr, 2.0, 4.2);
 
         // With normal alpha blending, overlapping dots NEVER blow out white and stay evenly readable!
         vColor = mix(aColor, vec3(1.0, 0.94, 0.76), influence * 0.25 + windEase * 0.20);
-        float baseAlpha = mix(0.56, 0.78, influence * 0.5);
+        float baseAlpha = mix(0.64, 0.84, influence * 0.5);
         vAlpha = baseAlpha * clamp(1.0 - windLocal * 1.18, 0.0, 1.0);
       }
     `;
@@ -469,14 +469,21 @@
       gl.drawArrays(gl.POINTS, 0, actualCount);
     }
 
+    let lastDrawTime = 0;
+
     function tick(now) {
       if (!fieldActive) {
         loopRaf = null;
         return;
       }
-      const dt = Math.min(0.05, Math.max(0.001, (now - lastFrameTime) * 0.001));
-      lastFrameTime = now;
-      renderFrame(dt);
+      const isIdle = attract < 0.01 && windAmount < 0.001 && !(pointerActive && (now - lastMoveTime) < 1050);
+      // Full 60 FPS during cursor interaction or wind; calm ~20 FPS while idle (cuts GPU load ~66%!)
+      if (!isIdle || (now - lastDrawTime) >= 48) {
+        const dt = Math.min(0.05, Math.max(0.001, (now - lastFrameTime) * 0.001));
+        lastFrameTime = now;
+        lastDrawTime = now;
+        renderFrame(dt);
+      }
       loopRaf = requestAnimationFrame(tick);
     }
 
@@ -584,6 +591,7 @@
   // ================= 2. 60FPS SCROLL ENGINE (1550vh, FULLY REVERSIBLE, ZERO BLUR LAG) =================
   function initScrollStory() {
     const track = document.getElementById('choose-track');
+    const chooseBgEl = document.querySelector('.choose-bg');
     const heroStage = document.getElementById('hero-stage');
     const scrollCue = document.getElementById('scroll-cue');
 
@@ -814,6 +822,12 @@
     let rafId = null;
     let lastTime = 0;
     let koshVideoPlaying = false;
+    let lastWrite1P = -1;
+    let lastWrite2P = -1;
+    let lastP1Nib = { x: 500, y: 285, writing: false, lift: 0, localP: 0 };
+    let lastP2Nib = { x: 500, y: 285, writing: false, lift: 0, localP: 0 };
+    let lastHw1Mode = '';
+    let lastHw2Mode = '';
 
     function measureNotebook() {
       if (!nbSvgStage) return;
@@ -969,6 +983,7 @@
     }
 
     // ZERO-OFFSET nib lock: #nb-pen sits inside #nb-svg-stage (EXACT same box as <svg viewBox="0 0 1000 660">)
+    // Static CSS drop-shadow avoids expensive per-frame GPU texture re-blur!
     function positionPen(svgX, svgY, opacity, liftPx, tiltDeg) {
       if (!nbPen) return;
       const px = (svgX / NB_VB_W) * spreadW;
@@ -976,11 +991,6 @@
       const sc = 1 + (liftPx / 12) * 0.04;
       nbPen.style.opacity = clamp01(opacity).toFixed(3);
       nbPen.style.transform = `translate3d(${px.toFixed(2)}px, ${py.toFixed(2)}px, 0) rotateZ(${tiltDeg.toFixed(2)}deg) scale(${sc.toFixed(3)})`;
-      if (nbPenImg) {
-        nbPenImg.style.filter = liftPx > 3
-          ? 'drop-shadow(8px 16px 10px rgba(10, 20, 18, 0.18))'
-          : 'drop-shadow(2px 4px 3px rgba(10, 20, 18, 0.28))';
-      }
     }
 
     function render(now) {
@@ -1188,6 +1198,11 @@
         nbStage.style.visibility = nbVisible ? 'visible' : 'hidden';
       }
 
+      // Pause ambient background orbs while Stage 3 WebGL or Stage 4 notebook is active
+      if (chooseBgEl) {
+        chooseBgEl.classList.toggle('is-paused', stage3Visible || nbVisible);
+      }
+
       if (nbVisible) {
         // Ensure spreadW/spreadH match exact rendered SVG stage size
         if (spreadW < 100) measureNotebook();
@@ -1208,19 +1223,30 @@
         const turning1 = turn1P > 0.001 && turn1P < 0.999;
         const turning2 = turn2P > 0.001 && turn2P < 0.999;
 
-        const p1Nib = drawSpreadStrokes(spread1Data, write1P);
-        const p2Nib = drawSpreadStrokes(spread2Data, write2P);
+        // Skip walking 200+ SVG <path> nodes when progress hasn't changed!
+        if (Math.abs(write1P - lastWrite1P) > 0.0001) {
+          lastWrite1P = write1P;
+          lastP1Nib = drawSpreadStrokes(spread1Data, write1P);
+        }
+        if (Math.abs(write2P - lastWrite2P) > 0.0001) {
+          lastWrite2P = write2P;
+          lastP2Nib = drawSpreadStrokes(spread2Data, write2P);
+        }
+        const p1Nib = lastP1Nib;
+        const p2Nib = lastP2Nib;
 
         // Single silky curved turning sheets (display:none when turnP === 0 or 1!)
         applySingleSheetTurn(nbTurn1, nbSheen1F, nbSheen1B, turn1P);
         applySingleSheetTurn(nbTurn2, nbSheen2F, nbSheen2B, turn2P);
 
-        // Spread 1: full SVG while writing; LEFT half stays flat underneath until covered at turn1P >= 0.5!
-        if (nbHw1) {
-          if (turn1P <= 0.001) {
+        // Spread 1: update opacity/clipPath only when mode changes
+        const hw1Mode = turn1P <= 0.001 ? 'full' : (turn1P < 0.52 ? 'left' : 'hidden');
+        if (nbHw1 && hw1Mode !== lastHw1Mode) {
+          lastHw1Mode = hw1Mode;
+          if (hw1Mode === 'full') {
             nbHw1.style.opacity = '1';
             nbHw1.style.clipPath = 'none';
-          } else if (turn1P < 0.52) {
+          } else if (hw1Mode === 'left') {
             nbHw1.style.opacity = '1';
             nbHw1.style.clipPath = 'inset(0 50% 0 0)';
           } else {
@@ -1228,14 +1254,14 @@
           }
         }
 
-        // Spread 2: hidden until Turn 1 finishes; LEFT half stays flat underneath until covered at turn2P >= 0.5!
-        if (nbHw2) {
-          if (turn1P < 0.999) {
-            nbHw2.style.opacity = '0';
-          } else if (turn2P <= 0.001) {
+        // Spread 2: update opacity/clipPath only when mode changes
+        const hw2Mode = turn1P < 0.999 ? 'hidden' : (turn2P <= 0.001 ? 'full' : (turn2P < 0.52 ? 'left' : 'hidden'));
+        if (nbHw2 && hw2Mode !== lastHw2Mode) {
+          lastHw2Mode = hw2Mode;
+          if (hw2Mode === 'full') {
             nbHw2.style.opacity = '1';
             nbHw2.style.clipPath = 'none';
-          } else if (turn2P < 0.52) {
+          } else if (hw2Mode === 'left') {
             nbHw2.style.opacity = '1';
             nbHw2.style.clipPath = 'inset(0 50% 0 0)';
           } else {
