@@ -224,10 +224,11 @@
         // Clean flat 2D orthographic mapping (no 3D tilt or perspective)
         gl_Position = vec4(p.x / uAspect, p.y, 0.0, 1.0);
 
-        gl_PointSize = clamp((aSize * 1.16 * (1.0 + influence * 0.20 + windEase * 0.24)) * uDpr, 1.7, 4.6);
+        gl_PointSize = clamp((aSize * 1.18 * (1.0 + influence * 0.16 + windEase * 0.22)) * uDpr, 1.8, 3.9);
 
-        vColor = aColor * (0.72 + influence * 0.26 + windEase * 0.20);
-        float baseAlpha = mix(0.35, 0.42, influence * 0.4);
+        // With normal alpha blending, overlapping dots NEVER blow out white and stay evenly readable!
+        vColor = mix(aColor, vec3(1.0, 0.94, 0.76), influence * 0.25 + windEase * 0.20);
+        float baseAlpha = mix(0.56, 0.78, influence * 0.5);
         vAlpha = baseAlpha * clamp(1.0 - windLocal * 1.18, 0.0, 1.0);
       }
     `;
@@ -296,12 +297,12 @@
     const colorBuf = gl.createBuffer();
     const sizeBuf = gl.createBuffer();
 
-    // Brighter luminous palette (normalized RGB)
+    // Balanced high-contrast luminous palette against dark emerald (#07110F)
     const FACE_COLORS = [
-      [0.44, 1.00, 0.79], // bright emerald mint
-      [1.00, 0.87, 0.34], // bright warm gold
-      [1.00, 0.99, 0.95], // luminous parchment white
-      [0.28, 0.92, 0.84]  // bright aqua teal
+      [0.36, 0.88, 0.69], // soft mint-emerald
+      [0.95, 0.76, 0.34], // warm brand gold
+      [0.96, 0.94, 0.88], // warm parchment cream
+      [0.24, 0.74, 0.64]  // crisp teal
     ];
     const SIDE_COLORS = [
       [0.16, 0.76, 0.62], // vivid deep emerald side wall
@@ -426,7 +427,8 @@
       gl.vertexAttribPointer(aSizeLoc, 1, gl.FLOAT, false, 0, 0);
 
       gl.enable(gl.BLEND);
-      gl.blendFunc(gl.SRC_ALPHA, gl.ONE);
+      // Normal alpha blend eliminates both invisible single dots AND blinding white additive blowouts
+      gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
       gl.clearColor(0, 0, 0, 0);
 
       renderFrame(0.016);
