@@ -691,6 +691,7 @@
     const koshVideo = document.getElementById('kosh-avatar-video');
     const koshCaption = document.getElementById('kosh-caption');
 
+    const laptopBgMatch = document.getElementById('laptop-bg-match');
     const laptopStage = document.getElementById('laptop-stage');
     const laptopVideoWrap = document.getElementById('laptop-video-wrap');
     const laptopVideo = document.getElementById('laptop-video');
@@ -983,7 +984,17 @@
         }
       }
 
-      // ---- STAGE 4: SCROLL-SCRUBBED laptop-open.mp4 (0.86 -> 1.00) ----
+      // ---- STAGE 4: SEAMLESS FULL-SCREEN STUDIO BACKDROP + SCROLL-SCRUBBED laptop-open.mp4 ----
+      // Full-screen studio dark backdrop fades in right as particles finish morphing (0.83 -> 0.89)
+      const bgMatchP = prefersReducedMotion
+        ? (curP >= 0.80 ? 1 : 0)
+        : easeOutCubic(clamp01((curP - 0.83) / 0.06));
+      if (laptopBgMatch) {
+        const bgShow = bgMatchP > 0.002;
+        laptopBgMatch.style.opacity = bgShow ? bgMatchP.toFixed(3) : '0';
+        laptopBgMatch.style.visibility = bgShow ? 'visible' : 'hidden';
+      }
+
       if (laptopStage) {
         laptopStage.style.opacity = laptopVisible ? easeOutCubic(crossFadeP).toFixed(3) : '0';
         laptopStage.style.visibility = laptopVisible ? 'visible' : 'hidden';
