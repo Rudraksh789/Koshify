@@ -149,10 +149,40 @@
 
         <div class="time-copy" id="time-copy">
           <div class="only-line">
-            <span id="only-typed"></span><span class="type-caret type-caret--sm" id="only-caret">|</span>
+            <span id="only-typed" aria-label="Only 15 minutes"></span><span class="type-caret type-caret--sm" id="only-caret">|</span>
           </div>
-          <div class="everyday-line" id="everyday-line">every day</div>
+          <div class="everyday-line" id="everyday-line" aria-label="every day">every day</div>
         </div>
+      </div>
+
+      <!-- WIND STREAKS OVERLAY (RIGHT->LEFT IN STAGE 2 EXIT, LEFT->RIGHT IN STAGE 3 EXIT) -->
+      <div class="wind-streaks" id="wind-streaks" aria-hidden="true">
+        <span class="wind-streak wind-streak--1"></span>
+        <span class="wind-streak wind-streak--2"></span>
+        <span class="wind-streak wind-streak--3"></span>
+        <span class="wind-streak wind-streak--4"></span>
+        <span class="wind-streak wind-streak--5"></span>
+      </div>
+
+      <!-- STAGE 3: KOSH AI VIDEO AVATAR -> LIFT -> 1-LINE TEXT -> LEFT->RIGHT WIND EXIT -->
+      <div class="kosh-stage" id="kosh-stage" aria-hidden="true" aria-live="off">
+        <figure class="kosh-avatar-wrap" id="kosh-avatar-wrap">
+          <div class="kosh-avatar-aura" aria-hidden="true"></div>
+          <div class="kosh-avatar-frame" id="kosh-avatar-frame">
+            <video
+              id="kosh-avatar-video"
+              class="kosh-avatar-video"
+              src="Assets/KoshAI/avatar.mp4"
+              poster="Assets/KoshAI/avatar.png"
+              autoplay
+              loop
+              muted
+              playsinline
+              preload="auto"
+            ></video>
+          </div>
+          <figcaption class="kosh-caption" id="kosh-caption" aria-label="An AI agent built to solve every doubt"></figcaption>
+        </figure>
       </div>
     </div>
   </section>
