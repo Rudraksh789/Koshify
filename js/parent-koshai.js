@@ -368,14 +368,14 @@
     return `
       <div class="kai-mini-thread">
         ${slice
-          .map((m, idx) => {
-            const isUser = m.role === 'user';
-            const senderName = isUser ? childName : 'Kosh AI';
-            const timeStr = formatMiniTime(m.timestamp);
-            const text = String(m.text || (m.imageDataUrl ? '[Image]' : '')).replace(/\s+/g, ' ').trim();
-            const isOneLine = isStack && (slot === 1 || slot === 2) && idx < 2;
-            const textCls = `kai-mini-text ${isOneLine ? 'clamp-1' : 'clamp-2'}`;
-            return `
+        .map((m, idx) => {
+          const isUser = m.role === 'user';
+          const senderName = isUser ? childName : 'Kosh AI';
+          const timeStr = formatMiniTime(m.timestamp);
+          const text = String(m.text || (m.imageDataUrl ? '[Image]' : '')).replace(/\s+/g, ' ').trim();
+          const isOneLine = isStack && (slot === 1 || slot === 2) && idx < 2;
+          const textCls = `kai-mini-text ${isOneLine ? 'clamp-1' : 'clamp-2'}`;
+          return `
               <div class="kai-mini-bubble ${isUser ? 'is-user' : 'is-ai'}">
                 <div class="kai-mini-meta">
                   <span class="kai-mini-sender">${escapeHtml(senderName)}</span>
@@ -384,8 +384,8 @@
                 <div class="${textCls}">${escapeHtml(text)}</div>
               </div>
             `;
-          })
-          .join('')}
+        })
+        .join('')}
       </div>
     `;
   }
@@ -669,7 +669,7 @@
       const emptySig = '__empty__';
       if (!force && activeChatMsgSig === emptySig) return;
       activeChatMsgSig = emptySig;
-      messagesEl.innerHTML = `<div class="kai-empty-center">Open a conversation to view all messages</div>`;
+      messagesEl.innerHTML = `<div class="kai-empty-center">Open a conversation to view chat history</div>`;
       return;
     }
 
@@ -900,7 +900,7 @@
       if (Array.isArray(data.chats)) {
         applyChatsList(data.chats);
       }
-    } catch (_) {}
+    } catch (_) { }
   }
 
   function startApiPolling() {
@@ -912,7 +912,7 @@
   function subscribeToChats() {
     if (!studentId) return;
     if (typeof chatsUnsub === 'function') {
-      try { chatsUnsub(); } catch (_) {}
+      try { chatsUnsub(); } catch (_) { }
       chatsUnsub = null;
     }
     if (pollTimer) {
@@ -1023,7 +1023,7 @@
     },
     cleanup() {
       if (typeof chatsUnsub === 'function') {
-        try { chatsUnsub(); } catch (_) {}
+        try { chatsUnsub(); } catch (_) { }
         chatsUnsub = null;
       }
       if (pollTimer) {
