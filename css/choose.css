@@ -681,13 +681,17 @@ body.is-unlocked {
   will-change: opacity;
 }
 
-/* Lightweight static vignette overlay (zero per-frame video mask-image GPU pass!) */
+/* 4 razor-thin edge-feather strips (zero cropping on tablet/phone corners, zero visible box border!) */
 .laptop-video-wrap::after {
   content: '';
   position: absolute;
   inset: 0;
   pointer-events: none;
-  background: radial-gradient(ellipse 50% 50% at 50% 50%, transparent 62%, rgba(3, 12, 9, 0.72) 82%, #030C09 98%);
+  background:
+    linear-gradient(to bottom, #030C09 0%, transparent 7%),
+    linear-gradient(to top,    #030907 0%, transparent 9%),
+    linear-gradient(to right,  #030C09 0%, transparent 7%),
+    linear-gradient(to left,   #030C09 0%, transparent 7%);
 }
 
 .laptop-video {
@@ -702,7 +706,11 @@ body.is-unlocked {
     width: 100vw;
   }
   .laptop-video-wrap::after {
-    background: radial-gradient(ellipse 50% 50% at 50% 50%, transparent 70%, rgba(3, 12, 9, 0.75) 86%, #030C09 99%);
+    background:
+      linear-gradient(to bottom, #030C09 0%, transparent 5%),
+      linear-gradient(to top,    #030907 0%, transparent 6%),
+      linear-gradient(to right,  #030C09 0%, transparent 4%),
+      linear-gradient(to left,   #030C09 0%, transparent 4%);
   }
 }
 
