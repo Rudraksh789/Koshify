@@ -186,9 +186,9 @@
         home.y += cos(uTime * 0.75 + driftPhase * 1.3) * 0.0028;
         home.z += sin(uTime * 0.65 + aSeed.z * 6.28318) * 0.006;
 
-        // Ambient 3D rotation so the extruded letter thickness is unmistakable
-        float ry = uTiltY + sin(uTime * 0.42) * 0.17;
-        float rx = uTiltX + cos(uTime * 0.31) * 0.065;
+        // Fixed ambient 3D rotation only (never tilts/follows the cursor direction)
+        float ry = sin(uTime * 0.42) * 0.17;
+        float rx = cos(uTime * 0.31) * 0.065;
 
         float cy = cos(ry);
         float sy = sin(ry);
@@ -208,27 +208,26 @@
           rot.y * sx + rot.z * cx
         );
 
-        // Staggered global attraction: ALL 100k particles rush toward the cursor into a swirling bunch
-        float stagger = clamp((uAttract - aSeed.x * 0.24) / 0.76, 0.0, 1.0);
-        float t = stagger * stagger * (3.0 - 2.0 * stagger);
+        // Localized cursor deformation with a larger radius (particles outside stay in crisp 3D KoshAI)
+        vec2 cursorWorld = vec2(uMouse.x * uAspect, uMouse.y);
+        vec2 toCursor = cursorWorld - p3.xy;
+        float dist = length(toCursor);
+        float deformRadius = 0.88; // larger deformation radius across the 3D word
+        float influence = (1.0 - smoothstep(0.0, deformRadius, dist)) * uAttract;
 
-        // Swirling compact 3D sphere centered directly at cursor position
-        float orbitSpeed = 1.6 + aSeed.z * 2.4;
-        float angle = aSeed.y * 6.28318 + uTime * orbitSpeed;
-        float elev = (aSeed.x - 0.5) * 3.14159;
-        float radius = (0.012 + pow(aSeed.z, 0.65) * 0.105) * (1.0 + 0.12 * sin(uTime * 2.8 + driftPhase));
-        vec3 cloudOffset = vec3(
-          cos(angle) * cos(elev) * radius,
-          sin(angle) * cos(elev) * radius * 0.92,
-          sin(elev) * radius * 1.4
-        );
+        float swirlSpeed = 1.6 + aSeed.z * 2.2;
+        float angle = aSeed.y * 6.28318 + uTime * swirlSpeed;
+        float jitterR = (0.015 + aSeed.z * 0.065) * influence;
+        vec2 dir = dist > 0.0001 ? toCursor / dist : vec2(0.0);
+        vec2 perp = vec2(-dir.y, dir.x);
 
-        // Slight curved spiral swirl mid-flight so the transition feels magnetic & fluid
-        float arc = sin(t * 3.14159);
-        vec3 target = vec3(uMouse.x * uAspect, uMouse.y, 0.24) + cloudOffset;
-        vec3 pos = mix(p3, target, t);
-        pos.x += -sin(angle) * arc * 0.055;
-        pos.y += cos(angle) * arc * 0.055;
+        // Pull toward cursor + subtle organic swirl inside the deformation radius
+        vec3 pos = p3;
+        float pull = influence * influence * 0.72;
+        pos.xy += dir * dist * pull + perp * sin(angle) * jitterR * 1.45;
+        pos.x += cos(angle) * jitterR * 0.65;
+        pos.y += sin(angle * 1.15) * jitterR * 0.65;
+        pos.z += sin(angle) * influence * 0.16;
 
         // Perspective projection
         float camDist = 2.65;
@@ -237,15 +236,14 @@
 
         gl_Position = vec4((pos.x * projScale) / uAspect, pos.y * projScale, 0.0, 1.0);
 
-        // Depth-aware point size + slight glow swell when bunched at cursor
+        // Depth-aware point size + slight glow swell near the cursor
         float depthFactor = clamp((pos.z + 0.28) / 0.56, 0.0, 1.0);
-        gl_PointSize = clamp((aSize * (0.78 + 0.62 * depthFactor) * (1.0 + t * 0.30)) * uDpr, 1.15, 5.2);
+        gl_PointSize = clamp((aSize * (0.78 + 0.62 * depthFactor) * (1.0 + influence * 0.28)) * uDpr, 1.15, 5.2);
 
         // Brighter front faces + warm depth shading on extruded 3D side walls
         float shade = mix(0.62, 1.28, depthFactor);
-        vColor = aColor * shade * (1.0 + t * 0.28);
-        // Keep alpha crisp in text form, subtly softer per-particle in the dense bunch so additive blend glows instead of blowing out white
-        vAlpha = mix(mix(0.42, 0.88, depthFactor), 0.36, t);
+        vColor = aColor * shade * (1.0 + influence * 0.30);
+        vAlpha = mix(mix(0.42, 0.88, depthFactor), 0.58, influence * 0.65);
       }
     `;
 
@@ -520,9 +518,9 @@
       smoothMouseX = lerp(smoothMouseX, mouseNdcX, mouseRate);
       smoothMouseY = lerp(smoothMouseY, mouseNdcY, mouseRate);
 
-      // Gentle cursor-coupled 3D tilt when resting
-      const tiltY = smoothMouseX * 0.16 * (1 - attract * 0.7);
-      const tiltX = -smoothMouseY * 0.10 * (1 - attract * 0.7);
+      // Keep the 3D word orientation fixed (no cursor-following tilt)
+      const tiltY = 0;
+      const tiltX = 0;
 
       gl.clear(gl.COLOR_BUFFER_BIT);
       gl.useProgram(program);
