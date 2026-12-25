@@ -224,10 +224,10 @@
         // Clean flat 2D orthographic mapping (no 3D tilt or perspective)
         gl_Position = vec4(p.x / uAspect, p.y, 0.0, 1.0);
 
-        gl_PointSize = clamp((aSize * 1.48 * (1.0 + influence * 0.22 + windEase * 0.28)) * uDpr, 2.2, 6.2);
+        gl_PointSize = clamp((aSize * 1.16 * (1.0 + influence * 0.20 + windEase * 0.24)) * uDpr, 1.7, 4.6);
 
-        vColor = aColor * (1.38 + influence * 0.28 + windEase * 0.20);
-        float baseAlpha = mix(0.92, 0.76, influence * 0.35);
+        vColor = aColor * (0.86 + influence * 0.28 + windEase * 0.22);
+        float baseAlpha = mix(0.44, 0.48, influence * 0.4);
         vAlpha = baseAlpha * clamp(1.0 - windLocal * 1.18, 0.0, 1.0);
       }
     `;
