@@ -588,7 +588,7 @@
     unlock();
   }
 
-  // ================= 2. 60FPS SCROLL ENGINE (1550vh, FULLY REVERSIBLE, ZERO BLUR LAG) =================
+  // ================= 2. 60FPS SCROLL ENGINE (1000vh, FULLY REVERSIBLE) =================
   function initScrollStory() {
     const track = document.getElementById('choose-track');
     const chooseBgEl = document.querySelector('.choose-bg');
@@ -616,223 +616,12 @@
     const koshVideo = document.getElementById('kosh-avatar-video');
     const koshCaption = document.getElementById('kosh-caption');
 
-    // Stage 4: Large 3D Open Notebook + Exact Pen Nib Lock + True 16-Strip Curved Page Turns
-    const nbStage = document.getElementById('notebook-stage');
-    const nbScene = document.getElementById('nb-scene');
-    const nbSpreadCanvas = document.getElementById('nb-spread-canvas');
-    const nbHw1 = document.getElementById('nb-hw-1');
-    const nbHw2 = document.getElementById('nb-hw-2');
-    const nbTurn1 = document.getElementById('nb-turn-1');
-    const nbTurn2 = document.getElementById('nb-turn-2');
-    const nbUnderShadow = document.getElementById('nb-under-shadow');
-    const nbPen = document.getElementById('nb-pen');
-
-    const STRIP_COUNT = 16;
-    const SVG_NS = 'http://www.w3.org/2000/svg';
-    const NB_VB_W = 1000;
-    const NB_VB_H = 660;
-
-    // Natural everyday non-cursive PRINT handwriting glyphs (normalized box: height 28, baseline y=28)
-    // Every character is ordered strictly in natural human left-to-right stroke sequence.
-    const PRINT_GLYPHS = {
-      'N': { w: 18, d: ['M2 28 L2 2', 'M2 2 L16 28', 'M16 28 L16 2'] },
-      'K': { w: 17, d: ['M2 2 L2 28', 'M15 3 L3 15', 'M5 14 L16 28'] },
-      'o': { w: 15, d: ['M7.5 11 C2.5 11 1.5 28 7.5 28 C13.5 28 13.5 11 7.5 11'] },
-      's': { w: 14, d: ['M12 13 C9 10 3 11 3 15 C3 19 12 18.5 12 23.5 C12 28 4.5 29 2 26'] },
-      't': { w: 12, d: ['M6 4 L6 26 C6 28 9 28.5 10.5 27', 'M2 12 L10.5 12'] },
-      'r': { w: 11, d: ['M2.5 12 L2.5 28', 'M2.5 16 C4 11.5 8 11 10 12.5'] },
-      'e': { w: 14.5, d: ['M2.5 19.5 L12.5 19.5 C12.5 11.5 2.5 10 2.2 19.5 C2 27.5 9.5 29.5 13 25.5'] },
-      'f': { w: 11, d: ['M10 3 C6 2 5 6 5 10 L5 28', 'M1.5 12 L9.5 12'] },
-      'u': { w: 15, d: ['M2.5 12 L2.5 22 C2.5 28 10 29 12.5 22', 'M12.5 12 L12.5 28'] },
-      'l': { w: 7, d: ['M3.5 2 L3.5 26.5 C3.5 28 4.8 28.5 6 27.5'] },
-      'x': { w: 14, d: ['M2 12 L12.5 28', 'M12.5 12 L2 28'] },
-      'a': { w: 15, d: ['M12 15 C9 10 2 11.5 2 20 C2 28 9.5 29.5 12 23', 'M12 12 L12.5 28'] },
-      'm': { w: 23, d: ['M2 12 L2 28', 'M2 16 C4 10.5 10.5 11 11 17 L11 28', 'M11 16 C13 10.5 19.5 11 20 17 L20 28'] },
-      'h': { w: 15, d: ['M2.5 2 L2.5 28', 'M2.5 16.5 C4.5 10.5 12 11 12.5 17.5 L12.5 28'] },
-      'i': { w: 7.5, d: ['M3.8 12 L3.8 28', 'M3.8 6.5 L4.1 6.8'] },
-      'y': { w: 15, d: ['M2 12 L7.5 26.5', 'M13 12 L5.5 34 C4.5 36.5 2.5 37 1.5 36'] },
-      'd': { w: 15.5, d: ['M12.5 15 C9.5 10 2 11.5 2 20 C2 28 9.5 29.5 12.5 23', 'M12.5 2 L12.5 28'] },
-      'n': { w: 15, d: ['M2.5 12 L2.5 28', 'M2.5 16.5 C4.5 10.5 12 11 12.5 17.5 L12.5 28'] },
-      'k': { w: 14, d: ['M2.5 2 L2.5 28', 'M11.5 12.5 L3 20.5', 'M4.5 19.5 L12 28'] },
-      'c': { w: 13.5, d: ['M11.5 14 C8.5 10 2 12 2 19.5 C2 27.5 8.5 29.5 12 25.5'] },
-      'b': { w: 15.5, d: ['M2.5 2 L2.5 28', 'M2.5 16 C5.5 10.5 13 11.5 13 20 C13 28 5.5 29 2.5 25'] },
-      'j': { w: 8.5, d: ['M5 12 L5 31 C5 35.5 2.5 37 0.5 35.5', 'M5 6.5 L5.3 6.8'] },
-      'g': { w: 15.5, d: ['M12.5 15 C9.5 10 2 11.5 2 20 C2 28 9.5 29.5 12.5 23', 'M12.5 12 L12.5 31 C12.5 36.5 5 38 2 34.5'] },
-      '.': { w: 7, d: ['M3 26.8 L3.4 27.1'] },
-      '—': { w: 22, d: ['M2 18 L20 18'] },
-      '-': { w: 12, d: ['M2 18 L10 18'] },
-      ' ': { w: 11, d: [] }
-    };
-
-    // Shift raw SVG path coordinates by (tx, ty) and scale cleanly
-    function transformPath(dStr, scale, tx, ty) {
-      return dStr.replace(/([MLC])\s*([-\d.]+)\s+([-\d.]+)(?:\s+([-\d.]+)\s+([-\d.]+)\s+([-\d.]+)\s+([-\d.]+))?/g, (m, cmd, x1, y1, x2, y2, x3, y3) => {
-        if (cmd === 'C') {
-          return `C${(x1 * scale + tx).toFixed(2)} ${(y1 * scale + ty).toFixed(2)} ${(x2 * scale + tx).toFixed(2)} ${(y2 * scale + ty).toFixed(2)} ${(x3 * scale + tx).toFixed(2)} ${(y3 * scale + ty).toFixed(2)}`;
-        }
-        return `${cmd}${(x1 * scale + tx).toFixed(2)} ${(y1 * scale + ty).toFixed(2)}`;
-      });
-    }
-
-    // Build sequential SVG <path> strokes for a spread and dead-center each line mathematically at x = 500
-    function buildSpreadStrokes(svgEl, linesSpec) {
-      if (!svgEl) return { lines: [], allRawPaths: [] };
-      svgEl.textContent = '';
-      const lines = [];
-      const allRawPaths = [];
-
-      linesSpec.forEach((spec, lineIdx) => {
-        const g = document.createElementNS(SVG_NS, 'g');
-        const scale = spec.scale || 1;
-        const tracking = spec.tracking || 2.2;
-        let cursorX = 0;
-
-        const linePaths = [];
-        for (let ci = 0; ci < spec.text.length; ci++) {
-          const ch = spec.text[ci];
-          const glyph = PRINT_GLYPHS[ch];
-          if (!glyph) {
-            cursorX += 11 * scale;
-            continue;
-          }
-          // Tiny organic vertical wobble for natural human handwriting feel
-          const jitterY = Math.sin(ci * 2.1 + lineIdx * 4.3) * 0.85 * scale;
-          const baseY = spec.y - 28 * scale + jitterY;
-          for (let si = 0; si < glyph.d.length; si++) {
-            const pEl = document.createElementNS(SVG_NS, 'path');
-            const dAbs = transformPath(glyph.d[si], scale, cursorX, baseY);
-            pEl.setAttribute('d', dAbs);
-            pEl.setAttribute('class', spec.accent ? 'nb-stroke-path nb-stroke-path--accent' : 'nb-stroke-path');
-            if (spec.strokeWidth) pEl.setAttribute('stroke-width', String(spec.strokeWidth));
-            g.appendChild(pEl);
-            linePaths.push(pEl);
-          }
-          cursorX += (glyph.w + tracking) * scale;
-        }
-
-        svgEl.appendChild(g);
-
-        // Dead-center mathematically around x = 500 using getBBox() ONCE at init!
-        const bbox = g.getBBox();
-        const dx = 500 - (bbox.x + bbox.width / 2);
-        const dy = spec.y - (bbox.y + bbox.height * 0.86);
-        g.setAttribute('transform', `translate(${dx.toFixed(2)}, ${dy.toFixed(2)})`);
-
-        // Measure stroke lengths & horizontal X bounds ONCE on load (zero layout reads in render!)
-        const strokeData = linePaths.map((el) => {
-          const len = Math.max(0.5, el.getTotalLength());
-          const pBox = el.getBBox();
-          el.style.strokeDasharray = `${len.toFixed(2)}`;
-          el.style.strokeDashoffset = `${len.toFixed(2)}`;
-          el.style.opacity = '0';
-          allRawPaths.push({
-            el,
-            d: el.getAttribute('d'),
-            len,
-            dx,
-            dy,
-            minX: pBox.x + dx - 8,
-            maxX: pBox.x + pBox.width + dx + 8,
-            accent: Boolean(spec.accent),
-            strokeWidth: spec.strokeWidth || 3.4
-          });
-          return { el, len, dx, dy };
-        });
-
-        const totalLen = strokeData.reduce((sum, s) => sum + s.len, 0) || 1;
-        const firstEl = strokeData[0]?.el;
-        const lastEl = strokeData[strokeData.length - 1]?.el;
-        const startLocal = firstEl ? firstEl.getPointAtLength(0) : { x: 500, y: spec.y };
-        const endLocal = lastEl ? lastEl.getPointAtLength(lastEl.getTotalLength()) : { x: 500, y: spec.y };
-
-        lines.push({
-          strokeData,
-          totalLen,
-          startPt: { x: startLocal.x + dx, y: startLocal.y + dy },
-          endPt: { x: endLocal.x + dx, y: endLocal.y + dy }
-        });
-      });
-
-      return { lines, allRawPaths };
-    }
-
-    const spread1Data = buildSpreadStrokes(nbHw1, [
-      { text: 'No stressful exams.', y: 285, scale: 1.56, tracking: 2.8, strokeWidth: 3.6 },
-      { text: 'No extra stress.', y: 375, scale: 1.56, tracking: 2.8, strokeWidth: 3.6, accent: true }
-    ]);
-
-    const spread2Data = buildSpreadStrokes(nbHw2, [
-      { text: 'Koshify does not make financial literacy a subject—', y: 285, scale: 0.94, tracking: 1.9, strokeWidth: 2.9 },
-      { text: 'it makes it interesting.', y: 375, scale: 1.24, tracking: 2.4, strokeWidth: 3.2, accent: true }
-    ]);
-
-    // Build true 16-strip nested 3D curved sheet with generous overlap padding (zero missing letters!)
-    // Snapshots are pre-completed (stroke-dashoffset:0; opacity:1) and hidden via display:none when flat!
-    function buildCurvedSheet(container, rawPaths) {
-      if (!container) return { strips: [], shadesFront: [], shadesBack: [] };
-      const strips = [];
-      const shadesFront = [];
-      const shadesBack = [];
-      const stripVbW = 500 / STRIP_COUNT;
-
-      let parentEl = container;
-      for (let i = 0; i < STRIP_COUNT; i++) {
-        const strip = document.createElement('div');
-        strip.className = `nb-strip ${i === 0 ? 'nb-strip--root' : 'nb-strip--child'}`;
-        const offsetPct = -i * 100;
-
-        // Generous ±32px X-band padding guarantees zero clipped letters across strip boundaries
-        const bandL = 500 + i * stripVbW - 32;
-        const bandR = 500 + (i + 1) * stripVbW + 32;
-        const pathsMarkup = rawPaths
-          .filter((p) => p.maxX >= bandL && p.minX <= bandR)
-          .map((p) => {
-            const cls = p.accent ? 'nb-stroke-path nb-stroke-path--accent' : 'nb-stroke-path';
-            return `<g transform="translate(${p.dx.toFixed(2)}, ${p.dy.toFixed(2)})"><path class="${cls}" d="${p.d}" stroke-width="${p.strokeWidth}" style="stroke-dashoffset:0;opacity:1;" /></g>`;
-          }).join('');
-
-        strip.innerHTML = `
-          <div class="nb-strip-face nb-strip-face--front">
-            <div class="nb-strip-content" style="left:${offsetPct}%;">
-              <div class="nb-paper-grain"></div>
-              <div class="nb-paper-lines"></div>
-              <div class="nb-margin-line"></div>
-              ${pathsMarkup ? `<svg class="nb-strip-svg" viewBox="0 0 1000 660" preserveAspectRatio="none">${pathsMarkup}</svg>` : ''}
-              <div class="nb-spine-gutter nb-spine-gutter--right"></div>
-            </div>
-            <div class="nb-strip-shade nb-strip-shade--front"></div>
-          </div>
-          <div class="nb-strip-face nb-strip-face--back">
-            <div class="nb-strip-content" style="left:${offsetPct}%;">
-              <div class="nb-paper-grain"></div>
-              <div class="nb-paper-lines" style="opacity:0.42;"></div>
-              <div class="nb-margin-line nb-margin-line--left" style="opacity:0.32;"></div>
-              <div class="nb-spine-gutter nb-spine-gutter--left"></div>
-            </div>
-            <div class="nb-strip-shade nb-strip-shade--back"></div>
-          </div>
-        `;
-
-        parentEl.appendChild(strip);
-        strips.push(strip);
-        shadesFront.push(strip.querySelector('.nb-strip-shade--front'));
-        shadesBack.push(strip.querySelector('.nb-strip-shade--back'));
-        parentEl = strip;
-      }
-
-      return { strips, shadesFront, shadesBack };
-    }
-
-    const curvedSheet1 = buildCurvedSheet(nbTurn1, spread1Data.allRawPaths);
-    const curvedSheet2 = buildCurvedSheet(nbTurn2, spread2Data.allRawPaths);
-
     onlyWindChars = buildPersistentWindChars(onlyTyped, ONLY_TEXT, 'wind-char');
     everyWindChars = buildPersistentWindChars(everydayLine, EVERY_TEXT, 'wind-char');
     koshWindChars = buildPersistentWindChars(koshCaption, KOSH_TEXT, 'kosh-wind-char', [KOSH_ACCENT_START, KOSH_ACCENT_END]);
 
     const particleField = createKoshParticleField(koshCanvas);
 
-    // Track mouse smoothly on window so dust particles react in Stage 3
     window.addEventListener('pointermove', (e) => {
       particleField.setPointer(e.clientX, e.clientY);
     }, { passive: true });
@@ -843,7 +632,6 @@
       particleField.clearPointer();
     }, { passive: true });
 
-    // Rebuild once Bebas Neue finishes loading so letters use the exact condensed display font
     if (document.fonts && document.fonts.ready) {
       document.fonts.ready.then(() => {
         particleField.resize();
@@ -856,28 +644,12 @@
     let isMobile = vw <= 820;
     let trackScrollable = track ? Math.max(1, track.offsetHeight - vh) : 1;
     let clockCenterDx = 0;
-    let spreadW = 980;
-    let spreadH = 644;
 
     let tgtP = 0;
     let curP = 0;
     let rafId = null;
     let lastTime = 0;
     let koshVideoPlaying = false;
-    let lastWrite1P = -1;
-    let lastWrite2P = -1;
-    let lastP1Nib = { x: 500, y: 285, writing: false, lift: 0, localP: 0 };
-    let lastP2Nib = { x: 500, y: 285, writing: false, lift: 0, localP: 0 };
-    let lastHw1Mode = '';
-    let lastHw2Mode = '';
-
-    function measureNotebook() {
-      if (!nbSpreadCanvas) return;
-      if (nbSpreadCanvas.clientWidth > 0 && nbSpreadCanvas.clientHeight > 0) {
-        spreadW = nbSpreadCanvas.clientWidth;
-        spreadH = nbSpreadCanvas.clientHeight;
-      }
-    }
 
     function computeClockCenterOffset() {
       if (!clockWrap) return;
@@ -898,12 +670,10 @@
       isMobile = vw <= 820;
       trackScrollable = track ? Math.max(1, track.offsetHeight - vh) : 1;
       computeClockCenterOffset();
-      measureNotebook();
       particleField.resize();
       onScroll();
     }
     computeClockCenterOffset();
-    measureNotebook();
 
     function onScroll() {
       if (!track) return;
@@ -932,134 +702,18 @@
       }
     }
 
-    // Single-source-of-truth sequential stroke drawing on ONE full-width <svg>
-    // Line 2 CANNOT start until 100% of Line 1 finishes. Zero dots when unstarted (opacity:0).
-    function drawSpreadStrokes(spreadData, progress) {
-      const lines = spreadData.lines;
-      if (!lines || lines.length === 0) return { x: 500, y: 285, writing: false, lift: 0, localP: 0 };
-
-      const p = clamp01(progress);
-      const l0 = lines[0];
-      const l1 = lines[1];
-      const total0 = l0.totalLen;
-      const total1 = l1 ? l1.totalLen : 0;
-      const sum = total0 + total1 || 1;
-      const gapHalf = l1 ? 0.035 : 0;
-      const splitCenter = total0 / sum;
-      const endLine1 = Math.max(0.05, splitCenter - gapHalf);
-      const startLine2 = Math.min(0.95, splitCenter + gapHalf);
-
-      const line1P = clamp01(p / endLine1);
-      const line2P = l1 ? clamp01((p - startLine2) / (1 - startLine2)) : 0;
-
-      let activePt = l0.startPt;
-      let writing = false;
-      let lift = 0;
-      let localP = 0;
-
-      function applyLine(line, lp, recordActive) {
-        const targetDist = lp * line.totalLen;
-        let acc = 0;
-        for (let si = 0; si < line.strokeData.length; si++) {
-          const s = line.strokeData[si];
-          if (targetDist >= acc + s.len) {
-            s.el.style.strokeDashoffset = '0';
-            s.el.style.opacity = '1';
-          } else if (targetDist <= acc + 0.001) {
-            s.el.style.strokeDashoffset = s.len.toFixed(2);
-            s.el.style.opacity = '0';
-          } else {
-            const localLen = targetDist - acc;
-            s.el.style.strokeDashoffset = (s.len - localLen).toFixed(2);
-            s.el.style.opacity = localLen > 0.001 ? '1' : '0';
-            if (recordActive) {
-              const pt = s.el.getPointAtLength(localLen);
-              activePt = { x: pt.x + s.dx, y: pt.y + s.dy };
-              writing = true;
-              localP = localLen / s.len;
-            }
-          }
-          acc += s.len;
-        }
-      }
-
-      applyLine(l0, line1P, p <= endLine1);
-      if (l1) {
-        applyLine(l1, line2P, p >= startLine2);
-      }
-
-      // Lifted glide between end of Line 1 and start of Line 2
-      if (l1 && p > endLine1 && p < startLine2) {
-        const hop = (p - endLine1) / (startLine2 - endLine1);
-        activePt = {
-          x: lerp(l0.endPt.x, l1.startPt.x, hop),
-          y: lerp(l0.endPt.y, l1.startPt.y, hop)
-        };
-        lift = Math.sin(hop * Math.PI) * 14;
-      } else if (!writing) {
-        activePt = p <= 0.001 ? l0.startPt : (l1 ? l1.endPt : l0.endPt);
-      }
-
-      return { x: activePt.x, y: activePt.y, writing, lift, localP };
-    }
-
-    // True smooth 16-strip curved 3D paper bend (zero accordion stripes, display:none at flat rest!)
-    function applyCurvedSheetTurn(sheetEl, sheetData, turnP) {
-      if (!sheetEl || !sheetData.strips.length) return;
-      const t = clamp01(turnP);
-      if (t <= 0.002 || t >= 0.998) {
-        sheetEl.style.display = 'none';
-        for (let i = 0; i < STRIP_COUNT; i++) {
-          sheetData.strips[i].style.transform = 'rotateY(0deg)';
-          if (sheetData.shadesFront[i]) sheetData.shadesFront[i].style.opacity = '0';
-          if (sheetData.shadesBack[i]) sheetData.shadesBack[i].style.opacity = '0';
-        }
-        return;
-      }
-
-      sheetEl.style.display = 'block';
-      const eased = t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
-      const turnArc = Math.sin(t * Math.PI);
-      const baseAngle = -180 * eased;
-
-      for (let i = 0; i < STRIP_COUNT; i++) {
-        const u = i / (STRIP_COUNT - 1);
-        const curve = Math.sin(u * Math.PI);
-        const angle = i === 0 ? baseAngle : -turnArc * curve * 5.8;
-        sheetData.strips[i].style.transform = `rotateY(${angle.toFixed(2)}deg)`;
-
-        // Single smooth solid translucent shade per strip (zero repeating gradient ridges)
-        const shade = turnArc * curve * 0.14;
-        if (sheetData.shadesFront[i]) sheetData.shadesFront[i].style.opacity = shade.toFixed(3);
-        if (sheetData.shadesBack[i]) sheetData.shadesBack[i].style.opacity = shade.toFixed(3);
-      }
-    }
-
-    // ZERO-OFFSET nib lock inside .nb-spread-canvas (direct sibling of <svg viewBox="0 0 1000 660">)
-    function positionPen(svgX, svgY, opacity, liftPx, tiltDeg) {
-      if (!nbPen) return;
-      const px = (svgX / NB_VB_W) * spreadW;
-      const py = (svgY / NB_VB_H) * spreadH - liftPx;
-      const sc = 1 + (liftPx / 12) * 0.04;
-      nbPen.style.opacity = clamp01(opacity).toFixed(3);
-      nbPen.style.transform = `translate3d(${px.toFixed(2)}px, ${py.toFixed(2)}px, 0) rotateZ(${tiltDeg.toFixed(2)}deg) scale(${sc.toFixed(3)})`;
-    }
-
     function render(now) {
       const dt = Math.min(0.05, Math.max(0.001, (now - lastTime) * 0.001));
       lastTime = now;
       curP = lerp(curP, tgtP, 1 - Math.exp(-12 * dt));
 
-      // Remap Stages 1–3 cleanly onto [0, 0.59] of the 1550vh track to preserve exact original pacing
-      const sP = Math.min(1.0, curP / 0.59);
-
       if (scrollCue && introDone) {
-        scrollCue.style.opacity = Math.max(0, 1 - sP * 20).toFixed(3);
+        scrollCue.style.opacity = Math.max(0, 1 - curP * 20).toFixed(3);
       }
 
-      // ---- STAGE 1 (sP 0.00 -> 0.16): SHATTER ----
-      if (introDone && shards.length > 0 && sP <= 0.20) {
-        const shatterP = clamp01((sP - 0.01) / 0.15);
+      // ---- STAGE 1 (0.00 -> 0.15): SHATTER ----
+      if (introDone && shards.length > 0 && curP <= 0.18) {
+        const shatterP = clamp01((curP - 0.01) / 0.14);
         for (let i = 0; i < shards.length; i++) {
           const item = shards[i];
           const tx = item.forceX * shatterP;
@@ -1070,24 +724,27 @@
         }
       }
       if (heroStage) {
-        const heroHidden = sP > 0.16;
+        const heroHidden = curP > 0.15;
         heroStage.style.opacity = heroHidden ? '0' : '1';
         heroStage.style.visibility = heroHidden ? 'hidden' : 'visible';
       }
 
-      // ---- STAGE 2 (sP 0.13 -> 0.68): CLOCK + SYNCED TYPING + HOLD + RIGHT->LEFT WIND ----
-      const clockActive = sP >= 0.11 && sP <= 0.72;
-      const wind2P = clamp01((sP - 0.56) / 0.12);
+      // ---- STAGE 2 (0.12 -> 0.62): CLOCK + SYNCED TYPING + HOLD + RIGHT->LEFT WIND ----
+      // Cleanly reaches opacity:0 & visibility:hidden at curP = 0.62!
+      const wind2P = clamp01((curP - 0.51) / 0.105);
+      const clockFadeOut = curP >= 0.62 ? 0 : (1 - clamp01((curP - 0.595) / 0.025));
+      const clockOp = curP >= 0.62 ? 0 : easeOutCubic(clamp01((curP - 0.12) / 0.08)) * clockFadeOut;
+      const clockVisible = clockOp > 0.001 && curP < 0.62;
+
       if (clockStage) {
-        const clockOp = sP >= 0.69 ? 0 : easeOutCubic(clamp01((sP - 0.13) / 0.08));
-        clockStage.style.opacity = clockOp.toFixed(3);
-        clockStage.style.visibility = clockOp <= 0.001 ? 'hidden' : 'visible';
+        clockStage.style.opacity = clockVisible ? clockOp.toFixed(3) : '0';
+        clockStage.style.visibility = clockVisible ? 'visible' : 'hidden';
       }
 
-      if (clockActive) {
-        const clockEnter = easeOutCubic(clamp01((sP - 0.13) / 0.08));
-        const clockSweep = clamp01((sP - 0.17) / 0.13);
-        const moveLeftP = easeOutCubic(clamp01((sP - 0.30) / 0.05));
+      if (clockVisible) {
+        const clockEnter = easeOutCubic(clamp01((curP - 0.12) / 0.08));
+        const clockSweep = clamp01((curP - 0.16) / 0.12);
+        const moveLeftP = easeOutCubic(clamp01((curP - 0.28) / 0.05));
 
         if (clockWrap) {
           const baseScale = isMobile ? 0.95 : 1 - moveLeftP * 0.13;
@@ -1114,10 +771,10 @@
           }
         }
 
-        const typeP = clamp01((sP - 0.35) / 0.08);
+        const typeP = clamp01((curP - 0.33) / 0.07);
         const charCount = Math.floor(typeP * ONLY_TEXT.length);
         if (onlyCaret) {
-          const showOnlyCaret = sP >= 0.35 && charCount < ONLY_TEXT.length && wind2P <= 0.001;
+          const showOnlyCaret = curP >= 0.33 && charCount < ONLY_TEXT.length && wind2P <= 0.001;
           onlyCaret.classList.toggle('is-active', showOnlyCaret);
           onlyCaret.classList.toggle('is-hidden', !showOnlyCaret);
         }
@@ -1142,7 +799,7 @@
           }
         }
 
-        const everyPopRaw = clamp01((sP - 0.43) / 0.05);
+        const everyPopRaw = clamp01((curP - 0.40) / 0.05);
         const everyPopEase = easeOutBack(everyPopRaw);
         if (everydayLine) {
           if (everyPopRaw <= 0.001) {
@@ -1170,18 +827,26 @@
         }
       }
 
-      // ---- STAGE 3 (sP 0.66 -> 1.00): KoshAI PARTICLES + LARGE AVATAR + BOTTOM CAPTION + LEFT->RIGHT EXIT ----
-      const koshZoom = easeOutCubic(clamp01((sP - 0.66) / 0.10));
-      const koshLift = easeOutCubic(clamp01((sP - 0.76) / 0.04));
-      const wind3P = clamp01((sP - 0.87) / 0.13);
-      const koshStageOp = (sP < 0.655 || curP > 0.62) ? 0 : koshZoom * (1 - clamp01((curP - 0.57) / 0.04));
-      const stage3Visible = koshStageOp > 0.005 && wind3P < 0.995;
+      // ---- CLEAN EMPTY BREATHING GAP (curP 0.62 -> 0.67 = ~5% / ~45-50vh) ----
+      // Both Stage 2 and Stage 3 stay opacity:0 & visibility:hidden so transitions never overlap!
+
+      // ---- STAGE 3 (0.67 -> 1.00): KoshAI PARTICLES + AVATAR + 1-LINE CAPTION + LEFT->RIGHT EXIT ----
+      const koshZoom = easeOutCubic(clamp01((curP - 0.67) / 0.10));
+      const koshLift = easeOutCubic(clamp01((curP - 0.77) / 0.04));
+      const wind3P = clamp01((curP - 0.88) / 0.12);
+      const koshStageOp = curP < 0.67 ? 0 : koshZoom;
+      const stage3Visible = koshStageOp > 0.001 && wind3P < 0.995;
 
       if (koshStage) {
-        koshStage.style.opacity = koshStageOp.toFixed(3);
-        koshStage.style.visibility = koshStageOp <= 0.001 ? 'hidden' : 'visible';
+        koshStage.style.opacity = stage3Visible ? koshStageOp.toFixed(3) : '0';
+        koshStage.style.visibility = stage3Visible ? 'visible' : 'hidden';
       }
       particleField.setActive(stage3Visible);
+
+      // Pause ambient background orbs while Stage 3 WebGL runs
+      if (chooseBgEl) {
+        chooseBgEl.classList.toggle('is-paused', stage3Visible);
+      }
 
       if (koshCanvas) {
         particleField.setWind(wind3P);
@@ -1199,7 +864,7 @@
         }
       }
 
-      if (koshStageOp > 0.002) {
+      if (stage3Visible) {
         if (koshAvatarWrap) {
           const zoomScale = 0.15 + 0.85 * koshZoom;
           const liftScale = 1 - 0.06 * koshLift;
@@ -1238,148 +903,6 @@
         applyWindStreaks(wind3P, 1);
       } else if (windStreaksWrap) {
         windStreaksWrap.style.opacity = '0';
-      }
-
-      // ---- STAGE 4 (curP 0.58 -> 1.00): LARGE 3D NOTEBOOK + TRUE STROKES + 12-STRIP CURL ----
-      const nbP = clamp01((curP - 0.58) / 0.42);
-      const nbVisible = nbP > 0.001;
-      const nbEnter = easeOutCubic(clamp01(nbP / 0.14));
-
-      if (nbStage) {
-        nbStage.style.opacity = nbVisible ? nbEnter.toFixed(3) : '0';
-        nbStage.style.visibility = nbVisible ? 'visible' : 'hidden';
-      }
-
-      // Pause ambient background orbs while Stage 3 WebGL or Stage 4 notebook is active
-      if (chooseBgEl) {
-        chooseBgEl.classList.toggle('is-paused', stage3Visible || nbVisible);
-      }
-
-      if (nbVisible) {
-        // Ensure spreadW/spreadH match exact rendered SVG stage size
-        if (spreadW < 100) measureNotebook();
-
-        if (nbScene) {
-          const entryY = (1 - nbEnter) * 72;
-          const entryScale = 0.86 + 0.14 * nbEnter;
-          const entryRotX = 22 - 12 * nbEnter;
-          nbScene.style.transform = `translate3d(0, ${entryY.toFixed(1)}px, 0) scale(${entryScale.toFixed(3)}) rotateX(${entryRotX.toFixed(2)}deg) translateZ(0)`;
-        }
-
-        // STRICT NON-OVERLAPPING PHASES:
-        // Pen ALWAYS arrives at exact start point BEFORE ink begins drawing!
-        const write1P = clamp01((nbP - 0.14) / 0.20);  // 0.14 -> 0.34
-        const turn1P  = clamp01((nbP - 0.42) / 0.13);  // 0.42 -> 0.55
-        const write2P = clamp01((nbP - 0.58) / 0.16);  // 0.58 -> 0.74 (pen arrives 0.55->0.58 BEFORE "K" starts!)
-        const turn2P  = clamp01((nbP - 0.80) / 0.14);  // 0.80 -> 0.94
-
-        const turning1 = turn1P > 0.002 && turn1P < 0.998;
-        const turning2 = turn2P > 0.002 && turn2P < 0.998;
-
-        // Skip walking 200+ SVG <path> nodes when progress hasn't changed!
-        if (Math.abs(write1P - lastWrite1P) > 0.0001) {
-          lastWrite1P = write1P;
-          lastP1Nib = drawSpreadStrokes(spread1Data, write1P);
-        }
-        if (Math.abs(write2P - lastWrite2P) > 0.0001) {
-          lastWrite2P = write2P;
-          lastP2Nib = drawSpreadStrokes(spread2Data, write2P);
-        }
-        const p1Nib = lastP1Nib;
-        const p2Nib = lastP2Nib;
-
-        // True 16-strip curved 3D turning sheets (display:none when turnP <= 0.002 or >= 0.998!)
-        applyCurvedSheetTurn(nbTurn1, curvedSheet1, turn1P);
-        applyCurvedSheetTurn(nbTurn2, curvedSheet2, turn2P);
-
-        // Spread 1: update opacity/clipPath only when mode changes
-        const hw1Mode = turn1P <= 0.002 ? 'full' : (turn1P < 0.52 ? 'left' : 'hidden');
-        if (nbHw1 && hw1Mode !== lastHw1Mode) {
-          lastHw1Mode = hw1Mode;
-          if (hw1Mode === 'full') {
-            nbHw1.style.opacity = '1';
-            nbHw1.style.clipPath = 'none';
-          } else if (hw1Mode === 'left') {
-            nbHw1.style.opacity = '1';
-            nbHw1.style.clipPath = 'inset(0 50% 0 0)';
-          } else {
-            nbHw1.style.opacity = '0';
-          }
-        }
-
-        // Spread 2: update opacity/clipPath only when mode changes
-        const hw2Mode = turn1P < 0.998 ? 'hidden' : (turn2P <= 0.002 ? 'full' : (turn2P < 0.52 ? 'left' : 'hidden'));
-        if (nbHw2 && hw2Mode !== lastHw2Mode) {
-          lastHw2Mode = hw2Mode;
-          if (hw2Mode === 'full') {
-            nbHw2.style.opacity = '1';
-            nbHw2.style.clipPath = 'none';
-          } else if (hw2Mode === 'left') {
-            nbHw2.style.opacity = '1';
-            nbHw2.style.clipPath = 'inset(0 50% 0 0)';
-          } else {
-            nbHw2.style.opacity = '0';
-          }
-        }
-
-        // Soft traveling cast shadow underneath active turning page
-        if (nbUnderShadow) {
-          const sh1 = turning1 ? Math.sin(turn1P * Math.PI) : 0;
-          const sh2 = turning2 ? Math.sin(turn2P * Math.PI) : 0;
-          nbUnderShadow.style.opacity = (Math.max(sh1, sh2) * 0.72).toFixed(3);
-        }
-
-        // EXACT ZERO-OFFSET PEN TRACKING (no lerping away while ink is actively drawing!)
-        if (nbPen) {
-          if (nbP < 0.11) {
-            positionPen(p1Nib.x, p1Nib.y, 0, 20, 0);
-          } else if (nbP < 0.14) {
-            // Land cleanly on start of "N" BEFORE write1P starts
-            const dropIn = easeOutCubic(clamp01((nbP - 0.11) / 0.03));
-            positionPen(p1Nib.x, p1Nib.y, dropIn, (1 - dropIn) * 18, 0);
-          } else if (nbP < 0.34) {
-            // Locked 0.0px onto live active stroke!
-            const tilt = p1Nib.writing ? Math.sin(p1Nib.localP * Math.PI * 2) * 1.4 : 0;
-            positionPen(p1Nib.x, p1Nib.y, 1, p1Nib.lift, tilt);
-          } else if (nbP < 0.42) {
-            const park = easeOutCubic(clamp01((nbP - 0.34) / 0.08));
-            positionPen(
-              lerp(p1Nib.x, NB_VB_W * 1.07, park),
-              lerp(p1Nib.y, NB_VB_H * 0.24, park),
-              lerp(1, 0.95, park),
-              park * 12,
-              park * 4
-            );
-          } else if (nbP < 0.55) {
-            positionPen(NB_VB_W * 1.07, NB_VB_H * 0.24, 0.95, 12, 4);
-          } else if (nbP < 0.58) {
-            // Return cleanly to exact start of "K" BEFORE write2P begins!
-            const dropIn = easeOutCubic(clamp01((nbP - 0.55) / 0.03));
-            positionPen(
-              lerp(NB_VB_W * 1.07, p2Nib.x, dropIn),
-              lerp(NB_VB_H * 0.24, p2Nib.y, dropIn),
-              lerp(0.95, 1, dropIn),
-              (1 - dropIn) * 12,
-              (1 - dropIn) * 4
-            );
-          } else if (nbP < 0.74) {
-            // Locked 0.0px onto live active stroke of "Koshify..."!
-            const tilt = p2Nib.writing ? Math.sin(p2Nib.localP * Math.PI * 2) * 1.4 : 0;
-            positionPen(p2Nib.x, p2Nib.y, 1, p2Nib.lift, tilt);
-          } else if (nbP < 0.80) {
-            const park = easeOutCubic(clamp01((nbP - 0.74) / 0.06));
-            positionPen(
-              lerp(p2Nib.x, NB_VB_W * 1.07, park),
-              lerp(p2Nib.y, NB_VB_H * 0.24, park),
-              lerp(1, 0.95, park),
-              park * 12,
-              park * 4
-            );
-          } else {
-            const exit = easeOutCubic(clamp01((nbP - 0.80) / 0.10));
-            positionPen(NB_VB_W * 1.07 + exit * 60, NB_VB_H * 0.24, Math.max(0, 0.95 * (1 - exit)), 12 + exit * 10, 4);
-          }
-        }
       }
 
       if (Math.abs(tgtP - curP) > 0.0005) {

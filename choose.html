@@ -18,7 +18,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Mono:wght@400;500&family=Fredoka:wght@600;700&family=Inter:wght@400;500;600&family=Patrick+Hand&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Mono:wght@400;500&family=Fredoka:wght@600;700&family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
     rel="stylesheet"
   />
   <link rel="stylesheet" href="css/choose.css" />
@@ -184,71 +184,6 @@
           </div>
         </figure>
         <p class="kosh-caption" id="kosh-caption" aria-label="An AI agent built to solve every doubt"></p>
-      </div>
-
-      <!-- STAGE 4: LARGE 3D OPEN NOTEBOOK + ZERO-OFFSET PEN + 16-STRIP CURVED PAGE TURNS -->
-      <div class="notebook-stage" id="notebook-stage" aria-hidden="true" aria-live="off">
-        <div class="nb-scene" id="nb-scene">
-          <div class="nb-book" id="nb-book">
-            <!-- Grounded 2-Layer Desk Shadow -->
-            <div class="nb-desk-shadow" aria-hidden="true"></div>
-
-            <!-- Deep Stitched Emerald Leather Cover -->
-            <div class="nb-cover" aria-hidden="true">
-              <div class="nb-cover-foil"></div>
-              <div class="nb-cover-stitch"></div>
-              <div class="nb-cover-spine"></div>
-            </div>
-
-            <!-- Thick Multi-Layer Stacked Ivory Page Edges (Left / Right / Bottom) -->
-            <div class="nb-edge-stack nb-edge-stack--left" aria-hidden="true"></div>
-            <div class="nb-edge-stack nb-edge-stack--right" aria-hidden="true"></div>
-            <div class="nb-edge-stack nb-edge-stack--bottom-left" aria-hidden="true"></div>
-            <div class="nb-edge-stack nb-edge-stack--bottom-right" aria-hidden="true"></div>
-
-            <!-- z-index: 10 — Base Open Spread -->
-            <div class="nb-spread-base" aria-hidden="true">
-              <div class="nb-half nb-half--left">
-                <div class="nb-paper-grain"></div>
-                <div class="nb-paper-lines"></div>
-                <div class="nb-margin-line nb-margin-line--left"></div>
-                <div class="nb-spine-gutter nb-spine-gutter--left"></div>
-              </div>
-              <div class="nb-half nb-half--right">
-                <div class="nb-paper-grain"></div>
-                <div class="nb-paper-lines"></div>
-                <div class="nb-margin-line"></div>
-                <div class="nb-spine-gutter nb-spine-gutter--right"></div>
-              </div>
-            </div>
-
-            <!-- z-index: 25 — Direct Sibling Parent for <svg> + #nb-pen (EXACT 0-OFFSET NIB LOCK) -->
-            <div class="nb-spread-canvas" id="nb-spread-canvas">
-              <svg class="nb-handwriting nb-handwriting--s1" id="nb-hw-1" viewBox="0 0 1000 660" preserveAspectRatio="none" aria-hidden="true"></svg>
-              <svg class="nb-handwriting nb-handwriting--s2" id="nb-hw-2" viewBox="0 0 1000 660" preserveAspectRatio="none" aria-hidden="true"></svg>
-
-              <div class="nb-pen" id="nb-pen" aria-hidden="true">
-                <img
-                  id="nb-pen-img"
-                  class="nb-pen-img"
-                  src="Assets/Graphics/pen.png"
-                  alt=""
-                  draggable="false"
-                />
-              </div>
-            </div>
-
-            <!-- z-index: 40 — True 16-Strip Curved 3D Turning Sheets (display:none when turnP === 0 or 1) -->
-            <div class="nb-turning-sheet" id="nb-turn-1" aria-hidden="true"></div>
-            <div class="nb-turning-sheet" id="nb-turn-2" aria-hidden="true"></div>
-
-            <!-- Soft Traveling Cast Shadow Underneath Active Turning Sheet -->
-            <div class="nb-under-shadow" id="nb-under-shadow" aria-hidden="true"></div>
-
-            <!-- z-index: 50 — Real Curved Center Spine Crease Highlight & Shadow -->
-            <div class="nb-center-crease" aria-hidden="true"></div>
-          </div>
-        </div>
       </div>
     </div>
   </section>
