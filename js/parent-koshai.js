@@ -71,6 +71,7 @@
   let isGridOpen = false;
   let isAnimating = false;
   let chatsUnsub = null;
+  let pollTimer = null;
   let mounted = false;
 
   let stackCountEl;
@@ -668,16 +669,7 @@
       const emptySig = '__empty__';
       if (!force && activeChatMsgSig === emptySig) return;
       activeChatMsgSig = emptySig;
-      messagesEl.innerHTML = `
-        <div class="kai-msg-row is-ai">
-          <div class="kai-msg-avatar">${avatarVideoHtml()}</div>
-          <div class="kai-msg-bubble">
-            ${chats.length > 0
-              ? 'Click the conversation stack on the left to browse and open any past Kosh AI chat in real time.'
-              : 'Your child has not started any Kosh AI conversations yet. New chats will appear here live!'}
-          </div>
-        </div>
-      `;
+      messagesEl.innerHTML = `<div class="kai-empty-center">Open a conversation to view all messages</div>`;
       return;
     }
 
@@ -875,42 +867,89 @@
     }, prefersReducedMotion() ? 140 : 640);
   }
 
-  // ================= REAL-TIME FIRESTORE SUBSCRIPTION =================
+  // ================= REAL-TIME SYNC (FIRESTORE SNAPSHOT + SERVER API FALLBACK) =================
+  function applyChatsList(list) {
+    chats = (Array.isArray(list) ? list : [])
+      .slice()
+      .sort((a, b) => toMillis(b.updatedAt) - toMillis(a.updatedAt));
+
+    if (activeChatId && !chats.some((c) => c.id === activeChatId)) {
+      activeChatId = null;
+    }
+
+    renderStack({ animateDrop: false });
+    if (isGridOpen && !isAnimating) populateGridCards();
+    renderActiveChat({ stagger: false, force: false });
+  }
+
+  async function fetchChatsFromApi() {
+    const user = window.auth?.currentUser;
+    if (!user || !studentId) return;
+    try {
+      const token = await user.getIdToken();
+      const res = await fetch('/api/student', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Authorization: `Bearer ${token}`
+        },
+        body: JSON.stringify({ action: 'get-kosh-chats', studentId })
+      });
+      if (!res.ok) return;
+      const data = await res.json().catch(() => ({}));
+      if (Array.isArray(data.chats)) {
+        applyChatsList(data.chats);
+      }
+    } catch (_) {}
+  }
+
+  function startApiPolling() {
+    if (pollTimer) return;
+    fetchChatsFromApi();
+    pollTimer = setInterval(fetchChatsFromApi, 4000);
+  }
+
   function subscribeToChats() {
-    if (!window.db || !studentId) return;
+    if (!studentId) return;
     if (typeof chatsUnsub === 'function') {
       try { chatsUnsub(); } catch (_) {}
       chatsUnsub = null;
     }
+    if (pollTimer) {
+      clearInterval(pollTimer);
+      pollTimer = null;
+    }
+
+    // Immediate server fetch guarantees chats load even if client Firestore rules restrict parent reads on koshChats
+    fetchChatsFromApi();
+
+    if (!window.db) {
+      startApiPolling();
+      return;
+    }
 
     const colRef = window.db.collection('students').doc(studentId).collection('koshChats');
-
     const handleSnap = (snap) => {
-      chats = snap.docs
-        .map((d) => ({ id: d.id, ...d.data() }))
-        .sort((a, b) => toMillis(b.updatedAt) - toMillis(a.updatedAt));
-
-      if (activeChatId && !chats.some((c) => c.id === activeChatId)) {
-        activeChatId = null;
-      }
-
-      renderStack({ animateDrop: false });
-      if (isGridOpen && !isAnimating) populateGridCards();
-      renderActiveChat({ stagger: false, force: false });
+      applyChatsList(snap.docs.map((d) => ({ id: d.id, ...d.data() })));
+    };
+    const handleErr = (err) => {
+      console.warn('[Parent Kosh AI] Snapshot fallback to server API:', err?.code || err?.message || err);
+      startApiPolling();
     };
 
     try {
       chatsUnsub = colRef.orderBy('updatedAt', 'desc').limit(40).onSnapshot(
         handleSnap,
         () => {
-          // Fallback without orderBy if index/field differs
           try {
-            chatsUnsub = colRef.limit(40).onSnapshot(handleSnap, () => {});
-          } catch (_) {}
+            chatsUnsub = colRef.limit(40).onSnapshot(handleSnap, handleErr);
+          } catch (e) {
+            handleErr(e);
+          }
         }
       );
-    } catch (_) {
-      chatsUnsub = colRef.limit(40).onSnapshot(handleSnap, () => {});
+    } catch (e) {
+      handleErr(e);
     }
   }
 
@@ -986,6 +1025,10 @@
       if (typeof chatsUnsub === 'function') {
         try { chatsUnsub(); } catch (_) {}
         chatsUnsub = null;
+      }
+      if (pollTimer) {
+        clearInterval(pollTimer);
+        pollTimer = null;
       }
     }
   };

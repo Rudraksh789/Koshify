@@ -285,6 +285,52 @@ async function handleDevUpdateProgressPost(req, res, body) {
   return res.status(200).json({ success: true, studentId, progress });
 }
 
+async function handleGetKoshChats(req, res, body) {
+  const claims = await verifyIdToken(req, ["parent", "student", "master", "admin"]);
+  const studentId = String(body?.studentId || claims.studentId || "").trim();
+
+  if (!/^\d{9}$/.test(studentId)) {
+    return res.status(400).json({ error: "Invalid Student ID (must be 9 digits)." });
+  }
+  if ((claims.role === "parent" || claims.role === "student") && claims.studentId !== studentId) {
+    return res.status(403).json({ error: "Access denied." });
+  }
+
+  const { db } = getFirebaseAdmin();
+  const colRef = db.collection("students").doc(studentId).collection("koshChats");
+  const snap = await colRef.limit(40).get();
+
+  const serializeTs = (ts) => {
+    if (!ts) return 0;
+    if (typeof ts.toMillis === "function") return ts.toMillis();
+    if (typeof ts === "number") return ts;
+    const p = Date.parse(ts);
+    return Number.isFinite(p) ? p : 0;
+  };
+
+  const chats = snap.docs.map((doc) => {
+    const d = doc.data() || {};
+    return {
+      id: doc.id,
+      title: d.title || "",
+      createdAt: serializeTs(d.createdAt),
+      updatedAt: serializeTs(d.updatedAt),
+      messages: Array.isArray(d.messages)
+        ? d.messages.map((m) => ({
+            role: m?.role || "assistant",
+            text: m?.text || "",
+            imageDataUrl: m?.imageDataUrl || "",
+            visual: m?.visual || null,
+            timestamp: serializeTs(m?.timestamp)
+          }))
+        : []
+    };
+  });
+
+  chats.sort((a, b) => (b.updatedAt || 0) - (a.updatedAt || 0));
+  return res.status(200).json({ success: true, chats });
+}
+
 module.exports = async (req, res) => {
   try {
     if (req.method === "GET") {
@@ -306,6 +352,8 @@ module.exports = async (req, res) => {
     switch (action) {
       case "login":
         return await handleLogin(req, res, body);
+      case "get-kosh-chats":
+        return await handleGetKoshChats(req, res, body);
       case "save-progress":
       case "heartbeat":
       case "save-mid-progress":
