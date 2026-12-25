@@ -514,15 +514,9 @@ module.exports = async (req, res) => {
       if (!prompt) return res.status(400).json({ error: "Image prompt is required." });
       const imgRes = await generateIllustrationDataUrl(prompt, apiKey.trim());
       if (!imgRes.url) {
-        // Final safeguard: never leak any accidental leading meta-label
-    parsed.reply = stripAccidentalMetaPrefix(parsed.reply);
-
-    return res.status(200).json({ url: null, error: "IMAGE_UNAVAILABLE", status: imgRes.status, details: imgRes.error });
+        return res.status(200).json({ url: null, error: "IMAGE_UNAVAILABLE", status: imgRes.status, details: imgRes.error });
       }
-      // Final safeguard: never leak any accidental leading meta-label
-    parsed.reply = stripAccidentalMetaPrefix(parsed.reply);
-
-    return res.status(200).json({ url: imgRes.url, modelUsed: imgRes.model });
+      return res.status(200).json({ url: imgRes.url, modelUsed: imgRes.model });
     }
 
     const message = String(body.message || "").trim().slice(0, 800);
