@@ -142,7 +142,7 @@
   // - Smooth localized cursor deformation with a generous radius
   function createKoshParticleField(canvas) {
     if (!canvas || prefersReducedMotion) {
-      return { resize() {}, setActive() {}, setPointer() {}, clearPointer() {} };
+      return { resize() {}, setActive() {}, setPointer() {}, clearPointer() {}, setWind() {} };
     }
 
     const PARTICLE_COUNT = 60000;
@@ -168,6 +168,7 @@
 
       uniform float uTime;
       uniform float uAttract;
+      uniform float uWind;
       uniform vec2 uMouse;
       uniform float uAspect;
       uniform float uDpr;
@@ -189,7 +190,7 @@
         vec2 toCursor = cursorWorld - p;
         float dist = length(toCursor);
         float deformRadius = 0.88;
-        float influence = (1.0 - smoothstep(0.0, deformRadius, dist)) * uAttract;
+        float influence = (1.0 - smoothstep(0.0, deformRadius, dist)) * uAttract * (1.0 - smoothstep(0.0, 0.25, uWind));
 
         float swirlSpeed = 1.6 + aSeed.z * 2.2;
         float angle = aSeed.y * 6.28318 + uTime * swirlSpeed;
@@ -203,13 +204,30 @@
         p.x += cos(angle) * jitterR * 0.6;
         p.y += sin(angle * 1.15) * jitterR * 0.6;
 
+        // Left -> Right wind blowaway: particles peel off progressively like dust caught in a gust
+        float normX = clamp((aHome.x / max(0.001, uAspect * 0.96) + 1.0) * 0.5, 0.0, 1.0);
+        float windDelay = normX * 0.36 + aSeed.x * 0.16;
+        float windLocal = clamp((uWind - windDelay) / max(0.001, 1.0 - windDelay * 0.78), 0.0, 1.0);
+        float windEase = windLocal * windLocal * (1.35 - 0.35 * windLocal);
+        if (windLocal > 0.0001) {
+          float speedMult = 1.0 + aSeed.y * 1.65;
+          p.x += windEase * uAspect * 2.35 * speedMult;
+          float gustWave = sin(windLocal * 7.5 + aSeed.z * 12.56637) * (0.08 + aSeed.y * 0.24);
+          float lift = (aSeed.x - 0.42) * 0.58 * windEase;
+          p.y += gustWave * windEase + lift;
+          // Fine turbulent scatter as dust rides the wind
+          p.x += cos(angle * 1.6 + windLocal * 6.0) * 0.055 * windEase;
+          p.y += sin(angle * 1.8 + windLocal * 6.0) * 0.045 * windEase;
+        }
+
         // Clean flat 2D orthographic mapping (no 3D tilt or perspective)
         gl_Position = vec4(p.x / uAspect, p.y, 0.0, 1.0);
 
-        gl_PointSize = clamp((aSize * (1.0 + influence * 0.25)) * uDpr, 1.2, 4.6);
+        gl_PointSize = clamp((aSize * (1.0 + influence * 0.25 + windEase * 0.35)) * uDpr, 1.2, 5.2);
 
-        vColor = aColor * (1.0 + influence * 0.28);
-        vAlpha = mix(0.68, 0.56, influence * 0.5);
+        vColor = aColor * (1.0 + influence * 0.28 + windEase * 0.22);
+        float baseAlpha = mix(0.68, 0.56, influence * 0.5);
+        vAlpha = baseAlpha * clamp(1.0 - windLocal * 1.18, 0.0, 1.0);
       }
     `;
 
@@ -267,6 +285,7 @@
 
     const uTimeLoc = gl.getUniformLocation(program, 'uTime');
     const uAttractLoc = gl.getUniformLocation(program, 'uAttract');
+    const uWindLoc = gl.getUniformLocation(program, 'uWind');
     const uMouseLoc = gl.getUniformLocation(program, 'uMouse');
     const uAspectLoc = gl.getUniformLocation(program, 'uAspect');
     const uDprLoc = gl.getUniformLocation(program, 'uDpr');
@@ -304,6 +323,7 @@
     let lastMoveTime = 0;
     let pointerActive = false;
     let attract = 0;
+    let windAmount = 0;
     let fieldActive = false;
     let loopRaf = null;
     let lastFrameTime = performance.now();
@@ -438,6 +458,7 @@
 
       gl.uniform1f(uTimeLoc, elapsedTime);
       gl.uniform1f(uAttractLoc, attract);
+      gl.uniform1f(uWindLoc, windAmount);
       gl.uniform2f(uMouseLoc, smoothMouseX, smoothMouseY);
       gl.uniform1f(uAspectLoc, aspect);
       gl.uniform1f(uDprLoc, dpr);
@@ -480,6 +501,9 @@
       },
       clearPointer() {
         pointerActive = false;
+      },
+      setWind(p) {
+        windAmount = clamp01(p);
       }
     };
   }
@@ -487,7 +511,7 @@
   // Lightweight 2D fallback only if WebGL is unavailable on very old browsers
   function createFallback2DField(canvas) {
     const ctx = canvas.getContext('2d', { alpha: true });
-    if (!ctx) return { resize() {}, setActive() {}, setPointer() {}, clearPointer() {} };
+    if (!ctx) return { resize() {}, setActive() {}, setPointer() {}, clearPointer() {}, setWind() {} };
     let w = 0;
     let h = 0;
     function draw() {
@@ -507,7 +531,7 @@
       ctx.fillText('KoshAI', w / 2, h / 2 + fontSize * 0.03);
     }
     draw();
-    return { resize: draw, setActive() {}, setPointer() {}, clearPointer() {} };
+    return { resize: draw, setActive() {}, setPointer() {}, clearPointer() {}, setWind() {} };
   }
 
   // ================= 1. OPENING INTRO =================
@@ -797,9 +821,9 @@
       particleField.setActive(stage3Visible);
 
       if (koshCanvas) {
-        const bgWind = easeInCubic(clamp01((wind3P - 0.10) / 0.90));
-        koshCanvas.style.opacity = (koshZoom * Math.max(0, 1 - bgWind * 1.15)).toFixed(3);
-        koshCanvas.style.transform = `translate3d(${(bgWind * 36).toFixed(2)}vw, 0, 0) scale(${(0.92 + 0.08 * koshZoom).toFixed(3)})`;
+        particleField.setWind(wind3P);
+        koshCanvas.style.opacity = koshZoom.toFixed(3);
+        koshCanvas.style.transform = `scale(${(0.92 + 0.08 * koshZoom).toFixed(3)})`;
       }
 
       if (koshVideo) {
