@@ -759,14 +759,13 @@
       { text: 'it makes it interesting.', y: 375, scale: 1.24, tracking: 2.4, strokeWidth: 3.2, accent: true }
     ]);
 
-    // Build smooth 12-strip nested cylindrical 3D curl mesh with X-band SVG culling
-    // Only duplicates a stroke <path> into strips it actually overlaps (~90% fewer DOM nodes, identical visual!)
+    // Build completed right-half snapshot inside 12-strip curl mesh (NO live drawing sync needed!)
+    // Mesh stays display:none during writing phases and only appears while actively turning.
     function buildCurlMesh(container, rawPaths) {
-      if (!container) return { strips: [], shadesFront: [], shadesBack: [], mirrorPathGroups: [] };
+      if (!container) return { strips: [], shadesFront: [], shadesBack: [] };
       const strips = [];
       const shadesFront = [];
       const shadesBack = [];
-      const mirrorPathGroups = rawPaths.map(() => []);
       const rightPageW = 500;
       const stripVbW = rightPageW / STRIP_COUNT;
 
@@ -783,12 +782,13 @@
         for (let k = 0; k < rawPaths.length; k++) {
           const p = rawPaths[k];
           if (p.maxX >= bandL && p.minX <= bandR) {
-            bandEntries.push({ p, k });
+            bandEntries.push(p);
           }
         }
-        const pathsMarkup = bandEntries.map(({ p, k }) => {
+        // Snapshot is ALREADY completed (stroke-dashoffset:0; opacity:1;) so turning never desyncs!
+        const pathsMarkup = bandEntries.map((p) => {
           const cls = p.accent ? 'nb-stroke-path nb-stroke-path--accent' : 'nb-stroke-path';
-          return `<g transform="translate(${p.dx.toFixed(2)}, ${p.dy.toFixed(2)})"><path data-pk="${k}" class="${cls}" d="${p.d}" stroke-width="${p.strokeWidth}" style="stroke-dasharray:${p.len.toFixed(2)};stroke-dashoffset:${p.len.toFixed(2)};opacity:0;" /></g>`;
+          return `<g transform="translate(${p.dx.toFixed(2)}, ${p.dy.toFixed(2)})"><path class="${cls}" d="${p.d}" stroke-width="${p.strokeWidth}" style="stroke-dashoffset:0;opacity:1;" /></g>`;
         }).join('');
 
         strip.innerHTML = `
@@ -817,18 +817,10 @@
         strips.push(strip);
         shadesFront.push(strip.querySelector('.nb-strip-shade--front'));
         shadesBack.push(strip.querySelector('.nb-strip-shade--back'));
-
-        const stripPaths = strip.querySelectorAll('.nb-strip-svg path');
-        for (let m = 0; m < stripPaths.length; m++) {
-          const pk = Number(stripPaths[m].getAttribute('data-pk'));
-          if (!Number.isNaN(pk) && mirrorPathGroups[pk]) {
-            mirrorPathGroups[pk].push(stripPaths[m]);
-          }
-        }
         parentEl = strip;
       }
 
-      return { strips, shadesFront, shadesBack, mirrorPathGroups };
+      return { strips, shadesFront, shadesBack };
     }
 
     const mesh1 = buildCurlMesh(nbMesh1El, spread1Data.allRawPaths);
@@ -932,75 +924,72 @@
       }
     }
 
-    // Sequential stroke-by-stroke drawing synced to BOTH main spread SVG AND 24-strip curl mesh
-    function drawSpreadStrokes(spreadData, mirrorGroups, progress, syncMirror) {
+    // Single-source-of-truth sequential stroke drawing on ONE full-width <svg>
+    // Line 2 CANNOT start until 100% of Line 1 finishes. Zero dots when unstarted (opacity:0).
+    function drawSpreadStrokes(spreadData, progress) {
       const lines = spreadData.lines;
       if (!lines || lines.length === 0) return { x: 500, y: 285, writing: false, lift: 0, localP: 0 };
 
-      const w0 = lines[0].totalLen;
-      const w1 = lines[1] ? lines[1].totalLen : 0;
-      const sumW = w0 + w1 || 1;
-      const splitT = w0 / sumW;
+      const p = clamp01(progress);
+      const l0 = lines[0];
+      const l1 = lines[1];
+      const total0 = l0.totalLen;
+      const total1 = l1 ? l1.totalLen : 0;
+      const sum = total0 + total1 || 1;
+      const gapHalf = l1 ? 0.035 : 0;
+      const splitCenter = total0 / sum;
+      const endLine1 = Math.max(0.05, splitCenter - gapHalf);
+      const startLine2 = Math.min(0.95, splitCenter + gapHalf);
 
-      let activePt = lines[0].startPt;
+      const line1P = clamp01(p / endLine1);
+      const line2P = l1 ? clamp01((p - startLine2) / (1 - startLine2)) : 0;
+
+      let activePt = l0.startPt;
       let writing = false;
       let lift = 0;
       let localP = 0;
-      let globalPathIdx = 0;
 
-      for (let li = 0; li < lines.length; li++) {
-        const line = lines[li];
-        const t0 = li === 0 ? 0 : splitT + 0.04;
-        const t1 = li === 0 ? splitT - 0.04 : 1;
-        const lineP = clamp01((progress - t0) / Math.max(0.0001, t1 - t0));
-        const targetDist = lineP * line.totalLen;
+      function applyLine(line, lp, recordActive) {
+        const targetDist = lp * line.totalLen;
         let acc = 0;
-
         for (let si = 0; si < line.strokeData.length; si++) {
           const s = line.strokeData[si];
-          let dashVal;
-          let opVal;
           if (targetDist >= acc + s.len) {
-            dashVal = '0';
-            opVal = '1';
+            s.el.style.strokeDashoffset = '0';
+            s.el.style.opacity = '1';
           } else if (targetDist <= acc + 0.001) {
-            dashVal = s.len.toFixed(2);
-            opVal = '0';
+            s.el.style.strokeDashoffset = s.len.toFixed(2);
+            s.el.style.opacity = '0';
           } else {
             const localLen = targetDist - acc;
-            dashVal = (s.len - localLen).toFixed(2);
-            opVal = localLen > 0.001 ? '1' : '0';
-            const pt = s.el.getPointAtLength(localLen);
-            activePt = { x: pt.x + s.dx, y: pt.y + s.dy };
-            writing = true;
-            localP = localLen / s.len;
-          }
-          s.el.style.strokeDashoffset = dashVal;
-          s.el.style.opacity = opVal;
-          if (syncMirror && mirrorGroups[globalPathIdx]) {
-            const mirrors = mirrorGroups[globalPathIdx];
-            for (let m = 0; m < mirrors.length; m++) {
-              mirrors[m].style.strokeDashoffset = dashVal;
-              mirrors[m].style.opacity = opVal;
+            s.el.style.strokeDashoffset = (s.len - localLen).toFixed(2);
+            s.el.style.opacity = localLen > 0.001 ? '1' : '0';
+            if (recordActive) {
+              const pt = s.el.getPointAtLength(localLen);
+              activePt = { x: pt.x + s.dx, y: pt.y + s.dy };
+              writing = true;
+              localP = localLen / s.len;
             }
           }
           acc += s.len;
-          globalPathIdx++;
-        }
-
-        // Smooth lifted travel between end of Line 1 and start of Line 2
-        if (li === 0 && progress > t1 && progress < splitT + 0.04 && lines[1]) {
-          const hop = (progress - t1) / 0.08;
-          activePt = {
-            x: lerp(line.endPt.x, lines[1].startPt.x, hop),
-            y: lerp(line.endPt.y, lines[1].startPt.y, hop)
-          };
-          lift = Math.sin(hop * Math.PI) * 14;
         }
       }
 
-      if (!writing && lift === 0) {
-        activePt = progress <= 0.001 ? lines[0].startPt : lines[lines.length - 1].endPt;
+      applyLine(l0, line1P, p <= endLine1);
+      if (l1) {
+        applyLine(l1, line2P, p >= startLine2);
+      }
+
+      // Lifted glide between end of Line 1 and start of Line 2
+      if (l1 && p > endLine1 && p < startLine2) {
+        const hop = (p - endLine1) / (startLine2 - endLine1);
+        activePt = {
+          x: lerp(l0.endPt.x, l1.startPt.x, hop),
+          y: lerp(l0.endPt.y, l1.startPt.y, hop)
+        };
+        lift = Math.sin(hop * Math.PI) * 14;
+      } else if (!writing) {
+        activePt = p <= 0.001 ? l0.startPt : (l1 ? l1.endPt : l0.endPt);
       }
 
       return { x: activePt.x, y: activePt.y, writing, lift, localP };
@@ -1279,30 +1268,52 @@
           nbScene.style.transform = `translate3d(0, ${entryY.toFixed(1)}px, 0) scale(${entryScale.toFixed(3)}) rotateX(${entryRotX.toFixed(2)}deg) translateZ(0)`;
         }
 
-        // Beat 4B: Write Spread 1 (0.14 -> 0.34), Hold (0.34 -> 0.42)
+        // STRICT NON-OVERLAPPING PHASES (single-source-of-truth state machine!)
+        // Phase 4A: Write Spread 1 (0.14 -> 0.34), Hold (0.34 -> 0.42)
         const write1P = clamp01((nbP - 0.14) / 0.20);
-        // Beat 4C: Curl turn Sheet 1 (0.42 -> 0.55)
+        // Phase 4B: Turn Page 1 (0.42 -> 0.55)
         const turn1P = clamp01((nbP - 0.42) / 0.13);
-        // Beat 4D: Write Spread 2 FASTER (0.55 -> 0.72), Hold (0.72 -> 0.80)
+        // Phase 4C: Write Spread 2 FASTER (0.55 -> 0.72), Hold (0.72 -> 0.80)
         const write2P = clamp01((nbP - 0.55) / 0.17);
-        // Beat 4E: Curl turn Sheet 2 (0.80 -> 0.94), leaving blank Spread 3 open (0.94 -> 1.00)
+        // Phase 4D: Turn Page 2 (0.80 -> 0.94), leaving blank Spread 3 open (0.94 -> 1.00)
         const turn2P = clamp01((nbP - 0.80) / 0.14);
 
-        const syncMirror1 = turn1P > 0.001 && turn1P < 0.999;
-        const syncMirror2 = turn2P > 0.001 && turn2P < 0.999;
-        // Sync curl-mesh mirrors when turning OR just before turn starts (ensures full strokes match!)
-        const p1Nib = drawSpreadStrokes(spread1Data, mesh1.mirrorPathGroups, write1P, nbP >= 0.32 && nbP <= 0.56);
-        const p2Nib = drawSpreadStrokes(spread2Data, mesh2.mirrorPathGroups, write2P, nbP >= 0.70 && nbP <= 0.95);
+        const turning1 = turn1P > 0.001 && turn1P < 0.999;
+        const turning2 = turn2P > 0.001 && turn2P < 0.999;
 
-        // Smooth 12-strip curl meshes (100% flat at start & finish, pixel-flush inside cover!)
-        applyCurlMesh(mesh1, turn1P);
-        applyCurlMesh(mesh2, turn2P);
+        // Draw strictly on ONE single full-width SVG per spread (ZERO duplicate live syncing!)
+        const p1Nib = drawSpreadStrokes(spread1Data, write1P);
+        const p2Nib = drawSpreadStrokes(spread2Data, write2P);
 
-        // EXACT Z-INDEX & CLIP STATE MACHINE:
-        // Keep LEFT half of text visible flat until the flipping right page physically covers it!
+        // Toggle turning meshes: display:none whenever turnP === 0 or turnP === 1!
+        if (nbMesh1El) {
+          if (turning1) {
+            nbMesh1El.style.display = 'block';
+            nbMesh1El.style.visibility = 'visible';
+            nbMesh1El.style.zIndex = '40'; // physically covers left half of Spread 1 as it flips over
+            applyCurlMesh(mesh1, turn1P);
+          } else {
+            nbMesh1El.style.display = 'none';
+            nbMesh1El.style.visibility = 'hidden';
+          }
+        }
+
+        if (nbMesh2El) {
+          if (turning2) {
+            nbMesh2El.style.display = 'block';
+            nbMesh2El.style.visibility = 'visible';
+            nbMesh2El.style.zIndex = '45';
+            applyCurlMesh(mesh2, turn2P);
+          } else {
+            nbMesh2El.style.display = 'none';
+            nbMesh2El.style.visibility = 'hidden';
+          }
+        }
+
+        // Spread 1 flat layer & left-half preservation during Turn 1
         if (nbLeft1) nbLeft1.style.opacity = turn1P >= 0.72 ? '0' : '1';
         if (nbHw1) {
-          if (turn1P <= 0.002) {
+          if (turn1P <= 0.001) {
             nbHw1.style.opacity = '1';
             nbHw1.style.clipPath = 'none';
           } else if (turn1P < 0.72) {
@@ -1313,17 +1324,12 @@
           }
         }
 
-        if (nbMesh1El) {
-          nbMesh1El.style.zIndex = turn1P > 0.5 ? '25' : '40';
-          nbMesh1El.style.opacity = turn1P >= 0.998 ? '0' : '1';
-          nbMesh1El.style.overflow = (turn1P <= 0.002 || turn1P >= 0.998) ? 'hidden' : 'visible';
-        }
-
+        // Spread 2 flat layer & left-half preservation during Turn 2 (completely hidden until Turn 1 finishes!)
         if (nbSpread2Bg) nbSpread2Bg.style.opacity = turn2P >= 0.72 ? '0' : '1';
         if (nbHw2) {
-          if (turn1P <= 0.78) {
+          if (turn1P < 0.999) {
             nbHw2.style.opacity = '0';
-          } else if (turn2P <= 0.002) {
+          } else if (turn2P <= 0.001) {
             nbHw2.style.opacity = '1';
             nbHw2.style.clipPath = 'none';
           } else if (turn2P < 0.72) {
@@ -1334,17 +1340,10 @@
           }
         }
 
-        if (nbMesh2El) {
-          const showM2 = turn1P > 0.01 && turn2P < 0.998;
-          nbMesh2El.style.opacity = showM2 ? '1' : '0';
-          nbMesh2El.style.zIndex = turn2P > 0.002 ? '45' : '34';
-          nbMesh2El.style.overflow = (turn2P <= 0.002 || turn2P >= 0.998) ? 'hidden' : 'visible';
-        }
-
-        // Soft traveling cast shadow underneath curling page
+        // Soft traveling cast shadow underneath active turning page
         if (nbUnderShadow) {
-          const sh1 = syncMirror1 ? Math.sin(turn1P * Math.PI) : 0;
-          const sh2 = syncMirror2 ? Math.sin(turn2P * Math.PI) : 0;
+          const sh1 = turning1 ? Math.sin(turn1P * Math.PI) : 0;
+          const sh2 = turning2 ? Math.sin(turn2P * Math.PI) : 0;
           nbUnderShadow.style.opacity = (Math.max(sh1, sh2) * 0.72).toFixed(3);
         }
 

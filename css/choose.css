@@ -952,8 +952,10 @@ body.is-unlocked {
   pointer-events: none;
 }
 
-/* 24-Strip Smooth Nested Cylindrical 3D Page-Curl Mesh (zero accordion lines!) */
+/* 12-Strip Smooth Nested Cylindrical 3D Page-Curl Mesh (hidden except during active turn!) */
 .nb-curl-mesh {
+  display: none;
+  visibility: hidden;
   position: absolute;
   top: 0;
   bottom: 0;
