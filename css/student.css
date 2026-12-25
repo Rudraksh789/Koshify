@@ -3292,15 +3292,15 @@ body.is-verifying .student-layout {
 
 .prof-name {
   font-family: 'Plus Jakarta Sans', sans-serif;
-  font-size: 26px;
+  font-size: 30px;
   font-weight: 800;
   color: #FFFFFF;
-  letter-spacing: -0.5px;
-  line-height: 1.18;
+  letter-spacing: -0.6px;
+  line-height: 1.15;
 }
 
 .prof-id-line {
-  font-size: 13.5px;
+  font-size: 14px;
   color: rgba(255, 255, 255, 0.85);
   line-height: 1.35;
 }
