@@ -115,8 +115,10 @@ Koshify/
 │   └── student.js                      # Action router for student auth, progress & dev tools
 │
 ├── Assets/                             # Brand & Kosh AI media assets
+│   ├── Avatar/                         # Boy.png, Girl.png (student PFPs, watermark-cropped in circle)
 │   ├── Coins/                          # 1.jpeg, 2.jpeg, 5.jpeg, 10.jpeg, 20.avif
 │   ├── Favicon/                        # Site icons & favicons
+│   ├── Graphics/                       # pcardyps.png (piggy-bank illustration for Profile card)
 │   ├── KoshAI/                         # avatar.mp4 (looping video), avatar.png (poster)
 │   ├── Logo/                           # brand_mark.png & wordmark assets
 │   ├── Notes/                          # 10.avif, 20.jpeg, 50.avif, 100.webp, 200.avif, 500.avif
@@ -134,7 +136,8 @@ Koshify/
 │   ├── legal.css
 │   ├── login.css
 │   ├── main.css
-│   ├── student.css                     # Sidebar, timer pill, Dashboard, Curriculum & modals
+│   ├── parent.css                      # Parent Portal Dashboard overrides (loaded after student.css)
+│   ├── student.css                     # Sidebar, timer pill, Dashboard, Curriculum, Profile & modals
 │   ├── styles.css                      # Public marketing home styles
 │   └── vision.css
 │
@@ -153,6 +156,8 @@ Koshify/
 │   ├── liquid.js                       # Fluid visual effects for marketing pages
 │   ├── login.js                        # Student login flow
 │   ├── main.js                         # Master school management console
+│   ├── parent-koshai.js                # Read-only real-time Kosh AI Logs viewer for parents
+│   ├── parent.js                       # Parent auth lock, Dashboard (4 KPIs) & live Firestore sync
 │   ├── spiral3d.js                     # 3D decorative canvas animation
 │   ├── student.js                      # Auth gate, timer, Dashboard, Curriculum & player bridge
 │   └── vision.js                       # Vision page interactions
@@ -206,7 +211,8 @@ Koshify/
 ├── choose.html                         # Portal selection (Student / Admin)
 ├── login.html                          # Student login
 ├── admlogin.html                       # School Admin / Master login
-├── student.html                        # Student portal (Dashboard, Curriculum, Kosh AI, Profile)
+├── student.html                        # Student portal (Dashboard, Curriculum, Kosh AI, Your Profile)
+├── parent.html                         # Parent portal (Dashboard, Unit Status, Kosh AI Logs, Student Profile)
 ├── admin.html                          # School Admin dashboard
 ├── main.html                           # Master Console (multi-school management)
 ├── dev.html                            # Internal Developer Sandbox & QA panel
@@ -232,9 +238,10 @@ Koshify/
 | `/choose` | `choose.html` | Public | Role picker routing to Student or Admin login |
 | `/login` | `login.html` | Public | Student sign-in (school/student ID + PIN) |
 | `/admlogin` | `admlogin.html` | Public | School Admin & Master Admin login |
-| `/student` | `student.html` | `student` (`noindex`) | Full learning portal: Dashboard, Curriculum, Kosh AI, Profile |
-| `/admin` | `admin.html` | `admin` (`noindex`) | School Admin portal: create/edit/delete students, reset PINs |
-| `/main` | `main.html` | `master` (`noindex`) | Master Console: create/delete schools, reset school passwords |
+| `/student` | `student.html` | `student` (`noindex`) | Full learning portal: Dashboard, Curriculum, Kosh AI, Your Profile |
+| `/parent` | `parent.html` | `parent` (`noindex`) | Parent Hub: Dashboard (4 KPIs incl. Session Limit & Time Left), Unit Status, read-only Kosh AI Logs, Student Profile |
+| `/admin` | `admin.html` | `admin` (`noindex`) | School Admin portal: class-gated student CRUD, vacant ID reuse, Hold-to-Sign-Out |
+| `/main` | `main.html` | `master` (`noindex`) | Master Console: school CRUD, allowed classes (1–12), Edit/Reset Pass modals, cascade delete |
 | `/dev` | `dev.html` | Dev/QA (`noindex`) | Timer/limit freeze toggles, instant Unit 1–10 completion, progress tools |
 | `/privacy-policy` | `privacy-policy.html` | Public | Privacy Policy |
 | `/terms-and-conditions` | `terms-and-conditions.html` | Public | Terms & Conditions |
@@ -388,9 +395,10 @@ flowchart LR
 | Rule | Value / Behavior |
 | :--- | :--- |
 | **Daily Learning Timer** | `900s` (15 minutes) tracked against wall-clock time; warns as time runs low; shows lockout modal at `00:00`. |
-| **Daily New Session Limit** | `1` new session per IST calendar day. Shown inside the Curriculum hero card (`0 / 1` or `1 / 1`) and Dashboard status bar. |
+| **Daily New Session Limit** | `1` new session per IST calendar day. Shown inside the Curriculum hero card (`0 / 1` or `1 / 1`), Student Dashboard, and Parent Dashboard. |
+| **Kosh AI Daily Message Limit** | `10` messages per IST calendar day, enforced server-side in `/api/kosh-ai.js`. Swaps the input row for `"Daily limit of 10 messages reached. Chat again tomorrow!"` until midnight. |
 | **Replay Safety** | Replaying an already-completed session preserves its original `completedAt` timestamp, so replays **never** count toward the daily limit. |
-| **Midnight Reset** | Automatically resets timer to `15:00`, daily session limit to `0 / 1`, clears non-frozen overrides, and refreshes Dashboard/Curriculum at **12:00 AM IST**. |
+| **Midnight Reset** | Automatically resets timer to `15:00`, daily session limit to `0 / 1`, Kosh AI message limit to `0 / 10`, and refreshes UI at **12:00 AM IST**. |
 | **Mastery Star Threshold** | `100%` → **3 stars**, `>= 66%` → **2 stars**, else **1 star**. Minimum **2 stars** required to unlock the next sequential session. |
 | **Mid-Session Sync** | Debounced (`450ms`) save of current phase/scene/question index to Firestore & `localStorage`. |
 | **Freeze Overrides** | Admin/Dev Sandbox can freeze the 15-min timer or daily session limit independently for QA testing. |
@@ -404,9 +412,9 @@ Vercel Hobby deployments cap serverless functions at **12**. Koshify consolidate
 | Function File | Method(s) | `action` Values | Auth Role | Purpose |
 | :--- | :--- | :--- | :--- | :--- |
 | `/api/admin.js` | `POST` | `login`, `create-student`, `update-student`, `delete-student`, `reset-pin` | `admin` (except `login`) | School Admin student management |
-| `/api/master.js` | `POST` | `login`, `create-school`, `delete-school`, `reset-school-password` | `master` (except `login`) | Multi-school provisioning & password management |
-| `/api/student.js` | `POST`, `GET` | `login`, `save-progress` (`heartbeat`, `save-mid-progress`, `clear-mid-progress`, `complete_session`), `dev-update-progress` | `student` / dev (except `login`) | Student authentication, timer heartbeats, progress & completions |
-| `/api/kosh-ai.js` | `POST` | `chat` (default), `generate-image` | `student` | Gemini chat, multimodal image reading, syllabus guard & Imagen/Gemini image gen |
+| `/api/master.js` | `POST` | `login`, `create-school`, `update-school`, `delete-school`, `reset-school-password` | `master` (except `login`) | Multi-school provisioning, allowed classes (1–12), password resets & cascade delete |
+| `/api/student.js` | `POST`, `GET` | `login`, `save-progress` (`heartbeat`, `save-mid-progress`, `clear-mid-progress`, `complete_session`), `get-kosh-chats`, `save-kosh-chat`, `delete-kosh-chat`, `delete-all-kosh-chats`, `dev-update-progress` | `student` / `parent` / dev (except `login`) | Student auth, timer heartbeats, progress, Admin SDK Kosh AI chat CRUD & completions |
+| `/api/kosh-ai.js` | `POST` | `chat` (default), `generate-image` | `student` | Gemini 4-tier Class 6–10 routing, authoritative progress check, 10 msg/day limit, multimodal vision & Imagen/Gemini image gen |
 
 ### Shared Server Helpers (`/api/_lib/`)
 
@@ -497,6 +505,7 @@ An internal QA tool (`noindex, nofollow`) for testing every state without waitin
 
 - **Freeze Timer Toggle:** Pauses the 15-minute daily countdown indefinitely.
 - **Freeze Daily Limit Toggle:** Allows playing unlimited new sessions per day during QA.
+- **Kosh AI Daily Message Limit Controls:** Instant **Reset (`0 / 10`)** and **Finish Limit (`10 / 10`)** buttons synced with IST date keys.
 - **Reset Today's Timer / Limit:** Instantly resets daily counters without wiping session completions.
 - **Unit 1–10 Instant Completion Controls (`#dev-units-grid`):** Mark entire units complete/incomplete to verify Curriculum accordion states, Dashboard donut/bar animations, and the **100% Course Fully Completed** hero banner.
 
@@ -508,7 +517,7 @@ An internal QA tool (`noindex, nofollow`) for testing every state without waitin
 
 - `cleanUrls: true` — Serves `/student` instead of `/student.html`.
 - `trailingSlash: false` — Canonical URLs without trailing slashes.
-- `X-Robots-Tag: noindex, nofollow` applied to `/main`, `/admin`, `/admlogin`, `/student`, and `/dev`.
+- `X-Robots-Tag: noindex, nofollow` applied to `/main`, `/admin`, `/admlogin`, `/student`, `/parent`, and `/dev`.
 
 ### Secrets & Hygiene
 
