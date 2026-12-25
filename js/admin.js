@@ -296,11 +296,48 @@
   [filterClass, filterSection, filterSort].forEach((el) => el?.addEventListener('change', renderTable));
   filterSearch?.addEventListener('input', renderTable);
 
-  document.getElementById('admin-logout-btn')?.addEventListener('click', async () => {
-    if (studentsUnsubscribe) studentsUnsubscribe();
-    await window.auth?.signOut().catch(() => {});
-    window.location.replace('admlogin.html');
-  });
+  // Hold-to-Sign-Out (1200ms smooth red gradient fill, matches Kosh AI Hold-to-Delete)
+  const adminLogoutBtn = document.getElementById('admin-logout-btn');
+  if (adminLogoutBtn) {
+    const HOLD_SIGNOUT_MS = 1200;
+    const labelEl = adminLogoutBtn.querySelector('.btn-signout-label');
+    let holdTimer = null;
+    let nearTimer = null;
+
+    const cancelHold = () => {
+      if (holdTimer) { clearTimeout(holdTimer); holdTimer = null; }
+      if (nearTimer) { clearTimeout(nearTimer); nearTimer = null; }
+      adminLogoutBtn.classList.remove('is-holding', 'is-near-done');
+      if (labelEl) labelEl.textContent = 'Sign Out';
+    };
+
+    const startHold = (e) => {
+      if (e.button !== undefined && e.button !== 0) return;
+      e.preventDefault();
+      cancelHold();
+      adminLogoutBtn.classList.add('is-holding');
+      if (labelEl) labelEl.textContent = 'Hold...';
+
+      nearTimer = setTimeout(() => {
+        adminLogoutBtn.classList.add('is-near-done');
+      }, HOLD_SIGNOUT_MS - 320);
+
+      holdTimer = setTimeout(async () => {
+        cancelHold();
+        if (labelEl) labelEl.textContent = 'Signing out...';
+        if (studentsUnsubscribe) studentsUnsubscribe();
+        await window.auth?.signOut().catch(() => {});
+        window.location.replace('admlogin.html');
+      }, HOLD_SIGNOUT_MS);
+    };
+
+    adminLogoutBtn.addEventListener('pointerdown', startHold);
+    adminLogoutBtn.addEventListener('pointerup', cancelHold);
+    adminLogoutBtn.addEventListener('pointerleave', cancelHold);
+    adminLogoutBtn.addEventListener('pointercancel', cancelHold);
+    adminLogoutBtn.addEventListener('contextmenu', (e) => e.preventDefault());
+    adminLogoutBtn.addEventListener('click', (e) => e.preventDefault());
+  }
 
   // Register Student Modal
   document.getElementById('btn-register-student')?.addEventListener('click', () => {

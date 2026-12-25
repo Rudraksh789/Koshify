@@ -875,3 +875,57 @@ html, body {
   .filter-field--search { grid-column: 1 / -1; }
   .triple-row, .double-row { grid-template-columns: 1fr; }
 }
+
+
+/* ================= HOLD TO SIGN OUT BUTTON (MATCHES KOSH AI) ================= */
+.btn-signout--hold {
+  position: relative;
+  overflow: hidden;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: none;
+  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.2s ease, color 0.2s ease;
+}
+
+.btn-signout-fill {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, #DC2626 0%, #EF4444 100%);
+  transform-origin: left center;
+  transform: scaleX(0);
+  pointer-events: none;
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.btn-signout-label {
+  position: relative;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.btn-signout--hold.is-holding {
+  transform: scale(1.05);
+  border-color: #DC2626;
+  color: #FFFFFF;
+}
+
+.btn-signout--hold.is-holding .btn-signout-fill {
+  transform: scaleX(1);
+  transition: transform 1.2s linear;
+}
+
+@keyframes admHoldPulse {
+  0%, 100% { transform: scale(1.05) translateX(0); }
+  25% { transform: scale(1.06) translateX(-1px); }
+  75% { transform: scale(1.06) translateX(1px); }
+}
+
+.btn-signout--hold.is-near-done {
+  animation: admHoldPulse 0.16s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn-signout--hold.is-near-done {
+    animation: none;
+  }
+}
