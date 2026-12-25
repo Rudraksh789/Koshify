@@ -2,6 +2,13 @@ const fs = require("fs");
 const path = require("path");
 const vm = require("vm");
 const { verifyIdToken } = require("./_lib/auth");
+const { getFirebaseAdmin } = require("./_lib/firebaseAdmin");
+
+const DAILY_MSG_LIMIT = 10;
+
+function getTodayDateKeyIST() {
+  return new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Kolkata" }).format(new Date());
+}
 
 const MODELS_TO_TRY = [
   "gemini-2.5-flash",
@@ -539,6 +546,28 @@ module.exports = async (req, res) => {
       return res.status(400).json({ error: "Message or image is required." });
     }
 
+    // Enforce strict 10-message daily limit (resets 12:00 AM IST) via Firestore
+    const todayIST = getTodayDateKeyIST();
+    let msgCountToday = 0;
+    const { db } = getFirebaseAdmin();
+    const studentRef = decoded.studentId ? db.collection("students").doc(decoded.studentId) : null;
+    if (studentRef) {
+      const sSnap = await studentRef.get();
+      const prog = sSnap.exists ? (sSnap.data()?.progress || {}) : {};
+      if (prog.koshMsgDateKey === todayIST) {
+        msgCountToday = Math.max(0, Number(prog.koshMsgCountToday || 0));
+      }
+      if (msgCountToday >= DAILY_MSG_LIMIT) {
+        return res.status(429).json({
+          error: "DAILY_MSG_LIMIT",
+          msgCountToday: DAILY_MSG_LIMIT,
+          msgLimit: DAILY_MSG_LIMIT,
+          dateKey: todayIST,
+          reply: "Daily limit of 10 messages reached. Chat again tomorrow!"
+        });
+      }
+    }
+
     const contents = [];
     for (const h of history) {
       if (!h || !h.text) continue;
@@ -680,10 +709,31 @@ module.exports = async (req, res) => {
     // Final safeguard: never leak any accidental leading meta-label
     parsed.reply = stripAccidentalMetaPrefix(parsed.reply);
 
+    // Increment daily message count in Firestore for today's IST date key
+    const nextMsgCount = msgCountToday + 1;
+    if (studentRef) {
+      try {
+        await studentRef.set(
+          {
+            progress: {
+              koshMsgDateKey: todayIST,
+              koshMsgCountToday: nextMsgCount
+            }
+          },
+          { merge: true }
+        );
+      } catch (err) {
+        console.error("[Kosh AI Msg Limit Save]", err?.message || err);
+      }
+    }
+
     return res.status(200).json({
       reply: parsed.reply,
       visual: parsed.visual,
-      modelUsed
+      modelUsed,
+      msgCountToday: nextMsgCount,
+      msgLimit: DAILY_MSG_LIMIT,
+      dateKey: todayIST
     });
   } catch (error) {
     const status = error.status || 500;

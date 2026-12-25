@@ -237,6 +237,7 @@
               renderCurriculum();
               renderDashboard(false);
               renderProfile(false);
+              window.KoshifyKoshAI?.syncLimit?.();
               startTimerLoops();
             },
             () => {}

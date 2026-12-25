@@ -1861,3 +1861,27 @@ body.is-koshai-active #tab-koshai-logs {
   font-weight: 500;
   text-align: center;
 }
+
+
+/* ================= KOSH AI DAILY 10-MESSAGE LIMIT BAR ================= */
+.kai-input-bar[hidden],
+.kai-limit-bar[hidden] {
+  display: none !important;
+}
+
+.kai-limit-bar {
+  width: 100%;
+  min-height: 48px;
+  padding: 12px 18px;
+  border-radius: 14px;
+  border: 1px solid #FDE68A;
+  background: #FFFBEB;
+  color: #92400E;
+  font-family: 'Inter', 'Plus Jakarta Sans', sans-serif;
+  font-size: 13.5px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}

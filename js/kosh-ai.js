@@ -4,6 +4,7 @@
   const AVATAR_VIDEO = '/Assets/KoshAI/avatar.mp4';
   const AVATAR_POSTER = '/Assets/KoshAI/avatar.png';
   const MAX_SAVED_CHATS = 10;
+  const DAILY_MSG_LIMIT = 10;
   const MAX_UPLOAD_BYTES = 4 * 1024 * 1024;
   const HOLD_DELETE_MS = 1200;
   const LIMIT_REACHED_MSG = 'Storage limit reached (10/10 chats). Delete past conversations to start a new one.';
@@ -139,7 +140,82 @@
   let chatTitleChipEl;
   let messagesEl;
   let inputEl;
+  let inputBarEl;
+  let limitBarEl;
   let sendBtnEl;
+  let msgCountToday = 0;
+  let lastCheckedMsgDay = '';
+
+  function getTodayDateKeyIST() {
+    try {
+      return new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Kolkata' }).format(new Date());
+    } catch (_) {
+      return new Date().toISOString().slice(0, 10);
+    }
+  }
+
+  function getMsgLimitCacheKey() {
+    return studentId ? `koshMsgLimit_${studentId}` : null;
+  }
+
+  function saveLocalMsgLimit(count, dateKey) {
+    const key = getMsgLimitCacheKey();
+    if (!key) return;
+    try {
+      localStorage.setItem(key, JSON.stringify({ count, dateKey }));
+    } catch (_) {}
+  }
+
+  function syncDailyMsgLimitFromState() {
+    const today = getTodayDateKeyIST();
+    lastCheckedMsgDay = today;
+    const prog = window.CURRENT_STUDENT?.progress || {};
+    let count = 0;
+    if (prog.koshMsgDateKey === today) {
+      count = Math.max(0, Number(prog.koshMsgCountToday || 0));
+    } else {
+      const key = getMsgLimitCacheKey();
+      if (key) {
+        try {
+          const parsed = JSON.parse(localStorage.getItem(key) || 'null');
+          if (parsed && parsed.dateKey === today) {
+            count = Math.max(0, Number(parsed.count || 0));
+          }
+        } catch (_) {}
+      }
+    }
+    msgCountToday = count;
+    renderDailyMsgLimitUI();
+  }
+
+  function renderDailyMsgLimitUI() {
+    const today = getTodayDateKeyIST();
+    if (lastCheckedMsgDay && lastCheckedMsgDay !== today) {
+      lastCheckedMsgDay = today;
+      msgCountToday = 0;
+      saveLocalMsgLimit(0, today);
+    }
+    const reached = msgCountToday >= DAILY_MSG_LIMIT;
+    if (inputBarEl) inputBarEl.hidden = reached;
+    if (limitBarEl) limitBarEl.hidden = !reached;
+    if (reached) {
+      clearPendingAttachment();
+      if (sendBtnEl) sendBtnEl.disabled = true;
+    } else if (!isSending && sendBtnEl) {
+      sendBtnEl.disabled = false;
+    }
+  }
+
+  // Automatically reset 10-message daily limit at 12:00 AM IST alongside timer & session limit
+  setInterval(() => {
+    const nowDay = getTodayDateKeyIST();
+    if (lastCheckedMsgDay && nowDay !== lastCheckedMsgDay) {
+      lastCheckedMsgDay = nowDay;
+      msgCountToday = 0;
+      saveLocalMsgLimit(0, nowDay);
+      renderDailyMsgLimitUI();
+    }
+  }, 30000);
   let fileInputEl;
   let attachBtnEl;
   let attachPreviewEl;
@@ -1612,6 +1688,11 @@
   // ================= SEND MESSAGE TO /api/kosh-ai =================
   async function sendPromptToApi(promptText, { appendUserMsg = true, attachment = null } = {}) {
     if (isSending) return;
+    syncDailyMsgLimitFromState();
+    if (msgCountToday >= DAILY_MSG_LIMIT) {
+      renderDailyMsgLimitUI();
+      return;
+    }
     const text = String(promptText || '').trim();
     if (!text && !attachment) return;
 
@@ -1672,6 +1753,12 @@
       removeTypingIndicator();
 
       if (!res.ok) {
+        if (res.status === 429 && data.error === 'DAILY_MSG_LIMIT') {
+          msgCountToday = DAILY_MSG_LIMIT;
+          saveLocalMsgLimit(DAILY_MSG_LIMIT, data.dateKey || getTodayDateKeyIST());
+          renderDailyMsgLimitUI();
+          return;
+        }
         console.error('[Kosh AI Client]', res.status, data);
         activeMessages.push({
           role: 'assistant',
@@ -1682,6 +1769,12 @@
         });
         renderMessages({ stagger: false });
         return;
+      }
+
+      if (typeof data.msgCountToday === 'number') {
+        msgCountToday = data.msgCountToday;
+        saveLocalMsgLimit(msgCountToday, data.dateKey || getTodayDateKeyIST());
+        renderDailyMsgLimitUI();
       }
 
       activeMessages.push({
@@ -1737,6 +1830,8 @@
     chatTitleChipEl = document.getElementById('kai-chat-title-chip');
     messagesEl = document.getElementById('kai-messages');
     inputEl = document.getElementById('kai-input');
+    inputBarEl = document.getElementById('kai-input-bar');
+    limitBarEl = document.getElementById('kai-limit-bar');
     sendBtnEl = document.getElementById('kai-send-btn');
     fileInputEl = document.getElementById('kai-file-input');
     attachBtnEl = document.getElementById('kai-attach-btn');
@@ -1849,6 +1944,7 @@
     renderStack({ animateDrop: false });
     renderMessages({ stagger: false });
     updateChatHeaderTitle();
+    syncDailyMsgLimitFromState();
   }
 
   function playEntranceChoreography() {
@@ -1885,8 +1981,12 @@
     },
     onTabOpen() {
       mountDom();
+      syncDailyMsgLimitFromState();
       loadChats();
       playEntranceChoreography();
+    },
+    syncLimit() {
+      syncDailyMsgLimitFromState();
     }
   };
 })();
