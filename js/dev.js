@@ -66,11 +66,13 @@
   const btnSessionLimitReset = document.getElementById('btn-session-limit-reset');
   const btnSessionLimitLock = document.getElementById('btn-session-limit-lock');
   const btnSessionLimitFreeze = document.getElementById('btn-session-limit-freeze');
+  const btnKoshMsgReset = document.getElementById('btn-kosh-msg-reset');
+  const btnKoshMsgLock = document.getElementById('btn-kosh-msg-lock');
   const btnSessionsCompleteAll = document.getElementById('btn-sessions-complete-all');
   const btnSessionsResetAll = document.getElementById('btn-sessions-reset-all');
   const sessionsGrid = document.getElementById('dev-sessions-grid');
   const unitsGrid = document.getElementById('dev-units-grid');
-  const timeButtons = [btnReset, btn10s, btnLock, btnFreeze, btnSessionLimitReset, btnSessionLimitLock, btnSessionLimitFreeze, btnSessionsCompleteAll, btnSessionsResetAll];
+  const timeButtons = [btnReset, btn10s, btnLock, btnFreeze, btnSessionLimitReset, btnSessionLimitLock, btnSessionLimitFreeze, btnKoshMsgReset, btnKoshMsgLock, btnSessionsCompleteAll, btnSessionsResetAll];
 
   const DEV_SESSIONS = [
     { id: 1, title: 'What Is a Bank?' },
@@ -542,6 +544,30 @@
       },
       !currentlyFrozen ? 'Daily session limit frozen.' : 'Daily session limit unfrozen.',
       !currentlyFrozen ? 'gold' : 'emerald'
+    );
+  });
+
+  function getTodayDateKeyIST() {
+    try {
+      return new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Kolkata' }).format(new Date());
+    } catch (_) {
+      return getTodayDateKey();
+    }
+  }
+
+  btnKoshMsgReset?.addEventListener('click', () => {
+    saveProgressUpdate(
+      { koshMsgDateKey: getTodayDateKeyIST(), koshMsgCountToday: 0 },
+      'Kosh AI daily message limit reset (0 / 10).',
+      'emerald'
+    );
+  });
+
+  btnKoshMsgLock?.addEventListener('click', () => {
+    saveProgressUpdate(
+      { koshMsgDateKey: getTodayDateKeyIST(), koshMsgCountToday: 10 },
+      'Kosh AI daily message limit finished (10 / 10).',
+      'rose'
     );
   });
 
