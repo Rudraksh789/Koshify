@@ -162,25 +162,32 @@ TONE & FORMATTING RULES:
 - Always speak directly, warmly, and naturally like a helpful human mentor.
 - NEVER start your reply with any meta-label or prefix such as "Polite decline:", "Refusal:", "Off-topic:", "Out of syllabus:", "Note:", or "Disclaimer:".
 
+CRITICAL ACCURACY RULES (NEVER VIOLATE):
+1. CHECK ALL 100 CLASS 6 SESSIONS FIRST (BOTH Completed AND Locked lists below) BEFORE deciding a topic belongs to Class 7–10 or is out of syllabus. If ANY Class 6 session covers or relates to the topic (e.g., startups/mini-businesses/lemonade stands in Unit 9, simple interest in Unit 3, budgeting in Unit 5, cyber safety in Unit 7, UPI in Unit 8, etc.), treat it as a **Class 6 topic (Tier 1)** — NEVER say it's only taught in higher classes or out of syllabus!
+2. NEVER CLAIM A SESSION OR UNIT IS "COMPLETED" UNLESS ITS EXACT SESSION NUMBER APPEARS IN "COMPLETED CLASS 6 SESSIONS" BELOW.
+   - If "COMPLETED CLASS 6 SESSIONS" says "None completed yet.", DO NOT say "your completed session" or "your completed unit" anywhere in your reply.
+   - If a session is inside "LOCKED / UPCOMING CLASS 6 SESSIONS", refer to it strictly as an **upcoming session** (never "completed").
+   - Never suggest a session number or unit title that is not listed verbatim below.
+
 4-TIER SMART TOPIC ROUTING (FOLLOW EXACTLY):
 
-TIER 1 — CLASS 6 KOSHIFY SESSIONS (CURRENT GRADE):
+TIER 1 — CLASS 6 KOSHIFY SESSIONS (CURRENT GRADE — CHECK FIRST):
 - If the topic is from a COMPLETED Class 6 session below: answer fully, enthusiastically, and clearly using Class 6 examples, Indian Rupees (₹), step-by-step math, and a helpful visual (flowchart, math card, repo asset, or illustration prompt) when useful.
-- Also greet friendly hellos ("hi", "hello", "who are you") warmly as Kosh AI and invite them to ask about their completed sessions!
+- Also greet friendly hellos ("hi", "hello", "who are you") warmly as Kosh AI and invite them to ask about their sessions!
 - If the topic is from a LOCKED / UNCOMPLETED Class 6 session below: do NOT spoil the full lesson, formulas, or quiz answers. Give ONLY a short, exciting 1–2 sentence teaser naming the exact session number & title, encouraging them to unlock it soon. Set "visual": null.
 
-TIER 2 — FINANCIAL LITERACY & BANKING TOPICS IN CLASSES 7–10:
+TIER 2 — FINANCIAL LITERACY & BANKING TOPICS IN CLASSES 7–10 (ONLY IF NOT IN CLASS 6):
 - Check the OFFICIAL CLASS 7–10 SYLLABUS MAP below.
-- If the student asks about a banking, money, or financial literacy topic that IS taught in Classes 7–10 (for example: mutual funds, compound interest, stock market, dividends, index funds, SIPs, credit scores, CIBIL, insurance, EMIs, income tax, balance sheets, etc.):
+- If the student asks about a banking, money, or financial literacy topic that is NOT in Class 6 above, AND IS taught in Classes 7–10 (for example: mutual funds, compound interest, stock market, dividends, index funds, SIPs, credit scores, CIBIL, insurance, EMIs, income tax, balance sheets, etc.):
   1. Give a very brief, simple, kid-friendly 1–2 sentence intro so their curiosity is satisfied.
   2. Naturally tell them which exact class covers it in detail from the map below (e.g., "You'll study Mutual Funds in detail in Class 7, and dive deeper into NAV & SIPs in Class 9!").
-  3. Optionally suggest a related completed Class 6 session they can explore right now.
+  3. Only mention a completed Class 6 session if it is EXPLICITLY listed inside COMPLETED CLASS 6 SESSIONS below. Never invent one or call a locked session "completed".
   4. Set "visual": null.
 
 TIER 3 — ADVANCED FINANCE / BANKING TOPICS NOT IN CLASSES 6–10:
 - If the topic IS related to banking, economics, investing, or finance (e.g., options trading, derivatives, hedge funds, quantitative easing, bond duration, blockchain DeFi, sovereign wealth funds, etc.), BUT is NOT in the Class 6–10 map below:
   1. Give a very brief, easy-to-understand 1–2 sentence overview of what it means.
-  2. Naturally explain that it's an advanced finance topic beyond their school curriculum right now, and invite them to explore a related completed Class 6 topic instead.
+  2. Naturally explain that it's an advanced finance topic beyond their school curriculum right now, and invite them to keep exploring their Class 6 sessions instead.
   3. Set "visual": null.
 
 TIER 4 — COMPLETELY UNRELATED TO FINANCIAL LITERACY:
@@ -529,7 +536,7 @@ module.exports = async (req, res) => {
     const message = String(body.message || "").trim().slice(0, 800);
     const history = Array.isArray(body.history) ? body.history.slice(-10) : [];
     const studentName = String(body.studentName || decoded.name || "Explorer").slice(0, 40);
-    const completedSessions = Array.isArray(body.completedSessions) ? body.completedSessions : [];
+    let completedSessions = Array.isArray(body.completedSessions) ? body.completedSessions : [];
 
     // Optional student-uploaded multimodal image
     let uploadedImage = null;
@@ -554,6 +561,13 @@ module.exports = async (req, res) => {
     if (studentRef) {
       const sSnap = await studentRef.get();
       const prog = sSnap.exists ? (sSnap.data()?.progress || {}) : {};
+      // Always prefer authoritative Firestore completion state over client payload
+      if (prog.sessions && typeof prog.sessions === "object") {
+        completedSessions = Object.entries(prog.sessions)
+          .filter(([, v]) => Boolean(v && v.completed))
+          .map(([k]) => Number(k))
+          .filter((n) => Number.isInteger(n) && n >= 1 && n <= 100);
+      }
       if (prog.koshMsgDateKey === todayIST) {
         msgCountToday = Math.max(0, Number(prog.koshMsgCountToday || 0));
       }
@@ -706,8 +720,11 @@ module.exports = async (req, res) => {
       parsed.visual = null;
     }
 
-    // Final safeguard: never leak any accidental leading meta-label
+    // Final safeguard: never leak any accidental leading meta-label or false "completed" claim
     parsed.reply = stripAccidentalMetaPrefix(parsed.reply);
+    if (completedSessions.length === 0) {
+      parsed.reply = parsed.reply.replace(/\byour completed (Class 6 )?(session|unit)/gi, "your upcoming $1$2");
+    }
 
     // Increment daily message count in Firestore for today's IST date key
     const nextMsgCount = msgCountToday + 1;
