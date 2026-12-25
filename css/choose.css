@@ -274,7 +274,7 @@ body.is-unlocked {
   position: relative;
   z-index: 2;
   width: 100%;
-  height: 1280vh;
+  height: 1500vh;
 }
 
 .choose-sticky {
@@ -641,7 +641,7 @@ body.is-unlocked {
   text-shadow: 0 0 24px rgba(229, 169, 59, 0.35);
 }
 
-/* ================= STAGE 4: REALISTIC OPEN LAPTOP ================= */
+/* ================= STAGE 4: SCROLL-SCRUBBED LAPTOP-OPEN.MP4 ================= */
 .laptop-stage {
   position: absolute;
   inset: 0;
@@ -649,192 +649,38 @@ body.is-unlocked {
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 64px 20px 40px;
+  padding: 0;
   opacity: 0;
   visibility: hidden;
   pointer-events: none;
   contain: layout style paint;
 }
 
-.laptop-unit {
+.laptop-video-wrap {
   position: relative;
-  width: min(76vw, 760px);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  transform: scale(0.96);
-  will-change: transform, opacity;
-}
-
-/* Sleek Brushed Aluminum Display Lid */
-.laptop-lid {
-  position: relative;
-  width: 100%;
-  padding: clamp(10px, 1.6vw, 18px) clamp(10px, 1.6vw, 18px) clamp(14px, 2vw, 22px);
-  border-radius: 16px 16px 4px 4px;
-  background: linear-gradient(155deg, #222931 0%, #15191F 52%, #0D1014 100%);
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.16),
-    0 18px 42px rgba(0, 0, 0, 0.55);
-}
-
-.laptop-camera {
-  position: absolute;
-  top: clamp(4px, 0.7vw, 8px);
-  left: 50%;
-  transform: translateX(-50%);
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: #0A0D10;
-  box-shadow: inset 0 0 0 1px rgba(52, 211, 153, 0.32);
-}
-
-.laptop-screen {
-  position: relative;
-  width: 100%;
-  aspect-ratio: 16 / 10;
-  border-radius: 10px 10px 2px 2px;
-  overflow: hidden;
+  width: min(94vw, 1200px);
+  aspect-ratio: 16 / 9;
   display: flex;
   align-items: center;
   justify-content: center;
-  background:
-    radial-gradient(ellipse at 50% 42%, rgba(22, 101, 82, 0.30) 0%, rgba(14, 31, 27, 0.92) 55%, #091311 100%);
-  border: 1px solid rgba(255, 255, 255, 0.06);
+  will-change: opacity;
+  /* Soft radial vignette melts video background seamlessly into #07110F */
+  mask-image: radial-gradient(ellipse 90% 84% at 50% 50%, #000 70%, transparent 100%);
+  -webkit-mask-image: radial-gradient(ellipse 90% 84% at 50% 50%, #000 70%, transparent 100%);
 }
 
-.laptop-screen-glare {
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(122deg, rgba(255, 255, 255, 0.06) 0%, transparent 38%, rgba(229, 169, 59, 0.04) 76%, transparent 100%);
-  pointer-events: none;
-}
-
-.laptop-screen-brand {
-  position: relative;
-  z-index: 2;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 8px;
-}
-
-.laptop-brand-word {
-  font-family: 'Fredoka', sans-serif;
-  font-weight: 700;
-  font-size: clamp(2rem, 5.2vw, 3.8rem);
-  letter-spacing: -0.02em;
-  color: rgba(248, 247, 244, 0.92);
-  text-shadow: 0 0 28px rgba(52, 211, 153, 0.25);
-}
-
-.laptop-brand-dot-i {
-  position: relative;
-  display: inline-block;
-}
-
-.laptop-brand-dot {
-  position: absolute;
-  top: 0.16em;
-  left: 50%;
-  transform: translateX(-50%);
-  width: 0.19em;
-  height: 0.19em;
-  border-radius: 50%;
-  background: var(--gold);
-  box-shadow: 0 0 12px rgba(229, 169, 59, 0.65);
-}
-
-/* Slim Metallic Cylindrical Hinge */
-.laptop-hinge {
-  width: 96%;
-  height: 8px;
-  border-radius: 2px;
-  background: linear-gradient(180deg, #323B46 0%, #171C22 55%, #0D1014 100%);
-  border-left: 1px solid rgba(255, 255, 255, 0.08);
-  border-right: 1px solid rgba(255, 255, 255, 0.08);
-  z-index: 2;
-}
-
-/* Angled Brushed Space-Grey Keyboard Base Deck */
-.laptop-base-wrap {
-  position: relative;
-  width: 112%;
-  perspective: 900px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-}
-
-.laptop-base {
-  position: relative;
+.laptop-video {
   width: 100%;
-  aspect-ratio: 4.8 / 1;
-  transform-origin: top center;
-  transform: rotateX(58deg);
-  border-radius: 3px 3px 14px 14px;
-  background: linear-gradient(180deg, #2A313A 0%, #191E24 65%, #111519 100%);
-  border: 1px solid rgba(255, 255, 255, 0.10);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: space-between;
-  padding: 5% 8% 4%;
-}
-
-.laptop-keyboard {
-  width: 100%;
-  height: 58%;
-  border-radius: 5px;
-  background-color: rgba(8, 10, 13, 0.65);
-  background-image:
-    repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.05) 0, rgba(255, 255, 255, 0.05) 5.8%, transparent 5.8%, transparent 6.8%),
-    repeating-linear-gradient(180deg, rgba(255, 255, 255, 0.06) 0, rgba(255, 255, 255, 0.06) 16%, transparent 16%, transparent 21%);
-  border: 1px solid rgba(255, 255, 255, 0.05);
-}
-
-.laptop-trackpad {
-  width: 28%;
-  height: 30%;
-  border-radius: 6px;
-  background: rgba(255, 255, 255, 0.035);
-  border: 1px solid rgba(255, 255, 255, 0.11);
-}
-
-.laptop-front-lip {
-  width: 102%;
-  height: clamp(6px, 0.9vw, 10px);
-  margin-top: -12px;
-  border-radius: 2px 2px 10px 10px;
-  background: linear-gradient(180deg, #272E37 0%, #14181D 100%);
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.55);
-}
-
-.laptop-desk-shadow {
-  position: absolute;
-  bottom: -22px;
-  left: 50%;
-  transform: translateX(-50%);
-  width: 118%;
-  height: 44px;
-  border-radius: 50%;
-  background: radial-gradient(ellipse at center, rgba(0, 0, 0, 0.68) 0%, rgba(0, 0, 0, 0.25) 52%, transparent 78%);
-  pointer-events: none;
-  z-index: -1;
+  height: 100%;
+  object-fit: cover;
+  display: block;
 }
 
 @media (max-width: 820px) {
-  .laptop-unit {
-    width: 88vw;
-  }
-  .laptop-base-wrap {
-    width: 110%;
-  }
-  .laptop-front-lip {
-    margin-top: -6px;
+  .laptop-video-wrap {
+    width: 98vw;
+    mask-image: radial-gradient(ellipse 96% 90% at 50% 50%, #000 76%, transparent 100%);
+    -webkit-mask-image: radial-gradient(ellipse 96% 90% at 50% 50%, #000 76%, transparent 100%);
   }
 }
 

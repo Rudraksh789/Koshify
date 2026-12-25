@@ -204,7 +204,7 @@
         p.x += cos(angle) * jitterR * 0.6;
         p.y += sin(angle * 1.15) * jitterR * 0.6;
 
-        // Smooth staggered morph from "KoshAI" text into the centered open laptop silhouette
+        // Smooth staggered morph from "KoshAI" text into the tight closed silver laptop silhouette
         float delay = aSeed.x * 0.22;
         float localMorph = clamp((uMorph - delay) / (1.0 - delay), 0.0, 1.0);
         float m = localMorph * localMorph * (3.0 - 2.0 * localMorph);
@@ -220,9 +220,11 @@
 
         gl_PointSize = clamp((aSize * 1.32 * (1.0 + influence * 0.16 + arc * 0.18)) * uDpr, 2.0, 4.2);
 
-        // Subtle mid-flight glow lift with normal alpha blending (never blows out white)
-        vColor = mix(aColor, vec3(1.0, 0.94, 0.76), influence * 0.25 + arc * 0.25);
-        vAlpha = mix(0.64, 0.86, max(influence * 0.5, arc * 0.45));
+        // Shift particle hues smoothly toward brushed cool silver-white as they form the closed laptop
+        vec3 silverTone = mix(vec3(0.84, 0.88, 0.90), vec3(0.95, 0.97, 0.98), aSeed.z);
+        vec3 activeCol = mix(aColor, vec3(1.0, 0.94, 0.76), influence * 0.25 + arc * 0.22);
+        vColor = mix(activeCol, silverTone, m * 0.88);
+        vAlpha = mix(0.64, 0.88, max(influence * 0.45, max(arc * 0.45, m * 0.65)));
       }
     `;
 
@@ -367,102 +369,67 @@
       const totalPts = allPts.length >> 1;
       if (totalPts === 0) return;
 
-      // Rasterize crisp centered open LAPTOP target silhouette matching #laptop-stage dimensions
-      const lapCanvas = document.createElement('canvas');
-      lapCanvas.width = offW;
-      lapCanvas.height = offH;
-      const lctx = lapCanvas.getContext('2d');
-      lctx.clearRect(0, 0, offW, offH);
+      // Rasterize tight CLOSED SILVER LAPTOP target aligned EXACTLY to frame 0.0s of laptop-open.mp4!
+      // Frame 0.0s geometry inside the centered 16:9 video box (width: min(94vw, 1200px)):
+      // top edge ~40.5% width at y=33.0%, bottom front edge ~45.2% width at y=63.5%
+      const vidW = w <= 820 ? w * 0.98 : Math.min(w * 0.94, 1200);
+      const vidH = vidW * (9 / 16);
+      const vidLeft = (w - vidW) / 2;
+      const vidTop = (h - vidH) / 2;
 
-      const lidTargetPx = w <= 820 ? w * 0.88 : Math.min(w * 0.76, 760);
-      const lidW = Math.min(offW * 0.88, offW * (lidTargetPx / Math.max(1, w)) * 0.96);
-      const lidH = lidW * (10 / 16);
-      const hingeH = Math.max(4, offH * 0.014);
-      const baseH = lidH * 0.22;
-      const totalH = lidH + hingeH + baseH;
-      const lidX = (offW - lidW) / 2;
-      const lidY = (offH - totalH) / 2 + offH * 0.02;
+      const v2s = (vx, vy) => [vidLeft + vx * vidW, vidTop + vy * vidH];
+      const topHalfW = 0.203;   // ~40.6% total width
+      const botHalfW = 0.226;   // ~45.2% total width
+      const topY = 0.332;
+      const lipTopY = 0.606;
+      const lipBotY = 0.634;
 
-      // Outer screen lid bezel (bright stroke + subtle fill so frame reads crisply)
-      lctx.strokeStyle = '#FFFFFF';
-      lctx.lineWidth = Math.max(4, lidW * 0.018);
-      lctx.beginPath();
-      if (lctx.roundRect) {
-        lctx.roundRect(lidX, lidY, lidW, lidH, [10, 10, 3, 3]);
-      } else {
-        lctx.rect(lidX, lidY, lidW, lidH);
-      }
-      lctx.stroke();
+      const edgePts = [];
+      const fillPts = [];
 
-      // Subtle inner display bezel & center logo dot highlight
-      lctx.strokeStyle = 'rgba(255,255,255,0.65)';
-      lctx.lineWidth = Math.max(2, lidW * 0.006);
-      lctx.strokeRect(lidX + lidW * 0.032, lidY + lidH * 0.055, lidW * 0.936, lidH * 0.875);
-
-      // Subtle sparse display fill & center glow ring
-      lctx.fillStyle = 'rgba(255,255,255,0.20)';
-      lctx.fillRect(lidX + lidW * 0.04, lidY + lidH * 0.07, lidW * 0.92, lidH * 0.85);
-      lctx.strokeStyle = 'rgba(255,255,255,0.75)';
-      lctx.lineWidth = Math.max(2, lidW * 0.012);
-      lctx.beginPath();
-      lctx.arc(offW / 2, lidY + lidH * 0.49, Math.max(12, lidW * 0.065), 0, Math.PI * 2);
-      lctx.stroke();
-
-      // Slim horizontal hinge bar
-      const hingeY = lidY + lidH + 1;
-      lctx.fillStyle = '#FFFFFF';
-      lctx.fillRect(lidX + lidW * 0.02, hingeY, lidW * 0.96, hingeH);
-
-      // Trapezoidal wider keyboard base deck
-      const baseTopY = hingeY + hingeH + 1;
-      const baseBotY = baseTopY + baseH;
-      const baseTopW = lidW * 1.01;
-      const baseBotW = lidW * 1.13;
-      lctx.beginPath();
-      lctx.moveTo(offW / 2 - baseTopW / 2, baseTopY);
-      lctx.lineTo(offW / 2 + baseTopW / 2, baseTopY);
-      lctx.lineTo(offW / 2 + baseBotW / 2, baseBotY);
-      lctx.lineTo(offW / 2 - baseBotW / 2, baseBotY);
-      lctx.closePath();
-      lctx.fillStyle = 'rgba(255,255,255,0.34)';
-      lctx.fill();
-      lctx.strokeStyle = '#FFFFFF';
-      lctx.lineWidth = Math.max(3, lidW * 0.012);
-      lctx.stroke();
-
-      // Horizontal keyboard key-row ticks
-      lctx.strokeStyle = 'rgba(255,255,255,0.85)';
-      lctx.lineWidth = 2;
-      for (let r = 0; r < 3; r++) {
-        const ry = baseTopY + baseH * (0.20 + r * 0.16);
-        const rw = lerp(baseTopW * 0.80, baseBotW * 0.78, (r + 1) / 4);
-        lctx.beginPath();
-        lctx.moveTo(offW / 2 - rw / 2, ry);
-        lctx.lineTo(offW / 2 + rw / 2, ry);
-        lctx.stroke();
-      }
-
-      // Centered trackpad outline near front edge
-      const tpW = lidW * 0.28;
-      const tpH = baseH * 0.26;
-      lctx.strokeStyle = '#FFFFFF';
-      lctx.lineWidth = 2;
-      lctx.strokeRect(offW / 2 - tpW / 2, baseTopY + baseH * 0.66, tpW, tpH);
-
-      const lapPixels = lctx.getImageData(0, 0, offW, offH).data;
-      const lapPts = [];
-      for (let y = 1; y < offH - 1; y++) {
-        const row = y * offW;
-        for (let x = 1; x < offW - 1; x++) {
-          const alpha = lapPixels[(row + x) * 4 + 3];
-          if (alpha > 45) {
-            lapPts.push(x, y);
-            // Weight crisp bezel/edge pixels higher so the laptop frame stands out sharply
-            if (alpha > 190) lapPts.push(x, y);
-          }
+      // Sample pixel points along the closed laptop silhouette in viewport space
+      const pushSeg = (ax, ay, bx, by, steps, bucket) => {
+        for (let i = 0; i <= steps; i++) {
+          const u = i / steps;
+          const [sx, sy] = v2s(lerp(ax, bx, u), lerp(ay, by, u));
+          bucket.push(sx, sy);
         }
+      };
+
+      // Top lid edge (rounded subtle corners)
+      pushSeg(0.5 - topHalfW + 0.012, topY, 0.5 + topHalfW - 0.012, topY, 160, edgePts);
+      // Left slanted lid edge
+      pushSeg(0.5 - topHalfW, topY + 0.016, 0.5 - botHalfW, lipTopY - 0.008, 120, edgePts);
+      // Right slanted lid edge
+      pushSeg(0.5 + topHalfW, topY + 0.016, 0.5 + botHalfW, lipTopY - 0.008, 120, edgePts);
+      // Corner arcs
+      pushSeg(0.5 - topHalfW + 0.012, topY, 0.5 - topHalfW, topY + 0.016, 20, edgePts);
+      pushSeg(0.5 + topHalfW - 0.012, topY, 0.5 + topHalfW, topY + 0.016, 20, edgePts);
+      // Front metallic lip (double-thick crisp horizontal band + centered thumb notch!)
+      const notchHalfW = 0.032;
+      pushSeg(0.5 - botHalfW, lipTopY, 0.5 + botHalfW, lipTopY, 200, edgePts);
+      pushSeg(0.5 - botHalfW + 0.004, (lipTopY + lipBotY) * 0.5, 0.5 - notchHalfW, (lipTopY + lipBotY) * 0.5, 80, edgePts);
+      pushSeg(0.5 + notchHalfW, (lipTopY + lipBotY) * 0.5, 0.5 + botHalfW - 0.004, (lipTopY + lipBotY) * 0.5, 80, edgePts);
+      // Thumb notch indent
+      pushSeg(0.5 - notchHalfW, lipTopY + 0.008, 0.5 + notchHalfW, lipTopY + 0.008, 40, edgePts);
+      pushSeg(0.5 - botHalfW + 0.004, lipBotY, 0.5 + botHalfW - 0.004, lipBotY, 200, edgePts);
+      // Side lip verticals
+      pushSeg(0.5 - botHalfW, lipTopY, 0.5 - botHalfW + 0.004, lipBotY, 18, edgePts);
+      pushSeg(0.5 + botHalfW, lipTopY, 0.5 + botHalfW - 0.004, lipBotY, 18, edgePts);
+
+      // Soft brushed silver lid surface fill (trapezoid interior)
+      const fillCount = 6500;
+      for (let i = 0; i < fillCount; i++) {
+        const rv = Math.random();
+        const halfWAtV = lerp(topHalfW, botHalfW, rv) - 0.006;
+        const vx = 0.5 + (Math.random() * 2 - 1) * halfWAtV;
+        const vy = lerp(topY + 0.006, lipTopY - 0.004, rv);
+        const [sx, sy] = v2s(vx, vy);
+        fillPts.push(sx, sy);
       }
-      const totalLapPts = lapPts.length >> 1;
+
+      const edgeCount = edgePts.length >> 1;
+      const fillLen = fillPts.length >> 1;
 
       actualCount = PARTICLE_COUNT;
       const homes = new Float32Array(actualCount * 3);
@@ -473,6 +440,8 @@
 
       const scaleX = aspect * 0.96;
       const scaleY = 0.96;
+      // 65% outer rim/edges/front lip -> razor-sharp silhouette; 35% soft brushed lid fill
+      const edgeCutoff = Math.floor(actualCount * 0.65);
 
       for (let i = 0; i < actualCount; i++) {
         const o3 = i * 3;
@@ -485,12 +454,19 @@
         homes[o3 + 1] = (1 - (py / offH) * 2) * scaleY;
         homes[o3 + 2] = 0;
 
-        if (totalLapPts > 0) {
-          const tPick = Math.floor(Math.random() * totalLapPts) * 2;
-          const tx = lapPts[tPick] + (Math.random() - 0.5) * 1.1;
-          const ty = lapPts[tPick + 1] + (Math.random() - 0.5) * 1.1;
-          targets[o3] = ((tx / offW) * 2 - 1) * scaleX;
-          targets[o3 + 1] = (1 - (ty / offH) * 2) * scaleY;
+        if (i < edgeCutoff && edgeCount > 0) {
+          const ePick = Math.floor(Math.random() * edgeCount) * 2;
+          const sx = edgePts[ePick] + (Math.random() - 0.5) * 2.4;
+          const sy = edgePts[ePick + 1] + (Math.random() - 0.5) * 2.4;
+          targets[o3] = ((sx / w) * 2 - 1) * aspect;
+          targets[o3 + 1] = 1 - (sy / h) * 2;
+          targets[o3 + 2] = 0;
+        } else if (fillLen > 0) {
+          const fPick = Math.floor(Math.random() * fillLen) * 2;
+          const sx = fillPts[fPick];
+          const sy = fillPts[fPick + 1];
+          targets[o3] = ((sx / w) * 2 - 1) * aspect;
+          targets[o3 + 1] = 1 - (sy / h) * 2;
           targets[o3 + 2] = 0;
         } else {
           targets[o3] = homes[o3];
@@ -716,7 +692,18 @@
     const koshCaption = document.getElementById('kosh-caption');
 
     const laptopStage = document.getElementById('laptop-stage');
-    const laptopUnit = document.getElementById('laptop-unit');
+    const laptopVideoWrap = document.getElementById('laptop-video-wrap');
+    const laptopVideo = document.getElementById('laptop-video');
+
+    // Keep laptop video strictly paused & scroll-scrubbed (autoplay OFF)
+    if (laptopVideo) {
+      laptopVideo.pause();
+      if (prefersReducedMotion) {
+        laptopVideo.addEventListener('loadedmetadata', () => {
+          if (laptopVideo.duration) laptopVideo.currentTime = Math.max(0, laptopVideo.duration - 0.05);
+        }, { once: true });
+      }
+    }
 
     onlyWindChars = buildPersistentWindChars(onlyTyped, ONLY_TEXT, 'wind-char');
     everyWindChars = buildPersistentWindChars(everydayLine, EVERY_TEXT, 'wind-char');
@@ -932,42 +919,42 @@
       // ---- CLEAN EMPTY BREATHING GAP (curP 0.62 -> 0.67 = ~5% / ~45-50vh) ----
       // Both Stage 2 and Stage 3 stay opacity:0 & visibility:hidden so transitions never overlap!
 
-      // ---- STAGE 3 (0.67 -> 0.90) + PARTICLE MORPH (0.87 -> 0.96) + REAL LAPTOP REVEAL (0.95 -> 1.00) ----
-      const koshZoom = easeOutCubic(clamp01((curP - 0.67) / 0.10));
-      const koshLift = easeOutCubic(clamp01((curP - 0.77) / 0.04));
-      const fadeOutP = clamp01((curP - 0.86) / 0.04); // avatar & caption fade out
-      const morphP = clamp01((curP - 0.87) / 0.09);   // 18k particles morph KoshAI -> laptop
-      const laptopRevealP = prefersReducedMotion
-        ? (curP >= 0.86 ? 1 : 0)
-        : clamp01((curP - 0.95) / 0.05);              // cross-fade particle laptop -> real CSS laptop
+      // ---- STAGE 3 (0.67 -> 0.83) + MORPH (0.81 -> 0.87) + CROSS-FADE (0.86 -> 0.89) + VIDEO SCRUB (0.89 -> 1.00) ----
+      const koshZoom = easeOutCubic(clamp01((curP - 0.67) / 0.07));
+      const koshLift = easeOutCubic(clamp01((curP - 0.74) / 0.03));
+      const fadeOutP = clamp01((curP - 0.80) / 0.03); // avatar & caption fade out cleanly
+      const morphP = clamp01((curP - 0.81) / 0.06);   // 18k particles morph KoshAI -> closed silver laptop
+      const crossFadeP = prefersReducedMotion
+        ? (curP >= 0.80 ? 1 : 0)
+        : clamp01((curP - 0.86) / 0.03);              // cross-fade particle laptop -> laptop-open.mp4 frame 0.0s
+      const scrubP = clamp01((curP - 0.89) / 0.11);   // scroll-scrub laptop-open.mp4 (0.0s -> duration)
 
-      const canvasFadeOut = 1 - laptopRevealP;
-      const stage3Visible = curP >= 0.67 && curP < 0.995;
+      const particlesActive = !prefersReducedMotion && curP >= 0.67 && curP < 0.89;
       const avatarOp = curP < 0.67 ? 0 : koshZoom * (1 - fadeOutP);
       const avatarVisible = avatarOp > 0.01;
-      const laptopVisible = laptopRevealP > 0.002;
+      const laptopVisible = crossFadeP > 0.002;
 
       if (koshStage) {
-        const koshStageOp = curP < 0.67 ? 0 : (koshZoom * canvasFadeOut);
-        koshStage.style.opacity = stage3Visible ? Math.max(koshStageOp, avatarOp).toFixed(3) : '0';
-        koshStage.style.visibility = stage3Visible ? 'visible' : 'hidden';
+        const koshStageOp = curP < 0.67 ? 0 : Math.max(avatarOp, koshZoom * (1 - crossFadeP));
+        koshStage.style.opacity = particlesActive || avatarVisible ? koshStageOp.toFixed(3) : '0';
+        koshStage.style.visibility = particlesActive || avatarVisible ? 'visible' : 'hidden';
       }
 
-      // WebGL loop runs strictly from curP >= 0.67 until curP >= 0.995
-      particleField.setActive(stage3Visible);
+      // Stop WebGL loop completely outside [0.67, 0.89) to free GPU
+      particleField.setActive(particlesActive);
       particleField.setMorph(morphP);
 
-      // Pause ambient background orbs while Stage 3 WebGL or Stage 4 laptop runs
+      // Pause ambient background orbs while Stage 3 WebGL or Stage 4 video is active
       if (chooseBgEl) {
-        chooseBgEl.classList.toggle('is-paused', stage3Visible || laptopVisible);
+        chooseBgEl.classList.toggle('is-paused', particlesActive || laptopVisible);
       }
 
       if (koshCanvas) {
-        koshCanvas.style.opacity = (koshZoom * canvasFadeOut).toFixed(3);
+        koshCanvas.style.opacity = (koshZoom * (1 - crossFadeP)).toFixed(3);
         koshCanvas.style.transform = `scale(${(0.92 + 0.08 * koshZoom).toFixed(3)})`;
       }
 
-      // Pause video immediately once avatar fades out to save GPU decoding
+      // Pause avatar video whenever hidden
       if (koshVideo) {
         if (avatarVisible && !koshVideoPlaying) {
           koshVideoPlaying = true;
@@ -978,7 +965,7 @@
         }
       }
 
-      if (stage3Visible) {
+      if (particlesActive || avatarVisible) {
         if (koshAvatarWrap) {
           const zoomScale = 0.15 + 0.85 * koshZoom;
           const liftScale = 1 - 0.06 * koshLift;
@@ -996,13 +983,21 @@
         }
       }
 
-      // ---- STAGE 4: REAL CSS/SVG LAPTOP CROSS-FADE (0.95 -> 1.00) ----
+      // ---- STAGE 4: SCROLL-SCRUBBED laptop-open.mp4 (0.86 -> 1.00) ----
       if (laptopStage) {
-        const lapEase = easeOutCubic(laptopRevealP);
-        laptopStage.style.opacity = laptopVisible ? lapEase.toFixed(3) : '0';
+        laptopStage.style.opacity = laptopVisible ? easeOutCubic(crossFadeP).toFixed(3) : '0';
         laptopStage.style.visibility = laptopVisible ? 'visible' : 'hidden';
-        if (laptopUnit && laptopVisible) {
-          laptopUnit.style.transform = `scale(${(0.96 + 0.04 * lapEase).toFixed(3)})`;
+      }
+      if (laptopVideoWrap) {
+        laptopVideoWrap.style.opacity = laptopVisible ? '1' : '0';
+      }
+
+      if (laptopVideo && laptopVisible && laptopVideo.readyState >= 2 && laptopVideo.duration > 0) {
+        const targetTime = prefersReducedMotion
+          ? Math.max(0, laptopVideo.duration - 0.05)
+          : Math.min(Math.max(0, laptopVideo.duration - 0.01), scrubP * laptopVideo.duration);
+        if (Math.abs(laptopVideo.currentTime - targetTime) > 0.016) {
+          laptopVideo.currentTime = targetTime;
         }
       }
 
