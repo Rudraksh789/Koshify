@@ -1202,15 +1202,26 @@ html, body {
 }
 
 .modal-card--edit {
-  max-width: 460px;
+  max-width: 520px;
   text-align: left;
 }
 
 .modal-actions--spread {
+  display: flex;
   justify-content: space-between;
   align-items: center;
   gap: 10px;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
+}
+
+.modal-actions--spread .row-btn,
+.modal-actions--spread .btn-secondary,
+.modal-actions--spread .btn-primary {
+  flex: 0 0 auto;
+  white-space: nowrap;
+  width: auto;
+  padding: 10px 18px;
+  font-size: 13px;
 }
 
 .modal-icon--emerald {
