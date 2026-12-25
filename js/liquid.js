@@ -217,14 +217,14 @@
     const liquidCanvas = document.getElementById('liquid-canvas');
     if (!liquidCanvas) return;
 
-    let dpr = Math.min(window.devicePixelRatio || 1, 1.25);
+    let dpr = 1.0;
     let vw = window.innerWidth;
     let vh = window.innerHeight;
 
     const texCanvas = document.createElement('canvas');
 
     function syncSize() {
-      dpr = Math.min(window.devicePixelRatio || 1, 1.25);
+      dpr = 1.0;
       const rect = liquidCanvas.parentElement.getBoundingClientRect();
       vw = rect.width || window.innerWidth;
       vh = rect.height || window.innerHeight;
@@ -237,7 +237,7 @@
 
     syncSize();
 
-    const gl = liquidCanvas.getContext('webgl', { alpha: true, antialias: true });
+    const gl = liquidCanvas.getContext('webgl', { alpha: true, antialias: false });
     if (!gl) {
       const ctx = liquidCanvas.getContext('2d');
       ctx.drawImage(texCanvas, 0, 0);
@@ -259,11 +259,11 @@
     `;
 
     const fragSrc = `
-      precision highp float;
+      precision mediump float;
       varying vec2 v_uv;
       uniform sampler2D u_tex;
       uniform vec2 u_resolution;
-      uniform vec4 u_trail[7];
+      uniform vec4 u_trail[5];
       uniform float u_time;
 
       void main() {
@@ -272,21 +272,26 @@
         vec2 totalDisp = vec2(0.0);
         float energy = 0.0;
 
-        for (int i = 0; i < 7; i++) {
+        for (int i = 0; i < 5; i++) {
           vec2 pos = u_trail[i].xy;
           vec2 vel = u_trail[i].zw;
           float speed = length(vel);
-          if (speed > 0.00008) {
+          if (speed > 0.0001) {
             vec2 diff = (uv - pos) * aspect;
             float dist = length(diff);
-            float radius = 0.095 + float(i) * 0.008;
+            float radius = 0.095 + float(i) * 0.011;
             float falloff = exp(-dist * dist / (radius * radius * 0.45));
 
             float wave = sin(dist * 26.0 - u_time * 5.5) * 0.22 + 0.78;
-            vec2 drag = vel * falloff * wave * (1.0 - float(i) * 0.1);
+            vec2 drag = vel * falloff * wave * (1.0 - float(i) * 0.14);
             totalDisp -= drag;
             energy += length(drag);
           }
+        }
+
+        if (energy < 0.0003) {
+          gl_FragColor = texture2D(u_tex, uv);
+          return;
         }
 
         vec2 warpedUv = clamp(uv + totalDisp, vec2(0.001), vec2(0.999));
@@ -346,7 +351,7 @@
     const uTime = gl.getUniformLocation(prog, 'u_time');
     const uTrail = gl.getUniformLocation(prog, 'u_trail');
 
-    const trail = Array.from({ length: 7 }, () => ({ x: 0.5, y: 0.5, vx: 0, vy: 0 }));
+    const trail = Array.from({ length: 5 }, () => ({ x: 0.5, y: 0.5, vx: 0, vy: 0 }));
     let pointer = { lastX: 0.5, lastY: 0.5, active: false };
     let rafRunning = false;
     let cachedRect = liquidCanvas.getBoundingClientRect();
@@ -418,8 +423,8 @@
       trail[0].vy *= 0.91;
       energy += Math.abs(trail[0].vx) + Math.abs(trail[0].vy);
 
-      const flatTrail = new Float32Array(28);
-      for (let i = 0; i < 7; i++) {
+      const flatTrail = new Float32Array(20);
+      for (let i = 0; i < 5; i++) {
         flatTrail[i * 4 + 0] = trail[i].x;
         flatTrail[i * 4 + 1] = trail[i].y;
         flatTrail[i * 4 + 2] = trail[i].vx;

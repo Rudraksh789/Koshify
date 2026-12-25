@@ -69,8 +69,8 @@ body.is-unlocked {
   justify-content: center;
   text-decoration: none;
   background: rgba(248, 247, 244, 0.72);
-  backdrop-filter: blur(8px) saturate(125%);
-  -webkit-backdrop-filter: blur(8px) saturate(125%);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
   border: 1.5px solid rgba(22, 101, 82, 0.22);
   box-shadow:
     0 12px 30px rgba(26, 37, 54, 0.16),
@@ -133,8 +133,8 @@ body.is-unlocked {
   padding: 6px 14px;
   border-radius: 999px;
   background: rgba(248, 247, 244, 0.72);
-  backdrop-filter: blur(8px) saturate(125%);
-  -webkit-backdrop-filter: blur(8px) saturate(125%);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
   border: 1.5px solid rgba(22, 101, 82, 0.22);
   box-shadow:
     0 12px 32px rgba(26, 37, 54, 0.12),
@@ -513,8 +513,8 @@ body.is-unlocked {
   opacity: 1;
   transform: translateY(0) scale(1);
   background: rgba(255, 255, 255, 0.06);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
   border: 1px solid rgba(255, 255, 255, 0.16);
   box-shadow: 0 14px 34px rgba(0, 0, 0, 0.25);
 }
@@ -659,8 +659,8 @@ body.is-unlocked {
   opacity: 1;
   transform: translateY(0) scale(1);
   background: rgba(255, 255, 255, 0.06);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
   border: 1px solid rgba(255, 255, 255, 0.14);
   box-shadow: 0 16px 36px rgba(0, 0, 0, 0.28);
 }
@@ -772,8 +772,8 @@ body.is-unlocked {
   padding: clamp(32px, 4.5vw, 56px) clamp(24px, 5vw, 68px);
   border-radius: 36px 36px 0 0;
   background: rgba(248, 247, 244, 0.36);
-  backdrop-filter: blur(8px) saturate(125%);
-  -webkit-backdrop-filter: blur(8px) saturate(125%);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
   border-top: 1.5px solid rgba(22, 101, 82, 0.22);
   box-shadow: 0 -24px 64px rgba(26, 37, 54, 0.10);
   transform: translateY(105%);

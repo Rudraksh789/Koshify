@@ -119,9 +119,20 @@
     let lastFbHeadP = -1;
     let lastFbCardP = -1;
 
+    let srOffTop = vh;
+    let frOffTop = vh;
+    let fbHeadOffTop = vh;
+    let fbCardOffTop = vh;
+    let finOffTop = vh;
+
     function updateMetrics() {
       vh = window.innerHeight;
       finScrollable = finaleTrack ? Math.max(1, finaleTrack.offsetHeight - vh) : 1;
+      srOffTop = sheetSocials ? sheetSocials.offsetTop : vh;
+      frOffTop = sheetFeedback ? sheetFeedback.offsetTop : vh;
+      fbHeadOffTop = feedbackHead ? feedbackHead.offsetTop : vh;
+      fbCardOffTop = feedbackCard ? feedbackCard.offsetTop : vh;
+      finOffTop = finaleTrack ? finaleTrack.offsetTop : vh;
       requestTick();
     }
 
@@ -138,12 +149,13 @@
       const alpha = 1 - Math.exp(-14 * dt);
       let needsMore = false;
 
-      // ---- PHASE A: BATCH ALL DOM READS FIRST (Zero forced synchronous reflows!) ----
-      const srTop = sheetSocials ? sheetSocials.getBoundingClientRect().top : vh;
-      const frTop = sheetFeedback ? sheetFeedback.getBoundingClientRect().top : vh;
-      const fbHeadTop = feedbackHead ? feedbackHead.getBoundingClientRect().top : vh;
-      const fbCardTop = feedbackCard ? feedbackCard.getBoundingClientRect().top : vh;
-      const finTop = finaleTrack ? finaleTrack.getBoundingClientRect().top : vh;
+      // ---- PHASE A: ZERO-REFLOW CACHED OFFSET MATH ----
+      const sy = window.scrollY || window.pageYOffset || 0;
+      const srTop = srOffTop - sy;
+      const frTop = frOffTop - sy;
+      const fbHeadTop = fbHeadOffTop - sy;
+      const fbCardTop = fbCardOffTop - sy;
+      const finTop = finOffTop - sy;
 
       // ---- PHASE B: BATCH ALL DOM WRITES ----
       // 1. Sheet 1 scales down & dims as Sheet 2 overlaps it (reverses backwards on scroll up!)
@@ -277,6 +289,7 @@
 
     window.addEventListener('scroll', requestTick, { passive: true });
     window.addEventListener('resize', updateMetrics, { passive: true });
+    updateMetrics();
     requestTick();
   }
 

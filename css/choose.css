@@ -48,7 +48,6 @@ body.is-unlocked {
 .bg-orb {
   position: absolute;
   border-radius: 50%;
-  will-change: transform;
 }
 
 .bg-orb--emerald {
@@ -112,9 +111,9 @@ body.is-unlocked {
   align-items: center;
   justify-content: center;
   text-decoration: none;
-  background: rgba(248, 247, 244, 0.80);
-  backdrop-filter: blur(8px) saturate(125%);
-  -webkit-backdrop-filter: blur(8px) saturate(125%);
+  background: rgba(248, 247, 244, 0.86);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
   border: 1.5px solid rgba(22, 101, 82, 0.24);
   box-shadow: 0 12px 30px rgba(0, 0, 0, 0.28);
   opacity: 0;
@@ -172,9 +171,9 @@ body.is-unlocked {
   gap: 8px;
   padding: 6px 14px;
   border-radius: 999px;
-  background: rgba(248, 247, 244, 0.80);
-  backdrop-filter: blur(8px) saturate(125%);
-  -webkit-backdrop-filter: blur(8px) saturate(125%);
+  background: rgba(248, 247, 244, 0.86);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
   border: 1.5px solid rgba(22, 101, 82, 0.22);
   box-shadow: 0 12px 32px rgba(0, 0, 0, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.65);
   opacity: 0;
@@ -293,7 +292,6 @@ body.is-unlocked {
   padding: 20px;
   text-align: center;
   contain: layout style paint;
-  will-change: opacity;
 }
 
 .why-wrap {
@@ -427,7 +425,6 @@ body.is-unlocked {
   opacity: 0;
   pointer-events: none;
   contain: layout style paint;
-  will-change: transform, opacity;
 }
 
 .clock-wrap {
@@ -521,7 +518,6 @@ body.is-unlocked {
   overflow: hidden;
   z-index: 4;
   opacity: 0;
-  will-change: opacity;
 }
 
 .wind-streak {
@@ -550,7 +546,6 @@ body.is-unlocked {
   pointer-events: none;
   contain: layout style paint;
   isolation: isolate;
-  will-change: opacity;
 }
 
 .kosh-particle-canvas {
@@ -655,7 +650,6 @@ body.is-unlocked {
   pointer-events: none;
   contain: layout style paint;
   perspective: 2200px;
-  will-change: opacity;
 }
 
 .nb-scene {
@@ -808,7 +802,7 @@ body.is-unlocked {
 }
 
 .nb-spread-base { z-index: 10; }
-.nb-spread-bg { z-index: 20; will-change: opacity; }
+.nb-spread-bg { z-index: 20; }
 
 .nb-half {
   position: relative;
@@ -835,7 +829,6 @@ body.is-unlocked {
   overflow: hidden;
   background: #FAF7F0;
   border-radius: 6px 0 0 6px;
-  will-change: opacity;
 }
 
 .nb-left-layer--1 { z-index: 22; }
@@ -956,7 +949,6 @@ body.is-unlocked {
   background: linear-gradient(90deg, rgba(10, 18, 15, 0.22) 0%, rgba(10, 18, 15, 0.06) 45%, transparent 90%);
   opacity: 0;
   pointer-events: none;
-  will-change: opacity;
 }
 
 /* 24-Strip Smooth Nested Cylindrical 3D Page-Curl Mesh (zero accordion lines!) */
@@ -984,7 +976,7 @@ body.is-unlocked {
 
 .nb-strip--root {
   left: 0;
-  width: calc(100% / 24);
+  width: calc(100% / 12);
 }
 
 .nb-strip--child {
@@ -1010,7 +1002,7 @@ body.is-unlocked {
   position: absolute;
   top: 0;
   bottom: 0;
-  width: 2400%; /* 24 * 100% = exact full right-page width */
+  width: 1200%; /* 12 * 100% = exact full right-page width */
   pointer-events: none;
 }
 
@@ -1021,7 +1013,6 @@ body.is-unlocked {
   pointer-events: none;
   background: rgb(15, 22, 18);
   opacity: 0;
-  will-change: opacity;
 }
 
 /* Photorealistic Angled Fountain Pen (z-index: 60, ZERO box/background/shadow!) */
@@ -1036,7 +1027,7 @@ body.is-unlocked {
   box-shadow: none;
   opacity: 0;
   transform-origin: 0 0; /* (0,0) is exact gold nib tip */
-  will-change: transform, opacity, filter;
+  will-change: transform, opacity;
 }
 
 .nb-pen-img {

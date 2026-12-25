@@ -220,11 +220,11 @@
     const isMobile = window.innerWidth < 768;
     const renderer = new THREE.WebGLRenderer({
       canvas,
-      antialias: true,
+      antialias: false,
       alpha: true,
       powerPreference: 'high-performance',
     });
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.25));
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.0));
     renderer.setSize(window.innerWidth, window.innerHeight);
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
     renderer.toneMappingExposure = 1.22;
@@ -271,7 +271,7 @@
         float fbm(vec2 p) {
           float v = 0.0;
           float a = 0.5;
-          for (int i = 0; i < 4; i++) {
+          for (int i = 0; i < 3; i++) {
             v += a * noise(p);
             p *= 2.02;
             a *= 0.5;
@@ -483,7 +483,7 @@
       blending: THREE.AdditiveBlending,
       uniforms: {
         uTime: { value: 0 },
-        uPixelRatio: { value: Math.min(window.devicePixelRatio || 1, 1.25) },
+        uPixelRatio: { value: Math.min(window.devicePixelRatio || 1, 1.0) },
       },
       vertexShader: `
         attribute vec3 aColor;
@@ -542,7 +542,7 @@
       blending: THREE.AdditiveBlending,
       uniforms: {
         uTime: { value: 0 },
-        uPixelRatio: { value: Math.min(window.devicePixelRatio || 1, 1.25) },
+        uPixelRatio: { value: Math.min(window.devicePixelRatio || 1, 1.0) },
       },
       vertexShader: `
         attribute float aSize;
@@ -714,7 +714,7 @@
       camera.aspect = w / h;
       camera.position.z = mobile ? 11.5 : 9.4;
       camera.updateProjectionMatrix();
-      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.25));
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.0));
       renderer.setSize(w, h);
     });
 

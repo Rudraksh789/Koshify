@@ -906,7 +906,9 @@
   function startApiPolling() {
     if (pollTimer) return;
     fetchChatsFromApi();
-    pollTimer = setInterval(fetchChatsFromApi, 4000);
+    pollTimer = setInterval(() => {
+      if (!document.hidden) fetchChatsFromApi();
+    }, 4000);
   }
 
   function subscribeToChats() {
@@ -1032,4 +1034,25 @@
       }
     }
   };
+
+  // Pause looping Kosh AI avatar videos automatically whenever hidden or offscreen (saves GPU video decoding)
+  if (typeof IntersectionObserver !== 'undefined') {
+    const vidObserver = new IntersectionObserver((entries) => {
+      for (const entry of entries) {
+        const v = entry.target;
+        if (entry.isIntersecting && !document.hidden) {
+          v.play().catch(() => {});
+        } else {
+          v.pause();
+        }
+      }
+    }, { threshold: 0.01 });
+    document.querySelectorAll('.kai-avatar-video').forEach((v) => vidObserver.observe(v));
+    document.addEventListener('visibilitychange', () => {
+      document.querySelectorAll('.kai-avatar-video').forEach((v) => {
+        if (document.hidden) v.pause();
+        else if (v.offsetParent !== null) v.play().catch(() => {});
+      });
+    });
+  }
 })();

@@ -78,6 +78,10 @@
   let curTiltX = 0;
   let curTiltY = 0;
 
+  function wakeMaze() {
+    if (!mazeRaf && !document.hidden) mazeRaf = requestAnimationFrame(loop);
+  }
+
   function resetGame() {
     won = false;
     ball.x = startPos.x;
@@ -85,6 +89,7 @@
     ball.vx = 0;
     ball.vy = 0;
     if (winOverlay) winOverlay.hidden = true;
+    wakeMaze();
   }
   btnReplay?.addEventListener('click', resetGame);
 
@@ -95,6 +100,7 @@
     targetTiltY = clamp(nx * 18, -18, 18);
     // Moving cursor up (ny < 0) gives negative tiltX so ball rolls UP; cursor down rolls DOWN
     targetTiltX = clamp(ny * 18, -18, 18);
+    wakeMaze();
   }
 
   window.addEventListener('mousemove', (e) => handlePointer(e.clientX, e.clientY), { passive: true });
@@ -272,6 +278,10 @@
     }
 
     drawMaze(t);
+    if (won && Math.abs(curTiltX) < 0.05 && Math.abs(curTiltY) < 0.05) {
+      mazeRaf = 0;
+      return;
+    }
     mazeRaf = requestAnimationFrame(loop);
   }
 

@@ -579,8 +579,8 @@ body.is-verifying .student-layout {
   inset: 0;
   z-index: 100;
   background: rgba(7, 17, 15, 0.88);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -2461,7 +2461,7 @@ body.is-verifying .student-layout {
   inset: 0;
   z-index: 130;
   background: rgba(26, 37, 54, 0.72);
-  backdrop-filter: blur(6px);
+  backdrop-filter: blur(4px);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -2773,8 +2773,8 @@ body.is-verifying .student-layout {
   padding: 10px 16px;
   border-radius: 12px;
   background: rgba(8, 38, 32, 0.42);
-  backdrop-filter: blur(6px);
-  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
   border: 1px solid rgba(255, 255, 255, 0.16);
   color: rgba(255, 255, 255, 0.92);
 }
@@ -3358,8 +3358,8 @@ body.is-verifying .student-layout {
 /* Right Glass Stats Pill */
 .prof-hero-stats {
   background: rgba(8, 38, 32, 0.45);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
   border: 1px solid rgba(255, 255, 255, 0.18);
   border-radius: 14px;
   padding: 12px 20px;
@@ -3687,8 +3687,8 @@ body.is-verifying .student-layout {
   inset: 0;
   z-index: 300;
   background: rgba(7, 22, 18, 0.82);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -3716,7 +3716,7 @@ body.is-verifying .student-layout {
   height: 14px;
   border-radius: 3px;
   opacity: 0.92;
-  animation: ccFall var(--cc-dur, 3.2s) linear var(--cc-delay, 0s) infinite;
+  animation: ccFall var(--cc-dur, 3.2s) linear var(--cc-delay, 0s) 2 forwards;
 }
 
 @keyframes ccFall {

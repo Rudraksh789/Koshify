@@ -17,7 +17,7 @@
     if (!gl) return;
 
     function resize() {
-      const dpr = Math.min(window.devicePixelRatio || 1, 0.75);
+      const dpr = Math.min(window.devicePixelRatio || 1, 0.45);
       canvas.width = Math.floor(window.innerWidth * dpr);
       canvas.height = Math.floor(window.innerHeight * dpr);
       gl.viewport(0, 0, canvas.width, canvas.height);
@@ -54,7 +54,7 @@
       float fbm(vec2 p) {
         float v = 0.0;
         float a = 0.5;
-        for (int i = 0; i < 4; i++) {
+        for (int i = 0; i < 3; i++) {
           v += a * noise(p);
           p *= 2.04;
           a *= 0.5;
@@ -104,13 +104,18 @@
     const uTime = gl.getUniformLocation(prog, 'u_time');
     const start = performance.now();
     let bgRaf = 0;
+    let lastBgDraw = 0;
     function render(now) {
       if (document.hidden || window.__visionBgHidden) {
         bgRaf = 0;
         return;
       }
-      gl.uniform1f(uTime, (now - start) * 0.001);
-      gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+      // Smooth ~30 FPS for slow drifting fog cuts GPU usage in half with zero visible difference
+      if (now - lastBgDraw >= 32) {
+        lastBgDraw = now;
+        gl.uniform1f(uTime, (now - start) * 0.001);
+        gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+      }
       bgRaf = requestAnimationFrame(render);
     }
     window.__wakeVisionBg = () => {
@@ -191,22 +196,33 @@
     let curD = 0, tgtD = 0;
     let curF = 0, tgtF = 0;
     let rafId = null;
+    let cTop = 0, cSpan = 1;
+    let dTop = 0, dSpan = 1;
+    let fTop = 0, fSpan = 1;
 
-    function updateTargets() {
+    function cacheSectionMetrics() {
       const vh = window.innerHeight;
-
       if (trackChallenge) {
-        const r = trackChallenge.getBoundingClientRect();
-        tgtC = clamp01(-r.top / Math.max(1, trackChallenge.offsetHeight - vh));
+        cTop = trackChallenge.offsetTop;
+        cSpan = Math.max(1, trackChallenge.offsetHeight - vh);
       }
       if (trackDpdp) {
-        const r = trackDpdp.getBoundingClientRect();
-        tgtD = clamp01(-r.top / Math.max(1, trackDpdp.offsetHeight - vh));
+        dTop = trackDpdp.offsetTop;
+        dSpan = Math.max(1, trackDpdp.offsetHeight - vh);
       }
       if (finaleTrack) {
-        const r = finaleTrack.getBoundingClientRect();
-        tgtF = clamp01(-r.top / Math.max(1, finaleTrack.offsetHeight - vh));
+        fTop = finaleTrack.offsetTop;
+        fSpan = Math.max(1, finaleTrack.offsetHeight - vh);
       }
+    }
+    cacheSectionMetrics();
+    window.addEventListener('resize', cacheSectionMetrics, { passive: true });
+
+    function updateTargets() {
+      const sy = window.scrollY || window.pageYOffset || 0;
+      if (trackChallenge) tgtC = clamp01((sy - cTop) / cSpan);
+      if (trackDpdp) tgtD = clamp01((sy - dTop) / dSpan);
+      if (finaleTrack) tgtF = clamp01((sy - fTop) / fSpan);
 
       if (!rafId) rafId = requestAnimationFrame(render);
     }

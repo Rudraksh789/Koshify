@@ -36,8 +36,8 @@ html, body {
   top: 0;
   z-index: 30;
   background: rgba(248, 247, 244, 0.88);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
   border-bottom: 1px solid var(--border);
 }
 
@@ -564,8 +564,8 @@ html, body {
   inset: 0;
   z-index: 60;
   background: rgba(7, 17, 15, 0.72);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -723,7 +723,7 @@ html, body {
   font-size: 13px;
   font-weight: 700;
   cursor: pointer;
-  transition: all 0.2s ease;
+  transition: border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease;
 }
 
 .gender-option input:checked + span {

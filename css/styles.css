@@ -365,7 +365,7 @@ body.is-ready .bg-ambient {
   top: 0.11em;
   left: 50%;
   transform: translateX(-50%) scale(1);
-  transition: all 0.78s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: left 0.78s cubic-bezier(0.22, 1, 0.36, 1), top 0.78s cubic-bezier(0.22, 1, 0.36, 1), transform 0.78s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 /* Initials state: gold dot sits to the upper-right of 'Kf' */

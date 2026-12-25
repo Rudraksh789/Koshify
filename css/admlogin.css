@@ -110,8 +110,8 @@ body.is-dark .login-bg-dark {
   justify-content: center;
   text-decoration: none;
   background: rgba(248, 247, 244, 0.78);
-  backdrop-filter: blur(8px) saturate(125%);
-  -webkit-backdrop-filter: blur(8px) saturate(125%);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
   border: 1.5px solid rgba(22, 101, 82, 0.22);
   box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25);
   opacity: 0;
@@ -163,8 +163,8 @@ body.is-dark .login-bg-dark {
   padding: 6px 14px;
   border-radius: 999px;
   background: rgba(248, 247, 244, 0.78);
-  backdrop-filter: blur(8px) saturate(125%);
-  -webkit-backdrop-filter: blur(8px) saturate(125%);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
   border: 1.5px solid rgba(22, 101, 82, 0.20);
   box-shadow: 0 12px 32px rgba(0, 0, 0, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.75);
   opacity: 0;
@@ -335,7 +335,7 @@ body.is-dark .wordmark {
   top: 0.11em;
   left: 50%;
   transform: translateX(-50%);
-  transition: all 0.72s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: left 0.72s cubic-bezier(0.22, 1, 0.36, 1), top 0.72s cubic-bezier(0.22, 1, 0.36, 1), transform 0.72s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .wordmark:not(.is-expanded) .wm-char--i {
@@ -359,8 +359,8 @@ body.is-dark .wordmark {
   padding: clamp(28px, 4vw, 42px);
   border-radius: 30px;
   background: rgba(248, 247, 244, 0.94);
-  backdrop-filter: blur(10px) saturate(130%);
-  -webkit-backdrop-filter: blur(10px) saturate(130%);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
   border: 1.5px solid rgba(255, 255, 255, 0.72);
   box-shadow: 0 32px 72px rgba(0, 0, 0, 0.38);
   opacity: 0;

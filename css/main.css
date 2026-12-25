@@ -201,7 +201,7 @@ html, body {
   color: #F8F7F4;
   background: rgba(255, 255, 255, 0.08);
   border: 1.5px solid rgba(255, 255, 255, 0.16);
-  backdrop-filter: blur(10px);
+  backdrop-filter: blur(4px);
   transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), background-color 0.25s ease, border-color 0.25s ease;
 }
 
@@ -558,8 +558,8 @@ html, body {
   top: 0;
   z-index: 30;
   background: rgba(248, 247, 244, 0.88);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
   border-bottom: 1.5px solid rgba(22, 101, 82, 0.16);
 }
 
@@ -962,8 +962,8 @@ html, body {
   inset: 0;
   z-index: 60;
   background: rgba(7, 17, 15, 0.72);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
   display: flex;
   align-items: center;
   justify-content: center;

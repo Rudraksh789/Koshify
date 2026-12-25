@@ -197,8 +197,8 @@ html, body {
   top: 0;
   z-index: 20;
   background: rgba(248, 247, 244, 0.90);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
   border-bottom: 1px solid var(--border);
 }
 
