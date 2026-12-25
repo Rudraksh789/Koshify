@@ -59,6 +59,26 @@
     return activeUser.getIdToken();
   }
 
+  let hasRenderedOnce = false;
+  let lastRenderSig = '';
+  let lastSummarySig = '';
+
+  function computeStudentProgress(s) {
+    const clsCode = String(s.studentClass || '01').padStart(2, '0');
+    const maxSess = clsCode === '09' || clsCode === '10' ? 120 : clsCode === '06' || clsCode === '07' || clsCode === '08' ? 100 : 60;
+    let completed = 0;
+    let stars = 0;
+    if (s.progress?.sessions) {
+      for (let i = 1; i <= maxSess; i++) {
+        const sess = s.progress.sessions[i];
+        if (sess?.completed) completed++;
+        if (sess && sess.stars) stars += Number(sess.stars || 0);
+        else if (sess && sess.score !== null && sess.score !== undefined) stars += Number(sess.score || 0);
+      }
+    }
+    return { clsCode, maxSess, completed, stars };
+  }
+
   function renderTable() {
     if (!tbodyEl) return;
     const clsF = filterClass?.value || 'ALL';
@@ -90,6 +110,31 @@
       return (a.studentId || '').localeCompare(b.studentId || '');
     });
 
+    const sig = JSON.stringify(
+      filtered.map((s) => {
+        const p = computeStudentProgress(s);
+        return [
+          s.studentId,
+          s.fullName || s.studentName || '',
+          s.gender || '',
+          s.studentClass || '',
+          s.section || '',
+          s.rollNo || s.rollNumber || '',
+          s.studentPin || '',
+          s.parentName || '',
+          s.parentMobile || '',
+          s.parentPin || '',
+          p.completed,
+          p.stars
+        ];
+      })
+    );
+
+    if (sig === lastRenderSig && hasRenderedOnce) return;
+    const animateRows = !hasRenderedOnce;
+    lastRenderSig = sig;
+    hasRenderedOnce = true;
+
     if (filtered.length === 0) {
       tbodyEl.innerHTML = `
         <tr>
@@ -105,21 +150,11 @@
         const sName = escapeHtml(s.fullName || s.studentName || 'Student');
         const isBoy = (s.gender || '').toLowerCase() === 'boy' || (s.gender || '').toLowerCase() === 'male';
         const roll = escapeHtml(s.rollNo || s.rollNumber || '1');
-        const clsCode = String(s.studentClass || '01').padStart(2, '0');
-        const maxSess = clsCode === '09' || clsCode === '10' ? 120 : clsCode === '06' || clsCode === '07' || clsCode === '08' ? 100 : 60;
-
-        let completed = 0;
-        let stars = 0;
-        if (s.progress?.sessions) {
-          for (let i = 1; i <= maxSess; i++) {
-            const sess = s.progress.sessions[i];
-            if (sess?.completed) completed++;
-            if (sess && sess.score !== null) stars += sess.score;
-          }
-        }
+        const { maxSess, completed, stars } = computeStudentProgress(s);
+        const clsAttr = animateRows ? ' class="is-entering"' : '';
 
         return `
-          <tr style="--row-idx: ${idx};">
+          <tr${clsAttr} style="--row-idx: ${idx};">
             <td>
               <div class="student-cell">
                 <div class="avatar-ring ${isBoy ? 'avatar-ring--boy' : 'avatar-ring--girl'}">
@@ -161,6 +196,10 @@
       const cls = String(s.studentClass || '01').trim().padStart(2, '0');
       counts[cls] = (counts[cls] || 0) + 1;
     }
+
+    const sumSig = JSON.stringify(counts);
+    if (sumSig === lastSummarySig) return;
+    lastSummarySig = sumSig;
 
     summaryClassesEl.innerHTML = Object.keys(counts)
       .sort()

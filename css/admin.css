@@ -417,6 +417,10 @@ html, body {
 .adm-table tbody tr {
   border-bottom: 1px solid rgba(26, 37, 54, 0.06);
   transition: background-color 0.2s ease;
+  opacity: 1;
+}
+
+.adm-table tbody tr.is-entering {
   opacity: 0;
   transform: translate3d(0, 8px, 0);
   animation: rowFade 0.36s cubic-bezier(0.22, 1, 0.36, 1) calc(var(--row-idx, 0) * 32ms) forwards;
