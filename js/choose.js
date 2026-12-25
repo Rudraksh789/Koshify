@@ -135,18 +135,17 @@
     ticksGroup.innerHTML = html;
   }
 
-  // ================= 3D WEBGL 100,000-PARTICLE "KoshAI" DUST ENGINE =================
+  // ================= 2D WEBGL 60,000-PARTICLE "KoshAI" DUST ENGINE =================
   // Zero-dependency GPU WebGL point cloud:
-  // - 100,000 volumetric 3D extruded particles (front face + extruded edge walls + inner core)
-  // - Real 3D perspective projection & gentle ambient tilt
-  // - Global cursor bunching: moving the cursor pulls ALL particles into a bright swirling cloud at the cursor
-  // - Smooth return to crisp 3D "KoshAI" letters when cursor stops moving
+  // - 60,000 flat 2D particles forming edge-to-edge "KoshAI"
+  // - Fixed orientation (never tilts with cursor)
+  // - Smooth localized cursor deformation with a generous radius
   function createKoshParticleField(canvas) {
     if (!canvas || prefersReducedMotion) {
       return { resize() {}, setActive() {}, setPointer() {}, clearPointer() {} };
     }
 
-    const PARTICLE_COUNT = 100000;
+    const PARTICLE_COUNT = 60000;
     const gl = canvas.getContext('webgl', {
       alpha: true,
       antialias: false,
@@ -179,71 +178,38 @@
       varying float vAlpha;
 
       void main() {
-        // Gentle floating dust micro-drift on the 3D letters
+        // Gentle floating dust micro-drift on the flat 2D letters
         float driftPhase = aSeed.x * 6.28318 + aSeed.y * 12.56637;
-        vec3 home = aHome;
-        home.x += sin(uTime * 0.9 + driftPhase) * 0.0022;
-        home.y += cos(uTime * 0.75 + driftPhase * 1.3) * 0.0028;
-        home.z += sin(uTime * 0.65 + aSeed.z * 6.28318) * 0.006;
+        vec2 p = aHome.xy;
+        p.x += sin(uTime * 0.9 + driftPhase) * 0.0020;
+        p.y += cos(uTime * 0.75 + driftPhase * 1.3) * 0.0024;
 
-        // Fixed ambient 3D rotation only (never tilts/follows the cursor direction)
-        float ry = sin(uTime * 0.42) * 0.17;
-        float rx = cos(uTime * 0.31) * 0.065;
-
-        float cy = cos(ry);
-        float sy = sin(ry);
-        float cx = cos(rx);
-        float sx = sin(rx);
-
-        // Rotate around Y
-        vec3 rot = vec3(
-          home.x * cy + home.z * sy,
-          home.y,
-          -home.x * sy + home.z * cy
-        );
-        // Rotate around X
-        vec3 p3 = vec3(
-          rot.x,
-          rot.y * cx - rot.z * sx,
-          rot.y * sx + rot.z * cx
-        );
-
-        // Localized cursor deformation with a larger radius (particles outside stay in crisp 3D KoshAI)
+        // Localized cursor deformation with a larger radius (particles outside stay in crisp 2D KoshAI)
         vec2 cursorWorld = vec2(uMouse.x * uAspect, uMouse.y);
-        vec2 toCursor = cursorWorld - p3.xy;
+        vec2 toCursor = cursorWorld - p;
         float dist = length(toCursor);
-        float deformRadius = 0.88; // larger deformation radius across the 3D word
+        float deformRadius = 0.88;
         float influence = (1.0 - smoothstep(0.0, deformRadius, dist)) * uAttract;
 
         float swirlSpeed = 1.6 + aSeed.z * 2.2;
         float angle = aSeed.y * 6.28318 + uTime * swirlSpeed;
-        float jitterR = (0.015 + aSeed.z * 0.065) * influence;
+        float jitterR = (0.015 + aSeed.z * 0.060) * influence;
         vec2 dir = dist > 0.0001 ? toCursor / dist : vec2(0.0);
         vec2 perp = vec2(-dir.y, dir.x);
 
         // Pull toward cursor + subtle organic swirl inside the deformation radius
-        vec3 pos = p3;
         float pull = influence * influence * 0.72;
-        pos.xy += dir * dist * pull + perp * sin(angle) * jitterR * 1.45;
-        pos.x += cos(angle) * jitterR * 0.65;
-        pos.y += sin(angle * 1.15) * jitterR * 0.65;
-        pos.z += sin(angle) * influence * 0.16;
+        p += dir * dist * pull + perp * sin(angle) * jitterR * 1.4;
+        p.x += cos(angle) * jitterR * 0.6;
+        p.y += sin(angle * 1.15) * jitterR * 0.6;
 
-        // Perspective projection
-        float camDist = 2.65;
-        float invZ = 1.0 / max(0.55, camDist - pos.z);
-        float projScale = 2.15 * invZ;
+        // Clean flat 2D orthographic mapping (no 3D tilt or perspective)
+        gl_Position = vec4(p.x / uAspect, p.y, 0.0, 1.0);
 
-        gl_Position = vec4((pos.x * projScale) / uAspect, pos.y * projScale, 0.0, 1.0);
+        gl_PointSize = clamp((aSize * (1.0 + influence * 0.25)) * uDpr, 1.2, 4.6);
 
-        // Depth-aware point size + slight glow swell near the cursor
-        float depthFactor = clamp((pos.z + 0.28) / 0.56, 0.0, 1.0);
-        gl_PointSize = clamp((aSize * (0.78 + 0.62 * depthFactor) * (1.0 + influence * 0.28)) * uDpr, 1.15, 5.2);
-
-        // Brighter front faces + warm depth shading on extruded 3D side walls
-        float shade = mix(0.62, 1.28, depthFactor);
-        vColor = aColor * shade * (1.0 + influence * 0.30);
-        vAlpha = mix(mix(0.42, 0.88, depthFactor), 0.58, influence * 0.65);
+        vColor = aColor * (1.0 + influence * 0.28);
+        vAlpha = mix(0.68, 0.56, influence * 0.5);
       }
     `;
 
@@ -375,31 +341,18 @@
       octx.fillText('KoshAI', offW / 2, offH / 2 + fontSize * 0.03);
 
       const pixels = octx.getImageData(0, 0, offW, offH).data;
-      const interior = [];
-      const edges = [];
-
+      const allPts = [];
       for (let y = 1; y < offH - 1; y++) {
         const row = y * offW;
         for (let x = 1; x < offW - 1; x++) {
-          const idx = (row + x) * 4 + 3;
-          if (pixels[idx] > 128) {
-            const isEdge =
-              pixels[((y - 1) * offW + x) * 4 + 3] <= 128 ||
-              pixels[((y + 1) * offW + x) * 4 + 3] <= 128 ||
-              pixels[(row + x - 1) * 4 + 3] <= 128 ||
-              pixels[(row + x + 1) * 4 + 3] <= 128;
-            if (isEdge) {
-              edges.push(x, y);
-            } else {
-              interior.push(x, y);
-            }
+          if (pixels[(row + x) * 4 + 3] > 128) {
+            allPts.push(x, y);
           }
         }
       }
 
-      const interiorPts = interior.length >> 1;
-      const edgePts = edges.length >> 1;
-      if (interiorPts === 0 && edgePts === 0) return;
+      const totalPts = allPts.length >> 1;
+      if (totalPts === 0) return;
 
       actualCount = PARTICLE_COUNT;
       const homes = new Float32Array(actualCount * 3);
@@ -407,62 +360,20 @@
       const colors = new Float32Array(actualCount * 3);
       const sizes = new Float32Array(actualCount);
 
-      // 3D extrusion depth (scales cleanly with viewport aspect)
-      const depth = 0.24;
-      const halfDepth = depth * 0.5;
-      const scaleX = aspect * 1.16;
-      const scaleY = 1.16;
-
-      // Distribute: 38% front face, 42% extruded 3D side walls (edges), 20% back/interior volume
-      const frontCut = Math.floor(actualCount * 0.38);
-      const sideCut = Math.floor(actualCount * 0.80);
+      const scaleX = aspect * 0.96;
+      const scaleY = 0.96;
 
       for (let i = 0; i < actualCount; i++) {
         const o3 = i * 3;
-        let px;
-        let py;
-        let pz;
-        let col;
-        let sz;
+        const pick = Math.floor(Math.random() * totalPts) * 2;
+        const px = allPts[pick] + (Math.random() - 0.5) * 1.4;
+        const py = allPts[pick + 1] + (Math.random() - 0.5) * 1.4;
+        const col = FACE_COLORS[i % FACE_COLORS.length];
 
-        if (i < frontCut && interiorPts > 0) {
-          const pick = Math.floor(Math.random() * interiorPts) * 2;
-          px = interior[pick] + (Math.random() - 0.5) * 1.2;
-          py = interior[pick + 1] + (Math.random() - 0.5) * 1.2;
-          pz = halfDepth - Math.random() * 0.025;
-          col = FACE_COLORS[i % FACE_COLORS.length];
-          sz = 1.45 + Math.random() * 1.45;
-        } else if (i < sideCut && edgePts > 0) {
-          const pick = Math.floor(Math.random() * edgePts) * 2;
-          px = edges[pick] + (Math.random() - 0.5) * 0.9;
-          py = edges[pick + 1] + (Math.random() - 0.5) * 0.9;
-          // Extrude cleanly from back face to front face
-          const zFrac = Math.random();
-          pz = -halfDepth + zFrac * depth;
-          // Front bevel rim is extra bright white/mint; deeper sides use vivid emerald/gold
-          col = zFrac > 0.86 ? FACE_COLORS[2] : SIDE_COLORS[i % SIDE_COLORS.length];
-          sz = 1.55 + Math.random() * 1.65;
-        } else {
-          const useEdge = edgePts > 0 && Math.random() < 0.25;
-          if (useEdge) {
-            const pick = Math.floor(Math.random() * edgePts) * 2;
-            px = edges[pick] + (Math.random() - 0.5);
-            py = edges[pick + 1] + (Math.random() - 0.5);
-          } else {
-            const pick = Math.floor(Math.random() * interiorPts) * 2;
-            px = interior[pick] + (Math.random() - 0.5) * 1.4;
-            py = interior[pick + 1] + (Math.random() - 0.5) * 1.4;
-          }
-          // Back face + subtle interior volume
-          pz = Math.random() < 0.65 ? -halfDepth + Math.random() * 0.03 : (Math.random() - 0.5) * depth;
-          col = SIDE_COLORS[i % SIDE_COLORS.length];
-          sz = 1.25 + Math.random() * 1.25;
-        }
-
-        // Convert pixel coords to 3D world space (Y flipped so top is +)
+        // Flat 2D coordinates (z = 0)
         homes[o3] = ((px / offW) * 2 - 1) * scaleX;
         homes[o3 + 1] = (1 - (py / offH) * 2) * scaleY;
-        homes[o3 + 2] = pz;
+        homes[o3 + 2] = 0;
 
         seeds[o3] = Math.random();
         seeds[o3 + 1] = Math.random();
@@ -472,7 +383,7 @@
         colors[o3 + 1] = col[1];
         colors[o3 + 2] = col[2];
 
-        sizes[i] = sz;
+        sizes[i] = 1.45 + Math.random() * 1.55;
       }
 
       gl.bindBuffer(gl.ARRAY_BUFFER, homeBuf);
