@@ -718,6 +718,7 @@
           const pBox = el.getBBox();
           el.style.strokeDasharray = `${len.toFixed(2)}`;
           el.style.strokeDashoffset = `${len.toFixed(2)}`;
+          el.style.opacity = '0';
           allRawPaths.push({
             el,
             d: el.getAttribute('d'),
@@ -788,7 +789,7 @@
         }
         const pathsMarkup = bandEntries.map(({ p, k }) => {
           const cls = p.accent ? 'nb-stroke-path nb-stroke-path--accent' : 'nb-stroke-path';
-          return `<g transform="translate(${p.dx.toFixed(2)}, ${p.dy.toFixed(2)})"><path data-pk="${k}" class="${cls}" d="${p.d}" stroke-width="${p.strokeWidth}" style="stroke-dasharray:${p.len.toFixed(2)};stroke-dashoffset:${p.len.toFixed(2)};" /></g>`;
+          return `<g transform="translate(${p.dx.toFixed(2)}, ${p.dy.toFixed(2)})"><path data-pk="${k}" class="${cls}" d="${p.d}" stroke-width="${p.strokeWidth}" style="stroke-dasharray:${p.len.toFixed(2)};stroke-dashoffset:${p.len.toFixed(2)};opacity:0;" /></g>`;
         }).join('');
 
         strip.innerHTML = `
@@ -959,23 +960,29 @@
         for (let si = 0; si < line.strokeData.length; si++) {
           const s = line.strokeData[si];
           let dashVal;
+          let opVal;
           if (targetDist >= acc + s.len) {
             dashVal = '0';
-          } else if (targetDist <= acc) {
+            opVal = '1';
+          } else if (targetDist <= acc + 0.001) {
             dashVal = s.len.toFixed(2);
+            opVal = '0';
           } else {
             const localLen = targetDist - acc;
             dashVal = (s.len - localLen).toFixed(2);
+            opVal = localLen > 0.001 ? '1' : '0';
             const pt = s.el.getPointAtLength(localLen);
             activePt = { x: pt.x + s.dx, y: pt.y + s.dy };
             writing = true;
             localP = localLen / s.len;
           }
           s.el.style.strokeDashoffset = dashVal;
+          s.el.style.opacity = opVal;
           if (syncMirror && mirrorGroups[globalPathIdx]) {
             const mirrors = mirrorGroups[globalPathIdx];
             for (let m = 0; m < mirrors.length; m++) {
               mirrors[m].style.strokeDashoffset = dashVal;
+              mirrors[m].style.opacity = opVal;
             }
           }
           acc += s.len;
@@ -1288,29 +1295,51 @@
         const p1Nib = drawSpreadStrokes(spread1Data, mesh1.mirrorPathGroups, write1P, nbP >= 0.32 && nbP <= 0.56);
         const p2Nib = drawSpreadStrokes(spread2Data, mesh2.mirrorPathGroups, write2P, nbP >= 0.70 && nbP <= 0.95);
 
-        // Smooth 12-strip curl meshes (100% flat at start & finish!)
+        // Smooth 12-strip curl meshes (100% flat at start & finish, pixel-flush inside cover!)
         applyCurlMesh(mesh1, turn1P);
         applyCurlMesh(mesh2, turn2P);
 
-        // EXACT Z-INDEX STATE MACHINE (guarantees Spread 2 text is 100% visible!)
-        if (nbLeft1) nbLeft1.style.opacity = turn1P >= 0.5 ? '0' : '1';
-        if (nbHw1) nbHw1.style.opacity = turn1P > 0.002 ? '0' : '1';
+        // EXACT Z-INDEX & CLIP STATE MACHINE:
+        // Keep LEFT half of text visible flat until the flipping right page physically covers it!
+        if (nbLeft1) nbLeft1.style.opacity = turn1P >= 0.72 ? '0' : '1';
+        if (nbHw1) {
+          if (turn1P <= 0.002) {
+            nbHw1.style.opacity = '1';
+            nbHw1.style.clipPath = 'none';
+          } else if (turn1P < 0.72) {
+            nbHw1.style.opacity = '1';
+            nbHw1.style.clipPath = 'inset(0 50% 0 0)';
+          } else {
+            nbHw1.style.opacity = '0';
+          }
+        }
 
         if (nbMesh1El) {
           nbMesh1El.style.zIndex = turn1P > 0.5 ? '25' : '40';
           nbMesh1El.style.opacity = turn1P >= 0.998 ? '0' : '1';
+          nbMesh1El.style.overflow = (turn1P <= 0.002 || turn1P >= 0.998) ? 'hidden' : 'visible';
         }
 
-        if (nbSpread2Bg) nbSpread2Bg.style.opacity = turn2P >= 0.5 ? '0' : '1';
+        if (nbSpread2Bg) nbSpread2Bg.style.opacity = turn2P >= 0.72 ? '0' : '1';
         if (nbHw2) {
-          const showS2 = turn1P > 0.80 && turn2P <= 0.002;
-          nbHw2.style.opacity = showS2 ? '1' : '0';
+          if (turn1P <= 0.78) {
+            nbHw2.style.opacity = '0';
+          } else if (turn2P <= 0.002) {
+            nbHw2.style.opacity = '1';
+            nbHw2.style.clipPath = 'none';
+          } else if (turn2P < 0.72) {
+            nbHw2.style.opacity = '1';
+            nbHw2.style.clipPath = 'inset(0 50% 0 0)';
+          } else {
+            nbHw2.style.opacity = '0';
+          }
         }
 
         if (nbMesh2El) {
           const showM2 = turn1P > 0.01 && turn2P < 0.998;
           nbMesh2El.style.opacity = showM2 ? '1' : '0';
           nbMesh2El.style.zIndex = turn2P > 0.002 ? '45' : '34';
+          nbMesh2El.style.overflow = (turn2P <= 0.002 || turn2P >= 0.998) ? 'hidden' : 'visible';
         }
 
         // Soft traveling cast shadow underneath curling page
@@ -1320,7 +1349,7 @@
           nbUnderShadow.style.opacity = (Math.max(sh1, sh2) * 0.72).toFixed(3);
         }
 
-        // Pen tracking: exact gold nib tip on active ink point; glides cleanly off-page during page turns!
+        // Pen tracking: exact gold nib tip on active ink point; glides crisply off right edge during page turns!
         if (nbPen) {
           if (nbP < 0.11) {
             positionPen(p1Nib.x, p1Nib.y, 0, 20, 0);
@@ -1331,37 +1360,36 @@
           } else if (nbP < 0.42) {
             const park = easeOutCubic(clamp01((nbP - 0.34) / 0.08));
             positionPen(
-              lerp(p1Nib.x, NB_VB_W * 1.04, park),
-              lerp(p1Nib.y, NB_VB_H * 0.22, park),
-              lerp(1, 0.85, park),
-              park * 14,
+              lerp(p1Nib.x, NB_VB_W * 1.07, park),
+              lerp(p1Nib.y, NB_VB_H * 0.24, park),
+              lerp(1, 0.95, park),
+              park * 12,
               park * 4
             );
           } else if (nbP < 0.55) {
-            const fadeOut = Math.sin(turn1P * Math.PI);
-            positionPen(NB_VB_W * 1.04, NB_VB_H * 0.22, 0.85 * (1 - fadeOut * 0.88), 14, 4);
+            positionPen(NB_VB_W * 1.07, NB_VB_H * 0.24, 0.95, 12, 4);
           } else if (nbP < 0.72) {
             const dropIn = easeOutCubic(clamp01((nbP - 0.55) / 0.025));
             const tilt = p2Nib.writing ? Math.sin(p2Nib.localP * Math.PI * 2) * 1.4 : 0;
             positionPen(
-              lerp(NB_VB_W * 1.04, p2Nib.x, dropIn),
-              lerp(NB_VB_H * 0.22, p2Nib.y, dropIn),
-              lerp(0.85, 1, dropIn),
-              (1 - dropIn) * 14 + p2Nib.lift,
+              lerp(NB_VB_W * 1.07, p2Nib.x, dropIn),
+              lerp(NB_VB_H * 0.24, p2Nib.y, dropIn),
+              lerp(0.95, 1, dropIn),
+              (1 - dropIn) * 12 + p2Nib.lift,
               tilt
             );
           } else if (nbP < 0.80) {
             const park = easeOutCubic(clamp01((nbP - 0.72) / 0.08));
             positionPen(
-              lerp(p2Nib.x, NB_VB_W * 1.04, park),
-              lerp(p2Nib.y, NB_VB_H * 0.22, park),
-              lerp(1, 0.85, park),
-              park * 14,
+              lerp(p2Nib.x, NB_VB_W * 1.07, park),
+              lerp(p2Nib.y, NB_VB_H * 0.24, park),
+              lerp(1, 0.95, park),
+              park * 12,
               park * 4
             );
           } else {
-            const exit = easeOutCubic(clamp01((nbP - 0.80) / 0.09));
-            positionPen(NB_VB_W * 1.04 + exit * 40, NB_VB_H * 0.22, Math.max(0, 0.85 * (1 - exit)), 14 + exit * 10, 4);
+            const exit = easeOutCubic(clamp01((nbP - 0.80) / 0.10));
+            positionPen(NB_VB_W * 1.07 + exit * 60, NB_VB_H * 0.24, Math.max(0, 0.95 * (1 - exit)), 12 + exit * 10, 4);
           }
         }
       }
