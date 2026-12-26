@@ -229,6 +229,9 @@
                 localStorage.setItem(getStudentScopedKey('koshify_reset_ts'), String(prog.sessionsResetAt));
                 sessionProgress = {};
                 saveLocalSessions();
+                if (prog.courseCompleteCelebrated === false) {
+                  try { localStorage.removeItem(getStudentScopedKey(COURSE_COMPLETE_FLAG_BASE)); } catch (_) {}
+                }
               }
               if (prog.sessions && typeof prog.sessions === 'object') {
                 mergeServerSessions(prog.sessions);
@@ -364,7 +367,6 @@
 
     // Hero CTA & Status Bar (or celebratory Course Fully Completed state when 100%)
     const isCourseFullyDone = completedCount >= totalSessions && totalSessions > 0;
-    maybeShowCourseCompleteModal(isCourseFullyDone, studentName);
     const activeWrap = document.getElementById('dash-hero-active-wrap');
     const completeWrap = document.getElementById('dash-hero-complete-wrap');
     const replayBtn = document.getElementById('dash-replay-btn');
@@ -644,21 +646,30 @@
     }
   }
 
-  function maybeShowCourseCompleteModal(isFullyDone, studentName) {
+  function showCourseCompleteModal(studentName) {
     if (!ccModalEl) return;
     const flagKey = getStudentScopedKey(COURSE_COMPLETE_FLAG_BASE);
-    if (!isFullyDone) {
-      // Clear flag if sessions are reset below 100 so completing again celebrates anew
-      try { localStorage.removeItem(flagKey); } catch (_) {}
-      return;
-    }
     try {
-      if (localStorage.getItem(flagKey) === '1') return;
       localStorage.setItem(flagKey, '1');
     } catch (_) {}
+    if (window.CURRENT_STUDENT) {
+      if (!window.CURRENT_STUDENT.progress || typeof window.CURRENT_STUDENT.progress !== 'object') {
+        window.CURRENT_STUDENT.progress = {};
+      }
+      window.CURRENT_STUDENT.progress.courseCompleteCelebrated = true;
+    }
     if (ccNameEl) ccNameEl.textContent = studentName || 'Explorer';
     spawnConfettiBurst();
     ccModalEl.hidden = false;
+  }
+
+  function hasCourseCompleteBeenCelebrated() {
+    if (window.CURRENT_STUDENT?.progress?.courseCompleteCelebrated === true) return true;
+    try {
+      return localStorage.getItem(getStudentScopedKey(COURSE_COMPLETE_FLAG_BASE)) === '1';
+    } catch (_) {
+      return false;
+    }
   }
 
   ccCloseBtn?.addEventListener('click', () => {
@@ -1152,6 +1163,10 @@
   async function saveSessionCompletion(sessionId, stars, meta = {}) {
     const key = String(sessionId);
     const prev = sessionProgress[key] || {};
+    const wasAlreadyCompleted = Boolean(prev.completed);
+    const wasCourseCompleteBefore =
+      SESSION_CATALOG.length > 0 &&
+      SESSION_CATALOG.every((s) => Boolean(sessionProgress[String(s.id)]?.completed));
     const best = Math.max(Number(prev.stars || 0), stars);
     const completedAt = (prev.completed && prev.completedAt)
       ? new Date(prev.completedAt).getTime()
@@ -1163,11 +1178,25 @@
       total: meta.total ?? prev.total,
       completedAt
     };
+    const isNowCourseComplete =
+      SESSION_CATALOG.length > 0 &&
+      SESSION_CATALOG.every((s) => Boolean(sessionProgress[String(s.id)]?.completed));
+    const shouldCelebrateNow =
+      !wasAlreadyCompleted &&
+      !wasCourseCompleteBefore &&
+      isNowCourseComplete &&
+      !hasCourseCompleteBeenCelebrated();
+
     saveLocalSessions();
     clearMidProgress(sessionId);
     renderCurriculum();
     renderDashboard(false);
     renderProfile(false);
+
+    if (shouldCelebrateNow) {
+      const student = window.CURRENT_STUDENT || {};
+      showCourseCompleteModal(student.fullName || student.studentName || 'Explorer');
+    }
 
     const user = window.auth?.currentUser;
     const sid = window.CURRENT_AUTH?.studentId;
@@ -1185,7 +1214,8 @@
           studentId: sid,
           sessionId: Number(sessionId),
           stars: best,
-          completedAt
+          completedAt,
+          ...(shouldCelebrateNow ? { courseCompleteCelebrated: true } : {})
         })
       });
     } catch (_) {}

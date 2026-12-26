@@ -200,13 +200,17 @@ async function handleSaveProgress(req, res, body) {
       ? prev.completedAt
       : (Number(body.completedAt) || Date.now());
 
-    await studentRef.update({
+    const updatePayload = {
       [`progress.sessions.${sessionId}`]: {
         completed: true,
         stars: bestStars,
         completedAt
       }
-    });
+    };
+    if (body.courseCompleteCelebrated === true) {
+      updatePayload["progress.courseCompleteCelebrated"] = true;
+    }
+    await studentRef.update(updatePayload);
 
     return res.status(200).json({
       success: true,
@@ -268,6 +272,9 @@ async function handleDevUpdateProgressPost(req, res, body) {
   }
 
   progress.devModeActive = true;
+  if (progress.sessionsResetAt) {
+    progress.courseCompleteCelebrated = false;
+  }
 
   const { db } = getFirebaseAdmin();
   const studentRef = db.collection("students").doc(studentId);
