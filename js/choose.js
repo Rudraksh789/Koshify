@@ -704,9 +704,8 @@
     const laptopBgMatch = document.getElementById('laptop-bg-match');
     const laptopStage = document.getElementById('laptop-stage');
     const laptopVideoWrap = document.getElementById('laptop-video-wrap');
-    const laptopScreenDash = document.getElementById('laptop-screen-dash');
-    const dashFullscreen = document.getElementById('dash-fullscreen');
-    const dashFullscreenImg = document.getElementById('dash-fullscreen-img');
+    const dashBgFill = document.getElementById('dash-bg-fill');
+    const dashLiveFrame = document.getElementById('dash-live-frame');
     const laptopZoomVignette = document.getElementById('laptop-zoom-vignette');
     const laptopCanvas = document.getElementById('laptop-canvas');
     const laptopCtx = laptopCanvas ? laptopCanvas.getContext('2d', { alpha: false }) : null;
@@ -828,15 +827,23 @@
     function computeLaptopZoomMetrics() {
       wrapW = isMobile ? vw : Math.min(vw * 0.94, 1200);
       wrapH = wrapW * (9 / 16);
-      // Exact inner white screen rect of f_073.jpg: left=30.98% top=23.65% w=38.04% h=44.13% center=(50%, 45.714%)
-      // Scale smoothly so the full laptop screen comfortably fits the viewport without over-zooming
-      const fitScale = Math.min(
-        vw / Math.max(1, wrapW * 0.3804),
-        vh / Math.max(1, wrapH * 0.4413)
-      ) * 0.98;
-      targetZoomScale = Math.max(1.5, fitScale);
+      // Exact inner white screen rect of f_073.jpg: x=[347..773] w=427 (38.125%), y=[149..427] h=279 (44.286%), center=(50%, 45.714%)
+      const scrW0 = wrapW * (427 / 1120);
+      const scrH0 = wrapH * (279 / 630);
+      // Leave clean vertical clearance for the split navbar so the entire portal fits unobstructed on screen
+      const maxFinalW = vw * (isMobile ? 0.96 : 0.94);
+      const maxFinalH = vh - (isMobile ? 96 : 112);
+      const fitScale = Math.min(maxFinalW / Math.max(1, scrW0), maxFinalH / Math.max(1, scrH0));
+      targetZoomScale = Math.max(1.4, fitScale);
       zoomShiftX = 0;
       zoomShiftY = (0.5 - 0.45714) * wrapH;
+      // Set dash-live-frame's base CSS box to its FINAL full-fit size so the GPU ALWAYS downsamples (ZERO blur!)
+      if (dashLiveFrame) {
+        const finalW = Math.round(scrW0 * targetZoomScale);
+        const finalH = Math.round(scrH0 * targetZoomScale);
+        dashLiveFrame.style.width = `${finalW}px`;
+        dashLiveFrame.style.height = `${finalH}px`;
+      }
     }
     computeLaptopZoomMetrics();
 
@@ -1125,6 +1132,7 @@
         laptopStage.style.opacity = laptopVisible ? easeOutCubic(crossFadeP).toFixed(3) : '0';
         laptopStage.style.visibility = laptopVisible ? 'visible' : 'hidden';
       }
+      const finalOffsetY = isMobile ? 20 : 28;
       if (laptopVideoWrap) {
         laptopVideoWrap.style.opacity = laptopVisible ? '1' : '0';
         if (zEase <= 0.0005) {
@@ -1132,27 +1140,33 @@
         } else {
           const s = lerp(1, targetZoomScale, zEase);
           const dx = zoomShiftX * zEase;
-          const dy = zoomShiftY * zEase;
+          const dy = (zoomShiftY + finalOffsetY) * zEase;
           laptopVideoWrap.style.transform = `translate3d(${dx.toFixed(2)}px, ${dy.toFixed(2)}px, 0) scale(${s.toFixed(4)})`;
         }
       }
 
-      if (laptopScreenDash) {
-        // Cross-fade the dashboard inside the black bezel early so Koshify never ghosts behind the cards
-        const dashFade = easeInOutCubic(clamp01((zoomRaw - 0.04) / 0.28));
-        laptopScreenDash.style.opacity = dashFade.toFixed(3);
+      if (dashBgFill) {
+        // Softly dissolve dark bezels into #F8F7F5 parchment background near the end of the zoom
+        const bgFade = prefersReducedMotion
+          ? 0
+          : easeInOutCubic(clamp01((zoomRaw - 0.68) / 0.30));
+        const showBg = laptopVisible && bgFade > 0.002;
+        dashBgFill.style.opacity = showBg ? bgFade.toFixed(3) : '0';
+        dashBgFill.style.visibility = showBg ? 'visible' : 'hidden';
       }
 
-      if (dashFullscreen) {
-        // Seamless handoff to native 1920x1068 full-fit layer (scale 0.92 -> 1.0, NEVER upscaled past 1.0!)
-        const fullReveal = prefersReducedMotion
-          ? 0
-          : easeOutCubic(clamp01((zoomRaw - 0.56) / 0.34));
-        const showFull = laptopVisible && fullReveal > 0.002;
-        dashFullscreen.style.opacity = showFull ? fullReveal.toFixed(3) : '0';
-        dashFullscreen.style.visibility = showFull ? 'visible' : 'hidden';
-        if (dashFullscreenImg && showFull) {
-          dashFullscreenImg.style.transform = `scale(${lerp(0.92, 1.0, fullReveal).toFixed(4)})`;
+      if (dashLiveFrame) {
+        // Pixel-locked to the exact laptop inner screen rect (s / targetZoomScale <= 1.0 ALWAYS -> razor sharp on every frame!)
+        const dashFade = easeInOutCubic(clamp01((zoomRaw - 0.04) / 0.24));
+        const showDash = laptopVisible && dashFade > 0.002;
+        dashLiveFrame.style.opacity = showDash ? dashFade.toFixed(3) : '0';
+        dashLiveFrame.style.visibility = showDash ? 'visible' : 'hidden';
+        if (showDash) {
+          const s = lerp(1, targetZoomScale, zEase);
+          const relScale = s / Math.max(0.001, targetZoomScale);
+          // Matches laptopVideoWrap's exact live screen center (0px drift at every frame!)
+          const centerY = lerp(-zoomShiftY, finalOffsetY, zEase);
+          dashLiveFrame.style.transform = `translate3d(-50%, calc(-50% + ${centerY.toFixed(2)}px), 0) scale(${relScale.toFixed(4)})`;
         }
       }
 
