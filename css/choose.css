@@ -677,9 +677,26 @@ body.is-unlocked {
   align-items: center;
   justify-content: center;
   overflow: hidden;
-  /* Exact pixel center of the laptop screen & "Koshify" wordmark in f_073.jpg (559.5/1120, 287.5/630) */
-  transform-origin: 50% 45.65%;
+  /* Exact pixel center of the white laptop screen in updated f_073.jpg (555.5/1120, 283.5/630) */
+  transform-origin: 49.60% 45.00%;
   will-change: transform, opacity;
+}
+
+/* Student Dashboard screen overlay locked pixel-flush inside the laptop bezel in f_073.jpg */
+.laptop-screen-dash {
+  position: absolute;
+  left: 30.27%;
+  top: 22.38%;
+  width: 38.75%;
+  height: 45.40%;
+  object-fit: contain;
+  object-position: center center;
+  background: #F7F7F5;
+  border-radius: 5px 5px 2px 2px;
+  opacity: 0;
+  pointer-events: none;
+  z-index: 2;
+  will-change: opacity, transform;
 }
 
 /* 4 thin exact-hex (#05110D) edge feathers — ZERO box border, ZERO cropping on tablet/phone corners! */
@@ -701,7 +718,7 @@ body.is-unlocked {
   display: block;
 }
 
-/* Soft #05110D edge veil that fades in only near full zoom to guarantee zero bezel lines on narrow mobile portrait */
+/* Soft #F7F7F5 edge veil that fades in only near full zoom on narrow mobile portrait */
 .laptop-zoom-vignette {
   position: absolute;
   inset: 0;
@@ -709,10 +726,10 @@ body.is-unlocked {
   pointer-events: none;
   opacity: 0;
   background:
-    linear-gradient(to bottom, #05110D 0%, #05110D 16%, transparent 32%),
-    linear-gradient(to top,    #05110D 0%, #05110D 16%, transparent 32%),
-    linear-gradient(to right,  #05110D 0%, transparent 8%),
-    linear-gradient(to left,   #05110D 0%, transparent 8%);
+    linear-gradient(to bottom, #F7F7F5 0%, #F7F7F5 16%, transparent 32%),
+    linear-gradient(to top,    #F7F7F5 0%, #F7F7F5 16%, transparent 32%),
+    linear-gradient(to right,  #F7F7F5 0%, transparent 8%),
+    linear-gradient(to left,   #F7F7F5 0%, transparent 8%);
   will-change: opacity;
 }
 

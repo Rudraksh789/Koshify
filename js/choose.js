@@ -704,6 +704,7 @@
     const laptopBgMatch = document.getElementById('laptop-bg-match');
     const laptopStage = document.getElementById('laptop-stage');
     const laptopVideoWrap = document.getElementById('laptop-video-wrap');
+    const laptopScreenDash = document.getElementById('laptop-screen-dash');
     const laptopZoomVignette = document.getElementById('laptop-zoom-vignette');
     const laptopCanvas = document.getElementById('laptop-canvas');
     const laptopCtx = laptopCanvas ? laptopCanvas.getContext('2d', { alpha: false }) : null;
@@ -818,26 +819,23 @@
     let clockCenterDx = 0;
     let wrapW = Math.min(vw * 0.94, 1200);
     let wrapH = wrapW * (9 / 16);
-    let targetZoomScale = 4;
+    let targetZoomScale = 3.2;
+    let zoomShiftX = 0;
     let zoomShiftY = 0;
 
     function computeLaptopZoomMetrics() {
       wrapW = isMobile ? vw : Math.min(vw * 0.94, 1200);
       wrapH = wrapW * (9 / 16);
-      // Exact f_073.jpg measurements: inner screen = 39.55% x 47.46%, wordmark = 21.16% x 10.63%, center = (50%, 45.65%)
-      const wordmarkFillScale = Math.min(
-        (vw * 0.88) / Math.max(1, wrapW * 0.2116),
-        (vh * 0.68) / Math.max(1, wrapH * 0.1063)
-      );
+      // Exact updated f_073.jpg white screen rect: left=30.27% top=22.38% w=38.75% h=45.40% center=(49.60%, 45.00%)
       const noBezelScale = Math.max(
-        vw / Math.max(1, wrapW * 0.375),
-        vh / Math.max(1, wrapH * 0.445)
-      ) * 1.06;
-      // On desktop/landscape push past bezels physically; on narrow mobile portrait fit wordmark cleanly
-      targetZoomScale = isMobile
-        ? wordmarkFillScale
-        : Math.max(noBezelScale, wordmarkFillScale);
-      zoomShiftY = (0.5 - 0.4565) * wrapH;
+        vw / Math.max(1, wrapW * 0.382),
+        vh / Math.max(1, wrapH * 0.448)
+      ) * 1.03;
+      const mobileFitScale = (vw * 0.98) / Math.max(1, wrapW * 0.3875);
+      // On desktop/landscape push past bezels physically so the dashboard fills 100% of viewport; on mobile fit width cleanly
+      targetZoomScale = isMobile ? mobileFitScale : noBezelScale;
+      zoomShiftX = (0.5 - 0.4960) * wrapW;
+      zoomShiftY = (0.5 - 0.4500) * wrapH;
     }
     computeLaptopZoomMetrics();
 
@@ -1132,9 +1130,16 @@
           laptopVideoWrap.style.transform = 'translate3d(0, 0, 0) scale(1)';
         } else {
           const s = lerp(1, targetZoomScale, zEase);
+          const dx = zoomShiftX * zEase;
           const dy = zoomShiftY * zEase;
-          laptopVideoWrap.style.transform = `translate3d(0, ${dy.toFixed(2)}px, 0) scale(${s.toFixed(4)})`;
+          laptopVideoWrap.style.transform = `translate3d(${dx.toFixed(2)}px, ${dy.toFixed(2)}px, 0) scale(${s.toFixed(4)})`;
         }
+      }
+
+      if (laptopScreenDash) {
+        // Cross-fade the student dashboard (first frame d_001.jpg) pixel-flush inside the laptop bezel during zoom
+        const dashFade = easeInOutCubic(clamp01((zoomRaw - 0.08) / 0.42));
+        laptopScreenDash.style.opacity = dashFade.toFixed(3);
       }
 
       if (laptopZoomVignette) {
