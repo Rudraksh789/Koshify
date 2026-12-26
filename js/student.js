@@ -23,6 +23,7 @@
 
   // ================= DAILY 15-MINUTE TIMER & LOCKOUT =================
   const DAILY_MAX_SECONDS = 900;
+  const HEARTBEAT_INTERVAL_MS = 30000;
   let secondsUsedToday = 0;
   let baseSecondsAtAnchor = 0;
   let anchorWallMs = 0;
@@ -30,6 +31,7 @@
   let timerWorker = null;
   let timerTickHandle = null;
   let isLockedOut = false;
+  let lastHeartbeatSentMs = 0;
 
   function resetAnchor(sec) {
     baseSecondsAtAnchor = sec;
@@ -40,9 +42,11 @@
     if (timerFrozen || isLockedOut || !anchorWallMs) return;
     const elapsed = Math.floor((Date.now() - anchorWallMs) / 1000);
     if (elapsed <= 0) return;
-    secondsUsedToday = Math.min(DAILY_MAX_SECONDS, baseSecondsAtAnchor + elapsed);
+    const nextUsed = Math.min(DAILY_MAX_SECONDS, baseSecondsAtAnchor + elapsed);
+    const hitLimit = nextUsed >= DAILY_MAX_SECONDS && secondsUsedToday < DAILY_MAX_SECONDS;
+    secondsUsedToday = nextUsed;
     renderTimerUI();
-    syncHeartbeat();
+    syncHeartbeat(false, hitLimit);
   }
 
   function getTodayDateKey() {
@@ -79,15 +83,20 @@
     if (lockoutModal) lockoutModal.hidden = !shouldLock;
   }
 
-  async function syncHeartbeat(isOffline = false) {
+  async function syncHeartbeat(isOffline = false, force = false) {
     const user = window.auth?.currentUser;
     const sid = window.CURRENT_AUTH?.studentId;
     if (!user || !sid) return;
+    const now = Date.now();
+    if (!isOffline && !force && lastHeartbeatSentMs && now - lastHeartbeatSentMs < HEARTBEAT_INTERVAL_MS) {
+      return;
+    }
+    lastHeartbeatSentMs = now;
     try {
       const token = await user.getIdToken();
       await fetch('/api/student', {
         method: 'POST',
-        keepalive: isOffline,
+        keepalive: Boolean(isOffline || force),
         headers: {
           'Content-Type': 'application/json',
           Authorization: `Bearer ${token}`
@@ -2337,10 +2346,14 @@
   logoutBtn?.addEventListener('click', logoutSession);
   lockoutLogoutBtn?.addEventListener('click', logoutSession);
   window.addEventListener('beforeunload', () => {
-    syncHeartbeat(true);
+    syncHeartbeat(true, true);
   });
   document.addEventListener('visibilitychange', () => {
-    if (!document.hidden) advanceFromWallClock();
+    if (document.hidden) {
+      if (Date.now() - lastHeartbeatSentMs >= 5000) syncHeartbeat(false, true);
+    } else {
+      advanceFromWallClock();
+    }
   });
 
   // Position sliding pill & paint initial Dashboard cleanly on load

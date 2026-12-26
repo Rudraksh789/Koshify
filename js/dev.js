@@ -35,7 +35,7 @@
     const hb = Number(prog.studentHeartbeat || 0);
     if (hb > 0) {
       const sinceHbSec = Math.floor((Date.now() - hb) / 1000);
-      if (sinceHbSec > 0 && sinceHbSec <= 15) {
+      if (sinceHbSec > 0 && sinceHbSec <= 45) {
         return Math.min(DAILY_MAX_SECONDS, baseUsed + sinceHbSec);
       }
     }

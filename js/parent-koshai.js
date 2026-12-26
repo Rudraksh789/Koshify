@@ -908,7 +908,14 @@
     fetchChatsFromApi();
     pollTimer = setInterval(() => {
       if (!document.hidden) fetchChatsFromApi();
-    }, 4000);
+    }, 30000);
+  }
+
+  function stopApiPolling() {
+    if (pollTimer) {
+      clearInterval(pollTimer);
+      pollTimer = null;
+    }
   }
 
   function subscribeToChats() {
@@ -917,13 +924,7 @@
       try { chatsUnsub(); } catch (_) { }
       chatsUnsub = null;
     }
-    if (pollTimer) {
-      clearInterval(pollTimer);
-      pollTimer = null;
-    }
-
-    // Immediate server fetch guarantees chats load even if client Firestore rules restrict parent reads on koshChats
-    fetchChatsFromApi();
+    stopApiPolling();
 
     if (!window.db) {
       startApiPolling();
@@ -932,6 +933,7 @@
 
     const colRef = window.db.collection('students').doc(studentId).collection('koshChats');
     const handleSnap = (snap) => {
+      stopApiPolling();
       applyChatsList(snap.docs.map((d) => ({ id: d.id, ...d.data() })));
     };
     const handleErr = (err) => {
