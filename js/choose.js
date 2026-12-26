@@ -801,10 +801,11 @@
       setTimeout(preloadLaptopFrames, 400);
     }
 
-    // 222-frame silky 6 fps Student Portal showcase (1120x624 -> fast GPU blit + smooth internal animations!)
-    // Exact verified boundaries:
-    //   Dashboard: 1..64 | Curriculum: 68..132 | Kosh AI stack+chat: 136..152, hold 152..174 | Profile: 180..222
-    const DASH_FRAME_COUNT = 222;
+    // 157-frame silky 8 fps Student Portal showcase (1120x630 exact 16:9, 5.9 MB total!)
+    // Exact verified boundaries from updated student dashboard.mp4 (19.67s):
+    //   Dashboard: 1..45 | Trans: 45..49 | Curriculum: 49..85 | Trans: 85..88
+    //   Kosh AI stack+chat: 88..105, hold: 105..128 | Trans: 128..133 | Profile: 133..157
+    const DASH_FRAME_COUNT = 157;
     const dashFrames = new Array(DASH_FRAME_COUNT);
     let dashFramesPreloaded = false;
     let lastDrawnDashFrame = -1;
@@ -840,14 +841,14 @@
         if (dashFrames[i]) return;
         const img = new Image();
         img.decoding = 'async';
-        img.src = `Assets/Graphics/dashboard-frames/d_${String(i + 1).padStart(3, '0')}.jpg?v=3`;
+        img.src = `Assets/Graphics/dashboard-frames/d_${String(i + 1).padStart(3, '0')}.jpg?v=4`;
         if (i === 0) {
           img.onload = () => { if (lastDrawnDashFrame < 0) drawDashFrame(0); };
         }
         dashFrames[i] = img;
       };
       // Prioritize hero frame 1 and key section entry frames first
-      [0, 67, 135, 151, 179, 221].forEach(loadOne);
+      [0, 48, 87, 104, 132, 156].forEach(loadOne);
       for (let i = 0; i < DASH_FRAME_COUNT; i++) loadOne(i);
     }
     if (typeof requestIdleCallback === 'function') {
@@ -1241,34 +1242,34 @@
       }
 
       // ---- STAGE 5 (portalP 0.00 -> 1.00 = 1400vh): APPLE-STYLE STUDENT PORTAL TOUR ----
-      // Smooth 6 fps playback (222 frames) synced strictly to each section's verified boundary
+      // Silky 8 fps playback (157 frames) synced strictly to the updated video's verified boundaries
       if (stageP >= 0.55) preloadDashFrames();
       if (laptopVisible) {
         let targetDashIdx = 0; // Frame 1 (index 0) during zoom & "The Student Portal." title
         if (portalP >= 0.17 && portalP < 0.34) {
-          // Dashboard: frames 1 -> 64 (indices 0 -> 63)
-          targetDashIdx = Math.round(lerp(0, 63, (portalP - 0.17) / 0.17));
+          // Dashboard: frames 1 -> 45 (indices 0 -> 44)
+          targetDashIdx = Math.round(lerp(0, 44, (portalP - 0.17) / 0.17));
         } else if (portalP >= 0.34 && portalP < 0.39) {
-          // Smooth click transition into Curriculum: frames 64 -> 68 (indices 63 -> 67)
-          targetDashIdx = Math.round(lerp(63, 67, (portalP - 0.34) / 0.05));
+          // Smooth fade transition into Curriculum: frames 45 -> 49 (indices 44 -> 48)
+          targetDashIdx = Math.round(lerp(44, 48, (portalP - 0.34) / 0.05));
         } else if (portalP >= 0.39 && portalP < 0.56) {
-          // Curriculum: frames 68 -> 132 (indices 67 -> 131)
-          targetDashIdx = Math.round(lerp(67, 131, (portalP - 0.39) / 0.17));
+          // Curriculum: frames 49 -> 85 (indices 48 -> 84)
+          targetDashIdx = Math.round(lerp(48, 84, (portalP - 0.39) / 0.17));
         } else if (portalP >= 0.56 && portalP < 0.61) {
-          // Smooth click transition into Kosh AI: frames 132 -> 136 (indices 131 -> 135)
-          targetDashIdx = Math.round(lerp(131, 135, (portalP - 0.56) / 0.05));
+          // Click transition into Kosh AI: frames 85 -> 88 (indices 84 -> 87)
+          targetDashIdx = Math.round(lerp(84, 87, (portalP - 0.56) / 0.05));
         } else if (portalP >= 0.61 && portalP < 0.79) {
-          // Kosh AI: silky card stack & chat slide-in 136 -> 152 (135 -> 151), then calm hold 152 -> 174 (151 -> 173)
+          // Kosh AI: smooth card stack & chat slide-in 88 -> 105 (87 -> 104), calm hold 105 -> 128 (104 -> 127)
           const kp = (portalP - 0.61) / 0.18;
-          targetDashIdx = kp < 0.45
-            ? Math.round(lerp(135, 151, kp / 0.45))
-            : Math.round(lerp(151, 173, (kp - 0.45) / 0.55));
+          targetDashIdx = kp < 0.52
+            ? Math.round(lerp(87, 104, kp / 0.52))
+            : Math.round(lerp(104, 127, (kp - 0.52) / 0.48));
         } else if (portalP >= 0.79 && portalP < 0.83) {
-          // Smooth fade-in transition into Student Profile: frames 174 -> 180 (indices 173 -> 179)
-          targetDashIdx = Math.round(lerp(173, 179, (portalP - 0.79) / 0.04));
+          // Fade transition into Student Profile: frames 128 -> 133 (indices 127 -> 132)
+          targetDashIdx = Math.round(lerp(127, 132, (portalP - 0.79) / 0.04));
         } else if (portalP >= 0.83) {
-          // Student Profile: frames 180 -> 222 (indices 179 -> 221)
-          targetDashIdx = Math.round(lerp(179, 221, clamp01((portalP - 0.83) / 0.15)));
+          // Student Profile: frames 133 -> 157 (indices 132 -> 156)
+          targetDashIdx = Math.round(lerp(132, 156, clamp01((portalP - 0.83) / 0.15)));
         }
         drawDashFrame(targetDashIdx);
       }
