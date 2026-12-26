@@ -509,12 +509,13 @@ html, body {
 
 .dev-s-actions {
   display: flex;
-  gap: 6px;
+  gap: 5px;
 }
 
 .dev-s-btn {
   flex: 1;
-  padding: 6px 8px;
+  min-width: 0;
+  padding: 6px 5px;
   border-radius: 9px;
   border: 1px solid var(--border);
   background: var(--white);
@@ -523,6 +524,7 @@ html, body {
   font-size: 11px;
   font-weight: 700;
   cursor: pointer;
+  white-space: nowrap;
 }
 
 .dev-s-btn.is-complete {
@@ -531,7 +533,14 @@ html, body {
   color: var(--emerald);
 }
 
+.dev-s-btn.is-complete.is-active {
+  background: var(--emerald);
+  border-color: var(--emerald);
+  color: var(--white);
+}
+
 .dev-s-btn.is-reset {
+  flex: 1.25;
   background: rgba(220, 38, 38, 0.08);
   border-color: rgba(220, 38, 38, 0.24);
   color: #B91C1C;

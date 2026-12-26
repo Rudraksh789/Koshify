@@ -291,7 +291,8 @@
             <div class="dev-s-meta">${done ? `Done · ${stars}★` : inProg ? 'In Progress' : 'Locked / Ready'}</div>
           </div>
           <div class="dev-s-actions">
-            <button type="button" class="dev-s-btn is-complete" data-dev-s-done="${s.id}">3★</button>
+            <button type="button" class="dev-s-btn is-complete ${done && stars === 2 ? 'is-active' : ''}" data-dev-s-done="${s.id}" data-dev-s-stars="2">2★</button>
+            <button type="button" class="dev-s-btn is-complete ${done && stars === 3 ? 'is-active' : ''}" data-dev-s-done="${s.id}" data-dev-s-stars="3">3★</button>
             <button type="button" class="dev-s-btn is-reset" data-dev-s-reset="${s.id}">Reset</button>
           </div>
         </div>
@@ -301,9 +302,10 @@
     sessionsGrid.querySelectorAll('[data-dev-s-done]').forEach((btn) => {
       btn.addEventListener('click', () => {
         const sid = Number(btn.dataset.devSDone);
+        const starCount = btn.dataset.devSStars === '2' ? 2 : 3;
         const curSessions = { ...(selectedStudent.progress?.sessions || {}) };
-        curSessions[String(sid)] = { completed: true, stars: 3, score: 3, completedAt: Date.now() };
-        saveProgressUpdate({ sessions: curSessions }, `Session ${sid} marked complete (3★).`, 'emerald');
+        curSessions[String(sid)] = { completed: true, stars: starCount, score: starCount, completedAt: Date.now() };
+        saveProgressUpdate({ sessions: curSessions }, `Session ${sid} marked complete (${starCount}★).`, 'emerald');
       });
     });
 
