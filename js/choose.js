@@ -706,8 +706,7 @@
     const laptopVideoWrap = document.getElementById('laptop-video-wrap');
     const dashBgFill = document.getElementById('dash-bg-fill');
     const dashLiveFrame = document.getElementById('dash-live-frame');
-    const dashLiveCanvas = document.getElementById('dash-live-canvas');
-    const dashLiveCtx = dashLiveCanvas ? dashLiveCanvas.getContext('2d', { alpha: false }) : null;
+    const dashLiveVideo = document.getElementById('dash-live-video');
     const portalDim = document.getElementById('portal-dim');
     const portalCenterWash = document.getElementById('portal-center-wash');
     const portalHeroTitle = document.getElementById('portal-hero-title');
@@ -801,60 +800,49 @@
       setTimeout(preloadLaptopFrames, 400);
     }
 
-    // 157-frame silky 8 fps Student Portal showcase (1120x630 exact 16:9, 5.9 MB total!)
-    // Exact verified boundaries from updated student dashboard.mp4 (19.67s):
-    //   Dashboard: 1..45 | Trans: 45..49 | Curriculum: 49..85 | Trans: 85..88
-    //   Kosh AI stack+chat: 88..105, hold: 105..128 | Trans: 128..133 | Profile: 133..157
-    const DASH_FRAME_COUNT = 157;
-    const dashFrames = new Array(DASH_FRAME_COUNT);
-    let dashFramesPreloaded = false;
-    let lastDrawnDashFrame = -1;
+    // All-keyframe (-g 1, -bf 0, 30 fps native, 590 frames) Student Portal scrub video
+    // Single HTTP request, <1ms random-access seek, locked behind !video.seeking queue to prevent decoder stalls!
+    let dashVideoReady = false;
+    let dashSeekPending = null;
+    let lastDashTargetSec = -1;
 
-    function drawDashFrame(idx) {
-      if (!dashLiveCtx || !dashLiveCanvas) return;
-      const clampedIdx = Math.max(0, Math.min(DASH_FRAME_COUNT - 1, idx));
-      if (clampedIdx === lastDrawnDashFrame) return;
-      const img = dashFrames[clampedIdx];
-      if (img && img.complete && img.naturalWidth > 0) {
-        dashLiveCtx.drawImage(img, 0, 0, dashLiveCanvas.width, dashLiveCanvas.height);
-        lastDrawnDashFrame = clampedIdx;
+    function queueDashSeek(sec) {
+      if (!dashLiveVideo) return;
+      const clamped = Math.max(0, Math.min(19.62, sec));
+      if (lastDashTargetSec >= 0 && Math.abs(clamped - lastDashTargetSec) < 0.015) return;
+      lastDashTargetSec = clamped;
+      if (!dashVideoReady) {
+        dashSeekPending = clamped;
         return;
       }
-      for (let off = 1; off < DASH_FRAME_COUNT; off++) {
-        const prev = dashFrames[clampedIdx - off];
-        if (prev && prev.complete && prev.naturalWidth > 0) {
-          dashLiveCtx.drawImage(prev, 0, 0, dashLiveCanvas.width, dashLiveCanvas.height);
-          return;
-        }
-        const next = dashFrames[clampedIdx + off];
-        if (next && next.complete && next.naturalWidth > 0) {
-          dashLiveCtx.drawImage(next, 0, 0, dashLiveCanvas.width, dashLiveCanvas.height);
-          return;
-        }
+      if (dashLiveVideo.seeking) {
+        dashSeekPending = clamped;
+        return;
       }
+      try {
+        dashLiveVideo.currentTime = clamped;
+      } catch (_) {}
     }
 
-    function preloadDashFrames() {
-      if (dashFramesPreloaded) return;
-      dashFramesPreloaded = true;
-      const loadOne = (i) => {
-        if (dashFrames[i]) return;
-        const img = new Image();
-        img.decoding = 'async';
-        img.src = `Assets/Graphics/dashboard-frames/d_${String(i + 1).padStart(3, '0')}.jpg?v=4`;
-        if (i === 0) {
-          img.onload = () => { if (lastDrawnDashFrame < 0) drawDashFrame(0); };
+    if (dashLiveVideo) {
+      dashLiveVideo.pause();
+      dashLiveVideo.addEventListener('loadedmetadata', () => {
+        dashVideoReady = true;
+        if (dashSeekPending !== null) {
+          const t = dashSeekPending;
+          dashSeekPending = null;
+          try { dashLiveVideo.currentTime = t; } catch (_) {}
         }
-        dashFrames[i] = img;
-      };
-      // Prioritize hero frame 1 and key section entry frames first
-      [0, 48, 87, 104, 132, 156].forEach(loadOne);
-      for (let i = 0; i < DASH_FRAME_COUNT; i++) loadOne(i);
-    }
-    if (typeof requestIdleCallback === 'function') {
-      requestIdleCallback(preloadDashFrames, { timeout: 1200 });
-    } else {
-      setTimeout(preloadDashFrames, 300);
+      }, { once: true });
+      dashLiveVideo.addEventListener('seeked', () => {
+        if (dashSeekPending !== null) {
+          const t = dashSeekPending;
+          dashSeekPending = null;
+          if (Math.abs(dashLiveVideo.currentTime - t) >= 0.015) {
+            try { dashLiveVideo.currentTime = t; } catch (_) {}
+          }
+        }
+      });
     }
 
     onlyWindChars = buildPersistentWindChars(onlyTyped, ONLY_TEXT, 'wind-char');
@@ -1242,36 +1230,35 @@
       }
 
       // ---- STAGE 5 (portalP 0.00 -> 1.00 = 1400vh): APPLE-STYLE STUDENT PORTAL TOUR ----
-      // Silky 8 fps playback (157 frames) synced strictly to the updated video's verified boundaries
-      if (stageP >= 0.55) preloadDashFrames();
+      // All-keyframe 30 fps native scrub (590 frames, 1 file) synced to verified section timestamps
       if (laptopVisible) {
-        let targetDashIdx = 0; // Frame 1 (index 0) during zoom & "The Student Portal." title
+        let targetSec = 0; // Hold frame 0 during zoom & "The Student Portal." title
         if (portalP >= 0.17 && portalP < 0.34) {
-          // Dashboard: frames 1 -> 45 (indices 0 -> 44)
-          targetDashIdx = Math.round(lerp(0, 44, (portalP - 0.17) / 0.17));
+          // Dashboard: 0.00s -> 5.50s
+          targetSec = lerp(0.0, 5.5, (portalP - 0.17) / 0.17);
         } else if (portalP >= 0.34 && portalP < 0.39) {
-          // Smooth fade transition into Curriculum: frames 45 -> 49 (indices 44 -> 48)
-          targetDashIdx = Math.round(lerp(44, 48, (portalP - 0.34) / 0.05));
+          // Smooth fade transition into Curriculum: 5.50s -> 6.00s
+          targetSec = lerp(5.5, 6.0, (portalP - 0.34) / 0.05);
         } else if (portalP >= 0.39 && portalP < 0.56) {
-          // Curriculum: frames 49 -> 85 (indices 48 -> 84)
-          targetDashIdx = Math.round(lerp(48, 84, (portalP - 0.39) / 0.17));
+          // Curriculum: 6.00s -> 10.50s
+          targetSec = lerp(6.0, 10.5, (portalP - 0.39) / 0.17);
         } else if (portalP >= 0.56 && portalP < 0.61) {
-          // Click transition into Kosh AI: frames 85 -> 88 (indices 84 -> 87)
-          targetDashIdx = Math.round(lerp(84, 87, (portalP - 0.56) / 0.05));
+          // Click transition into Kosh AI: 10.50s -> 10.88s
+          targetSec = lerp(10.5, 10.88, (portalP - 0.56) / 0.05);
         } else if (portalP >= 0.61 && portalP < 0.79) {
-          // Kosh AI: smooth card stack & chat slide-in 88 -> 105 (87 -> 104), calm hold 105 -> 128 (104 -> 127)
+          // Kosh AI: smooth card stack & chat slide-in 10.88s -> 13.00s, calm hold 13.00s -> 15.88s
           const kp = (portalP - 0.61) / 0.18;
-          targetDashIdx = kp < 0.52
-            ? Math.round(lerp(87, 104, kp / 0.52))
-            : Math.round(lerp(104, 127, (kp - 0.52) / 0.48));
+          targetSec = kp < 0.52
+            ? lerp(10.88, 13.0, kp / 0.52)
+            : lerp(13.0, 15.88, (kp - 0.52) / 0.48);
         } else if (portalP >= 0.79 && portalP < 0.83) {
-          // Fade transition into Student Profile: frames 128 -> 133 (indices 127 -> 132)
-          targetDashIdx = Math.round(lerp(127, 132, (portalP - 0.79) / 0.04));
+          // Fade transition into Student Profile: 15.88s -> 16.50s
+          targetSec = lerp(15.88, 16.5, (portalP - 0.79) / 0.04);
         } else if (portalP >= 0.83) {
-          // Student Profile: frames 133 -> 157 (indices 132 -> 156)
-          targetDashIdx = Math.round(lerp(132, 156, clamp01((portalP - 0.83) / 0.15)));
+          // Student Profile: 16.50s -> 19.62s
+          targetSec = lerp(16.5, 19.62, clamp01((portalP - 0.83) / 0.15));
         }
-        drawDashFrame(targetDashIdx);
+        queueDashSeek(targetSec);
       }
 
       if (portalDim) {
