@@ -705,6 +705,8 @@
     const laptopStage = document.getElementById('laptop-stage');
     const laptopVideoWrap = document.getElementById('laptop-video-wrap');
     const laptopScreenDash = document.getElementById('laptop-screen-dash');
+    const dashFullscreen = document.getElementById('dash-fullscreen');
+    const dashFullscreenImg = document.getElementById('dash-fullscreen-img');
     const laptopZoomVignette = document.getElementById('laptop-zoom-vignette');
     const laptopCanvas = document.getElementById('laptop-canvas');
     const laptopCtx = laptopCanvas ? laptopCanvas.getContext('2d', { alpha: false }) : null;
@@ -826,16 +828,15 @@
     function computeLaptopZoomMetrics() {
       wrapW = isMobile ? vw : Math.min(vw * 0.94, 1200);
       wrapH = wrapW * (9 / 16);
-      // Exact updated f_073.jpg white screen rect: left=30.27% top=22.38% w=38.75% h=45.40% center=(49.60%, 45.00%)
-      const noBezelScale = Math.max(
-        vw / Math.max(1, wrapW * 0.382),
-        vh / Math.max(1, wrapH * 0.448)
-      ) * 1.03;
-      const mobileFitScale = (vw * 0.98) / Math.max(1, wrapW * 0.3875);
-      // On desktop/landscape push past bezels physically so the dashboard fills 100% of viewport; on mobile fit width cleanly
-      targetZoomScale = isMobile ? mobileFitScale : noBezelScale;
-      zoomShiftX = (0.5 - 0.4960) * wrapW;
-      zoomShiftY = (0.5 - 0.4500) * wrapH;
+      // Exact inner white screen rect of f_073.jpg: left=30.98% top=23.65% w=38.04% h=44.13% center=(50%, 45.714%)
+      // Scale smoothly so the full laptop screen comfortably fits the viewport without over-zooming
+      const fitScale = Math.min(
+        vw / Math.max(1, wrapW * 0.3804),
+        vh / Math.max(1, wrapH * 0.4413)
+      ) * 0.98;
+      targetZoomScale = Math.max(1.5, fitScale);
+      zoomShiftX = 0;
+      zoomShiftY = (0.5 - 0.45714) * wrapH;
     }
     computeLaptopZoomMetrics();
 
@@ -1137,15 +1138,26 @@
       }
 
       if (laptopScreenDash) {
-        // Cross-fade the student dashboard (first frame d_001.jpg) pixel-flush inside the laptop bezel during zoom
-        const dashFade = easeInOutCubic(clamp01((zoomRaw - 0.08) / 0.42));
+        // Cross-fade the dashboard inside the black bezel early so Koshify never ghosts behind the cards
+        const dashFade = easeInOutCubic(clamp01((zoomRaw - 0.04) / 0.28));
         laptopScreenDash.style.opacity = dashFade.toFixed(3);
       }
 
+      if (dashFullscreen) {
+        // Seamless handoff to native 1920x1068 full-fit layer (scale 0.92 -> 1.0, NEVER upscaled past 1.0!)
+        const fullReveal = prefersReducedMotion
+          ? 0
+          : easeOutCubic(clamp01((zoomRaw - 0.56) / 0.34));
+        const showFull = laptopVisible && fullReveal > 0.002;
+        dashFullscreen.style.opacity = showFull ? fullReveal.toFixed(3) : '0';
+        dashFullscreen.style.visibility = showFull ? 'visible' : 'hidden';
+        if (dashFullscreenImg && showFull) {
+          dashFullscreenImg.style.transform = `scale(${lerp(0.92, 1.0, fullReveal).toFixed(4)})`;
+        }
+      }
+
       if (laptopZoomVignette) {
-        // Gentle edge veil fades in late only to hide horizontal bezels on narrow portrait screens
-        const veilOp = isMobile ? easeInOutCubic(clamp01((zoomRaw - 0.45) / 0.40)) : 0;
-        laptopZoomVignette.style.opacity = veilOp.toFixed(3);
+        laptopZoomVignette.style.opacity = '0';
       }
 
       if (devicesTagline) {

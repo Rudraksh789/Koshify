@@ -677,26 +677,55 @@ body.is-unlocked {
   align-items: center;
   justify-content: center;
   overflow: hidden;
-  /* Exact pixel center of the white laptop screen in updated f_073.jpg (555.5/1120, 283.5/630) */
-  transform-origin: 49.60% 45.00%;
+  /* Exact inner white screen center of f_073.jpg (x=[347..773]->560/1120=50%, y=[149..427]->288/630=45.714%) */
+  transform-origin: 50% 45.714%;
   will-change: transform, opacity;
 }
 
-/* Student Dashboard screen overlay locked pixel-flush inside the laptop bezel in f_073.jpg */
+/* Student Dashboard preview locked strictly inside the black laptop bezel (exact RGB scan of f_073.jpg) */
 .laptop-screen-dash {
   position: absolute;
-  left: 30.27%;
-  top: 22.38%;
-  width: 38.75%;
-  height: 45.40%;
+  left: 30.98%;
+  top: 23.65%;
+  width: 38.04%;
+  height: 44.13%;
   object-fit: contain;
   object-position: center center;
   background: #F7F7F5;
-  border-radius: 5px 5px 2px 2px;
+  border-radius: 9px 9px 2px 2px;
   opacity: 0;
   pointer-events: none;
   z-index: 2;
-  will-change: opacity, transform;
+  will-change: opacity;
+}
+
+/* Razor-sharp full-viewport final portal layer (NEVER upscaled past 1.0 -> ZERO GPU blur, 100% fits on screen!) */
+.dash-fullscreen {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(72px, 10vh, 88px) clamp(14px, 2.2vw, 32px) clamp(14px, 2.6vh, 26px);
+  background: #F7F7F5;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  will-change: opacity;
+}
+
+.dash-fullscreen-img {
+  max-width: 100%;
+  max-height: 100%;
+  width: auto;
+  height: auto;
+  display: block;
+  object-fit: contain;
+  border-radius: 12px;
+  box-shadow: 0 18px 48px rgba(10, 26, 22, 0.12);
+  transform-origin: center center;
+  will-change: transform;
 }
 
 /* 4 thin exact-hex (#05110D) edge feathers — ZERO box border, ZERO cropping on tablet/phone corners! */
