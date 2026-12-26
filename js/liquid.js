@@ -137,25 +137,33 @@
       const lineHeight = parseFloat(style.lineHeight) || fontSize * 1.4;
       ctx.save();
       ctx.font = `${style.fontWeight} ${fontSize}px ${style.fontFamily}`;
+      if ('letterSpacing' in ctx && style.letterSpacing && style.letterSpacing !== 'normal') {
+        ctx.letterSpacing = style.letterSpacing;
+      }
       ctx.textBaseline = 'top';
       ctx.textAlign = 'center';
 
       const rawText = el.textContent.trim().replace(/\s+/g, ' ');
-      const words = highlightPhrase
-        ? rawText.replace('Lifelong Wisdom.', 'Lifelong\u00A0Wisdom.').split(' ')
-        : rawText.split(' ');
+      const domSingleLine = highlightPhrase && r.height <= lineHeight * 1.35;
       const lines = [];
-      let cur = '';
-      for (const w of words) {
-        const test = cur ? `${cur} ${w}` : w;
-        if (ctx.measureText(test).width > r.width && cur) {
-          lines.push(cur);
-          cur = w;
-        } else {
-          cur = test;
+      if (domSingleLine) {
+        lines.push(highlightPhrase ? rawText.replace('Lifelong Wisdom.', 'Lifelong\u00A0Wisdom.') : rawText);
+      } else {
+        const words = highlightPhrase
+          ? rawText.replace('Lifelong Wisdom.', 'Lifelong\u00A0Wisdom.').split(' ')
+          : rawText.split(' ');
+        let cur = '';
+        for (const w of words) {
+          const test = cur ? `${cur} ${w}` : w;
+          if (ctx.measureText(test).width > r.width + 6 && cur) {
+            lines.push(cur);
+            cur = w;
+          } else {
+            cur = test;
+          }
         }
+        if (cur) lines.push(cur);
       }
-      if (cur) lines.push(cur);
 
       lines.forEach((line, idx) => {
         const ly = r.top + idx * lineHeight + Math.max(0, (lineHeight - fontSize) * 0.25);
