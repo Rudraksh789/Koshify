@@ -5,6 +5,10 @@
   const lerp = (a, b, t) => a + (b - a) * t;
   const easeOutCubic = (t) => 1 - Math.pow(1 - clamp01(t), 3);
   const easeInCubic = (t) => Math.pow(clamp01(t), 3);
+  const easeInOutCubic = (t) => {
+    const x = clamp01(t);
+    return x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+  };
   const easeOutBack = (t) => {
     const c1 = 1.70158;
     const c3 = c1 + 1;
@@ -22,6 +26,12 @@
   const KOSH_TEXT = 'An AI agent built to solve every doubt';
   const KOSH_ACCENT_START = KOSH_TEXT.indexOf('AI agent');
   const KOSH_ACCENT_END = KOSH_ACCENT_START + 'AI agent'.length;
+  const TAGLINE_WORDS = [
+    { text: 'Accessible', accent: false },
+    { text: 'from', accent: false },
+    { text: 'anywhere,', accent: true },
+    { text: 'anytime.', accent: true }
+  ];
 
   let shards = [];
   let onlyWindChars = [];
@@ -694,8 +704,27 @@
     const laptopBgMatch = document.getElementById('laptop-bg-match');
     const laptopStage = document.getElementById('laptop-stage');
     const laptopVideoWrap = document.getElementById('laptop-video-wrap');
+    const laptopZoomVignette = document.getElementById('laptop-zoom-vignette');
     const laptopCanvas = document.getElementById('laptop-canvas');
     const laptopCtx = laptopCanvas ? laptopCanvas.getContext('2d', { alpha: false }) : null;
+    const devicesTagline = document.getElementById('devices-tagline');
+    const devicesTaglineText = document.getElementById('devices-tagline-text');
+    const devicesTaglineBar = document.getElementById('devices-tagline-bar');
+
+    // Build persistent word spans for the bottom one-line tagline (zero layout thrash in render)
+    const taglineWordEls = [];
+    if (devicesTaglineText) {
+      const frag = document.createDocumentFragment();
+      TAGLINE_WORDS.forEach((item) => {
+        const span = document.createElement('span');
+        span.className = item.accent ? 'tagline-word is-accent' : 'tagline-word';
+        span.textContent = item.text;
+        frag.appendChild(span);
+        taglineWordEls.push(span);
+      });
+      devicesTaglineText.textContent = '';
+      devicesTaglineText.appendChild(frag);
+    }
 
     // Apple Keynote-style 73-frame JPEG sequence (876KB total, ZERO H.264 decoder lag -> locked 60 FPS!)
     const LAPTOP_FRAME_COUNT = 73;
@@ -787,6 +816,30 @@
     let isMobile = vw <= 820;
     let trackScrollable = track ? Math.max(1, track.offsetHeight - vh) : 1;
     let clockCenterDx = 0;
+    let wrapW = Math.min(vw * 0.94, 1200);
+    let wrapH = wrapW * (9 / 16);
+    let targetZoomScale = 4;
+    let zoomShiftY = 0;
+
+    function computeLaptopZoomMetrics() {
+      wrapW = isMobile ? vw : Math.min(vw * 0.94, 1200);
+      wrapH = wrapW * (9 / 16);
+      // Exact f_073.jpg measurements: inner screen = 39.55% x 47.46%, wordmark = 21.16% x 10.63%, center = (50%, 45.65%)
+      const wordmarkFillScale = Math.min(
+        (vw * 0.88) / Math.max(1, wrapW * 0.2116),
+        (vh * 0.68) / Math.max(1, wrapH * 0.1063)
+      );
+      const noBezelScale = Math.max(
+        vw / Math.max(1, wrapW * 0.375),
+        vh / Math.max(1, wrapH * 0.445)
+      ) * 1.06;
+      // On desktop/landscape push past bezels physically; on narrow mobile portrait fit wordmark cleanly
+      targetZoomScale = isMobile
+        ? wordmarkFillScale
+        : Math.max(noBezelScale, wordmarkFillScale);
+      zoomShiftY = (0.5 - 0.4565) * wrapH;
+    }
+    computeLaptopZoomMetrics();
 
     let tgtP = 0;
     let curP = 0;
@@ -813,6 +866,7 @@
       isMobile = vw <= 820;
       trackScrollable = track ? Math.max(1, track.offsetHeight - vh) : 1;
       computeClockCenterOffset();
+      computeLaptopZoomMetrics();
       particleField.resize();
       onScroll();
     }
@@ -850,13 +904,17 @@
       lastTime = now;
       curP = lerp(curP, tgtP, 1 - Math.exp(-12 * dt));
 
+      // Map new 1920vh track: 0.000 -> 0.78125 replays Stages 1-4A at exact original 1500vh timing!
+      const rawP = curP;
+      const stageP = clamp01(rawP * (1920 / 1500));
+
       if (scrollCue && introDone) {
-        scrollCue.style.opacity = Math.max(0, 1 - curP * 20).toFixed(3);
+        scrollCue.style.opacity = Math.max(0, 1 - stageP * 20).toFixed(3);
       }
 
       // ---- STAGE 1 (0.00 -> 0.15): SHATTER ----
-      if (introDone && shards.length > 0 && curP <= 0.18) {
-        const shatterP = clamp01((curP - 0.01) / 0.14);
+      if (introDone && shards.length > 0 && stageP <= 0.18) {
+        const shatterP = clamp01((stageP - 0.01) / 0.14);
         for (let i = 0; i < shards.length; i++) {
           const item = shards[i];
           const tx = item.forceX * shatterP;
@@ -867,17 +925,17 @@
         }
       }
       if (heroStage) {
-        const heroHidden = curP > 0.15;
+        const heroHidden = stageP > 0.15;
         heroStage.style.opacity = heroHidden ? '0' : '1';
         heroStage.style.visibility = heroHidden ? 'hidden' : 'visible';
       }
 
       // ---- STAGE 2 (0.12 -> 0.62): CLOCK + SYNCED TYPING + HOLD + RIGHT->LEFT WIND ----
-      // Cleanly reaches opacity:0 & visibility:hidden at curP = 0.62!
-      const wind2P = clamp01((curP - 0.51) / 0.105);
-      const clockFadeOut = curP >= 0.62 ? 0 : (1 - clamp01((curP - 0.595) / 0.025));
-      const clockOp = curP >= 0.62 ? 0 : easeOutCubic(clamp01((curP - 0.12) / 0.08)) * clockFadeOut;
-      const clockVisible = clockOp > 0.001 && curP < 0.62;
+      // Cleanly reaches opacity:0 & visibility:hidden at stageP = 0.62!
+      const wind2P = clamp01((stageP - 0.51) / 0.105);
+      const clockFadeOut = stageP >= 0.62 ? 0 : (1 - clamp01((stageP - 0.595) / 0.025));
+      const clockOp = stageP >= 0.62 ? 0 : easeOutCubic(clamp01((stageP - 0.12) / 0.08)) * clockFadeOut;
+      const clockVisible = clockOp > 0.001 && stageP < 0.62;
 
       if (clockStage) {
         clockStage.style.opacity = clockVisible ? clockOp.toFixed(3) : '0';
@@ -885,9 +943,9 @@
       }
 
       if (clockVisible) {
-        const clockEnter = easeOutCubic(clamp01((curP - 0.12) / 0.08));
-        const clockSweep = clamp01((curP - 0.16) / 0.12);
-        const moveLeftP = easeOutCubic(clamp01((curP - 0.28) / 0.05));
+        const clockEnter = easeOutCubic(clamp01((stageP - 0.12) / 0.08));
+        const clockSweep = clamp01((stageP - 0.16) / 0.12);
+        const moveLeftP = easeOutCubic(clamp01((stageP - 0.28) / 0.05));
 
         if (clockWrap) {
           const baseScale = isMobile ? 0.95 : 1 - moveLeftP * 0.13;
@@ -914,10 +972,10 @@
           }
         }
 
-        const typeP = clamp01((curP - 0.33) / 0.07);
+        const typeP = clamp01((stageP - 0.33) / 0.07);
         const charCount = Math.floor(typeP * ONLY_TEXT.length);
         if (onlyCaret) {
-          const showOnlyCaret = curP >= 0.33 && charCount < ONLY_TEXT.length && wind2P <= 0.001;
+          const showOnlyCaret = stageP >= 0.33 && charCount < ONLY_TEXT.length && wind2P <= 0.001;
           onlyCaret.classList.toggle('is-active', showOnlyCaret);
           onlyCaret.classList.toggle('is-hidden', !showOnlyCaret);
         }
@@ -942,7 +1000,7 @@
           }
         }
 
-        const everyPopRaw = clamp01((curP - 0.40) / 0.05);
+        const everyPopRaw = clamp01((stageP - 0.40) / 0.05);
         const everyPopEase = easeOutBack(everyPopRaw);
         if (everydayLine) {
           if (everyPopRaw <= 0.001) {
@@ -970,26 +1028,26 @@
         }
       }
 
-      // ---- CLEAN EMPTY BREATHING GAP (curP 0.62 -> 0.67 = ~5% / ~45-50vh) ----
+      // ---- CLEAN EMPTY BREATHING GAP (stageP 0.62 -> 0.67 = ~5% / ~45-50vh) ----
       // Both Stage 2 and Stage 3 stay opacity:0 & visibility:hidden so transitions never overlap!
 
       // ---- STAGE 3 (0.67 -> 0.83) + MORPH (0.81 -> 0.87) + CROSS-FADE (0.86 -> 0.89) + VIDEO SCRUB (0.89 -> 1.00) ----
-      const koshZoom = easeOutCubic(clamp01((curP - 0.67) / 0.07));
-      const koshLift = easeOutCubic(clamp01((curP - 0.74) / 0.03));
-      const fadeOutP = clamp01((curP - 0.80) / 0.03); // avatar & caption fade out cleanly
-      const morphP = clamp01((curP - 0.81) / 0.06);   // 18k particles morph KoshAI -> closed silver laptop
+      const koshZoom = easeOutCubic(clamp01((stageP - 0.67) / 0.07));
+      const koshLift = easeOutCubic(clamp01((stageP - 0.74) / 0.03));
+      const fadeOutP = clamp01((stageP - 0.80) / 0.03); // avatar & caption fade out cleanly
+      const morphP = clamp01((stageP - 0.81) / 0.06);   // 18k particles morph KoshAI -> closed silver laptop
       const crossFadeP = prefersReducedMotion
-        ? (curP >= 0.80 ? 1 : 0)
-        : clamp01((curP - 0.86) / 0.03);              // cross-fade particle laptop -> laptop-open.mp4 frame 0.0s
-      const scrubP = clamp01((curP - 0.89) / 0.11);   // scroll-scrub laptop-open.mp4 (0.0s -> duration)
+        ? (stageP >= 0.80 ? 1 : 0)
+        : clamp01((stageP - 0.86) / 0.03);              // cross-fade particle laptop -> laptop-open.mp4 frame 0.0s
+      const scrubP = clamp01((stageP - 0.89) / 0.11);   // scroll-scrub laptop-open.mp4 (0.0s -> duration)
 
-      const particlesActive = !prefersReducedMotion && curP >= 0.67 && curP < 0.89;
-      const avatarOp = curP < 0.67 ? 0 : koshZoom * (1 - fadeOutP);
+      const particlesActive = !prefersReducedMotion && stageP >= 0.67 && stageP < 0.89;
+      const avatarOp = stageP < 0.67 ? 0 : koshZoom * (1 - fadeOutP);
       const avatarVisible = avatarOp > 0.01;
       const laptopVisible = crossFadeP > 0.002;
 
       if (koshStage) {
-        const koshStageOp = curP < 0.67 ? 0 : Math.max(avatarOp, koshZoom * (1 - crossFadeP));
+        const koshStageOp = stageP < 0.67 ? 0 : Math.max(avatarOp, koshZoom * (1 - crossFadeP));
         koshStage.style.opacity = particlesActive || avatarVisible ? koshStageOp.toFixed(3) : '0';
         koshStage.style.visibility = particlesActive || avatarVisible ? 'visible' : 'hidden';
       }
@@ -1040,15 +1098,29 @@
       // ---- STAGE 4: SEAMLESS FULL-SCREEN STUDIO BACKDROP + SCROLL-SCRUBBED laptop-open.mp4 ----
       // Full-screen studio dark backdrop fades in right as particles finish morphing (0.83 -> 0.89)
       const bgMatchP = prefersReducedMotion
-        ? (curP >= 0.80 ? 1 : 0)
-        : easeOutCubic(clamp01((curP - 0.83) / 0.06));
+        ? (stageP >= 0.80 ? 1 : 0)
+        : easeOutCubic(clamp01((stageP - 0.83) / 0.06));
       if (laptopBgMatch) {
         const bgShow = bgMatchP > 0.002;
         laptopBgMatch.style.opacity = bgShow ? bgMatchP.toFixed(3) : '0';
         laptopBgMatch.style.visibility = bgShow ? 'visible' : 'hidden';
       }
 
-      if (curP >= 0.55) preloadLaptopFrames();
+      if (stageP >= 0.55) preloadLaptopFrames();
+
+      // ---- STAGE 4B/4C/4D (rawP 0.782 -> 0.915): BOTTOM TAGLINE ENTER -> HOLD -> EXIT DOWN ----
+      const taglineInRaw = prefersReducedMotion
+        ? (rawP >= 0.782 ? 1 : 0)
+        : clamp01((rawP - 0.782) / 0.048);
+      const taglineOutRaw = prefersReducedMotion
+        ? 0
+        : clamp01((rawP - 0.875) / 0.040);
+
+      // ---- STAGE 4E (rawP 0.892 -> 0.984): ZOOM INTO LAPTOP SCREEN -> FULL-SCREEN KOSHIFY WORDMARK ----
+      const zoomRaw = prefersReducedMotion
+        ? 0
+        : clamp01((rawP - 0.892) / 0.092);
+      const zEase = easeInOutCubic(zoomRaw);
 
       if (laptopStage) {
         laptopStage.style.opacity = laptopVisible ? easeOutCubic(crossFadeP).toFixed(3) : '0';
@@ -1056,6 +1128,51 @@
       }
       if (laptopVideoWrap) {
         laptopVideoWrap.style.opacity = laptopVisible ? '1' : '0';
+        if (zEase <= 0.0005) {
+          laptopVideoWrap.style.transform = 'translate3d(0, 0, 0) scale(1)';
+        } else {
+          const s = lerp(1, targetZoomScale, zEase);
+          const dy = zoomShiftY * zEase;
+          laptopVideoWrap.style.transform = `translate3d(0, ${dy.toFixed(2)}px, 0) scale(${s.toFixed(4)})`;
+        }
+      }
+
+      if (laptopZoomVignette) {
+        // Gentle edge veil fades in late only to hide horizontal bezels on narrow portrait screens
+        const veilOp = isMobile ? easeInOutCubic(clamp01((zoomRaw - 0.45) / 0.40)) : 0;
+        laptopZoomVignette.style.opacity = veilOp.toFixed(3);
+      }
+
+      if (devicesTagline) {
+        const tagVisible = laptopVisible && taglineInRaw > 0.002 && taglineOutRaw < 0.998;
+        devicesTagline.style.opacity = tagVisible ? '1' : '0';
+        devicesTagline.style.visibility = tagVisible ? 'visible' : 'hidden';
+        if (tagVisible) {
+          const outEase = easeInCubic(taglineOutRaw);
+          devicesTagline.style.transform = `translate3d(-50%, ${(outEase * 36).toFixed(1)}px, 0)`;
+
+          const n = taglineWordEls.length;
+          for (let i = 0; i < n; i++) {
+            const el = taglineWordEls[i];
+            const inStart = (i / Math.max(1, n)) * 0.42;
+            const localIn = easeOutCubic(clamp01((taglineInRaw - inStart) / 0.58));
+            const outStart = ((n - 1 - i) / Math.max(1, n)) * 0.28;
+            const localOut = easeInCubic(clamp01((taglineOutRaw - outStart) / 0.72));
+            const wOp = localIn * (1 - localOut);
+            const wY = (1 - localIn) * 26 + localOut * 22;
+            const wScale = (0.92 + 0.08 * localIn) * (1 - 0.04 * localOut);
+            el.style.opacity = wOp.toFixed(3);
+            el.style.transform = `translate3d(0, ${wY.toFixed(1)}px, 0) scale(${wScale.toFixed(3)})`;
+          }
+
+          if (devicesTaglineBar) {
+            const barIn = easeOutCubic(clamp01((taglineInRaw - 0.28) / 0.65));
+            const barOut = easeInCubic(clamp01(taglineOutRaw / 0.55));
+            const barScale = barIn * (1 - barOut);
+            devicesTaglineBar.style.opacity = (barIn * (1 - barOut)).toFixed(3);
+            devicesTaglineBar.style.transform = `scaleX(${barScale.toFixed(3)})`;
+          }
+        }
       }
 
       if (laptopVisible) {
