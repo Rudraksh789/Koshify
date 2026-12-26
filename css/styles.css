@@ -213,7 +213,7 @@ body.is-ready .bg-ambient {
 .hero-content {
   position: relative;
   z-index: 5;
-  width: min(820px, 90vw);
+  width: min(980px, 92vw);
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -303,7 +303,7 @@ body.is-ready .bg-ambient {
   font-family: 'Fredoka', sans-serif;
   font-weight: 700;
   font-size: clamp(4.2rem, 9.8vw, 7.6rem);
-  line-height: 1.04;
+  line-height: 1.15;
   letter-spacing: -0.02em;
   color: var(--ink);
   opacity: 0;
@@ -321,6 +321,9 @@ body.is-ready .bg-ambient {
 .wm-char {
   display: inline-block;
   position: relative;
+  /* Extra vertical room prevents overflow:hidden from clipping the descender of 'y' */
+  padding-bottom: 0.22em;
+  margin-bottom: -0.22em;
   transition:
     max-width 0.78s cubic-bezier(0.22, 1, 0.36, 1),
     opacity 0.55s ease,
@@ -387,8 +390,8 @@ body.is-ready .bg-ambient {
 .build-box {
   position: relative;
   width: 100%;
-  padding: 8px 16px;
-  margin-bottom: clamp(8px, 1.4vh, 14px);
+  padding: 10px 16px;
+  margin-bottom: clamp(12px, 1.8vh, 20px);
 }
 
 .build-box--body {
@@ -476,8 +479,9 @@ body.is-ready .bg-ambient {
 .hero-headline {
   font-family: 'Fredoka', sans-serif;
   font-weight: 700;
-  font-size: clamp(1.5rem, 3.2vw, 2.55rem);
-  line-height: 1.15;
+  font-size: clamp(1.42rem, 2.55vw, 2.22rem);
+  line-height: 1.28;
+  padding-bottom: 6px;
   color: var(--ink);
   letter-spacing: -0.015em;
 }
@@ -486,6 +490,7 @@ body.is-ready .bg-ambient {
   color: var(--emerald);
   position: relative;
   display: inline-block;
+  white-space: nowrap;
 }
 
 .hero-headline .accent-text::after {
@@ -493,10 +498,10 @@ body.is-ready .bg-ambient {
   position: absolute;
   left: 0;
   right: 0;
-  bottom: 0.04em;
+  bottom: 0.02em;
   height: 4px;
   border-radius: 2px;
-  background: rgba(229, 169, 59, 0.45);
+  background: rgba(229, 169, 59, 0.50);
 }
 
 .hero-body {

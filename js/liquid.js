@@ -140,7 +140,10 @@
       ctx.textBaseline = 'top';
       ctx.textAlign = 'center';
 
-      const words = el.textContent.trim().replace(/\s+/g, ' ').split(' ');
+      const rawText = el.textContent.trim().replace(/\s+/g, ' ');
+      const words = highlightPhrase
+        ? rawText.replace('Lifelong Wisdom.', 'Lifelong\u00A0Wisdom.').split(' ')
+        : rawText.split(' ');
       const lines = [];
       let cur = '';
       for (const w of words) {
@@ -155,22 +158,22 @@
       if (cur) lines.push(cur);
 
       lines.forEach((line, idx) => {
-        const ly = r.top + idx * lineHeight;
+        const ly = r.top + idx * lineHeight + Math.max(0, (lineHeight - fontSize) * 0.25);
         const cx = r.left + r.width / 2;
-        if (highlightPhrase && (line.includes('Lifelong') || line.includes('Wisdom.'))) {
+        if (highlightPhrase && line.includes('Lifelong\u00A0Wisdom.')) {
           const tokens = line.split(' ');
           const lw = ctx.measureText(line).width;
           let wx = cx - lw / 2;
           ctx.textAlign = 'left';
           tokens.forEach((tok, ti) => {
-            const isHi = tok === 'Lifelong' || tok === 'Wisdom.';
+            const isHi = tok === 'Lifelong\u00A0Wisdom.';
             ctx.fillStyle = isHi ? '#166552' : '#1A2536';
             const chunk = ti < tokens.length - 1 ? `${tok} ` : tok;
             const cw = ctx.measureText(chunk).width;
             ctx.fillText(chunk, wx, ly);
             if (isHi) {
-              ctx.fillStyle = 'rgba(229, 169, 59, 0.45)';
-              ctx.fillRect(wx, ly + fontSize * 0.96, ctx.measureText(tok).width, 4);
+              ctx.fillStyle = 'rgba(229, 169, 59, 0.50)';
+              ctx.fillRect(wx, ly + fontSize * 1.0, ctx.measureText(tok).width, 4);
             }
             wx += cw;
           });
@@ -217,14 +220,14 @@
     const liquidCanvas = document.getElementById('liquid-canvas');
     if (!liquidCanvas) return;
 
-    let dpr = 1.0;
+    let dpr = Math.min(window.devicePixelRatio || 1, 2);
     let vw = window.innerWidth;
     let vh = window.innerHeight;
 
     const texCanvas = document.createElement('canvas');
 
     function syncSize() {
-      dpr = 1.0;
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
       const rect = liquidCanvas.parentElement.getBoundingClientRect();
       vw = rect.width || window.innerWidth;
       vh = rect.height || window.innerHeight;
