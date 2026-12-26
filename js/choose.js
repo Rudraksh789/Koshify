@@ -706,6 +706,17 @@
     const laptopVideoWrap = document.getElementById('laptop-video-wrap');
     const dashBgFill = document.getElementById('dash-bg-fill');
     const dashLiveFrame = document.getElementById('dash-live-frame');
+    const dashLiveCanvas = document.getElementById('dash-live-canvas');
+    const dashLiveCtx = dashLiveCanvas ? dashLiveCanvas.getContext('2d', { alpha: false }) : null;
+    const portalDim = document.getElementById('portal-dim');
+    const portalCenterWash = document.getElementById('portal-center-wash');
+    const portalHeroTitle = document.getElementById('portal-hero-title');
+    const portalBriefEls = [
+      document.getElementById('portal-brief-0'),
+      document.getElementById('portal-brief-1'),
+      document.getElementById('portal-brief-2'),
+      document.getElementById('portal-brief-3')
+    ];
     const laptopZoomVignette = document.getElementById('laptop-zoom-vignette');
     const laptopCanvas = document.getElementById('laptop-canvas');
     const laptopCtx = laptopCanvas ? laptopCanvas.getContext('2d', { alpha: false }) : null;
@@ -789,6 +800,57 @@
     } else {
       setTimeout(preloadLaptopFrames, 400);
     }
+
+    // 37-frame Student Portal showcase (d_001.jpg is crisp 1920x1068, d_002..d_037 are 1280x712)
+    // Contact-sheet verified boundaries:
+    //   Dashboard: 1..11 | Curriculum: 12..22 | Kosh AI: 23..30 (cards stack 23..26) | Profile: 31..37
+    const DASH_FRAME_COUNT = 37;
+    const dashFrames = new Array(DASH_FRAME_COUNT);
+    let dashFramesPreloaded = false;
+    let lastDrawnDashFrame = -1;
+
+    function drawDashFrame(idx) {
+      if (!dashLiveCtx || !dashLiveCanvas) return;
+      const clampedIdx = Math.max(0, Math.min(DASH_FRAME_COUNT - 1, idx));
+      if (clampedIdx === lastDrawnDashFrame) return;
+      const img = dashFrames[clampedIdx];
+      if (img && img.complete && img.naturalWidth > 0) {
+        dashLiveCtx.drawImage(img, 0, 0, dashLiveCanvas.width, dashLiveCanvas.height);
+        lastDrawnDashFrame = clampedIdx;
+        return;
+      }
+      for (let off = 1; off < DASH_FRAME_COUNT; off++) {
+        const prev = dashFrames[clampedIdx - off];
+        if (prev && prev.complete && prev.naturalWidth > 0) {
+          dashLiveCtx.drawImage(prev, 0, 0, dashLiveCanvas.width, dashLiveCanvas.height);
+          return;
+        }
+        const next = dashFrames[clampedIdx + off];
+        if (next && next.complete && next.naturalWidth > 0) {
+          dashLiveCtx.drawImage(next, 0, 0, dashLiveCanvas.width, dashLiveCanvas.height);
+          return;
+        }
+      }
+    }
+
+    function preloadDashFrames() {
+      if (dashFramesPreloaded) return;
+      dashFramesPreloaded = true;
+      const loadOne = (i) => {
+        if (dashFrames[i]) return;
+        const img = new Image();
+        img.decoding = 'async';
+        img.src = `Assets/Graphics/dashboard-frames/d_${String(i + 1).padStart(3, '0')}.jpg${i === 0 ? '?v=2' : ''}`;
+        if (i === 0) {
+          img.onload = () => { if (lastDrawnDashFrame < 0) drawDashFrame(0); };
+        }
+        dashFrames[i] = img;
+      };
+      // Load hero frame 1 and section entry frames first for instant smoothness
+      [0, 11, 22, 25, 30, 36].forEach(loadOne);
+      for (let i = 0; i < DASH_FRAME_COUNT; i++) loadOne(i);
+    }
+    preloadDashFrames();
 
     onlyWindChars = buildPersistentWindChars(onlyTyped, ONLY_TEXT, 'wind-char');
     everyWindChars = buildPersistentWindChars(everydayLine, EVERY_TEXT, 'wind-char');
@@ -910,9 +972,13 @@
       lastTime = now;
       curP = lerp(curP, tgtP, 1 - Math.exp(-12 * dt));
 
-      // Map new 1920vh track: 0.000 -> 0.78125 replays Stages 1-4A at exact original 1500vh timing!
+      // Map 3320vh track seamlessly:
+      //   0.000 -> 0.5783 (first 1920vh): Stages 1-4E mapped 1:1 to exact previous timing
+      //   0.5783 -> 1.000 (next 1400vh): Apple-style Student Portal showcase (Title -> Dashboard -> Curriculum -> Kosh AI -> Profile)
       const rawP = curP;
-      const stageP = clamp01(rawP * (1920 / 1500));
+      const zoomPhaseP = clamp01(rawP * (3320 / 1920));
+      const stageP = clamp01(rawP * (3320 / 1500));
+      const portalP = clamp01((rawP - (1920 / 3320)) / (1400 / 3320));
 
       if (scrollCue && introDone) {
         scrollCue.style.opacity = Math.max(0, 1 - stageP * 20).toFixed(3);
@@ -1114,18 +1180,18 @@
 
       if (stageP >= 0.55) preloadLaptopFrames();
 
-      // ---- STAGE 4B/4C/4D (rawP 0.782 -> 0.915): BOTTOM TAGLINE ENTER -> HOLD -> EXIT DOWN ----
+      // ---- STAGE 4B/4C/4D (zoomPhaseP 0.782 -> 0.915): BOTTOM TAGLINE ENTER -> HOLD -> EXIT DOWN ----
       const taglineInRaw = prefersReducedMotion
-        ? (rawP >= 0.782 ? 1 : 0)
-        : clamp01((rawP - 0.782) / 0.048);
+        ? (zoomPhaseP >= 0.782 ? 1 : 0)
+        : clamp01((zoomPhaseP - 0.782) / 0.048);
       const taglineOutRaw = prefersReducedMotion
         ? 0
-        : clamp01((rawP - 0.875) / 0.040);
+        : clamp01((zoomPhaseP - 0.875) / 0.040);
 
-      // ---- STAGE 4E (rawP 0.892 -> 0.984): ZOOM INTO LAPTOP SCREEN -> FULL-SCREEN KOSHIFY WORDMARK ----
+      // ---- STAGE 4E (zoomPhaseP 0.892 -> 0.984): ZOOM INTO LAPTOP SCREEN ----
       const zoomRaw = prefersReducedMotion
         ? 0
-        : clamp01((rawP - 0.892) / 0.092);
+        : clamp01((zoomPhaseP - 0.892) / 0.092);
       const zEase = easeInOutCubic(zoomRaw);
 
       if (laptopStage) {
@@ -1167,6 +1233,93 @@
           // Matches laptopVideoWrap's exact live screen center (0px drift at every frame!)
           const centerY = lerp(-zoomShiftY, finalOffsetY, zEase);
           dashLiveFrame.style.transform = `translate3d(-50%, calc(-50% + ${centerY.toFixed(2)}px), 0) scale(${relScale.toFixed(4)})`;
+        }
+      }
+
+      // ---- STAGE 5 (portalP 0.00 -> 1.00 = 1400vh): APPLE-STYLE STUDENT PORTAL TOUR ----
+      // Syncs video frames 1->37 strictly to each section's exact contact-sheet boundary
+      if (laptopVisible) {
+        let targetDashIdx = 0; // Frame 1 (index 0) during zoom & "The Student Portal" title
+        if (portalP >= 0.17 && portalP < 0.34) {
+          // Dashboard: frames 1 -> 10 (indices 0 -> 9)
+          targetDashIdx = Math.round(lerp(0, 9, (portalP - 0.17) / 0.17));
+        } else if (portalP >= 0.34 && portalP < 0.39) {
+          // Click transition into Curriculum: frames 10 -> 12 (indices 9 -> 11)
+          targetDashIdx = Math.round(lerp(9, 11, (portalP - 0.34) / 0.05));
+        } else if (portalP >= 0.39 && portalP < 0.56) {
+          // Curriculum: frames 12 -> 22 (indices 11 -> 21)
+          targetDashIdx = Math.round(lerp(11, 21, (portalP - 0.39) / 0.17));
+        } else if (portalP >= 0.56 && portalP < 0.61) {
+          // Click transition into Kosh AI: frames 22 -> 24 (indices 21 -> 23)
+          targetDashIdx = Math.round(lerp(21, 23, (portalP - 0.56) / 0.05));
+        } else if (portalP >= 0.61 && portalP < 0.79) {
+          // Kosh AI: cards stack quickly 24 -> 26 (indices 23 -> 25), then calm hold 26 -> 29 (25 -> 28)
+          const kp = (portalP - 0.61) / 0.18;
+          targetDashIdx = kp < 0.25
+            ? Math.round(lerp(23, 25, kp / 0.25))
+            : Math.round(lerp(25, 28, (kp - 0.25) / 0.75));
+        } else if (portalP >= 0.79 && portalP < 0.83) {
+          // Click transition into Student Profile: frames 29 -> 31 (indices 28 -> 30)
+          targetDashIdx = Math.round(lerp(28, 30, (portalP - 0.79) / 0.04));
+        } else if (portalP >= 0.83) {
+          // Student Profile: frames 31 -> 37 (indices 30 -> 36)
+          targetDashIdx = Math.round(lerp(30, 36, clamp01((portalP - 0.83) / 0.15)));
+        }
+        drawDashFrame(targetDashIdx);
+      }
+
+      if (portalDim) {
+        const dimP = easeOutCubic(clamp01(portalP / 0.06));
+        const showDim = laptopVisible && dimP > 0.002;
+        portalDim.style.opacity = showDim ? dimP.toFixed(3) : '0';
+        portalDim.style.visibility = showDim ? 'visible' : 'hidden';
+      }
+
+      if (portalCenterWash) {
+        // Soft center dim strictly during "The Student Portal" center hero title
+        const washIn = easeOutCubic(clamp01((portalP - 0.01) / 0.05));
+        const washOut = easeInCubic(clamp01((portalP - 0.12) / 0.05));
+        const washOp = washIn * (1 - washOut);
+        const showWash = laptopVisible && washOp > 0.002;
+        portalCenterWash.style.opacity = showWash ? washOp.toFixed(3) : '0';
+        portalCenterWash.style.visibility = showWash ? 'visible' : 'hidden';
+      }
+
+      if (portalHeroTitle) {
+        const tIn = easeOutCubic(clamp01((portalP - 0.025) / 0.05));
+        const tOut = easeInCubic(clamp01((portalP - 0.125) / 0.04));
+        const tOp = tIn * (1 - tOut);
+        const showT = laptopVisible && tOp > 0.002;
+        portalHeroTitle.style.opacity = showT ? tOp.toFixed(3) : '0';
+        portalHeroTitle.style.visibility = showT ? 'visible' : 'hidden';
+        if (showT) {
+          const yOff = (1 - tIn) * 32 - tOut * 28;
+          const sc = (0.93 + 0.07 * tIn) * (1 - 0.04 * tOut);
+          portalHeroTitle.style.transform = `translate3d(-50%, calc(-50% + ${yOff.toFixed(1)}px), 0) scale(${sc.toFixed(3)})`;
+        }
+      }
+
+      // 4 Apple-style bottom briefs: [inStart, inEnd, outStart, outEnd]
+      const briefWindows = [
+        [0.17, 0.215, 0.305, 0.34], // Dashboard
+        [0.39, 0.435, 0.525, 0.56], // Curriculum
+        [0.61, 0.655, 0.750, 0.79], // Kosh AI
+        [0.83, 0.875, 1.050, 1.10]  // Student Profile (stays crisp at end)
+      ];
+      for (let i = 0; i < portalBriefEls.length; i++) {
+        const el = portalBriefEls[i];
+        if (!el) continue;
+        const [sIn, eIn, sOut, eOut] = briefWindows[i];
+        const bIn = easeOutCubic(clamp01((portalP - sIn) / Math.max(0.001, eIn - sIn)));
+        const bOut = sOut <= 1 ? easeInCubic(clamp01((portalP - sOut) / Math.max(0.001, eOut - sOut))) : 0;
+        const bOp = bIn * (1 - bOut);
+        const showB = laptopVisible && bOp > 0.002;
+        el.style.opacity = showB ? bOp.toFixed(3) : '0';
+        el.style.visibility = showB ? 'visible' : 'hidden';
+        if (showB) {
+          const yOff = (1 - bIn) * 26 + bOut * 20;
+          const sc = (0.96 + 0.04 * bIn) * (1 - 0.02 * bOut);
+          el.style.transform = `translate3d(-50%, ${yOff.toFixed(1)}px, 0) scale(${sc.toFixed(3)})`;
         }
       }
 

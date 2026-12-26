@@ -21,7 +21,7 @@
     href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Mono:wght@400;500&family=Fredoka:wght@600;700&family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
     rel="stylesheet"
   />
-  <link rel="stylesheet" href="css/choose.css?v=6" />
+  <link rel="stylesheet" href="css/choose.css?v=7" />
 </head>
 <body class="is-locked">
   <!-- Ambient Dark Background -->
@@ -199,13 +199,44 @@
         </div>
         <div class="dash-bg-fill" id="dash-bg-fill" aria-hidden="true"></div>
         <div class="dash-live-frame" id="dash-live-frame" aria-hidden="true">
-          <img
-            id="dash-live-img"
-            class="dash-live-img"
-            src="Assets/Graphics/dashboard-frames/d_001.jpg?v=2"
-            alt="Koshify Student Portal Dashboard"
-            decoding="async"
-          />
+          <canvas
+            id="dash-live-canvas"
+            class="dash-live-canvas"
+            width="1920"
+            height="1068"
+          ></canvas>
+        </div>
+        <div class="portal-dim" id="portal-dim" aria-hidden="true"></div>
+        <div class="portal-center-wash" id="portal-center-wash" aria-hidden="true"></div>
+        <div class="portal-story-overlay" id="portal-story-overlay" aria-hidden="true">
+          <div class="portal-hero-title" id="portal-hero-title">
+            <span class="portal-hero-kicker">INTRODUCING</span>
+            <h2 class="portal-hero-heading">The Student <span class="portal-accent">Portal.</span></h2>
+          </div>
+
+          <div class="portal-brief" id="portal-brief-0" data-brief="dashboard">
+            <span class="portal-brief-pill">Dashboard</span>
+            <h3 class="portal-brief-title">Everything at a glance.</h3>
+            <p class="portal-brief-copy">Track daily session limits, earned Kosh stars, quiz mastery, and unit-by-unit progress in one calm view.</p>
+          </div>
+
+          <div class="portal-brief" id="portal-brief-1" data-brief="curriculum">
+            <span class="portal-brief-pill">Curriculum</span>
+            <h3 class="portal-brief-title">Structured, bite-sized learning.</h3>
+            <p class="portal-brief-copy">100 guided sessions across 10 units—interactive stories, activities, and quizzes unlocked one day at a time.</p>
+          </div>
+
+          <div class="portal-brief" id="portal-brief-2" data-brief="koshai">
+            <span class="portal-brief-pill">Kosh AI</span>
+            <h3 class="portal-brief-title">A mentor built for every doubt.</h3>
+            <p class="portal-brief-copy">A syllabus-aware AI tutor that answers safely in kid-friendly language and saves every past conversation.</p>
+          </div>
+
+          <div class="portal-brief" id="portal-brief-3" data-brief="profile">
+            <span class="portal-brief-pill">Student Profile</span>
+            <h3 class="portal-brief-title">Your learning identity, organized.</h3>
+            <p class="portal-brief-copy">School details, enrolled program, overall mastery stats, and parent contact information—all in one place.</p>
+          </div>
         </div>
         <div class="laptop-zoom-vignette" id="laptop-zoom-vignette" aria-hidden="true"></div>
         <div class="devices-tagline" id="devices-tagline" aria-label="Accessible from anywhere, anytime.">
@@ -216,6 +247,6 @@
     </div>
   </section>
 
-  <script src="js/choose.js?v=6"></script>
+  <script src="js/choose.js?v=7"></script>
 </body>
 </html>
