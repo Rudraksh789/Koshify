@@ -195,9 +195,15 @@
   color: #475569;
 }
 
+.pin-input-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
 .pin-field input {
   width: 100%;
-  padding: 12px 14px;
+  padding: 12px 44px 12px 14px;
   border-radius: 12px;
   border: 1.5px solid #CBD5E1;
   background: #F8FAFC;
@@ -207,6 +213,29 @@
   letter-spacing: 0.18em;
   outline: none;
   transition: border-color 0.16s ease, background 0.16s ease;
+}
+
+.pin-eye-btn {
+  position: absolute;
+  right: 8px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 32px;
+  height: 32px;
+  border: none;
+  border-radius: 8px;
+  background: transparent;
+  color: #64748B;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: color 0.14s ease, background 0.14s ease;
+}
+
+.pin-eye-btn:hover {
+  color: #0D5C4E;
+  background: rgba(20, 123, 104, 0.08);
 }
 
 .pin-field input::placeholder {

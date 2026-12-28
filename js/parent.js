@@ -522,6 +522,39 @@
   const btnChangeStudentPin = document.getElementById('btn-change-student-pin');
   const btnChangeParentPin = document.getElementById('btn-change-parent-pin');
 
+  const pinEyeBtns = Array.from(document.querySelectorAll('.pin-eye-btn[data-toggle-pin]'));
+
+  function setPinVisibility(btn, visible) {
+    const targetId = btn?.dataset?.togglePin;
+    const input = targetId ? document.getElementById(targetId) : null;
+    if (!input) return;
+    input.type = visible ? 'text' : 'password';
+    btn.setAttribute('aria-pressed', String(visible));
+    const openIcon = btn.querySelector('.pin-eye-open');
+    const closedIcon = btn.querySelector('.pin-eye-closed');
+    if (openIcon) openIcon.hidden = visible;
+    if (closedIcon) closedIcon.hidden = !visible;
+    const labelText = input.id === 'pin-old-input'
+      ? 'Old PIN'
+      : input.id === 'pin-new-input'
+        ? 'New PIN'
+        : 'Confirm New PIN';
+    btn.setAttribute('aria-label', `${visible ? 'Hide' : 'Show'} ${labelText}`);
+  }
+
+  pinEyeBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const targetId = btn.dataset.togglePin;
+      const input = targetId ? document.getElementById(targetId) : null;
+      if (!input) return;
+      setPinVisibility(btn, input.type === 'password');
+    });
+  });
+
+  function resetPinVisibility() {
+    pinEyeBtns.forEach((btn) => setPinVisibility(btn, false));
+  }
+
   let activePinTarget = null;
   let pinCloseTimer = null;
 
@@ -570,6 +603,7 @@
     if (pinOldInput) pinOldInput.value = '';
     if (pinNewInput) pinNewInput.value = '';
     if (pinConfirmInput) pinConfirmInput.value = '';
+    resetPinVisibility();
     if (pinSubmitBtn) {
       pinSubmitBtn.disabled = false;
       pinSubmitBtn.textContent = 'Update PIN';
