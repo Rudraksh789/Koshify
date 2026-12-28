@@ -1,8 +1,297 @@
 /* ================= PARENT PORTAL STYLES ================= */
 /* Loaded after css/student.css and css/kosh-ai.css on parent.html only */
 
-.dash-topbar--parent {
+.dash-topbar--parent,
+.prof-topbar--parent {
   padding-right: 0;
+}
+
+/* ================= PORTAL PIN SETTINGS CARD (PARENT PROFILE ONLY) ================= */
+.prof-pin-card {
+  margin-top: 20px;
+  padding: 22px 28px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+
+.prof-pin-copy {
+  flex: 1;
+  min-width: 240px;
+}
+
+.prof-pin-card .prof-card-title {
+  margin-bottom: 6px;
+}
+
+.prof-pin-desc {
+  margin: 0;
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: #64748B;
+}
+
+.prof-pin-desc code {
+  padding: 1px 6px;
+  border-radius: 6px;
+  background: #F1F5F9;
+  color: #0F172A;
+  font-family: 'DM Mono', monospace;
+  font-size: 12.5px;
+  font-weight: 600;
+}
+
+.prof-pin-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  flex-shrink: 0;
+}
+
+.prof-pin-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 11px 18px;
+  border-radius: 12px;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 13.5px;
+  font-weight: 700;
+  cursor: pointer;
+  border: 1.5px solid transparent;
+  transition: transform 0.16s ease, box-shadow 0.16s ease, background 0.16s ease;
+}
+
+.prof-pin-btn:hover {
+  transform: translateY(-1px);
+}
+
+.prof-pin-btn--student {
+  background: linear-gradient(135deg, #0D5C4E 0%, #147B68 100%);
+  color: #FFFFFF;
+  box-shadow: 0 8px 18px rgba(13, 92, 78, 0.22);
+}
+
+.prof-pin-btn--student:hover {
+  box-shadow: 0 12px 24px rgba(13, 92, 78, 0.30);
+}
+
+.prof-pin-btn--parent {
+  background: #F0FDF4;
+  border-color: rgba(20, 123, 104, 0.32);
+  color: #0D5C4E;
+}
+
+.prof-pin-btn--parent:hover {
+  background: #DCFCE7;
+}
+
+/* ================= IN-PAGE CHANGE PIN MODAL ================= */
+.pin-modal-backdrop[hidden] {
+  display: none !important;
+}
+
+.pin-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  background: rgba(8, 22, 19, 0.60);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.pin-modal-card {
+  position: relative;
+  width: min(440px, 100%);
+  border-radius: 22px;
+  background: #FFFFFF;
+  border: 1px solid #E2E8F0;
+  box-shadow: 0 28px 64px rgba(15, 23, 42, 0.26);
+  padding: 28px 28px 24px;
+  animation: pinModalIn 0.24s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes pinModalIn {
+  from { opacity: 0; transform: translateY(14px) scale(0.96); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.pin-modal-close {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 1px solid #E2E8F0;
+  background: #F8FAFC;
+  color: #475569;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.pin-modal-close:hover {
+  background: #F1F5F9;
+  color: #0F172A;
+}
+
+.pin-modal-badge {
+  display: inline-flex;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: #ECFDF5;
+  color: #047857;
+  font-family: 'DM Mono', monospace;
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+
+.pin-modal-title {
+  margin: 0;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 21px;
+  font-weight: 800;
+  color: #0F172A;
+}
+
+.pin-modal-sub {
+  margin: 6px 0 18px;
+  font-size: 13.5px;
+  color: #64748B;
+  line-height: 1.45;
+}
+
+.pin-modal-form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.pin-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.pin-field label {
+  font-family: 'DM Mono', monospace;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #475569;
+}
+
+.pin-field input {
+  width: 100%;
+  padding: 12px 14px;
+  border-radius: 12px;
+  border: 1.5px solid #CBD5E1;
+  background: #F8FAFC;
+  color: #0F172A;
+  font-family: 'DM Mono', monospace;
+  font-size: 16px;
+  letter-spacing: 0.18em;
+  outline: none;
+  transition: border-color 0.16s ease, background 0.16s ease;
+}
+
+.pin-field input::placeholder {
+  font-family: 'Inter', sans-serif;
+  font-size: 13px;
+  letter-spacing: 0;
+  color: #94A3B8;
+}
+
+.pin-field input:focus {
+  border-color: #147B68;
+  background: #FFFFFF;
+}
+
+.pin-modal-alert {
+  padding: 10px 13px;
+  border-radius: 10px;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.pin-modal-alert--error {
+  background: #FEF2F2;
+  border: 1px solid #FECACA;
+  color: #B91C1C;
+}
+
+.pin-modal-alert--success {
+  background: #ECFDF5;
+  border: 1px solid #A7F3D0;
+  color: #047857;
+}
+
+.pin-modal-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 4px;
+}
+
+.pin-modal-btn {
+  flex: 1;
+  padding: 12px 16px;
+  border-radius: 12px;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 13.5px;
+  font-weight: 700;
+  cursor: pointer;
+  border: 1.5px solid transparent;
+}
+
+.pin-modal-btn--cancel {
+  background: #F1F5F9;
+  color: #334155;
+}
+
+.pin-modal-btn--cancel:hover {
+  background: #E2E8F0;
+}
+
+.pin-modal-btn--submit {
+  background: linear-gradient(135deg, #0D5C4E 0%, #147B68 100%);
+  color: #FFFFFF;
+}
+
+.pin-modal-btn--submit:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+@media (max-width: 720px) {
+  .prof-pin-card {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 20px;
+  }
+
+  .prof-pin-actions {
+    width: 100%;
+    flex-direction: column;
+  }
+
+  .prof-pin-btn {
+    width: 100%;
+  }
 }
 
 .dash-hero-glass-box {

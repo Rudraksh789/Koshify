@@ -1,6 +1,7 @@
 const { getFirebaseAdmin } = require("./_lib/firebaseAdmin");
 const {
   verifyIdToken,
+  hashSecret,
   verifySecret,
   checkRateLimit,
   recordFailedAttempt,
@@ -413,6 +414,97 @@ async function handleDeleteAllKoshChats(req, res, body) {
   return res.status(200).json({ success: true, deletedCount: snap.size });
 }
 
+async function handleChangePin(req, res, body) {
+  const decoded = await verifyIdToken(req, ["parent"]);
+  const studentId = String(body.studentId || decoded.studentId || "").trim();
+  const target = String(body.target || "").trim().toLowerCase();
+  const oldPin = String(body.oldPin || "").trim();
+  const newPin = String(body.newPin || "").trim();
+  const confirmPin = String(body.confirmPin || "").trim();
+
+  if (!/^\d{9}$/.test(studentId) || decoded.studentId !== studentId) {
+    return res.status(403).json({ error: "Access denied. You can only change PINs for your linked account." });
+  }
+  if (target !== "student" && target !== "parent") {
+    return res.status(400).json({ error: "Invalid PIN target." });
+  }
+  if (!/^\d{4}$/.test(oldPin)) {
+    return res.status(400).json({ error: "Please enter the valid 4-digit old PIN." });
+  }
+  if (!/^\d{4}$/.test(newPin)) {
+    return res.status(400).json({ error: "New PIN must be exactly 4 digits." });
+  }
+  if (newPin !== confirmPin) {
+    return res.status(400).json({ error: "New PIN and Confirm PIN do not match." });
+  }
+  if (newPin === oldPin) {
+    return res.status(400).json({ error: "New PIN must be different from the old PIN." });
+  }
+
+  const { db } = getFirebaseAdmin();
+  const { FieldValue } = require("firebase-admin").firestore;
+  const studentRef = db.collection("students").doc(studentId);
+  const credRef = studentRef.collection("private").doc("credentials");
+
+  const [studentSnap, credSnap] = await Promise.all([
+    studentRef.get(),
+    credRef.get()
+  ]);
+
+  if (!studentSnap.exists) {
+    return res.status(404).json({ error: "Student record not found." });
+  }
+
+  const studentData = studentSnap.data() || {};
+  const credData = credSnap.exists ? (credSnap.data() || {}) : {};
+
+  // Verify old PIN against plaintext (if still un-changed) or stored hash
+  const plainPin = target === "student" ? studentData.studentPin : studentData.parentPin;
+  const storedHash = target === "student" ? credData.studentPinHash : credData.parentPinHash;
+
+  let isOldValid = false;
+  if (plainPin && String(plainPin).trim() === oldPin) {
+    isOldValid = true;
+  } else if (storedHash) {
+    isOldValid = await verifySecret(oldPin, storedHash);
+  }
+
+  if (!isOldValid) {
+    const label = target === "student" ? "Student" : "Parent";
+    return res.status(401).json({ error: `Current ${label} PIN is incorrect.` });
+  }
+
+  const newPinHash = await hashSecret(newPin);
+  const nowIso = new Date().toISOString();
+
+  // Save ONLY the hash in private credentials
+  await credRef.set(
+    {
+      ...credData,
+      ...(target === "student" ? { studentPinHash: newPinHash } : { parentPinHash: newPinHash }),
+      updatedAt: nowIso
+    },
+    { merge: true }
+  );
+
+  // Remove plaintext PIN from student doc and flag as changed so Admin Portal shows ####
+  const docUpdate =
+    target === "student"
+      ? { studentPin: FieldValue.delete(), studentPinChanged: true, updatedAt: nowIso }
+      : { parentPin: FieldValue.delete(), parentPinChanged: true, updatedAt: nowIso };
+  await studentRef.update(docUpdate);
+
+  // Clear any stale login lockout for this student ID
+  await db.collection("loginAttempts").doc(`student_${studentId}`).delete().catch(() => {});
+
+  return res.status(200).json({
+    success: true,
+    target,
+    studentId,
+    message: `${target === "student" ? "Student" : "Parent"} PIN updated successfully.`
+  });
+}
+
 module.exports = async (req, res) => {
   try {
     if (req.method === "GET") {
@@ -434,6 +526,8 @@ module.exports = async (req, res) => {
     switch (action) {
       case "login":
         return await handleLogin(req, res, body);
+      case "change-pin":
+        return await handleChangePin(req, res, body);
       case "get-kosh-chats":
         return await handleGetKoshChats(req, res, body);
       case "save-kosh-chat":

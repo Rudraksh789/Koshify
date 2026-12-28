@@ -505,6 +505,194 @@
     }
   });
 
+  // ================= IN-PAGE PORTAL PIN CHANGE MODAL =================
+  const pinModal = document.getElementById('pin-change-modal');
+  const pinForm = document.getElementById('pin-change-form');
+  const pinBadge = document.getElementById('pin-modal-badge');
+  const pinTitle = document.getElementById('pin-modal-title');
+  const pinSub = document.getElementById('pin-modal-sub');
+  const pinOldInput = document.getElementById('pin-old-input');
+  const pinNewInput = document.getElementById('pin-new-input');
+  const pinConfirmInput = document.getElementById('pin-confirm-input');
+  const pinErrorEl = document.getElementById('pin-modal-error');
+  const pinSuccessEl = document.getElementById('pin-modal-success');
+  const pinSubmitBtn = document.getElementById('pin-modal-submit');
+  const pinCancelBtn = document.getElementById('pin-modal-cancel');
+  const pinCloseBtn = document.getElementById('pin-modal-close');
+  const btnChangeStudentPin = document.getElementById('btn-change-student-pin');
+  const btnChangeParentPin = document.getElementById('btn-change-parent-pin');
+
+  let activePinTarget = null;
+  let pinCloseTimer = null;
+
+  function showPinError(msg) {
+    if (pinSuccessEl) pinSuccessEl.hidden = true;
+    if (pinErrorEl) {
+      pinErrorEl.textContent = msg;
+      pinErrorEl.hidden = false;
+    }
+  }
+
+  function showPinSuccess(msg) {
+    if (pinErrorEl) pinErrorEl.hidden = true;
+    if (pinSuccessEl) {
+      pinSuccessEl.textContent = msg;
+      pinSuccessEl.hidden = false;
+    }
+  }
+
+  function clearPinAlerts() {
+    if (pinErrorEl) {
+      pinErrorEl.textContent = '';
+      pinErrorEl.hidden = true;
+    }
+    if (pinSuccessEl) {
+      pinSuccessEl.textContent = '';
+      pinSuccessEl.hidden = true;
+    }
+  }
+
+  function openPinModal(target) {
+    if (!pinModal) return;
+    if (pinCloseTimer) {
+      clearTimeout(pinCloseTimer);
+      pinCloseTimer = null;
+    }
+    activePinTarget = target;
+    const isStudent = target === 'student';
+    if (pinBadge) pinBadge.textContent = isStudent ? 'Student Portal' : 'Parent Portal';
+    if (pinTitle) pinTitle.textContent = isStudent ? 'Change Student PIN' : 'Change Parent PIN';
+    if (pinSub) {
+      pinSub.textContent = isStudent
+        ? 'Enter the current 4-digit Student PIN and choose a new one. Once changed, it will be hidden from school admins (####).'
+        : 'Enter your current 4-digit Parent PIN and choose a new one. Once changed, it will be hidden from school admins (####).';
+    }
+    if (pinOldInput) pinOldInput.value = '';
+    if (pinNewInput) pinNewInput.value = '';
+    if (pinConfirmInput) pinConfirmInput.value = '';
+    if (pinSubmitBtn) {
+      pinSubmitBtn.disabled = false;
+      pinSubmitBtn.textContent = 'Update PIN';
+    }
+    clearPinAlerts();
+    pinModal.hidden = false;
+    setTimeout(() => pinOldInput?.focus(), 60);
+  }
+
+  function closePinModal() {
+    if (pinCloseTimer) {
+      clearTimeout(pinCloseTimer);
+      pinCloseTimer = null;
+    }
+    activePinTarget = null;
+    if (pinModal) pinModal.hidden = true;
+  }
+
+  // Enforce numeric-only 4-digit typing
+  [pinOldInput, pinNewInput, pinConfirmInput].forEach((input) => {
+    input?.addEventListener('input', () => {
+      input.value = input.value.replace(/\D/g, '').slice(0, 4);
+      clearPinAlerts();
+    });
+  });
+
+  btnChangeStudentPin?.addEventListener('click', () => openPinModal('student'));
+  btnChangeParentPin?.addEventListener('click', () => openPinModal('parent'));
+  pinCancelBtn?.addEventListener('click', closePinModal);
+  pinCloseBtn?.addEventListener('click', closePinModal);
+  pinModal?.addEventListener('click', (e) => {
+    if (e.target === pinModal) closePinModal();
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && pinModal && !pinModal.hidden) closePinModal();
+  });
+
+  pinForm?.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    if (!activePinTarget) return;
+
+    const oldPin = String(pinOldInput?.value || '').trim();
+    const newPin = String(pinNewInput?.value || '').trim();
+    const confirmPin = String(pinConfirmInput?.value || '').trim();
+    const label = activePinTarget === 'student' ? 'Student' : 'Parent';
+
+    if (!oldPin || !newPin || !confirmPin) {
+      showPinError('Please fill in all three PIN fields.');
+      return;
+    }
+    if (!/^\d{4}$/.test(oldPin)) {
+      showPinError(`Old ${label} PIN must be exactly 4 digits.`);
+      return;
+    }
+    if (!/^\d{4}$/.test(newPin)) {
+      showPinError('New PIN must be exactly 4 digits.');
+      return;
+    }
+    if (!/^\d{4}$/.test(confirmPin)) {
+      showPinError('Confirm PIN must be exactly 4 digits.');
+      return;
+    }
+    if (newPin !== confirmPin) {
+      showPinError('New PIN and Confirm New PIN do not match.');
+      return;
+    }
+    if (newPin === oldPin) {
+      showPinError('New PIN must be different from the old PIN.');
+      return;
+    }
+
+    const user = window.auth?.currentUser;
+    const studentId = window.CURRENT_PARENT_AUTH?.studentId;
+    if (!user || !studentId) {
+      showPinError('Session expired. Please sign in again.');
+      return;
+    }
+
+    if (pinSubmitBtn) {
+      pinSubmitBtn.disabled = true;
+      pinSubmitBtn.textContent = 'Updating...';
+    }
+    clearPinAlerts();
+
+    try {
+      const token = await user.getIdToken();
+      const res = await fetch('/api/student', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Authorization: `Bearer ${token}`
+        },
+        body: JSON.stringify({
+          action: 'change-pin',
+          studentId,
+          target: activePinTarget,
+          oldPin,
+          newPin,
+          confirmPin
+        })
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) {
+        showPinError(data.error || `Failed to update ${label} PIN.`);
+        if (pinSubmitBtn) {
+          pinSubmitBtn.disabled = false;
+          pinSubmitBtn.textContent = 'Update PIN';
+        }
+        return;
+      }
+
+      showPinSuccess(`${label} PIN updated! It is now hidden from school admins (####).`);
+      if (pinSubmitBtn) pinSubmitBtn.textContent = 'Updated!';
+      pinCloseTimer = setTimeout(closePinModal, 1500);
+    } catch (_) {
+      showPinError('Network error while updating PIN. Please try again.');
+      if (pinSubmitBtn) {
+        pinSubmitBtn.disabled = false;
+        pinSubmitBtn.textContent = 'Update PIN';
+      }
+    }
+  });
+
   // ================= SIDEBAR & TAB WIRING =================
   toggleBtn?.addEventListener('click', () => {
     setCollapsed(!sidebar.classList.contains('is-collapsed'));

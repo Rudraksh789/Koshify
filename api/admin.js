@@ -385,8 +385,14 @@ async function handleResetPin(req, res, body) {
   await credRef.set({ ...currentCreds, ...credUpdates }, { merge: true });
 
   const studentDocUpdates = {};
-  if (newStudentPin) studentDocUpdates.studentPin = newStudentPin;
-  if (newParentPin) studentDocUpdates.parentPin = newParentPin;
+  if (newStudentPin) {
+    studentDocUpdates.studentPin = newStudentPin;
+    studentDocUpdates.studentPinChanged = false;
+  }
+  if (newParentPin) {
+    studentDocUpdates.parentPin = newParentPin;
+    studentDocUpdates.parentPinChanged = false;
+  }
   if (Object.keys(studentDocUpdates).length > 0) {
     await studentRef.update(studentDocUpdates);
   }

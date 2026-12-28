@@ -113,6 +113,8 @@
     const sig = JSON.stringify(
       filtered.map((s) => {
         const p = computeStudentProgress(s);
+        const sPinText = s.studentPinChanged || !s.studentPin ? '####' : s.studentPin;
+        const pPinText = s.parentPinChanged || !s.parentPin ? '####' : s.parentPin;
         return [
           s.studentId,
           s.fullName || s.studentName || '',
@@ -120,10 +122,10 @@
           s.studentClass || '',
           s.section || '',
           s.rollNo || s.rollNumber || '',
-          s.studentPin || '',
+          sPinText,
           s.parentName || '',
           s.parentMobile || '',
-          s.parentPin || '',
+          pPinText,
           p.completed,
           p.stars
         ];
@@ -165,14 +167,14 @@
             </td>
             <td>
               <div class="mono-tag">${sid}</div>
-              <span class="pin-chip">PIN ${escapeHtml(s.studentPin || '----')}</span>
+              <span class="pin-chip">PIN ${escapeHtml(s.studentPinChanged || !s.studentPin ? '####' : s.studentPin)}</span>
             </td>
             <td><span class="class-pill">Class ${escapeHtml(s.studentClass)} · ${escapeHtml(s.section)}</span></td>
             <td class="mono-tag">#${roll}</td>
             <td>
               <div><strong>${escapeHtml(s.parentName || '-')}</strong></div>
               <div style="font-size:11.5px;color:#475569;">+91 ${escapeHtml(s.parentMobile || '-')}</div>
-              <span class="pin-chip pin-chip--parent">PIN ${escapeHtml(s.parentPin || '----')}</span>
+              <span class="pin-chip pin-chip--parent">PIN ${escapeHtml(s.parentPinChanged || !s.parentPin ? '####' : s.parentPin)}</span>
             </td>
             <td><span class="progress-pill">${completed}/${maxSess} · ${stars}★</span></td>
             <td class="td-actions">
@@ -371,8 +373,8 @@
 
     document.getElementById('cred-modal-name').textContent = student.fullName || student.studentName || 'Student';
     document.getElementById('cred-modal-id').textContent = student.studentId;
-    document.getElementById('cred-modal-student-pin').textContent = student.studentPin || '----';
-    document.getElementById('cred-modal-parent-pin').textContent = student.parentPin || '----';
+    document.getElementById('cred-modal-student-pin').textContent = student.studentPinChanged || !student.studentPin ? '####' : student.studentPin;
+    document.getElementById('cred-modal-parent-pin').textContent = student.parentPinChanged || !student.parentPin ? '####' : student.parentPin;
     document.getElementById('cred-modal-class-info').textContent = `Class ${student.studentClass} · Section ${student.section} · Roll #${student.rollNo || student.rollNumber || '1'}`;
     document.getElementById('cred-modal-parent-name').textContent = student.parentName || '-';
     document.getElementById('cred-modal-parent-mobile').textContent = `+91 ${student.parentMobile || '-'}`;

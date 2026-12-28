@@ -419,7 +419,7 @@
 
       <div class="tab-panel" id="tab-profile" hidden>
         <!-- Top Header Row -->
-        <header class="prof-topbar">
+        <header class="prof-topbar prof-topbar--parent">
           <h1 class="prof-heading">Student Profile</h1>
         </header>
 
@@ -592,8 +592,94 @@
           </div>
           <span class="prof-cert-badge">Certificate Coming Soon</span>
         </section>
+        <!-- Portal PIN Settings Card (Parent Portal Only) -->
+        <section class="prof-card prof-pin-card prof-stagger" style="--prof-delay: 240ms;" aria-label="Portal PIN settings">
+          <div class="prof-pin-copy">
+            <h3 class="prof-card-title">Portal PIN Settings</h3>
+            <p class="prof-pin-desc">Change the 4-digit login PIN for either portal. Once changed, the new PIN is encrypted and hidden from school admins (displayed as <code>####</code>).</p>
+          </div>
+          <div class="prof-pin-actions">
+            <button type="button" class="prof-pin-btn prof-pin-btn--student" id="btn-change-student-pin">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+              </svg>
+              <span>Change Student PIN</span>
+            </button>
+            <button type="button" class="prof-pin-btn prof-pin-btn--parent" id="btn-change-parent-pin">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+              </svg>
+              <span>Change Parent PIN</span>
+            </button>
+          </div>
+        </section>
       </div>
     </main>
+  </div>
+
+  <!-- ================= IN-PAGE CHANGE PIN MODAL (PARENT PORTAL ONLY) ================= -->
+  <div id="pin-change-modal" class="pin-modal-backdrop" hidden>
+    <div class="pin-modal-card" role="dialog" aria-modal="true" aria-labelledby="pin-modal-title">
+      <button type="button" class="pin-modal-close" id="pin-modal-close" aria-label="Close PIN modal">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+
+      <div class="pin-modal-head">
+        <span class="pin-modal-badge" id="pin-modal-badge">Security</span>
+        <h2 class="pin-modal-title" id="pin-modal-title">Change PIN</h2>
+        <p class="pin-modal-sub" id="pin-modal-sub">Enter your current 4-digit PIN and choose a new one.</p>
+      </div>
+
+      <form id="pin-change-form" class="pin-modal-form" novalidate autocomplete="off">
+        <div class="pin-field">
+          <label for="pin-old-input">Old PIN</label>
+          <input
+            type="password"
+            id="pin-old-input"
+            inputmode="numeric"
+            pattern="[0-9]*"
+            maxlength="4"
+            placeholder="Enter current 4-digit PIN"
+            autocomplete="off"
+          />
+        </div>
+
+        <div class="pin-field">
+          <label for="pin-new-input">New PIN</label>
+          <input
+            type="password"
+            id="pin-new-input"
+            inputmode="numeric"
+            pattern="[0-9]*"
+            maxlength="4"
+            placeholder="Enter new 4-digit PIN"
+            autocomplete="new-password"
+          />
+        </div>
+
+        <div class="pin-field">
+          <label for="pin-confirm-input">Confirm New PIN</label>
+          <input
+            type="password"
+            id="pin-confirm-input"
+            inputmode="numeric"
+            pattern="[0-9]*"
+            maxlength="4"
+            placeholder="Re-enter new 4-digit PIN"
+            autocomplete="new-password"
+          />
+        </div>
+
+        <div class="pin-modal-alert pin-modal-alert--error" id="pin-modal-error" hidden></div>
+        <div class="pin-modal-alert pin-modal-alert--success" id="pin-modal-success" hidden></div>
+
+        <div class="pin-modal-actions">
+          <button type="button" class="pin-modal-btn pin-modal-btn--cancel" id="pin-modal-cancel">Cancel</button>
+          <button type="submit" class="pin-modal-btn pin-modal-btn--submit" id="pin-modal-submit">Update PIN</button>
+        </div>
+      </form>
+    </div>
   </div>
 
   <!-- Firebase Auth & Firestore -->
