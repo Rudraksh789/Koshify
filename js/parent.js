@@ -564,8 +564,8 @@
     if (pinTitle) pinTitle.textContent = isStudent ? 'Change Student PIN' : 'Change Parent PIN';
     if (pinSub) {
       pinSub.textContent = isStudent
-        ? 'Enter the current 4-digit Student PIN and choose a new one. Once changed, it will be hidden from school admins (####).'
-        : 'Enter your current 4-digit Parent PIN and choose a new one. Once changed, it will be hidden from school admins (####).';
+        ? 'Enter the current 4-digit Student PIN and choose a new one.'
+        : 'Enter your current 4-digit Parent PIN and choose a new one.';
     }
     if (pinOldInput) pinOldInput.value = '';
     if (pinNewInput) pinNewInput.value = '';
@@ -681,7 +681,7 @@
         return;
       }
 
-      showPinSuccess(`${label} PIN updated! It is now hidden from school admins (####).`);
+      showPinSuccess(`${label} PIN updated successfully.`);
       if (pinSubmitBtn) pinSubmitBtn.textContent = 'Updated!';
       pinCloseTimer = setTimeout(closePinModal, 1500);
     } catch (_) {
