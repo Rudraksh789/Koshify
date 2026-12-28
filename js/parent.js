@@ -65,6 +65,15 @@
     return (g === 'girl' || g === 'female') ? '/Assets/Avatar/Girl.png' : '/Assets/Avatar/Boy.png';
   }
 
+  function formatIndianMobile(raw) {
+    const digits = String(raw || '').replace(/\D/g, '');
+    if (digits.length === 10) return `+91 ${digits.slice(0, 5)} ${digits.slice(5)}`;
+    if (digits.length === 12 && digits.startsWith('91')) {
+      return `+91 ${digits.slice(2, 7)} ${digits.slice(7)}`;
+    }
+    return raw ? String(raw) : '+91 98765 43210';
+  }
+
   function loadSessionTitleMap() {
     if (sessionTitleMap) return sessionTitleMap;
     sessionTitleMap = {};
@@ -270,6 +279,104 @@
     }
   }
 
+  function renderParentProfile(animate = false) {
+    const panel = document.getElementById('tab-profile');
+    if (!panel) return;
+
+    const d = window.CURRENT_STUDENT || {};
+    const prog = d.progress || {};
+    const sessionsMap = prog.sessions && typeof prog.sessions === 'object' ? prog.sessions : {};
+    const titles = loadSessionTitleMap();
+
+    const name = String(d.fullName || d.studentName || '').trim() || 'John Doe';
+    const studentId = String(d.studentId || window.CURRENT_PARENT_AUTH?.studentId || '').trim() || 'KSH-2026-0424';
+    const rawClass = String(d.studentClass || '6').replace(/^0+/, '') || '6';
+    const section = String(d.section || 'A').trim().toUpperCase();
+    const schoolName = String(d.schoolName || '').trim() || "St. Xavier's High School, Mumbai";
+    const rollNo = String(d.rollNo || d.rollNumber || '').trim() || '24';
+    const acadYear = String(d.academicYear || '').trim() || '2026 - 2027';
+    const medium = String(d.medium || '').trim() || 'English';
+    const parentName = String(d.parentName || '').trim() || 'Mr. Rajesh Kumar Doe';
+    const parentMobile = formatIndianMobile(d.parentMobile);
+
+    let completedCount = 0;
+    let starsEarned = 0;
+    let quizzesDone = 0;
+    let scorePctSum = 0;
+    let nextSessionId = null;
+
+    for (let id = 1; id <= TOTAL_CLASS6_SESSIONS; id++) {
+      const s = sessionsMap[String(id)] || {};
+      if (s.completed) {
+        completedCount++;
+        const st = Number(s.stars || 0);
+        starsEarned += st;
+        quizzesDone++;
+        if (s.score !== undefined && s.total) {
+          scorePctSum += Math.round((Number(s.score) / Math.max(1, Number(s.total))) * 100);
+        } else {
+          scorePctSum += st >= 3 ? 100 : st === 2 ? 67 : st === 1 ? 33 : 0;
+        }
+      } else if (!nextSessionId) {
+        nextSessionId = id;
+      }
+    }
+
+    const overallPct = Math.round((completedCount / TOTAL_CLASS6_SESSIONS) * 100);
+    const avgScore = quizzesDone > 0 ? Math.round(scorePctSum / quizzesDone) : 0;
+    const isMaxed = completedCount >= TOTAL_CLASS6_SESSIONS;
+
+    const setText = (id, val) => {
+      const el = document.getElementById(id);
+      if (el) el.textContent = val;
+    };
+
+    const profAvatarImgEl = document.getElementById('prof-avatar-img');
+    const profAvatarSrc = getStudentAvatarSrc(d);
+    if (profAvatarImgEl && profAvatarImgEl.getAttribute('src') !== profAvatarSrc) {
+      profAvatarImgEl.setAttribute('src', profAvatarSrc);
+    }
+
+    setText('prof-name', name);
+    setText('prof-id-line', `Student ID: ${studentId}`);
+    setText('prof-stat-stars', starsEarned.toLocaleString('en-IN'));
+    setText('prof-stat-sessions', `${completedCount}/${TOTAL_CLASS6_SESSIONS}`);
+
+    setText('prof-institution', schoolName);
+    setText('prof-class-section', `Class ${rawClass} - Section ${section}`);
+    setText('prof-roll-no', `Roll No. ${rollNo}`);
+    setText('prof-acad-year', acadYear);
+    setText('prof-medium', medium);
+
+    setText('prof-program', `Koshify Financial Literacy - Class ${rawClass}`);
+    setText(
+      'prof-current-session',
+      nextSessionId
+        ? `Session ${nextSessionId}: ${titles[nextSessionId] || `Session ${nextSessionId}`} (Up Next)`
+        : 'All 100 Sessions Completed!'
+    );
+    setText('prof-completed-sessions', `${completedCount} of ${TOTAL_CLASS6_SESSIONS}`);
+    setText('prof-avg-score', `${avgScore}% Mastery Rate`);
+
+    setText('prof-parent-name', parentName);
+    setText('prof-parent-mobile', parentMobile);
+
+    const certCardEl = document.getElementById('prof-cert-card');
+    if (certCardEl) certCardEl.hidden = !isMaxed;
+
+    const compBar = document.getElementById('prof-completed-bar');
+    if (animate) {
+      if (compBar) compBar.style.width = '0%';
+      requestAnimationFrame(() => {
+        requestAnimationFrame(() => {
+          if (compBar) compBar.style.width = `${overallPct}%`;
+        });
+      });
+    } else if (compBar) {
+      compBar.style.width = `${overallPct}%`;
+    }
+  }
+
   function moveActivePill(btn) {
     if (!activePill || !btn) return;
     activePill.style.transform = `translate3d(0, ${btn.offsetTop}px, 0)`;
@@ -303,6 +410,7 @@
     document.body.classList.toggle('is-koshai-active', tab === 'koshai-logs');
     if (tab === 'dashboard') renderParentDashboard(true);
     if (tab === 'koshai-logs') window.KoshifyParentKoshAI?.onTabOpen();
+    if (tab === 'profile') renderParentProfile(true);
   }
 
   function setCollapsed(collapsed) {
@@ -387,6 +495,7 @@
               }
               window.CURRENT_STUDENT = snap.data();
               renderParentDashboard(false);
+              renderParentProfile(false);
             },
             () => {}
           );
@@ -416,6 +525,7 @@
   const initialActive = navItems.find((b) => b.classList.contains('is-active')) || navItems[0];
   moveActivePill(initialActive);
   renderParentDashboard(true);
+  renderParentProfile(false);
   window.addEventListener('resize', () => {
     const cur = navItems.find((b) => b.classList.contains('is-active'));
     if (cur) moveActivePill(cur);
