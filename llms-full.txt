@@ -1,0 +1,59 @@
+# Koshify — Full Platform Reference
+
+> Live site: https://koshify-kf.vercel.app  
+> Contact: support.upividya@gmail.com
+
+## What Is Koshify?
+
+Koshify is a K–12 financial literacy platform for Indian schools and students (Classes 1 to 12). In a world where digital payments and QR codes have largely replaced physical cash, children observe instant spending without seeing how money is earned, saved, budgeted, or protected. Koshify bridges that gap with structured, interactive, 15-minute daily lessons integrated directly into schools.
+
+## Key Platform Features
+
+- **15-Minute Daily Cap:** Student learning is capped at 15 minutes per day and automatically resets at 12:00 AM IST to encourage healthy screen habits and consistent daily progress.
+- **1 New Session Per Day:** Students unlock one new session each day (completed sessions can be replayed anytime without affecting the daily limit).
+- **3-Phase Interactive Sessions:** Every session includes a caption-only visual story, a hands-on activity/playground, and a quick-check quiz with star-based mastery tracking.
+- **Class 6 Flagship Curriculum (10 Units · 100 Sessions):**
+  1. Unit 1: Everyday Banking (Sessions 1–10)
+  2. Unit 2: Evolution of Money & Currency (Sessions 11–20)
+  3. Unit 3: Percentages & Simple Interest (Sessions 21–30)
+  4. Unit 4: Smart Goal Planning & Saving Habits (Sessions 31–40)
+  5. Unit 5: Personal Budgeting & Money Tracking (Sessions 41–50)
+  6. Unit 6: Smart Consumerism & Ad Psychology (Sessions 51–60)
+  7. Unit 7: Digital Safety & Cybersecurity (Sessions 61–70)
+  8. Unit 8: Digital Payments & UPI Safety (Sessions 71–80)
+  9. Unit 9: Earning, Value & Mini-Businesses (Sessions 81–90)
+  10. Unit 10: Giving, Community & Citizenship (Sessions 91–100)
+- **Kosh AI Mentor:** A syllabus-aware, kid-safe AI tutor built for financial literacy doubts. It explains completed topics thoroughly, teases upcoming sessions without spoilers, directs advanced finance questions to the appropriate higher class or brief overview, redirects off-topic queries warmly, supports image uploads/paste, and saves past conversations for parent review.
+- **Cross-Device Access:** Works across laptops, tablets, and mobile phones via web browser—no app install required.
+- **Multi-Role Portals:**
+  - **Student Portal:** Dashboard, interactive Curriculum, Kosh AI mentor, and Student Profile (stars, quiz mastery, unit-wise progress, completion certificate notice).
+  - **Parent Portal:** Real-time tracking dashboard (daily session limit, time left today, unit progress, quiz scores), read-only Kosh AI conversation history, Student Profile, and in-page PIN change controls (changed PINs are encrypted and masked as `####` on school admin views).
+  - **School Admin Portal:** Class-scoped student enrollment, progress monitoring, and credential reset tools tailored to the classes enabled for each school.
+
+## Safety, Privacy & Compliance
+
+- Built with India's **Digital Personal Data Protection (DPDP) Act, 2023** principles in mind.
+- No ads, no public student profiles, and no unauthenticated access to student/parent records.
+- School-issued 9-digit Student ID + separate 4-digit Student and Parent PINs.
+- Parent-changed PINs are hashed and never displayed in plaintext to school admins.
+
+## Public URLs
+
+- Home: https://koshify-kf.vercel.app/
+- Our Vision: https://koshify-kf.vercel.app/vision
+- Why Choose Us: https://koshify-kf.vercel.app/choose
+- Curriculum Guide: https://koshify-kf.vercel.app/curriculum
+- Contact Us: https://koshify-kf.vercel.app/contact
+- Portal Login: https://koshify-kf.vercel.app/login
+- Privacy Policy: https://koshify-kf.vercel.app/privacy-policy
+- Terms & Conditions: https://koshify-kf.vercel.app/terms-and-conditions
+- Sitemap: https://koshify-kf.vercel.app/sitemap.xml
+- Robots: https://koshify-kf.vercel.app/robots.txt
+- Security Contact: https://koshify-kf.vercel.app/.well-known/security.txt
+
+## Official Social & Support Links
+
+- Email: support.upividya@gmail.com
+- LinkedIn: https://www.linkedin.com/company/upividya/
+- Instagram: https://instagram.com/upi.vidya
+- Threads: https://www.threads.net/@upi.vidya

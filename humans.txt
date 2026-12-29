@@ -1,0 +1,17 @@
+/* TEAM */
+Platform: Koshify (UPI Vidya)
+Site: https://koshify-kf.vercel.app
+Contact: support.upividya@gmail.com
+Location: India
+
+/* SOCIAL */
+LinkedIn: https://www.linkedin.com/company/upividya/
+Instagram: https://instagram.com/upi.vidya
+Threads: https://www.threads.net/@upi.vidya
+
+/* TECHNOLOGY */
+Frontend: HTML5, CSS3, Vanilla JavaScript, WebGL
+Backend: Vercel Serverless Functions
+Auth & Database: Firebase Authentication, Cloud Firestore
+AI Mentor: Google Gemini API
+Standards: robots.txt, sitemap.xml, llms.txt, security.txt, Open Graph, Schema.org JSON-LD

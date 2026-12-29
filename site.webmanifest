@@ -1,0 +1,21 @@
+{
+  "name": "Koshify",
+  "short_name": "Koshify",
+  "description": "Practical K-12 financial literacy platform—15 minutes a day to lifelong money wisdom.",
+  "start_url": "/",
+  "display": "standalone",
+  "theme_color": "#166552",
+  "background_color": "#F8F7F4",
+  "icons": [
+    {
+      "src": "/Assets/Favicon/android-chrome-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/Assets/Favicon/android-chrome-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

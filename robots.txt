@@ -1,0 +1,16 @@
+# Koshify robots.txt
+# https://koshify-kf.vercel.app
+
+# Applies to all search engines and AI discovery crawlers
+User-agent: *
+Allow: /
+Disallow: /api/
+Disallow: /admin
+Disallow: /admlogin
+Disallow: /main
+Disallow: /student
+Disallow: /parent
+Disallow: /dev
+Disallow: /koshify-sessions/
+
+Sitemap: https://koshify-kf.vercel.app/sitemap.xml
