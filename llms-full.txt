@@ -1,6 +1,6 @@
 # Koshify — Full Platform Reference
 
-> Live site: https://koshify-kf.vercel.app  
+> Live site: https://koshify.in  
 > Contact: support@koshify.in
 
 ## What Is Koshify?
@@ -39,17 +39,17 @@ Koshify is a K–12 financial literacy platform for Indian schools and students 
 
 ## Public URLs
 
-- Home: https://koshify-kf.vercel.app/
-- Our Vision: https://koshify-kf.vercel.app/vision
-- Why Choose Us: https://koshify-kf.vercel.app/choose
-- Curriculum Guide: https://koshify-kf.vercel.app/curriculum
-- Contact Us: https://koshify-kf.vercel.app/contact
-- Portal Login: https://koshify-kf.vercel.app/login
-- Privacy Policy: https://koshify-kf.vercel.app/privacy-policy
-- Terms & Conditions: https://koshify-kf.vercel.app/terms-and-conditions
-- Sitemap: https://koshify-kf.vercel.app/sitemap.xml
-- Robots: https://koshify-kf.vercel.app/robots.txt
-- Security Contact: https://koshify-kf.vercel.app/.well-known/security.txt
+- Home: https://koshify.in/
+- Our Vision: https://koshify.in/vision
+- Why Choose Us: https://koshify.in/choose
+- Curriculum Guide: https://koshify.in/curriculum
+- Contact Us: https://koshify.in/contact
+- Portal Login: https://koshify.in/login
+- Privacy Policy: https://koshify.in/privacy-policy
+- Terms & Conditions: https://koshify.in/terms-and-conditions
+- Sitemap: https://koshify.in/sitemap.xml
+- Robots: https://koshify.in/robots.txt
+- Security Contact: https://koshify.in/.well-known/security.txt
 
 ## Official Social & Support Links
 

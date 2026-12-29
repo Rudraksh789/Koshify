@@ -1,5 +1,5 @@
 # Koshify robots.txt
-# https://koshify-kf.vercel.app
+# https://koshify.in
 
 # Applies to all search engines and AI discovery crawlers
 User-agent: *
@@ -13,4 +13,4 @@ Disallow: /parent
 Disallow: /dev
 Disallow: /koshify-sessions/
 
-Sitemap: https://koshify-kf.vercel.app/sitemap.xml
+Sitemap: https://koshify.in/sitemap.xml

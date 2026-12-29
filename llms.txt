@@ -4,24 +4,24 @@
 
 Koshify (also associated with UPI Vidya) teaches K–12 students how money, banking, digital payments, saving, budgeting, cyber safety, taxes, and investing work in India's cashless era. Lessons combine interactive caption-only stories, hands-on activities, quick-check quizzes, healthy daily usage caps, parent oversight, and Kosh AI—a syllabus-aware, kid-safe financial mentor.
 
-- **Website:** https://koshify-kf.vercel.app
+- **Website:** https://koshify.in
 - **Contact:** support@koshify.in
 - **Privacy & Compliance:** Designed around India's Digital Personal Data Protection (DPDP) Act, 2023.
-- **Extended LLM Context:** https://koshify-kf.vercel.app/llms-full.txt
+- **Extended LLM Context:** https://koshify.in/llms-full.txt
 
 ## Public Pages
 
-- [Home](https://koshify-kf.vercel.app/): Overview of Koshify's mission to build practical financial literacy as a 15-minute daily school habit for Classes 1–12.
-- [Our Vision](https://koshify-kf.vercel.app/vision): Mission, educational impact, cashless-generation context, and DPDP-compliant child safety principles.
-- [Why Choose Us](https://koshify-kf.vercel.app/choose): Interactive walkthrough of the 15-minute daily cap, Kosh AI mentor, cross-device access (laptop, tablet, phone), and Student Portal tour (Dashboard, Curriculum, Kosh AI, Profile).
-- [Complete K–12 Curriculum Guide](https://koshify-kf.vercel.app/curriculum): Full syllabus overview across Classes 1 to 12, from foundational money habits to banking, budgeting, digital safety, taxes, and investing.
-- [Contact Us & Community](https://koshify-kf.vercel.app/contact): School inquiries, feedback form, email support, and official community channels.
-- [Portal Login](https://koshify-kf.vercel.app/login): Sign-in page for students and parents using a school-issued 9-digit Student ID and 4-digit PIN.
+- [Home](https://koshify.in/): Overview of Koshify's mission to build practical financial literacy as a 15-minute daily school habit for Classes 1–12.
+- [Our Vision](https://koshify.in/vision): Mission, educational impact, cashless-generation context, and DPDP-compliant child safety principles.
+- [Why Choose Us](https://koshify.in/choose): Interactive walkthrough of the 15-minute daily cap, Kosh AI mentor, cross-device access (laptop, tablet, phone), and Student Portal tour (Dashboard, Curriculum, Kosh AI, Profile).
+- [Complete K–12 Curriculum Guide](https://koshify.in/curriculum): Full syllabus overview across Classes 1 to 12, from foundational money habits to banking, budgeting, digital safety, taxes, and investing.
+- [Contact Us & Community](https://koshify.in/contact): School inquiries, feedback form, email support, and official community channels.
+- [Portal Login](https://koshify.in/login): Sign-in page for students and parents using a school-issued 9-digit Student ID and 4-digit PIN.
 
 ## Legal & Policies
 
-- [Privacy Policy](https://koshify-kf.vercel.app/privacy-policy): DPDP Act 2023 compliant policy covering student, parent, and school data protection.
-- [Terms and Conditions](https://koshify-kf.vercel.app/terms-and-conditions): Terms governing school, student, parent, and visitor use of Koshify.
+- [Privacy Policy](https://koshify.in/privacy-policy): DPDP Act 2023 compliant policy covering student, parent, and school data protection.
+- [Terms and Conditions](https://koshify.in/terms-and-conditions): Terms governing school, student, parent, and visitor use of Koshify.
 
 ## Official Channels
 

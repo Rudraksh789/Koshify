@@ -1,6 +1,6 @@
 # Koshify — K-12 Financial Literacy Platform
 
-> **Live Production Site:** [https://koshify-kf.vercel.app](https://koshify-kf.vercel.app)  
+> **Live Production Site:** [https://koshify.in](https://koshify.in)  
 > **Repository:** [Rudraksh789/Koshify](https://github.com/Rudraksh789/Koshify)  
 > **Current Curriculum Milestone:** Class 6 Complete — **10 Units · 100 / 100 Interactive Sessions**
 
@@ -576,5 +576,5 @@ Select-String -Path "koshify-sessions\core\**\*" -Pattern "speechSynthesis"
 
 <p align="center">
   <strong>Koshify</strong> — Building financially fearless Indian students, 15 minutes a day.<br/>
-  <a href="https://koshify-kf.vercel.app">koshify-kf.vercel.app</a>
+  <a href="https://koshify.in">koshify.in</a>
 </p>
