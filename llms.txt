@@ -5,7 +5,7 @@
 Koshify (also associated with UPI Vidya) teaches K–12 students how money, banking, digital payments, saving, budgeting, cyber safety, taxes, and investing work in India's cashless era. Lessons combine interactive caption-only stories, hands-on activities, quick-check quizzes, healthy daily usage caps, parent oversight, and Kosh AI—a syllabus-aware, kid-safe financial mentor.
 
 - **Website:** https://koshify-kf.vercel.app
-- **Contact:** support.upividya@gmail.com
+- **Contact:** support@koshify.in
 - **Privacy & Compliance:** Designed around India's Digital Personal Data Protection (DPDP) Act, 2023.
 - **Extended LLM Context:** https://koshify-kf.vercel.app/llms-full.txt
 
@@ -28,7 +28,7 @@ Koshify (also associated with UPI Vidya) teaches K–12 students how money, bank
 - [LinkedIn](https://www.linkedin.com/company/upividya/)
 - [Instagram](https://instagram.com/upi.vidya)
 - [Threads](https://www.threads.net/@upi.vidya)
-- Email: mailto:support.upividya@gmail.com
+- Email: mailto:support@koshify.in
 
 ## Restricted / Non-Public Paths
 

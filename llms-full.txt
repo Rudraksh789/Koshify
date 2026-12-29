@@ -1,7 +1,7 @@
 # Koshify — Full Platform Reference
 
 > Live site: https://koshify-kf.vercel.app  
-> Contact: support.upividya@gmail.com
+> Contact: support@koshify.in
 
 ## What Is Koshify?
 
@@ -53,7 +53,7 @@ Koshify is a K–12 financial literacy platform for Indian schools and students 
 
 ## Official Social & Support Links
 
-- Email: support.upividya@gmail.com
+- Email: support@koshify.in
 - LinkedIn: https://www.linkedin.com/company/upividya/
 - Instagram: https://instagram.com/upi.vidya
 - Threads: https://www.threads.net/@upi.vidya

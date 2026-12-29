@@ -1,7 +1,7 @@
 /* TEAM */
 Platform: Koshify (UPI Vidya)
 Site: https://koshify-kf.vercel.app
-Contact: support.upividya@gmail.com
+Contact: support@koshify.in
 Location: India
 
 /* SOCIAL */
